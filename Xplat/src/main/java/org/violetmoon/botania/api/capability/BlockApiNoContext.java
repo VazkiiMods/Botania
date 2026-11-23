@@ -11,6 +11,7 @@ package org.violetmoon.botania.api.capability;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,5 +44,9 @@ public final class BlockApiNoContext<A> extends ApiIdBlock<A> {
 	@Nullable
 	public A find(Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity entity) {
 		return BotaniaAPI.instance().findBlockApi(this, level, pos, state, entity);
+	}
+
+	public CachedBlockApi<A> createCache(ServerLevel level, BlockPos pos) {
+		return BotaniaAPI.instance().createBlockApiCache(this, level, pos);
 	}
 }

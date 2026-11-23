@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
@@ -36,6 +37,7 @@ import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
+import org.violetmoon.botania.api.capability.CachedBlockApi;
 import org.violetmoon.botania.api.capability.EntityApiNoContext;
 import org.violetmoon.botania.api.capability.EntityApiWithContext;
 import org.violetmoon.botania.api.capability.ItemApiNoContext;
@@ -174,6 +176,23 @@ public interface BotaniaAPI {
 	@Nullable
 	default <A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos,
 			@Nullable BlockState state, @Nullable BlockEntity blockEntity, @Nullable C context) {
+		return null;
+	}
+
+	@UnknownNullability
+	default <A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos) {
+		return null;
+	}
+
+	@UnknownNullability
+	default <A, C> CachedBlockApi<A> createBlockApiCache(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos,
+			@Nullable C context) {
+		return null;
+	}
+
+	@UnknownNullability
+	default <A, C> CachedBlockApi<A> createBlockApiCacheOptionalContext(BlockApiWithContext<A, C> id, ServerLevel level,
+			BlockPos pos, C context) {
 		return null;
 	}
 

@@ -90,6 +90,7 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
+import org.violetmoon.botania.api.capability.CachedBlockApi;
 import org.violetmoon.botania.api.capability.EntityApiNoContext;
 import org.violetmoon.botania.api.capability.EntityApiWithContext;
 import org.violetmoon.botania.api.capability.ItemApiNoContext;
@@ -119,6 +120,7 @@ import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import org.apache.commons.lang3.function.TriFunction;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public class NeoForgeXplatImpl implements XplatAbstractions {
 
@@ -165,6 +167,36 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 	public @Nullable <A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos,
 			@Nullable BlockState state, @Nullable BlockEntity entity, @Nullable C context) {
 		return level.getCapability(BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), pos, state, entity, context);
+	}
+
+	@Override
+	public <A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos) {
+		@SuppressWarnings("DataFlowIssue")
+		BlockCapabilityCache<A, Void> capabilityCache = BlockCapabilityCache.create(
+				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, null);
+		return state -> capabilityCache.getCapability();
+	}
+
+	@Override
+	public <A, C> CachedBlockApi<A> createBlockApiCache(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos,
+			@UnknownNullability C context) {
+		BlockCapabilityCache<A, C> capabilityCache = BlockCapabilityCache.create(
+				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, context);
+		return state -> capabilityCache.getCapability();
+	}
+
+	@Override
+	public <A, C> CachedBlockApi<A> createBlockApiCacheOptionalContext(BlockApiWithContext<A, C> id, ServerLevel level,
+			BlockPos pos, C context) {
+		BlockCapabilityCache<A, C> cacheWithContext = BlockCapabilityCache.create(
+				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, context);
+		@SuppressWarnings("DataFlowIssue")
+		BlockCapabilityCache<A, C> cacheWithoutContext = BlockCapabilityCache.create(
+				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, null);
+		return state -> {
+			A api = cacheWithContext.getCapability();
+			return api != null ? api : cacheWithoutContext.getCapability();
+		};
 	}
 
 	@Override

@@ -18,6 +18,7 @@ import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -37,6 +38,7 @@ import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
+import org.violetmoon.botania.api.capability.CachedBlockApi;
 import org.violetmoon.botania.api.capability.EntityApiNoContext;
 import org.violetmoon.botania.api.capability.EntityApiWithContext;
 import org.violetmoon.botania.api.capability.ItemApiNoContext;
@@ -179,6 +181,23 @@ public class BotaniaAPIImpl implements BotaniaAPI {
 	public <A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos,
 			@Nullable BlockState state, @Nullable BlockEntity blockEntity, @Nullable C context) {
 		return XplatAbstractions.INSTANCE.findBlockApi(id, level, pos, state, blockEntity, context);
+	}
+
+	@Override
+	public <A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos) {
+		return XplatAbstractions.INSTANCE.createBlockApiCache(id, level, pos);
+	}
+
+	@Override
+	public <A, C> CachedBlockApi<A> createBlockApiCache(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos,
+			@Nullable C context) {
+		return XplatAbstractions.INSTANCE.createBlockApiCache(id, level, pos, context);
+	}
+
+	@Override
+	public <A, C> CachedBlockApi<A> createBlockApiCacheOptionalContext(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos,
+			C context) {
+		return XplatAbstractions.INSTANCE.createBlockApiCacheOptionalContext(id, level, pos, context);
 	}
 
 	@Nullable

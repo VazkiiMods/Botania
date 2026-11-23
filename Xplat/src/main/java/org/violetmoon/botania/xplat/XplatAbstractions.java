@@ -22,6 +22,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
@@ -60,6 +61,7 @@ import org.violetmoon.botania.api.ServiceUtil;
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
+import org.violetmoon.botania.api.capability.CachedBlockApi;
 import org.violetmoon.botania.api.capability.EntityApiNoContext;
 import org.violetmoon.botania.api.capability.EntityApiWithContext;
 import org.violetmoon.botania.api.capability.ItemApiNoContext;
@@ -104,6 +106,9 @@ public interface XplatAbstractions {
 	<A> A findBlockApi(BlockApiNoContext<A> id, Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity);
 	@Nullable
 	<A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity, @Nullable C context);
+	<A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos);
+	<A, C> CachedBlockApi<A> createBlockApiCache(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos, @Nullable C context);
+	<A, C> CachedBlockApi<A> createBlockApiCacheOptionalContext(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos, C context);
 	@Nullable
 	<A> A findEntityApi(EntityApiNoContext<A> id, Entity entity);
 	@Nullable

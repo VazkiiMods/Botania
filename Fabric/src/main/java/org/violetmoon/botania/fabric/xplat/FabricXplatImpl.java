@@ -97,6 +97,7 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
+import org.violetmoon.botania.api.capability.CachedBlockApi;
 import org.violetmoon.botania.api.capability.EntityApiNoContext;
 import org.violetmoon.botania.api.capability.EntityApiWithContext;
 import org.violetmoon.botania.api.capability.ItemApiNoContext;
@@ -181,6 +182,33 @@ public class FabricXplatImpl implements XplatAbstractions {
 	public @Nullable <A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos,
 			@Nullable BlockState state, @Nullable BlockEntity entity, @UnknownNullability C context) {
 		return BotaniaFabricCapabilities.getBlockApiLookupById(id).find(level, pos, state, entity, context);
+	}
+
+	@Override
+	public <A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos) {
+		BlockApiCache<A, Unit> apiCache = BlockApiCache.create(
+				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
+		return state -> apiCache.find(state, Unit.INSTANCE);
+	}
+
+	@Override
+	public <A, C> CachedBlockApi<A> createBlockApiCache(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos,
+			@UnknownNullability C context) {
+		BlockApiCache<A, C> apiCache = BlockApiCache.create(
+				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
+		return state -> apiCache.find(state, context);
+	}
+
+	@Override
+	@SuppressWarnings("DataFlowIssue")
+	public <A, C> CachedBlockApi<A> createBlockApiCacheOptionalContext(BlockApiWithContext<A, C> id, ServerLevel level,
+			BlockPos pos, C context) {
+		BlockApiCache<A, C> apiCache = BlockApiCache.create(
+				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
+		return state -> {
+			A api = apiCache.find(state, context);
+			return api != null ? api : apiCache.find(state, null);
+		};
 	}
 
 	@Override
