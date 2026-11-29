@@ -10,7 +10,7 @@ package org.violetmoon.botania.common.block.block_entity;
 
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
-
+import net.minecraft.SharedConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
@@ -101,8 +101,8 @@ public class PetalApothecaryBlockEntity extends SimpleInventoryBlockEntity imple
 		}
 
 		if (getFluid() == State.LAVA) {
-			item.setRemainingFireTicks(100 * 20);
-			return true;
+			item.setRemainingFireTicks(100 * SharedConstants.TICKS_PER_SECOND);
+			return false;
 		}
 
 		Optional<RecipeHolder<PetalApothecaryRecipe>> maybeRecipe = level.getRecipeManager()
