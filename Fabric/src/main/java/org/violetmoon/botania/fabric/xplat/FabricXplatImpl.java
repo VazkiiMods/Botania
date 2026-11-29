@@ -12,6 +12,7 @@ package org.violetmoon.botania.fabric.xplat;
 import com.redlimerl.speedrunigt.timer.InGameTimer;
 
 import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
