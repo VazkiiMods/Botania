@@ -15,14 +15,17 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.Wandable;
 import org.violetmoon.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block_entity.RadiusDescriptor;
@@ -32,6 +35,7 @@ import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.*;
 import org.violetmoon.botania.common.internal_caps.ItemLifetime;
 import org.violetmoon.botania.network.clientbound.FlowerTakeItemEffectPacket;
+import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
@@ -48,12 +52,34 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 	private static final int RANGE_MANA_MINI = 2;
 	private static final int RANGE_MINI = 1;
 
+	// will be non-null and fully populated on server side whenever it matters; always null on client side
+	private @UnknownNullability EnumMap<Direction, BlockInventoryAccess> adjacentInventories;
+
 	protected HopperhockBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
 	}
 
 	public HopperhockBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.HOPPERHOCK, pos, state);
+	}
+
+	@Override
+	public void setLevel(Level level) {
+		super.setLevel(level);
+		if (level instanceof ServerLevel serverLevel) {
+			initAdjacentInventories(serverLevel);
+		}
+	}
+
+	private void initAdjacentInventories(ServerLevel level) {
+		EnumMap<Direction, BlockInventoryAccess> inventories = new EnumMap<>(Direction.class);
+		XplatAbstractions xplatAbstractions = XplatAbstractions.instance();
+		for (Direction dir : Direction.values()) {
+			BlockInventoryAccess inventoryAccess =
+					xplatAbstractions.getInventoryAccess(level, getBlockPos().relative(dir), dir.getOpposite(), true);
+			inventories.put(dir, inventoryAccess);
+		}
+		this.adjacentInventories = inventories;
 	}
 
 	@Override
@@ -83,7 +109,7 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 			return;
 		}
 
-		if (moveItems(items, outPos, directionFilters, unfilteredDirections) && getMana() > 0) {
+		if (moveItems(items, directionFilters, unfilteredDirections) && getMana() > 0) {
 			addMana(-1);
 		}
 	}
@@ -97,9 +123,8 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 			Map<Direction, List<ItemStack>> directionFilters) {
 		for (Direction dir : Direction.values()) {
 			BlockPos inventoryPos = outPos.relative(dir);
-			Direction sideOfInventory = dir.getOpposite();
 
-			if (XplatAbstractions.INSTANCE.hasInventory(level, inventoryPos, sideOfInventory)) {
+			if (adjacentInventories.get(dir).hasInventory()) {
 				List<ItemStack> filter = getFilterType() != HopperhockFilterType.ACCEPT_ALL
 						// don't bother looking for filters if the flower ignores them anyway
 						? FilterHelper.getFiltersOnBlock(level, inventoryPos, true)
@@ -113,7 +138,7 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 		}
 	}
 
-	private boolean moveItems(List<ItemEntity> items, BlockPos outPos, Map<Direction, List<ItemStack>> directionFilters,
+	private boolean moveItems(List<ItemEntity> items, Map<Direction, List<ItemStack>> directionFilters,
 			Set<Direction> unfilteredDirections) {
 		boolean pulledAny = false;
 		for (ItemEntity item : items) {
@@ -122,11 +147,11 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 			int originalCount = stack.getCount();
 
 			for (Map.Entry<Direction, List<ItemStack>> entry : directionFilters.entrySet()) {
-				stack = insertStack(outPos, entry.getKey(), stack, entry.getValue());
+				stack = insertStack(entry.getKey(), stack, entry.getValue());
 			}
 
 			for (Direction dir : unfilteredDirections) {
-				stack = insertStack(outPos, dir, stack, List.of());
+				stack = insertStack(dir, stack, List.of());
 			}
 
 			if (stack.getCount() < originalCount && item.isAlive()) {
@@ -145,12 +170,11 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 		return pulledAny;
 	}
 
-	private ItemStack insertStack(BlockPos outPos, Direction dir, ItemStack stack, List<ItemStack> filter) {
-		BlockPos inventoryPos = outPos.relative(dir);
-		Direction sideOfInventory = dir.getOpposite();
-		return XplatAbstractions.INSTANCE.hasInventory(level, inventoryPos, sideOfInventory)
+	private ItemStack insertStack(Direction dir, ItemStack stack, List<ItemStack> filter) {
+		BlockInventoryAccess inventoryAccess = adjacentInventories.get(dir);
+		return inventoryAccess.hasInventory()
 				&& canAcceptItem(stack, filter, getFilterType())
-						? XplatAbstractions.INSTANCE.insertToInventory(level, inventoryPos, sideOfInventory, stack, false)
+						? inventoryAccess.insert(stack)
 						: stack;
 	}
 

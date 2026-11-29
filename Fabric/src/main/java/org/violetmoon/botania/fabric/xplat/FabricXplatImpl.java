@@ -118,6 +118,7 @@ import org.violetmoon.botania.fabric.integration.tr_energy.FluxfieldTRStorage;
 import org.violetmoon.botania.fabric.integration.trinkets.TrinketsIntegration;
 import org.violetmoon.botania.fabric.internal_caps.FabricInternalEntityAttachments;
 import org.violetmoon.botania.fabric.mixin.AbstractFurnaceBlockEntityFabricAccessor;
+import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import java.util.LinkedHashMap;
@@ -326,51 +327,143 @@ public class FabricXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean hasInventory(Level level, BlockPos pos, Direction sideOfPos) {
-		var state = level.getBlockState(pos);
-		var be = level.getBlockEntity(pos);
-		return ItemStorage.SIDED.find(level, pos, state, be, sideOfPos) != null;
+	public @Nullable BlockInventoryAccess getInventoryAccess(Level level, BlockPos pos, @Nullable Direction sideOfPos,
+			boolean cached) {
+		if (cached) {
+			if (level instanceof ServerLevel serverLevel) {
+				return new CachedFabricBlockInventoryAccess(serverLevel, pos, sideOfPos);
+			}
+			throw new IllegalArgumentException("Cannot obtain cached inventory access on clients");
+		}
+		return FabricBlockInventoryAccess.tryGet(level, pos, sideOfPos);
 	}
 
-	@Override
-	public ItemStack insertToInventory(Level level, BlockPos pos, Direction sideOfPos, ItemStack toInsert, boolean simulate) {
-		if (toInsert.isEmpty()) {
-			//It is valid for Storage#insert implementations to crash when provided empty variants
-			return toInsert;
+	private static class CachedFabricBlockInventoryAccess implements BlockInventoryAccess {
+		private final ServerLevel level;
+		private final BlockPos pos;
+		private final @Nullable Direction side;
+		private final BlockApiCache<Storage<ItemVariant>, @Nullable Direction> cache;
+
+		public CachedFabricBlockInventoryAccess(ServerLevel level, BlockPos pos, @Nullable Direction side) {
+			this.level = level;
+			this.pos = pos;
+			this.side = side;
+			this.cache = BlockApiCache.create(ItemStorage.SIDED, level, pos);
 		}
 
-		var state = level.getBlockState(pos);
-		var be = level.getBlockEntity(pos);
-		var storage = ItemStorage.SIDED.find(level, pos, state, be, sideOfPos);
-		if (storage == null) {
-			return toInsert;
+		@Override
+		public boolean hasInventory() {
+			return cache.find(side) != null;
 		}
 
-		var itemVariant = ItemVariant.of(toInsert);
-		try (Transaction txn = Transaction.openOuter()) {
-			// Truncation to int ok since the value passed in was an int
-			// and that value should only decrease or stay same
-			int inserted;
-			if (state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT)) {
-				int alreadyInserted = 0;
-				for (int i = 0; i < toInsert.getCount(); i++) {
-					alreadyInserted += (int) storage.insert(itemVariant, 1L, txn);
-				}
-				inserted = alreadyInserted;
-			} else {
-				inserted = (int) storage.insert(itemVariant, toInsert.getCount(), txn);
-			}
-			if (!simulate) {
-				txn.commit();
-			}
-
-			if (inserted == toInsert.getCount()) {
+		@Override
+		public ItemStack insert(ItemStack stack) {
+			if (stack.isEmpty()) {
 				return ItemStack.EMPTY;
-			} else {
-				var ret = toInsert.copy();
-				ret.setCount(toInsert.getCount() - inserted);
-				return ret;
 			}
+
+			BlockEntity blockEntity = cache.getBlockEntity();
+			BlockState state = blockEntity != null ? blockEntity.getBlockState() : level.getBlockState(pos);
+			Storage<ItemVariant> storage = cache.find(state, side);
+			if (storage == null) {
+				return stack;
+			}
+
+			return insertItemsInternal(stack, storage, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT));
+		}
+
+		@Override
+		public boolean insertEntirely(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return true;
+			}
+
+			BlockEntity blockEntity = cache.getBlockEntity();
+			BlockState state = blockEntity != null ? blockEntity.getBlockState() : level.getBlockState(pos);
+			Storage<ItemVariant> storage = cache.find(state, side);
+			if (storage == null) {
+				return false;
+			}
+
+			return insertItemsEntirelyInternal(stack, storage, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT));
+		}
+	}
+
+	private record FabricBlockInventoryAccess(Storage<ItemVariant> storage, boolean singleItemInsert) implements BlockInventoryAccess {
+
+		public static @Nullable BlockInventoryAccess tryGet(Level level, BlockPos pos, @Nullable Direction side) {
+			BlockState state = level.getBlockState(pos);
+			Storage<ItemVariant> storage = ItemStorage.SIDED.find(level, pos, state, null, side);
+			if (storage == null || !storage.supportsInsertion()) {
+				return null;
+			}
+
+			return new FabricBlockInventoryAccess(storage, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT));
+		}
+
+		@Override
+		public boolean hasInventory() {
+			return storage.supportsInsertion();
+		}
+
+		@Override
+		public ItemStack insert(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return ItemStack.EMPTY;
+			}
+
+			return insertItemsInternal(stack, storage, singleItemInsert);
+		}
+
+		@Override
+		public boolean insertEntirely(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return true;
+			}
+
+			return insertItemsEntirelyInternal(stack, storage, singleItemInsert);
+		}
+
+	}
+
+	private static ItemStack insertItemsInternal(ItemStack stack, Storage<ItemVariant> storage,
+			boolean useSingleItemInsert) {
+		try (Transaction transaction = Transaction.openOuter()) {
+			int inserted = insertItems(storage, stack, transaction, useSingleItemInsert);
+			transaction.commit();
+
+			return inserted == stack.getCount()
+					? ItemStack.EMPTY
+					: stack.copyWithCount(stack.getCount() - inserted);
+		}
+	}
+
+	private static boolean insertItemsEntirelyInternal(ItemStack stack, Storage<ItemVariant> storage,
+			boolean useSingleItemInsert) {
+		try (Transaction transaction = Transaction.openOuter()) {
+			int inserted = insertItems(storage, stack, transaction, useSingleItemInsert);
+
+			if (inserted == stack.getCount()) {
+				transaction.commit();
+				return true;
+			}
+
+			return false;
+		}
+	}
+
+	private static int insertItems(Storage<ItemVariant> storage, ItemStack stack, Transaction transaction,
+			boolean useSingleItemInsert) {
+		ItemVariant itemVariant = ItemVariant.of(stack);
+		int count = stack.getCount();
+		if (useSingleItemInsert) {
+			int alreadyInserted = 0;
+			for (int i = 0; i < count; i++) {
+				alreadyInserted += (int) storage.insert(itemVariant, 1L, transaction);
+			}
+			return alreadyInserted;
+		} else {
+			return (int) storage.insert(itemVariant, count, transaction);
 		}
 	}
 

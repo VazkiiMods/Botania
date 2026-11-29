@@ -53,6 +53,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 
 import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.ServiceUtil;
@@ -120,8 +121,10 @@ public interface XplatAbstractions {
 	boolean extractFluidFromPlayerItem(Player player, InteractionHand hand, Fluid fluid);
 	boolean insertFluidIntoPlayerItem(Player player, InteractionHand hand, Fluid fluid);
 	ItemStack fillItemWithWater(ItemStack stackToFill, Player player);
-	boolean hasInventory(Level level, BlockPos pos, Direction sideOfPos);
-	ItemStack insertToInventory(Level level, BlockPos pos, Direction sideOfPos, ItemStack toInsert, boolean simulate);
+
+	@Nullable
+	@Contract("_,_,_,true -> !null")
+	BlockInventoryAccess getInventoryAccess(Level level, BlockPos pos, @Nullable Direction sideOfPos, boolean cached);
 
 	// Events
 	boolean fireCorporeaRequestEvent(CorporeaRequestMatcher matcher, int itemCount, CorporeaSpark spark, boolean dryRun);

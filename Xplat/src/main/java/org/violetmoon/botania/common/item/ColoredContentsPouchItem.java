@@ -43,6 +43,7 @@ import org.violetmoon.botania.client.gui.bag.ColoredContentsPouchMenu;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.common.helper.EntityHelper;
+import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import java.util.Collections;
@@ -122,19 +123,21 @@ public abstract class ColoredContentsPouchItem extends Item {
 		BlockPos pos = ctx.getClickedPos();
 		Direction side = ctx.getClickedFace();
 
-		if ((ctx.getPlayer() == null || ctx.getPlayer().isSecondaryUseActive())
-				&& XplatAbstractions.INSTANCE.hasInventory(world, pos, side)) {
-			if (!world.isClientSide) {
-				Container bagInv = getInventory(ctx.getItemInHand());
-				for (int i = 0; i < bagInv.getContainerSize(); i++) {
-					ItemStack flower = bagInv.getItem(i);
-					ItemStack rem = XplatAbstractions.INSTANCE.insertToInventory(world, pos, side, flower, false);
-					bagInv.setItem(i, rem);
+		if (ctx.getPlayer() == null || ctx.getPlayer().isSecondaryUseActive()) {
+			BlockInventoryAccess inventoryAccess = XplatAbstractions.instance()
+					.getInventoryAccess(world, pos, side, false);
+			if (inventoryAccess != null && inventoryAccess.hasInventory()) {
+				if (!world.isClientSide) {
+					Container bagInv = getInventory(ctx.getItemInHand());
+					for (int i = 0; i < bagInv.getContainerSize(); i++) {
+						ItemStack flower = bagInv.getItem(i);
+						ItemStack rem = inventoryAccess.insert(flower);
+						bagInv.setItem(i, rem);
+					}
 				}
 
+				return InteractionResult.sidedSuccess(world.isClientSide());
 			}
-
-			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
 		return InteractionResult.PASS;
 	}

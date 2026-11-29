@@ -10,20 +10,23 @@ package org.violetmoon.botania.common.block.block_entity.corporea;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.corporea.CorporeaHelper;
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaRequestor;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.FilterHelper;
-import org.violetmoon.botania.common.helper.InventoryHelper;
+import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import java.util.List;
@@ -31,8 +34,27 @@ import java.util.List;
 public class CorporeaFunnelBlockEntity extends BaseCorporeaBlockEntity implements CorporeaRequestor {
 	private static final int[] ROTATION_TO_STACK_SIZE = { 1, 2, 4, 8, 16, 32, 48, 64 };
 
+	// will be both non-null on server side whenever it matters; always null on client side
+	private @UnknownNullability BlockInventoryAccess oneBelowAccess;
+	private @UnknownNullability BlockInventoryAccess twoBelowAccess;
+
 	public CorporeaFunnelBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.CORPOREA_FUNNEL, pos, state);
+	}
+
+	@Override
+	public void setLevel(Level level) {
+		super.setLevel(level);
+		if (level instanceof ServerLevel serverLevel) {
+			initAdjacentInventories(serverLevel);
+		}
+	}
+
+	private void initAdjacentInventories(ServerLevel level) {
+		XplatAbstractions xplatAbstractions = XplatAbstractions.instance();
+		BlockPos below = getBlockPos().below();
+		oneBelowAccess = xplatAbstractions.getInventoryAccess(level, below, Direction.UP, true);
+		twoBelowAccess = xplatAbstractions.getInventoryAccess(level, below.below(), Direction.UP, true);
 	}
 
 	public void doRequest() {
@@ -56,36 +78,16 @@ public class CorporeaFunnelBlockEntity extends BaseCorporeaBlockEntity implement
 
 	@Override
 	public void doCorporeaRequest(CorporeaRequestMatcher request, int count, CorporeaSpark spark, @Nullable LivingEntity entity) {
-		BlockPos invPos = getInvPos();
 
 		List<ItemStack> stacks = CorporeaHelper.instance().requestItem(request, count, spark, entity, true).stacks();
 		spark.onItemsRequested(stacks);
 		for (ItemStack reqStack : stacks) {
-			if (invPos != null
-					&& XplatAbstractions.INSTANCE.insertToInventory(level, invPos, Direction.UP, reqStack, true).isEmpty()) {
-				InventoryHelper.checkEmpty(
-						XplatAbstractions.INSTANCE.insertToInventory(level, invPos, Direction.UP, reqStack, false)
-				);
-			} else {
+			if ((!oneBelowAccess.hasInventory() || !oneBelowAccess.insertEntirely(reqStack))
+					&& (!twoBelowAccess.hasInventory() || !twoBelowAccess.insertEntirely(reqStack))) {
 				ItemEntity item = new ItemEntity(level, spark.entity().getX(), spark.entity().getY(), spark.entity().getZ(), reqStack);
 				level.addFreshEntity(item);
 			}
 		}
-	}
-
-	@Nullable
-	private BlockPos getInvPos() {
-		BlockPos downOne = worldPosition.below();
-		if (XplatAbstractions.INSTANCE.hasInventory(level, downOne, Direction.UP)) {
-			return downOne;
-		}
-
-		BlockPos downTwo = worldPosition.below(2);
-		if (XplatAbstractions.INSTANCE.hasInventory(level, downTwo, Direction.UP)) {
-			return downTwo;
-		}
-
-		return null;
 	}
 
 }
