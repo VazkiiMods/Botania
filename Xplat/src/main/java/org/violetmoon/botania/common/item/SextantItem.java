@@ -8,11 +8,7 @@
  */
 package org.violetmoon.botania.common.item;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -82,26 +78,31 @@ public class SextantItem extends Item {
 	}
 
 	@Override
-	public void onUseTick(Level world, LivingEntity living, ItemStack stack, int count) {
-		if (getUseDuration(stack, living) - count < 10
-				|| !(living instanceof Player)
-				|| !world.isClientSide) {
+	public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int remainingUseDuration) {
+		if (getUseDuration(stack, livingEntity) - remainingUseDuration < 10
+				|| !(livingEntity instanceof Player)
+				|| !level.isClientSide) {
 			return;
 		}
 
 		GlobalPos centerPos = stack.get(BotaniaDataComponents.BINDING_POS);
-		if (centerPos != null && centerPos.dimension() == world.dimension()) {
-			double radius = calculateRadius(stack, living);
-			WispParticleData data = WispParticleData.wisp(0.3F, 0F, 1F, 1F, 1);
-			world.addParticle(data,
-					centerPos.pos().getX() + 0.5, centerPos.pos().getY() + 1, centerPos.pos().getZ() + 0.5,
-					0, 0.1, 0);
+		if (centerPos != null && centerPos.dimension() == level.dimension()) {
+			Direction side = stack.getOrDefault(BotaniaDataComponents.BINDING_SIDE, Direction.UP);
+			Vec3 center = centerPos.pos().relative(side).getCenter();
+			double radius = calculateRadius(stack, livingEntity);
+			WispParticleData data = WispParticleData.wisp(0.3f, 0, 1, 0.8f, 1);
+			WispParticleData data2 = WispParticleData.wisp(0.25f, 0, 0.2f, 1, 1);
+			level.addParticle(data,
+					center.x - 0.45 * side.getStepX(),
+					center.y - 0.45 * side.getStepY(),
+					center.z - 0.45 * side.getStepZ(),
+					0.1 * side.getStepX(), 0.1 * side.getStepY(), 0.1 * side.getStepZ());
 			var visualizer = getMode(stack).getVisualizer();
-			for (int i = count % 20; i < 360; i += 20) {
+			for (int i = remainingUseDuration % 20; i < 360; i += 20) {
 				float radian = (float) (i * Math.PI / 180);
 				double cosR = Math.cos(radian) * radius;
 				double sinR = Math.sin(radian) * radius;
-				visualizer.visualize(world, centerPos.pos().getX(), centerPos.pos().getY(), centerPos.pos().getZ(), data, cosR, sinR);
+				visualizer.visualize(level, center, side, data, data2, cosR, sinR);
 			}
 		}
 	}
@@ -145,21 +146,21 @@ public class SextantItem extends Item {
 		Proxy.INSTANCE.setMultiblockAnchor(playerPos);
 	}
 
-	private static void visualizeSphere(Level world, int x, int y, int z, WispParticleData data, double cosR, double sinR) {
-		world.addParticle(data, x + cosR + 0.5, y + 1.3, z + sinR + 0.5, 0, 0.01, 0);
-		world.addParticle(data, x + sinR + 0.5, y + cosR + 1.5, z + 0.3, 0, 0, 0.01);
-		world.addParticle(data, x + 0.3, y + sinR + 1.5, z + cosR + 0.5, 0.01, 0, 0);
+	private static void visualizeSphere(Level world, Vec3 centerPos, Direction side, WispParticleData data, WispParticleData data2, double cosR, double sinR) {
+		world.addParticle(side.getAxis() == Direction.Axis.Y ? data : data2,
+				centerPos.x + cosR, centerPos.y - 0.2, centerPos.z + sinR, 0, 0.01, 0);
+		world.addParticle(side.getAxis() == Direction.Axis.Z ? data : data2,
+				centerPos.x + sinR, centerPos.y + cosR, centerPos.z - 0.2, 0, 0, 0.01);
+		world.addParticle(side.getAxis() == Direction.Axis.X ? data : data2,
+				centerPos.x - 0.2, centerPos.y + sinR, centerPos.z + cosR, 0.01, 0, 0);
 	}
 
-	private static ShapeVisualizer createCircleVisualizer(Direction.Axis axis) {
-		return switch (axis) {
-			case X -> (world, x, y, z, data, cosR, sinR) -> world
-					.addParticle(data, x + 0.3, y + sinR + 1.5, z + cosR + 0.5, 0.01, 0, 0);
-			case Y -> (world, x, y, z, data, cosR, sinR) -> world
-					.addParticle(data, x + cosR + 0.5, y + 1, z + sinR + 0.5, 0, 0.01, 0);
-			case Z -> (world, x, y, z, data, cosR, sinR) -> world
-					.addParticle(data, x + sinR + 0.5, y + cosR + 1.5, z + 0.3, 0, 0, 0.01);
-		};
+	private static void visualizeCircle(Level world, Vec3 centerPos, Direction side, WispParticleData data, WispParticleData data2, double cosR, double sinR) {
+		switch (side.getAxis()) {
+			case X -> world.addParticle(data, centerPos.x - 0.2, centerPos.y + sinR, centerPos.z + cosR, 0.01, 0, 0);
+			case Y -> world.addParticle(data, centerPos.x + cosR, centerPos.y - 0.2, centerPos.z + sinR, 0, 0.01, 0);
+			case Z -> world.addParticle(data, centerPos.x + sinR, centerPos.y + cosR, centerPos.z - 0.2, 0, 0, 0.01);
+		}
 	}
 
 	private static void makeSphere(IStateMatcher matcher, double radius, Map<BlockPos, IStateMatcher> map) {
@@ -207,23 +208,24 @@ public class SextantItem extends Item {
 	}
 
 	@Override
-	public void releaseUsing(ItemStack stack, Level world, LivingEntity living, int time) {
-		if (!(living instanceof Player)) {
+	public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
+		if (!(livingEntity instanceof Player)) {
 			return;
 		}
 
-		this.stopUsing(living);
-		double radius = calculateRadius(stack, living);
+		this.stopUsing(livingEntity);
+		double radius = calculateRadius(stack, livingEntity);
 		if (1 < radius && radius <= MAX_RADIUS) {
-			IStateMatcher matcher = PatchouliAPI.get().predicateMatcher(Blocks.COBBLESTONE, s -> !s.isAir());
+			IStateMatcher matcher = PatchouliAPI.get().predicateMatcher(Blocks.COBBLESTONE, state -> !state.isAir());
 			GlobalPos centerPos = stack.get(BotaniaDataComponents.BINDING_POS);
-			if (centerPos != null && centerPos.dimension() == world.dimension()) {
+			if (centerPos != null && centerPos.dimension() == level.dimension()) {
+				Direction side = stack.getOrDefault(BotaniaDataComponents.BINDING_SIDE, Direction.UP);
 				Map<BlockPos, IStateMatcher> map = new HashMap<>();
-				getMode(stack).getCreator().create(matcher, radius + 0.5, map);
+				getMode(stack).getCreator(side).create(matcher, radius + 0.5, map);
 				IMultiblock sparse = PatchouliAPI.get().makeSparseMultiblock(map).setId(MULTIBLOCK_ID)
 						.setSymmetrical(true);
 				Proxy.INSTANCE.showMultiblock(sparse, Component.literal("r = " + getRadiusString(radius)),
-						centerPos.pos(), Rotation.NONE);
+						centerPos.pos().below().relative(side), Rotation.NONE);
 			}
 		}
 	}
@@ -238,7 +240,13 @@ public class SextantItem extends Item {
 		user.playSound(BotaniaSounds.SEXTANT_STOP);
 	}
 
-	private static ShapeCreator defineCircleShapeCreator(Direction axis1, Direction axis2) {
+	private static ShapeCreator defineCircleShapeCreator(Direction side) {
+		Direction axis1 = side.getAxis().isVertical()
+				? Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.X)
+				: Direction.UP;
+		Direction axis2 = side.getAxis().isVertical()
+				? Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.Z)
+				: side.getClockWise();
 		return (IStateMatcher matcher, double radius, Map<BlockPos, IStateMatcher> map) -> {
 			// 2D version of makeSphere, assuming y=0 at all times
 			final int maxR2 = (int) Math.floor(radius * radius);
@@ -267,9 +275,9 @@ public class SextantItem extends Item {
 	}
 
 	private static SextantMode getMode(ItemStack stack) {
-		String modeString = stack.getOrDefault(BotaniaDataComponents.SEXTANT_MODE, SextantMode.CIRCLE_FLAT.getKey());
-		return Arrays.stream(SextantMode.values()).filter(m -> m.getKey().equals(modeString)).findFirst()
-				.orElse(SextantMode.CIRCLE_FLAT);
+		String modeString = stack.getOrDefault(BotaniaDataComponents.SEXTANT_MODE, SextantMode.CIRCLE.getKey());
+		return Arrays.stream(SextantMode.values()).filter(mode -> mode.getKey().equals(modeString)).findFirst()
+				.orElse(SextantMode.CIRCLE);
 	}
 
 	private void reset(Level world, Player player, ItemStack stack) {
@@ -284,6 +292,7 @@ public class SextantItem extends Item {
 			}
 		} else {
 			stack.remove(BotaniaDataComponents.BINDING_POS);
+			stack.remove(BotaniaDataComponents.BINDING_SIDE);
 		}
 		if (world.isClientSide) {
 			Proxy.INSTANCE.clearSextantMultiblock();
@@ -295,22 +304,22 @@ public class SextantItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
-		ItemStack stack = player.getItemInHand(hand);
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+		ItemStack stack = player.getItemInHand(usedHand);
 		if (!player.isSecondaryUseActive()) {
 			BlockHitResult rtr = ToolCommons.raytraceFromEntity(player, 128, false);
 			if (rtr.getType() == HitResult.Type.BLOCK) {
-				if (!world.isClientSide) {
-					BlockPos pos = rtr.getBlockPos();
-					stack.set(BotaniaDataComponents.BINDING_POS, GlobalPos.of(world.dimension(), pos));
+				if (!level.isClientSide) {
+					stack.set(BotaniaDataComponents.BINDING_POS, GlobalPos.of(level.dimension(), rtr.getBlockPos()));
+					stack.set(BotaniaDataComponents.BINDING_SIDE, rtr.getDirection());
 				}
 				player.playSound(BotaniaSounds.SEXTANT_START);
 				player.awardStat(Stats.ITEM_USED.get(this));
-				return ItemUtils.startUsingInstantly(world, player, hand);
+				return ItemUtils.startUsingInstantly(level, player, usedHand);
 			}
 			return InteractionResultHolder.pass(stack);
 		} else {
-			reset(world, player, stack);
+			reset(level, player, stack);
 			return InteractionResultHolder.success(stack);
 		}
 	}
@@ -318,12 +327,13 @@ public class SextantItem extends Item {
 	private static double calculateRadius(ItemStack stack, LivingEntity living) {
 		GlobalPos pos = stack.getOrDefault(BotaniaDataComponents.BINDING_POS,
 				GlobalPos.of(living.level().dimension(), BlockPos.ZERO));
+		Direction side = stack.getOrDefault(BotaniaDataComponents.BINDING_SIDE, Direction.UP);
 		Vec3 source = pos.pos().getCenter();
 
 		Vec3 centerVec = VecHelper.fromEntityCenter(living);
 		Vec3 diffVec = source.subtract(centerVec);
 		Vec3 lookVec = living.getLookAngle();
-		Direction.Axis sizingAxis = getMode(stack).getSizingAxis();
+		Direction.Axis sizingAxis = side.getAxis();
 		double mul = sizingAxis.choose(diffVec.x, diffVec.y, diffVec.z) / sizingAxis.choose(lookVec.x, lookVec.y, lookVec.z);
 		lookVec = lookVec.scale(mul).add(centerVec);
 
@@ -379,21 +389,26 @@ public class SextantItem extends Item {
 
 				gui.drawString(font, s, x - font.width(s) / 2, y - 4, 0xFFFFFF);
 
-				if (inRange) {
-					radius += 4;
-					RenderSystem.lineWidth(3F);
-					Tesselator.getInstance().begin(VertexFormat.Mode.LINE_STRIP, DefaultVertexFormat.POSITION);
-					RenderSystem.setShaderColor(0F, 1F, 1F, 1F);
-					for (int i = 0; i < 361; i++) {
-						float radian = (float) (i * Math.PI / 180);
-						float xp = x + net.minecraft.util.Mth.cos(radian) * (float) radius;
-						float yp = y + net.minecraft.util.Mth.sin(radian) * (float) radius;
-						Tesselator.getInstance().begin(VertexFormat.Mode.LINE_STRIP, DefaultVertexFormat.POSITION).addVertex(ms.last().pose(), xp, yp, 0);
-					}
-					//todo Tesselator.getInstance().end();
-				}
+//				if (inRange) {
+//					radius += 4;
+//					RenderSystem.lineWidth(3F);
+//					Tesselator.getInstance().begin(VertexFormat.Mode.LINE_STRIP, DefaultVertexFormat.POSITION);
+//					RenderSystem.setShaderColor(0F, 1F, 1F, 1F);
+//					for (int i = 0; i < 361; i++) {
+//						float radian = (float) (i * Math.PI / 180);
+//						float xp = x + net.minecraft.util.Mth.cos(radian) * (float) radius;
+//						float yp = y + net.minecraft.util.Mth.sin(radian) * (float) radius;
+//						Tesselator.getInstance().begin(VertexFormat.Mode.LINE_STRIP, DefaultVertexFormat.POSITION).addVertex(ms.last().pose(), xp, yp, 0);
+//					}
+//					//todo Tesselator.getInstance().end();
+//				}
 			}
 		}
+	}
+
+	@FunctionalInterface
+	public interface ShapeCreatorBuilder {
+		ShapeCreator forSide(Direction side);
 	}
 
 	@FunctionalInterface
@@ -403,29 +418,20 @@ public class SextantItem extends Item {
 
 	@FunctionalInterface
 	public interface ShapeVisualizer {
-		void visualize(Level world, int x, int y, int z, WispParticleData data, double cosR, double sinR);
+		void visualize(Level world, Vec3 centerPos, Direction side, WispParticleData data, WispParticleData data2,
+				double cosR, double sinR);
 	}
 
 	public enum SextantMode {
-		CIRCLE_FLAT("circle", Direction.Axis.Y, SextantItem.defineCircleShapeCreator(
-				Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.X),
-				Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.Z)), createCircleVisualizer(Direction.Axis.Y)),
-		CIRCLE_X("circle_x", Direction.Axis.X, SextantItem.defineCircleShapeCreator(
-				Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.Y),
-				Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.Z)), createCircleVisualizer(Direction.Axis.X)),
-		CIRCLE_Z("circle_z", Direction.Axis.Z, SextantItem.defineCircleShapeCreator(
-				Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.X),
-				Direction.get(Direction.AxisDirection.POSITIVE, Direction.Axis.Y)), createCircleVisualizer(Direction.Axis.Z)),
-		SPHERE("sphere", Direction.Axis.Y, SextantItem::makeSphere, SextantItem::visualizeSphere);
+		CIRCLE("circle", SextantItem::defineCircleShapeCreator, SextantItem::visualizeCircle),
+		SPHERE("sphere", side -> SextantItem::makeSphere, SextantItem::visualizeSphere);
 
 		private final String key;
-		private final Direction.Axis sizingAxis;
-		private final ShapeCreator creator;
+		private final ShapeCreatorBuilder creator;
 		private final ShapeVisualizer visualizer;
 
-		SextantMode(String key, Direction.Axis sizingAxis, ShapeCreator creator, ShapeVisualizer visualizer) {
+		SextantMode(String key, ShapeCreatorBuilder creator, ShapeVisualizer visualizer) {
 			this.key = key;
-			this.sizingAxis = sizingAxis;
 			this.creator = creator;
 			this.visualizer = visualizer;
 		}
@@ -434,12 +440,8 @@ public class SextantItem extends Item {
 			return key;
 		}
 
-		public Direction.Axis getSizingAxis() {
-			return sizingAxis;
-		}
-
-		public ShapeCreator getCreator() {
-			return creator;
+		public ShapeCreator getCreator(Direction side) {
+			return creator.forSide(side);
 		}
 
 		public ShapeVisualizer getVisualizer() {
