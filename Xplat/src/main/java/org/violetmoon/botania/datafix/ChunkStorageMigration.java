@@ -44,7 +44,7 @@ public class ChunkStorageMigration {
 				})
 				.put("botania:mana_spreader", be -> {
 					Optional<DyeColor> color = BlockEntityMigration.removeMaybeColor(be, "paddingColor");
-					// legacy uuid format
+					// pre-1.20.1 legacy uuid format
 					if (be.contains("uuidLeast", Tag.TAG_LONG)) {
 						long least = be.getLong("uuidLeast");
 						long most = be.getLong("uuidMost");
@@ -53,11 +53,17 @@ public class ChunkStorageMigration {
 						be.putUUID("uuid", new UUID(most, least));
 					}
 
-					// update rotation format
 					float xRot = -be.getFloat("rotationY");
 					float yRot = 90 - be.getFloat("rotationX");
 					be.putFloat("rotationY", yRot);
 					be.putFloat("rotationX", xRot);
+
+					if (be.contains("forceClientBindingX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "forceClientBindingX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "forceClientBindingY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "forceClientBindingZ");
+						be.put("forceClientBindingPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
 
 					return oldBlockState -> {
 						ResourceLocation newId = oldBlockState.block.withPath(old -> color.map(dyeColor -> dyeColor.getSerializedName() + "_covered_").orElse("") + old
@@ -128,6 +134,57 @@ public class ChunkStorageMigration {
 				})
 				.put("botania:mana_fluxfield", be -> {
 					be.put("energy", BlockEntityMigration.removeTag(be, "mana"));
+					return state -> state;
+				})
+				.put("botania:cell_block", be -> {
+					if (be.contains("flowerX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "flowerX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "flowerY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "flowerZ");
+						be.put("flowerPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
+					if (be.contains("validX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "validX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "validY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "validZ");
+						be.put("validPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
+					return state -> state;
+				})
+				.put("botania:fake_air", be -> {
+					if (be.contains("flowerX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "flowerX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "flowerY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "flowerZ");
+						be.put("flowerPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
+					return state -> state;
+				})
+				.put("botania:light_relay", be -> {
+					if (be.contains("bindX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "bindX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "bindY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "bindZ");
+						be.put("bindPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
+					return state -> state;
+				})
+				.put("botania:corporea_retainer", be -> {
+					if (be.contains("requestX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "requestX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "requestY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "requestZ");
+						be.put("requestPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
+					return state -> state;
+				})
+				.put("botania:spectranthemum", be -> {
+					if (be.contains("bindX", Tag.TAG_INT)) {
+						int x = BlockEntityMigration.removeIntAsInt(be, "bindX");
+						int y = BlockEntityMigration.removeIntAsInt(be, "bindY");
+						int z = BlockEntityMigration.removeIntAsInt(be, "bindZ");
+						be.put("bindPos", NbtUtils.writeBlockPos(new BlockPos(x, y, z)));
+					}
 					return state -> state;
 				})
 				.put("botania:mini_island", BlockEntityMigration.rename("botania:floating_mundane_flower"))
@@ -260,9 +317,9 @@ public class ChunkStorageMigration {
 				pos = new BlockPos(x, y, z);
 			} else if (be.contains("binding")) {
 				CompoundTag binding = be.getCompound("binding");
-				int x = binding.getInt("x");
-				int y = binding.getInt("y");
-				int z = binding.getInt("z");
+				int x = binding.getInt("X");
+				int y = binding.getInt("Y");
+				int z = binding.getInt("Z");
 				pos = new BlockPos(x, y, z);
 			}
 			if (pos != null) {

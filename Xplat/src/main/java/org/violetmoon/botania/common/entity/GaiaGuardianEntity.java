@@ -174,7 +174,7 @@ public class GaiaGuardianEntity extends Mob {
 
 	private static final String TAG_INVUL_TIME = "invulTime";
 	private static final String TAG_AGGRO = "aggro";
-	private static final String TAG_SOURCE = "source";
+	private static final String TAG_SOURCE_POS = "sourcePos";
 	private static final String TAG_MOB_SPAWN_TICKS = "mobSpawnTicks";
 	private static final String TAG_HARD_MODE = "hardMode";
 	private static final String TAG_PLAYER_COUNT = "playerCount";
@@ -495,7 +495,7 @@ public class GaiaGuardianEntity extends Mob {
 		cmp.putBoolean(TAG_AGGRO, aggro);
 		cmp.putInt(TAG_MOB_SPAWN_TICKS, mobSpawnTicks);
 
-		cmp.put(TAG_SOURCE, NbtUtils.writeBlockPos(source));
+		cmp.put(TAG_SOURCE_POS, NbtUtils.writeBlockPos(source));
 
 		cmp.putBoolean(TAG_HARD_MODE, hardMode);
 		cmp.putInt(TAG_PLAYER_COUNT, getInitialPlayerCount());
@@ -508,7 +508,7 @@ public class GaiaGuardianEntity extends Mob {
 		aggro = cmp.getBoolean(TAG_AGGRO);
 		mobSpawnTicks = cmp.getInt(TAG_MOB_SPAWN_TICKS);
 
-		setSource(NbtUtils.readBlockPos(cmp, TAG_SOURCE).orElse(Bound.UNBOUND_POS));
+		setSource(NbtUtils.readBlockPos(cmp, TAG_SOURCE_POS).orElse(Bound.UNBOUND_POS));
 
 		setHardMode(cmp.getBoolean(TAG_HARD_MODE));
 		setInitialPlayerCount(cmp.contains(TAG_PLAYER_COUNT) ? cmp.getInt(TAG_PLAYER_COUNT) : 1);
