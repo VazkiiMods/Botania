@@ -716,7 +716,6 @@
 
 
 
-
   "entity.botania.pixie": "Elfje",
   "entity.botania.flame_ring": "Vuur Ring",
   "entity.botania.vine_ball": "Lianenbol",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "Totaalheid",
 
   "effect.botania.soul_cross": "Gekruisde Zielen",
-  "effect.botania.feather_feet": "Lichtvoetig",
   "effect.botania.emptiness": "Leegte",
   "effect.botania.bloodthirst": "Bloeddorst",
   "effect.botania.allure": "Verleiding",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "Een eenvoudig brouwsel, het imiteert een $(item)Drank der Absorptie$(0), wanneer ingenomen geeft het de speler een soortgelijk $(thing)Absorptie IV$(0) effect.",
   "botania.page.brewery16b": "Je wordt nog verkouden",
 
+
+
   "botania.entry.flasks": "Brouw Flesjes",
   "botania.tagline.flasks": "Grotere opslag voor brouwsels",
   "botania.page.flasks0": "$(item)Elvenglas$(0) lijkt meer mogelijkheden te bieden dan $(item)Managlas$(0) dat gebruikt wordt voor $(item)Flacons$(0). Een $(item)Flesje$(0), gemaakt met $(item)Elvenglas$(0), is de typische Elven houder voor $(thing)Brouwsels$(0), en kan 6 dosissen ervan bevatten, in plaats van de 4 die in een $(item)Flacon$(0) gaan.",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "Kruidenleer 96",
   "botania.page.complexBrews2a": "De drinker van dit brouwsel verdient levens door het doden van andere wezens.",
   "botania.page.complexBrews2b": "Ouder dan de nacht",
-  "botania.page.complexBrews3a": "De drinker van dit brouwsel is volledig bestand tegen valschade.",
-  "botania.page.complexBrews3b": "En ik noem het Magie",
   "botania.page.complexBrews4a": "Dit brouwsel werpt een aura van leegheid om degene die zijn effect heeft. Binnen een straal van 128 blokken, zullen geen monsters of dieren spawnen.",
   "botania.page.complexBrews4b": "Sluit de poorten",
   "botania.page.complexBrews5a": "Dit brouwsel werpt een aura van volheid om degene die zijn effect heeft. Binnen een straal van 64 blokken, mogen monsters en dieren spawnen, ongeacht condities zoals licht. Dit werkt niet samen met $(item)Leegheid$(0).",
@@ -4243,6 +4241,9 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet": "Lichtvoetig",
+  "botania.page.complexBrews3a": "De drinker van dit brouwsel is volledig bestand tegen valschade.",
+  "botania.page.complexBrews3b": "En ik noem het Magie",
   "botania.entry.enderAir": "Verkrijgen van Ender Lucht",
   "botania.tagline.enderAir": "Werpbare flesjes die Endsteen maken",
   "botania.page.enderAir0": "De lucht in de wereld van de $(item)End$(0) lijkt wat muterende eigenschappen te bezitten. Door te rechts-klikken met een leeg $(item)Glazen Flesje$(0) in de $(item)End$(0) is het mogelijk een beetje van deze lucht te vangen. Deze kan later geworpen worden net als een $(item)Spattende Drank$(0), waardoor $(item)Steen$(0) in de buurt zal veranderen in $(item)Endsteen$(0).",

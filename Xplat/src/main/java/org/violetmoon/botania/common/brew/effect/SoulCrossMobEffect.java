@@ -17,7 +17,7 @@ import org.violetmoon.botania.common.brew.BotaniaMobEffects;
 public class SoulCrossMobEffect extends MobEffect {
 
 	public SoulCrossMobEffect() {
-		super(MobEffectCategory.BENEFICIAL, 0x47453d);
+		super(MobEffectCategory.BENEFICIAL, 0x6F5F3C);
 	}
 
 	public static void onEntityKill(LivingEntity dying, LivingEntity killer) {

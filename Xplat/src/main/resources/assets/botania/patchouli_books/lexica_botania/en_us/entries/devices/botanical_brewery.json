@@ -103,6 +103,12 @@
       "text": "botania.page.brewery16a",
       "flavor": "botania.page.brewery16b",
       "recipe": "botania:brew/shielding"
+    },
+    {
+      "type": "botania:brew",
+      "text": "botania.page.brewery18a",
+      "flavor": "botania.page.brewery18b",
+      "recipe": "botania:brew/feather_feet"
     }
   ]
 }

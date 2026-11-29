@@ -713,7 +713,6 @@
   "effect.botania.bloodthirst.description": "允許敵對生物不受生怪條件限制地生成在半徑為64方塊的範圍內，若受到「空虛」的效果影響，則會失效。",
   "effect.botania.clear.description": "清除所有狀態效果，無論正面還是負面。",
   "effect.botania.emptiness.description": "阻止生物生成在半徑為128方塊的範圍內。",
-  "effect.botania.feather_feet.description": "免疫墜落傷害。",
   "effect.botania.soul_cross.description": "擊殺生物後恢復血量。",
 
   "entity.botania.mana_burst": "瑪那脈衝",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "赦免",
 
   "effect.botania.soul_cross": "噬魂",
-  "effect.botania.feather_feet": "羽翼",
   "effect.botania.emptiness": "空虛",
   "effect.botania.bloodthirst": "嗜血",
   "effect.botania.allure": "誘惑",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "一種簡單的精釀，它效仿了$(item)吸收藥水$(0)，服用後，玩家會被給予與之相仿的效果，使玩傢伙的一個$(thing)吸收IV$(0)的效果。",
   "botania.page.brewery16b": "你準會感冒",
 
+
+
   "botania.entry.flasks": "玻璃燒瓶",
   "botania.tagline.flasks": "更大的釀造容器",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)精靈玻璃$(0)$(/l)看起來比用於製作$(item)玻璃小瓶$(0)的$(l:mana/pool)$(item)瑪那玻璃$(0)$(/l)更具韌性。使用$(l:alfhomancy/elf_resources)$(item)精靈玻璃$(0)$(/l)製作的$(item)燒瓶$(0)是精靈一族用於存放$(thing)精釀$(0)的典型容器，並且可儲存6瓶劑量，比只能儲存4瓶劑量的$(item)小瓶$(0)更大。",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "96級煉藥學",
   "botania.page.complexBrews2a": "有這種效果的生物在殺死其他生物時會恢復HP。",
   "botania.page.complexBrews2b": "殺戮的小丑",
-  "botania.page.complexBrews3a": "有這種效果的生物將免疫任何掉落傷害。",
-  "botania.page.complexBrews3b": "我稱它為魔法",
   "botania.page.complexBrews4a": "這種藥水產生了虛空光環，周圍任何生物都會受到其影響。在128格半徑內，怪物不被允許生成。",
   "botania.page.complexBrews4b": "50$平民價？！",
   "botania.page.complexBrews5a": "這種藥水產生了嗜血光環，周圍任何生物都會受到其影響。在64半徑內，怪物會無視亮度或其他條件生成。不能與$(item)空虛$(0)同時作用。",
@@ -4243,6 +4241,10 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "免疫墜落傷害。",
+  "effect.botania.feather_feet": "羽翼",
+  "botania.page.complexBrews3a": "有這種效果的生物將免疫任何掉落傷害。",
+  "botania.page.complexBrews3b": "我稱它為魔法",
   "botania.entry.enderAir": "取得終界空氣",
   "botania.tagline.enderAir": "製造終界石的可投擲瓶子",
   "botania.page.enderAir0": "$(item)終界$(0)的空氣看起來有一些變異的功能。如果在$(item)終界$(0)用空的$(item)玻璃瓶$(0)右鍵就會收集到那裡的空氣，它也可以像飛濺藥水一樣扔出去，著陸點附近的$(item)石頭$(0)則會變成$(item)終界石$(0)。",

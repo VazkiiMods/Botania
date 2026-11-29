@@ -175,11 +175,7 @@ public final class ColorHandler {
 			if (brew == BotaniaBrews.FALLBACK) {
 				return stack.getItem() instanceof TaintedBloodPendantItem ? 0xFFC6000E : 0xFF989898;
 			}
-
-			float speed = stack.is(BotaniaItems.BREW_FLASK) || stack.is(BotaniaItems.BREW_VIAL) ? 0.1f : 0.2f;
-			int add = (int) (Mth.sin(ClientTickHandler.getUiAnimationTicks() * speed) * 24);
-
-			return addToColor(brew.getColor(stack), add);
+			return FastColor.ARGB32.opaque(brew.getColor(stack));
 		}, BotaniaItems.TAINTED_BLOOD_PENDANT, BotaniaItems.INCENSE_STICK, BotaniaItems.BREW_FLASK, BotaniaItems.BREW_VIAL
 		);
 

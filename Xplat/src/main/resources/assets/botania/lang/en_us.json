@@ -713,7 +713,6 @@
   "effect.botania.bloodthirst.description": "Allows hostile mobs to spawn in a 64-block radius, regardless of spawning conditions. Doesn't work if under the effect of Emptiness.",
   "effect.botania.clear.description": "Clears all status effects, positive or negative.",
   "effect.botania.emptiness.description": "Prevents natural mob spawning in a 128-block radius.",
-  "effect.botania.feather_feet.description": "Grants immunity to fall damage.",
   "effect.botania.soul_cross.description": "Restores health upon killing mobs.",
 
   "entity.botania.mana_burst": "Mana Burst",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "Absolution",
 
   "effect.botania.soul_cross": "Soul Cross",
-  "effect.botania.feather_feet": "Feather Feet",
   "effect.botania.emptiness": "Emptiness",
   "effect.botania.bloodthirst": "Bloodthirst",
   "effect.botania.allure": "Allure",
@@ -3139,6 +3137,8 @@
   "botania.page.brewery15b": "Does it come with a silence?",
   "botania.page.brewery16a": "A simple brew, mimicking the primary effect of a $(item)Golden Apple$(0). When quaffed, it gives its drinker a $(thing)Absorption IV$(0) effect.",
   "botania.page.brewery16b": "You're gonna catch a cold",
+  "botania.page.brewery18a": "A simple brew, mimicking a $(item)Potion of Slow Falling$(0). When quaffed, it gives its drinker a $(thing)Slow Falling$(0) effect.",
+  "botania.page.brewery18b": "And I call it magic",
 
   "botania.entry.flasks": "Brewing Flasks",
   "botania.tagline.flasks": "Bigger brew containers that also hold Ender Essence",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "96 Herblore",
   "botania.page.complexBrews2a": "Anyone under this brew's effects will regain HP upon the slaying of any other creature.",
   "botania.page.complexBrews2b": "Don't cross the souls",
-  "botania.page.complexBrews3a": "Anyone under this brew's effects will be completely immune to any fall damage.",
-  "botania.page.complexBrews3b": "And I call it magic",
   "botania.page.complexBrews4a": "This brew casts an aura of emptiness around its drinker. In a 128-block radius, no mobs will spawn naturally.",
   "botania.page.complexBrews4b": "Close the floodgates",
   "botania.page.complexBrews5a": "This brew casts an aura of bloodthirstiness around its drinker. In a 64-block radius, mobs will spawn regardless of lighting or other conditions. This won't work if the drinker is under $(item)Emptiness$(0).",

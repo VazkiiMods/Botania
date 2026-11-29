@@ -713,7 +713,6 @@
   "effect.botania.bloodthirst.description": "允许敌对生物不受刷怪条件限制地生成在半径为64方块的范围内，若受到“空虚”的效果影响，则会失效。",
   "effect.botania.clear.description": "清除所有状态效果，无论正面还是负面。",
   "effect.botania.emptiness.description": "阻止生物生成在半径为128方块的范围内。",
-  "effect.botania.feather_feet.description": "免疫坠落伤害。",
   "effect.botania.soul_cross.description": "击杀生物后恢复血量。",
 
   "entity.botania.mana_burst": "魔力脉冲",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "赦免",
 
   "effect.botania.soul_cross": "噬魂",
-  "effect.botania.feather_feet": "羽翼",
   "effect.botania.emptiness": "空虚",
   "effect.botania.bloodthirst": "嗜血",
   "effect.botania.allure": "诱惑",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "一种简单的精酿，它效仿了$(item)伤害吸收药水$(0)，服用后，玩家会被给予与之相仿的效果，使玩家伙的一个$(thing)伤害吸收IV$(0)的效果。",
   "botania.page.brewery16b": "你准会感冒",
 
+
+
   "botania.entry.flasks": "玻璃烧瓶",
   "botania.tagline.flasks": "更大的酿造容器",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)精灵玻璃$(0)$(/l)看起来比用于制作$(item)玻璃小瓶$(0)的$(l:mana/pool)$(item)魔力玻璃$(0)$(/l)更具韧性。使用$(l:alfhomancy/elf_resources)$(item)精灵玻璃$(0)$(/l)制作的$(item)烧瓶$(0)是精灵一族用于存放$(thing)精酿$(0)的典型容器，并且可存储6瓶剂量，比只能存储4瓶剂量的$(item)小瓶$(0)更大。",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "96级炼药学",
   "botania.page.complexBrews2a": "有这种效果的生物在杀死其他生物时会恢复HP。",
   "botania.page.complexBrews2b": "杀戮的小丑",
-  "botania.page.complexBrews3a": "有这种效果的生物将免疫任何掉落伤害。",
-  "botania.page.complexBrews3b": "我称它为魔法",
   "botania.page.complexBrews4a": "这种药水产生了虚空光环，周围任何生物都会受到其影响。在128格半径内，怪物不被允许生成。",
   "botania.page.complexBrews4b": "50$平民价？！",
   "botania.page.complexBrews5a": "这种药水产生了嗜血光环，周围任何生物都会受到其影响。在64半径内，怪物会无视亮度或其它条件生成。不能与$(item)空虚$(0)同时作用。",
@@ -4238,7 +4236,13 @@
   "botania.subtitle.unholyCloak": "罪恶斗篷：激活",
   "botania.subtitle.vineBallThrow": "藤蔓球：飞出",
   "botania.subtitle.virusInfect": "病毒：感染",
-  "botania.subtitle.worldSeedTeleport": "世界之种：传送"
+  "botania.subtitle.worldSeedTeleport": "世界之种：传送",
 
 
+
+  "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "免疫坠落伤害。",
+  "effect.botania.feather_feet": "羽翼",
+  "botania.page.complexBrews3a": "有这种效果的生物将免疫任何掉落伤害。",
+  "botania.page.complexBrews3b": "我称它为魔法"
 }

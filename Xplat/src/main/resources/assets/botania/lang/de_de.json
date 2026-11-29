@@ -713,7 +713,6 @@
   "effect.botania.bloodthirst.description": "Erlaubt es Monstern, innerhalb eines Radius von 64 Metern unabhängig von den üblichen Bedingungen zu spawnen. (Funktioniert nicht zusammen mit Bedeutungslosigkeit.)",
   "effect.botania.clear.description": "Entfernt alle Statuseffekte, sowohl nützliche als auch schädliche.",
   "effect.botania.emptiness.description": "Verhindert natürliches Spawnen von Kreaturen in einem Radius von 128 Metern.",
-  "effect.botania.feather_feet.description": "Gewährt Immunität gegenüber Fallschaden.",
   "effect.botania.soul_cross.description": "Stellt Gesundheit durch Töten von Monstern wieder her.",
 
   "entity.botania.mana_burst": "Mana-Salve",
@@ -2163,7 +2162,6 @@
 
 
   "effect.botania.soul_cross": "Seelenkreuzung",
-  "effect.botania.feather_feet": "Federfuß",
   "effect.botania.emptiness": "Bedeutungslosigkeit",
   "effect.botania.bloodthirst": "Blutdurst",
   "effect.botania.allure": "Meerescharme",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "Ein einfaches Gebräu, das den primären Effekt eines $(item)Goldenen Apfels$(0) nachahmt. Wenn es getrunken wird, gibt es den Effekt $(thing)Absorption IV$(0).",
   "botania.page.brewery16b": "Du wirst dich erkälten",
 
+
+
   "botania.entry.flasks": "Brauflaschen",
   "botania.tagline.flasks": "Größere Gebräugefäße, die Ender-Essenz halten können",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)Elfenglas$(0)$(/l) scheint ein besser formbares Material zu sein als das $(l:mana/pool)$(item)Managlas$(0)$(/l) aus dem $(item)Ampullen$(0) gemacht werden. Eine aus $(l:alfhomancy/elf_resources)$(item)Elfenglass$(0)$(/l) geformte $(item)Flasche$(0) scheint das typische Elfengefäß für $(thing)Gebräue$(0) zu sein und kann sechs Dosen enthalten statt der vier, die eine $(item)Ampulle$(0) fasst.",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "96 Pflanzenkunde",
   "botania.page.complexBrews2a": "Wer unter dem Einfluss dieses Gebräus steht, erhält beim Erschlagen anderer Kreaturen Lebenspunkte zurück.",
   "botania.page.complexBrews2b": "Kreuzt niemals die Seelen",
-  "botania.page.complexBrews3a": "Wer unter dem Einfluss dieses Gebräus steht, ist komplett immun gegen Fallschaden.",
-  "botania.page.complexBrews3b": "Und ich nenne es Magie",
   "botania.page.complexBrews4a": "Dieses Gebräu formt eine Aura der Bedeutungslosigkeit um seinen Trinker. In einem Radius von 128 Blöcken spawnen keine feindseligen Kreaturen mehr auf natürliche Weise.",
   "botania.page.complexBrews4b": "Schließt die Schleusen",
   "botania.page.complexBrews5a": "Dieses Gebräu formt eine Aura der Blutgier um den Trinker. Bis zu 64 Blöcke entfernt spawnen Monster unabhängig von Licht oder anderen Bedingungen, sofern der Trinker nicht unter $(item)Bedeutungslosigkeit$(0) leidet.",
@@ -4238,7 +4236,13 @@
   "botania.subtitle.unholyCloak": "Umhang der Sünde löst aus",
   "botania.subtitle.vineBallThrow": "Rankenknäuel fliegt",
   "botania.subtitle.virusInfect": "Virus infiziert",
-  "botania.subtitle.worldSeedTeleport": "Weltsamen teleportiert"
+  "botania.subtitle.worldSeedTeleport": "Weltsamen teleportiert",
 
 
+
+  "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "Gewährt Immunität gegenüber Fallschaden.",
+  "effect.botania.feather_feet": "Federfuß",
+  "botania.page.complexBrews3a": "Wer unter dem Einfluss dieses Gebräus steht, ist komplett immun gegen Fallschaden.",
+  "botania.page.complexBrews3b": "Und ich nenne es Magie"
 }

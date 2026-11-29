@@ -26,7 +26,6 @@ public class BotaniaMobEffects {
 	private static final List<RegistryHelper.HolderProxy<MobEffect>> TO_REGISTER = new ArrayList<>();
 
 	public static final Holder<MobEffect> SOUL_CROSS = create("soul_cross", new SoulCrossMobEffect());
-	public static final Holder<MobEffect> FEATHER_FEET = create("feather_feet", new FeatherfeetMobEffect());
 	public static final Holder<MobEffect> EMPTINESS = create("emptiness", new EmptinessMobEffect());
 	public static final Holder<MobEffect> BLOODTHIRST = create("bloodthirst", new BloodthirstMobEffect());
 	public static final Holder<MobEffect> ALLURE = create("allure", new AllureMobEffect());

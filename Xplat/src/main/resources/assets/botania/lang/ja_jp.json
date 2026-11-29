@@ -715,7 +715,6 @@
 
 
 
-
   "entity.botania.mana_burst": "マナバースト",
   "entity.botania.pixie": "ピクシー",
   "entity.botania.flame_ring": "炎の輪",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "赦免",
 
   "effect.botania.soul_cross": "吸魂",
-  "effect.botania.feather_feet": "低速落下",
   "effect.botania.emptiness": "空虚",
   "effect.botania.bloodthirst": "血の渇き",
   "effect.botania.allure": "撒餌",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "$(item)金のリンゴ$(0)の効果を模したシンプルな醸造物。飲むと、$(thing)衝撃吸収 IV$(0)の効果を得られます。",
   "botania.page.brewery16b": "あなた風邪を引くわよ",
 
+
+
   "botania.entry.flasks": "アルフガラスのフラスコ",
   "botania.tagline.flasks": "より大容量の醸造容器",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)アルフガラス$(0)$(/l)は、$(item)小瓶$(0)に使われる一般的な$(l:mana/pool)$(item)マナガラス$(0)$(/l)よりも順応性の高い素材のようです。$(l:alfhomancy/elf_resources)$(item)アルフガラス$(0)$(/l)で作られた$(item)フラスコ$(0)は、エルフの特徴的な醸造用の容器であり、$(item)小瓶$(0)が4回分であるのに対し、6回分を保存することが出来ます。",
@@ -3154,8 +3154,6 @@
 
   "botania.page.complexBrews2a": "この効果を受けた者は、他のクリーチャーを倒すとHPが回復します。",
   "botania.page.complexBrews2b": "魂に逆らうな",
-  "botania.page.complexBrews3a": "この醸造物の効果を受けている者は、いかなる落下ダメージも完全に免れます。",
-  "botania.page.complexBrews3b": "私はそれを、魔法と呼びます",
   "botania.page.complexBrews4a": "この醸造物を飲んだ者は、周囲に空虚のオーラを放ち、半径128ブロックの範囲では、モブが自然スポーンしなくなります。",
   "botania.page.complexBrews4b": "水門を閉ざす",
   "botania.page.complexBrews5a": "この醸造物を飲んだ者は、周囲に血の渇きのオーラを放ち、半径64ブロックの範囲では、照明などの条件に関係なくモブがスポーンします。飲んだ者が$(item)空虚$(0)の状態である場合、この効果は発動しません。",
@@ -4243,6 +4241,9 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet": "低速落下",
+  "botania.page.complexBrews3a": "この醸造物の効果を受けている者は、いかなる落下ダメージも完全に免れます。",
+  "botania.page.complexBrews3b": "私はそれを、魔法と呼びます",
   "botania.entry.enderAir": "エンドの空気の抽出",
   "botania.tagline.enderAir": "投げつけるとエンドストーンに",
   "botania.page.enderAir0": "$(item)エンド$(0)空間に存在する空気は、突然変異を起こす性質があるようです。$(item)エンド$(0)で$(item)ガラス瓶$(0)を持ち右クリックすると、その空気を取り込み、スプラッシュポーションの様に投げることで、着地地点の付近の$(item)石$(0)を$(item)エンドストーン$(0)に変化させます。$(p)また、$(item)ディスペンサー$(0)でも、出力側の上部に何もなければ、空気を取り込むことが可能です。",

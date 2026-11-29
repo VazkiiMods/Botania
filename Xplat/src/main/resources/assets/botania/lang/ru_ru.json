@@ -713,7 +713,6 @@
   "effect.botania.bloodthirst.description": "Враждебные мобы могут появляться рядом не соблюдая условий появления. Не работает с эффектом «Умиротворение» одновременно",
   "effect.botania.clear.description": "Снимает все эффекты, как положительные, так и отрицательные",
   "effect.botania.emptiness.description": "Предотвращает естественное появление мобов в радиусе 128 блоков",
-  "effect.botania.feather_feet.description": "Наделяет иммунитетом к урону от падения",
   "effect.botania.soul_cross.description": "Восстанавливает здоровье при убийстве мобов",
 
   "entity.botania.mana_burst": "Сгусток маны",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "отпущения грехов",
 
   "effect.botania.soul_cross": "Пересечение душ",
-  "effect.botania.feather_feet": "Мягкие лапки",
   "effect.botania.emptiness": "Умиротворение",
   "effect.botania.bloodthirst": "Жажда крови",
   "effect.botania.allure": "Морское очарование",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "Простой отвар. Он имитирует $(item)золотое яблоко$(0) и наделяет выпившего эффектом «$(thing)Поглощение IV$(0)».",
   "botania.page.brewery16b": "$(o)Я слишком крут, чтобы умереть$()",
 
+
+
   "botania.entry.flasks": "Фляги для отваров",
   "botania.tagline.flasks": "Большой сосуд для отваров",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)Эльфийское стекло$(/l) кажется более податливым, чем типичное $(l:mana/pool)манастекло$(/l), используемое для $(item)флаконов$(0). $(item)Фляга$(0), сделанная из $(l:alfhomancy/elf_resources)эльфийского стекла$(/l), является обыкновенной ёмкостью эльфов для хранения $(thing)отваров$(0) и может хранить до 6 доз одного отвара, а не 4, как $(item)флаконы$(0).",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "$(o)Травничество 450 уровня$()",
   "botania.page.complexBrews2a": "Любой под эффектом этого отвара восстанавливает своё здоровье всякий раз, как убивает любое другое существо.",
   "botania.page.complexBrews2b": "$(o)Нарушение личного пространства$()",
-  "botania.page.complexBrews3a": "Любой под эффектом этого отвара абсолютно невосприимчив к любому урону от падения.",
-  "botania.page.complexBrews3b": "$(o)Any%% Glitchless$()",
   "botania.page.complexBrews4a": "Отвар создаёт ауру умиротворения вокруг выпившего. В радиусе 128 блоков мобы не будут появляться естественным образом. Не сочетается с эффектом отвара $(item)багровой тени$(0).",
   "botania.page.complexBrews4b": "$(o)Закрыть все шлюзы$()",
   "botania.page.complexBrews5a": "Отвар создаёт ауру кровожадности вокруг выпившего. В радиусе 64 блоков мобам будут появляться независимо от уровня света или других условий. Не сочетается с эффектом отвара $(item)умиротворения$(0).",
@@ -4243,6 +4241,10 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "Наделяет иммунитетом к урону от падения",
+  "effect.botania.feather_feet": "Мягкие лапки",
+  "botania.page.complexBrews3a": "Любой под эффектом этого отвара абсолютно невосприимчив к любому урону от падения.",
+  "botania.page.complexBrews3b": "$(o)Any%% Glitchless$()",
   "botania.entry.enderAir": "Сбор воздуха Энда",
   "botania.tagline.enderAir": "Метательный пузырёк, образующий камень в эндерняк",
   "botania.page.enderAir0": "Воздух $(thing)Энда$(0), кажется, обладает некоторыми мутационными свойствами. Нажатие [$(k:use)] с пустой $(item)бутылочкой$(0) в $(thing)Энде$(0), наберёт воздух в $(item)пузырёк$(0). $(item)Пузырёк с воздухом Энда$(0) можно метнуть, причём вытекший воздух из разбитого пузырька может превратить $(item)камень$(0) в $(item)эндерняк$(0).$(p)$(item)Раздатчики$(0) тоже могут наполнять $(item)бутылочки$(0), если ничто не блокирует сопло раздатчика.",

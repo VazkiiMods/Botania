@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 public class AbsolutionMobEffect extends InstantenousMobEffect {
 
 	public AbsolutionMobEffect() {
-		super(MobEffectCategory.NEUTRAL, 0xFFFFFF);
+		super(MobEffectCategory.NEUTRAL, 0x9F9F9F);
 	}
 
 	@Override

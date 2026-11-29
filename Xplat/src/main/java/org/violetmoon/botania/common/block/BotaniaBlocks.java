@@ -514,7 +514,7 @@ public final class BotaniaBlocks {
 			flowerPot(GOURMARYLLIS, 0));
 
 	public static final Block NARSLIMMUS = make(LibBlockNames.SUBTILE_NARSLIMMUS,
-			new SpecialFlowerBlock(BotaniaMobEffects.FEATHER_FEET,
+			new SpecialFlowerBlock(MobEffects.SLOW_FALLING,
 					240,
 					BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER),
 					() -> BotaniaBlockEntities.NARSLIMMUS));

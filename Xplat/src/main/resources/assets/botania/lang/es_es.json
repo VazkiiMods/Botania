@@ -715,7 +715,6 @@
 
 
 
-
   "entity.botania.mana_burst": "Pulso de maná",
   "entity.botania.pixie": "Hada",
   "entity.botania.flame_ring": "Anillo de llama",
@@ -2163,7 +2162,6 @@
   "botania.brew.absolution": "absolución",
 
   "effect.botania.soul_cross": "Cruz de alma",
-  "effect.botania.feather_feet": "Pies de pluma",
   "effect.botania.emptiness": "Vacio",
   "effect.botania.bloodthirst": "Sed de sangre",
   "effect.botania.allure": "Atracción",
@@ -3140,6 +3138,8 @@
   "botania.page.brewery16a": "Un simple fermento, que imita a la $(item)poción de absorción$(0), al tomarlo tiene un efecto similar, otorgando al individuo un efecto de $(thing)absorción IV$(0)",
   "botania.page.brewery16b": "Vas a coger un resfriado",
 
+
+
   "botania.entry.flasks": "Matraces para fermentos",
 
   "botania.page.flasks0": "El $(item)alfcristal$(0) parece más maleable que el típico $(item)manacristal$(0) usado para $(item)viales$(0). Un $(item)matraz$(0), hecho de $(item)alfcristal$(0) el recipiente que usan los elfos para sus $(item)fermentos$(0), y puede contener 6 dosis en cada uno en vez de las 4 de los $(item)viales$(0).",
@@ -3154,8 +3154,6 @@
   "botania.page.complexBrews1b": "96 Herbolaria",
   "botania.page.complexBrews2a": "Toda entidad afectada por el efecto de esta poción ganará vida siempre que mate otra criatura.",
   "botania.page.complexBrews2b": "Lo depreda todo",
-  "botania.page.complexBrews3a": "Una entidad afectada por el efecto de esta poción será inmune al daño por caída.",
-  "botania.page.complexBrews3b": "Y lo llamo magia",
   "botania.page.complexBrews4a": "Esta poción invoca un aura de vacío alrededor de toda entidad a la que afecte. En un radio de 128 bloques, las criaturas no se engendrarán de forma natural.",
   "botania.page.complexBrews4b": "Cierra las compuertas",
   "botania.page.complexBrews5a": "Esta poción invoca un aura de vacío alrededor de toda entidad a la que afecte. En un radio de 64 bloques, las criaturas no aparecerán independientemente de la luz u otra condiciones. No funciona con el $(item)vacío vanal$(0)",
@@ -4243,6 +4241,9 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet": "Pies de pluma",
+  "botania.page.complexBrews3a": "Una entidad afectada por el efecto de esta poción será inmune al daño por caída.",
+  "botania.page.complexBrews3b": "Y lo llamo magia",
   "botania.entry.enderAir": "Extrayendo el aire del Fin",
   "botania.page.enderAir0": "El aire presente en el vacío del $(item)Fin$(0) parece tener propiedades mutacionales. Haz clic derecho con una $(item)botella de cristal$(0) vacía estando en el Fin capturará aire, la cual puede lanzarse como cualquier poción arrojadiza, convirtiendo la $(item)piedra$(0) que toque en $(item)piedra del Fin$(0).",
   "entity.botania.ender_essence_bottle": "Botella de aire del Fin",
