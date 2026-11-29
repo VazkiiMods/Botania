@@ -119,10 +119,10 @@ public class RannuncarpusBlockEntity extends FunctionalFlowerBlockEntity impleme
 				}
 
 				if (success) {
-					if (BotaniaConfig.common().flowerItemPickupAnimations()) {
+					if (BotaniaConfig.common().flowerItemPickupAnimations() && prevCount > stack.getCount()) {
 						XplatAbstractions.instance().sendToTracking(item,
 								FlowerTakeItemEffectPacket.create(item.getId(),
-										getEffectivePos(), stack.getCount() - prevCount));
+										getEffectivePos(), prevCount - stack.getCount()));
 					}
 					if (BotaniaConfig.common().blockBreakParticles()) {
 						BlockState state = getLevel().getBlockState(ctx.getClickedPos());
