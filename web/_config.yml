@@ -6,4 +6,4 @@ lexicon:
   script: _scripts/collate_data.py
   filepath: ../Xplat/src/main/resources
   mod_name: botania
-  book_name: lexicon
+  book_name: lexica_botania

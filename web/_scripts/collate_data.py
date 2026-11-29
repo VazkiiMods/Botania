@@ -8,28 +8,39 @@ import os # listdir
 # extra info :(
 lang = "en_us"
 repo_names = {
-    "botania": "https://raw.githubusercontent.com/VazkiiMods/Botania/1.20.x/Xplat/src/main/resources",
+    "botania": "https://raw.githubusercontent.com/VazkiiMods/Botania/1.21.1-porting/Xplat/src/main/resources",
 }
 extra_i18n = {
     "item.laputa_upgrade_processing": "upgraded Laputa Shard",
+    "item.tiara_wings": "Flugel Tiara with added wings",
     "item.minecraft.acacia_leaves": "Acacia Leaves",
     "item.minecraft.acacia_log": "Acacia Log",
     "item.minecraft.acacia_sapling": "Acacia Sapling",
     "item.minecraft.allium": "Allium",
+    "item.minecraft.amethyst_shard": "Amethyst Shard",
     "item.minecraft.andesite": "Andesite",
     "item.minecraft.apple": "Apple",
+    "item.minecraft.azalea_leaves": "Azalea Leaves",
     "item.minecraft.azure_bluet": "Azure Bluet",
+    "item.minecraft.bamboo": "Bamboo",
+    "item.minecraft.basalt": "Basalt",
     "item.minecraft.beetroot_seeds": "Beetroot Seeds",
     "item.minecraft.birch_leaves": "Birch Leaves",
     "item.minecraft.birch_log": "Birch Log",
     "item.minecraft.birch_sapling": "Birch Sapling",
     "item.minecraft.black_dye": "Black Dye",
+    "item.minecraft.blackstone": "Blackstone",
+    "item.minecraft.blaze_powder": "Blaze Powder",
+    "item.minecraft.blaze_rod": "Blaze Rod",
     "item.minecraft.blue_dye": "Blue Dye",
     "item.minecraft.blue_orchid": "Blue Orchid",
     "item.minecraft.brick": "Brick",
     "item.minecraft.brown_dye": "Brown Dye",
     "item.minecraft.cactus": "Cactus",
     "item.minecraft.carrot": "Carrot",
+    "item.minecraft.cherry_leaves": "Cherry Leaves",
+    "item.minecraft.cherry_log": "Cherry Log",
+    "item.minecraft.cherry_sapling": "Cherry Sapling",
     "item.minecraft.chiseled_stone_bricks": "Chiseled Stone Bricks",
     "item.minecraft.chorus_flower": "Chorus Flower",
     "item.minecraft.clay_ball": "Clay Ball",
@@ -40,6 +51,8 @@ extra_i18n = {
     "item.minecraft.cocoa_beans": "Cocoa Beans",
     "item.minecraft.cod": "Raw Cod",
     "item.minecraft.cornflower": "Cornflower",
+    "item.minecraft.crimson_fungus": "Crimson Fungus",
+    "item.minecraft.crimson_stem": "Crimson Stem",
     "item.minecraft.cyan_dye": "Cyan Dye",
     "item.minecraft.dandelion": "Dandelion",
     "item.minecraft.dark_oak_leaves": "Dark Oak Leaves",
@@ -50,15 +63,17 @@ extra_i18n = {
     "item.minecraft.end_portal_frame": "End Portal Frame",
     "item.minecraft.ender_pearl": "Ender Pearl",
     "item.minecraft.fern": "Fern",
+    "item.minecraft.flint": "Flint",
+    "item.minecraft.flowering_azalea_leaves": "Flowering Azalea Leaves",
     "item.minecraft.glow_berries": "Glow Berries",
     "item.minecraft.glowstone_dust": "Glowstone Dust",
     "item.minecraft.granite": "Granite",
-    "item.minecraft.grass": "Grass",
     "item.minecraft.gravel": "Gravel",
     "item.minecraft.gray_dye": "Gray Dye",
     "item.minecraft.green_dye": "Green Dye",
     "item.minecraft.gunpowder": "Gunpowder",
     "item.minecraft.heart_of_the_sea": "Heart of the Sea",
+    "item.minecraft.honeycomb": "Honeycomb",
     "item.minecraft.ice": "Ice",
     "item.minecraft.jungle_leaves": "Jungle Leaves",
     "item.minecraft.jungle_log": "Jungle Log",
@@ -71,20 +86,30 @@ extra_i18n = {
     "item.minecraft.lily_pad": "Lily Pad",
     "item.minecraft.lime_dye": "Lime Dye",
     "item.minecraft.magenta_dye": "Magenta Dye",
+    "item.minecraft.magma_cream": "Magma Cream",
+    "item.minecraft.mangrove_leaves": "Mangrove Leaves",
+    "item.minecraft.mangrove_log": "Mangrove Log",
+    "item.minecraft.mangrove_propagule": "Mangrove Propagule",
     "item.minecraft.melon_seeds": "Melon Seeds",
+    "item.minecraft.melon_slice": "Melon Slice",
     "item.minecraft.name_tag": "Name Tag",
+    "item.minecraft.nether_brick": "Nether Brick",
     "item.minecraft.nether_wart": "Nether Wart",
     "item.minecraft.netherrack": "Netherrack",
     "item.minecraft.oak_leaves": "Oak Leaves",
     "item.minecraft.oak_log": "Oak Log",
     "item.minecraft.oak_sapling": "Oak Sapling",
+    "item.minecraft.ochre_froglight": "Ochre Froglight",
     "item.minecraft.orange_dye": "Orange Dye",
     "item.minecraft.orange_tulip": "Orange Tulip",
     "item.minecraft.oxeye_daisy": "Oxeye Daisy",
+    "item.minecraft.pearlescent_froglight": "Pearlescent Froglight",
     "item.minecraft.peony": "Peony",
     "item.minecraft.pink_dye": "Pink Dye",
+    "item.minecraft.pink_petals": "Pink Petals",
     "item.minecraft.pink_tulip": "Pink Tulip",
     "item.minecraft.player_head": "Player Head",
+    "item.minecraft.pointed_dripstone": "Pointed Dripstone",
     "item.minecraft.poppy": "Poppy",
     "item.minecraft.potato": "Potato",
     "item.minecraft.prismarine_crystals": "Prismarine Crystals",
@@ -100,9 +125,12 @@ extra_i18n = {
     "item.minecraft.rose_bush": "Rose Bush",
     "item.minecraft.salmon": "Raw Salmon",
     "item.minecraft.sand": "Sand",
+    "item.minecraft.short_grass": "Short Grass",
     "item.minecraft.slime_ball": "Slimeball",
+    "item.minecraft.small_dripleaf": "Small Dripleaf",
     "item.minecraft.snowball": "Snowball",
     "item.minecraft.soul_sand": "Soul Sand",
+    "item.minecraft.soul_soil": "Soul Soil",
     "item.minecraft.spruce_leaves": "Spruce Leaves",
     "item.minecraft.spruce_log": "Spruce Log",
     "item.minecraft.spruce_sapling": "Spruce Sapling",
@@ -111,7 +139,11 @@ extra_i18n = {
     "item.minecraft.sunflower": "Sunflower",
     "item.minecraft.sweet_berries": "Sweet Berries",
     "item.minecraft.tropical_fish": "Tropical Fish",
+    "item.minecraft.tuff": "Tuff",
+    "item.minecraft.verdant_froglight": "Verdant Froglight",
     "item.minecraft.vine": "Vines",
+    "item.minecraft.warped_fungus": "Warped Fungus",
+    "item.minecraft.warped_stem": "Warped Stem",
     "item.minecraft.wheat_seeds": "Wheat Seeds",
     "item.minecraft.white_dye": "White Dye",
     "item.minecraft.white_tulip": "White Tulip",
@@ -304,9 +336,12 @@ def do_format(root_data, obj, *names):
 resource_dir_bases = {
     "botania": [
         "../../generated/resources",
-        "../../../../Forge/src/generated/resources",
+        "../../../../NeoForge/src/generated/resources",
     ],
-    "gardenofglass": ["../../../../garden_of_glass"],
+    "gardenofglass": [
+        "../../../../garden_of_glass/src/main/resources",
+        "../../../../garden_of_glass/src/generated/resources"
+    ],
 }
 
 
@@ -314,7 +349,7 @@ def fetch_recipe(root_data, recipe):
     modid, recipeid = recipe.split(":")
     for base in resource_dir_bases[modid]:
         recipe_path = (
-            f"{root_data['resource_dir']}/{base}/data/{modid}/recipes/{recipeid}.json"
+            f"{root_data['resource_dir']}/{base}/data/{modid}/recipe/{recipeid}.json"
         )
         if not os.path.isfile(recipe_path):
             continue
@@ -330,9 +365,11 @@ def fetch_recipe(root_data, recipe):
 def fetch_recipe_result(root_data, recipe):
     data = fetch_recipe(root_data, recipe)
     if "result" in data:
-        return data["result"]["item"]
-    if data["type"] == "botania:laputa_shard_upgrade":
+        return data["result"]["id"]
+    if data["type"] == "botania:crafting_special_shard_of_laputa_upgrade":
         return "laputa_upgrade_processing"
+    if data["type"] == "botania:crafting_special_tiara_wings":
+        return "tiara_wings"
     print(data, file=stderr)
     raise ValueError
 
@@ -355,12 +392,12 @@ def localize_brew(root_data, brew):
 def fetch_smelt(rd, page):
     data = fetch_recipe(rd, page["recipe"])
     page["in"] = localize_item(rd, data["ingredient"]["item"])
-    page["out"] = localize_item(rd, data["result"])
+    page["out"] = localize_item(rd, data["result"]["id"])
 
 
 def fetch_infusion_groups(root_data):
     group_cache = {}
-    base_path = f"{root_data['resource_dir']}/../../generated/resources/data/{root_data['modid']}/recipes/mana_infusion"
+    base_path = f"{root_data['resource_dir']}/../../generated/resources/data/{root_data['modid']}/recipe/mana_infusion"
     for path in walk_dir(base_path, ""):
         recipe = slurp(f"{base_path}/{path}")
         if "group" in recipe:
@@ -384,7 +421,7 @@ def fetch_infusion(rd, page):
         recipes = [fetch_recipe(rd, recipe) for recipe in lrecs]
     for recipe in recipes:
         rec = {}
-        rec["out"] = localize_item(rd, recipe["output"]["item"])
+        rec["out"] = localize_item(rd, recipe["output"]["id"])
         if "catalyst" in recipe:
             rec["catalyst"] = localize_item(rd, recipe["catalyst"]["block"])
         page["loc_recipes"].append(rec)
@@ -420,7 +457,7 @@ page_types = {
     "botania:elven_trade": lambda rd, page: page.__setitem__(
         "item_name",
         dedup(
-            localize_item(rd, out["item"])
+            localize_item(rd, out["id"])
             for recipe in (
                 [page["recipes"]]
                 if isinstance(page["recipes"], str)
@@ -431,11 +468,11 @@ page_types = {
     ),
     "botania:runic_altar": lambda rd, page: page.__setitem__(
         "item_name",
-        localize_item(rd, fetch_recipe(rd, page["recipe"])["output"]["item"]),
+        localize_item(rd, fetch_recipe(rd, page["recipe"])["output"]["id"]),
     ),
     "botania:petal_apothecary": lambda rd, page: page.__setitem__(
         "item_name",
-        localize_item(rd, fetch_recipe(rd, page["recipe"])["output"]["item"]),
+        localize_item(rd, fetch_recipe(rd, page["recipe"])["output"]["id"]),
     ),
     "botania:mana_infusion": fetch_infusion,
 }
@@ -818,7 +855,7 @@ def anchor_entry(entry):
     if entry["id"] == "functional_flowers/intro": return "fIntro"
     if entry["id"] == "baubles/intro": return "bIntro"
     *_, entry_name = entry["id"].split("/")
-    return re.sub(r"_(\w)", lambda m: m.group(1).upper(), entry_name)
+    return re.sub(r"_(\\w)", lambda m: m.group(1).upper(), entry_name)
 """
 
 
