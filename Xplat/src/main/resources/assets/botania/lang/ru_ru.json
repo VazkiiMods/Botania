@@ -57,8 +57,6 @@
 
   "botaniamisc.wandMode.function": "Функциональный режим",
   "botaniamisc.sextantMode.circle": "Режим круга",
-
-
   "botaniamisc.sextantMode.sphere": "Режим сферы",
   "botaniamisc.brewOf": "Отвар %s",
   "botaniamisc.needsCatalysts": "Неважно, как сильно вы пытаетесь вставить слиток в маяк, — ничего не происходит. Возможно, конфигурация ваших пилонов отключена.",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "Чёрный лотос растворяется",
   "botania.subtitle.dash": "Игрок совершил рывок",
   "botania.subtitle.diceOfFate": "Стук костей судьбы",
-  "botania.subtitle.ding": "Звон жезла леса",
+  "botania.subtitle.wand_ding": "Звон жезла леса",
   "botania.subtitle.divaCharm": "Амулет Дивы отзывается эхом",
   "botania.subtitle.rodOfThePlentifulMantle": "Скипетр богатства земли гудит",
   "botania.subtitle.doit": "СДЕЛАЙ ЭТО!!",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Дешалкерия грохочет",
   "botania.subtitle.rodOfTheMoltenCore": "Скипетр огненных недр обжигает",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Треск скипетра огненных недр",
+
+
+
   "botania.subtitle.spreaderAddLens": "Линза маны закреплена на распространитель",
   "botania.subtitle.spreaderCover": "Распространитель накрыт",
   "botania.subtitle.spreaderFire": "Распростарнитель вспыхивает",

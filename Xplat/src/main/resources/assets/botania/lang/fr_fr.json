@@ -57,8 +57,6 @@
 
   "botaniamisc.wandMode.function": "fonction",
   "botaniamisc.sextantMode.circle": "Mode cercle",
-
-
   "botaniamisc.sextantMode.sphere": "Mode sphère",
   "botaniamisc.brewOf": "Potion %s",
   "botaniamisc.needsCatalysts": "Même en forçant vous n'arrivez pas à insérer le lingot dans la balise; peut-être que vos pylônes sont mal placés",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "Lotus noir qui se dissout",
   "botania.subtitle.dash": "Joueur qui dash",
   "botania.subtitle.diceOfFate": "Dé du destin qui claque",
-  "botania.subtitle.ding": "Baguette sylvestre qui résonne",
+  "botania.subtitle.wand_ding": "Baguette sylvestre qui résonne",
   "botania.subtitle.divaCharm": "Broche séductrice qui résonne",
   "botania.subtitle.rodOfThePlentifulMantle": "Bâton des visions qui résonne",
   "botania.subtitle.doit": "VAS-Y !!",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Myosato qui explose",
   "botania.subtitle.rodOfTheMoltenCore": "Bâton des fontes qui crépite",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Bâton des fontes qui crépite",
+
+
+
   "botania.subtitle.spreaderAddLens": "Lentille équipée à un diffuseur",
   "botania.subtitle.spreaderCover": "Diffuseur est couvert",
   "botania.subtitle.spreaderFire": "Diffuseur qui diffuse",

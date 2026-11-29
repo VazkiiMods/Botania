@@ -57,8 +57,6 @@
 
   "botaniamisc.wandMode.function": "Функціональний режим",
   "botaniamisc.sextantMode.circle": "Режим кола",
-
-
   "botaniamisc.sextantMode.sphere": "Режим сфери",
   "botaniamisc.brewOf": "Вариво %s",
   "botaniamisc.needsCatalysts": "Як би ви не намагалися штовхнути злиток у Маяк, здається, нічого не відбувається. Можливо, ваша конфігурація пілонів каталізатора вимкнена.",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "Чорний Лотос розчиняється",
   "botania.subtitle.dash": "Гравець виконує ривок",
   "botania.subtitle.diceOfFate": "Кості долі стукають",
-  "botania.subtitle.ding": "Жезл лісу дзвенить",
+  "botania.subtitle.wand_ding": "Жезл лісу дзвенить",
   "botania.subtitle.divaCharm": "Шарм діви лунає",
   "botania.subtitle.rodOfThePlentifulMantle": "Жезл великого вкриття гуде",
 
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Незашалкерутка бухкає",
   "botania.subtitle.rodOfTheMoltenCore": "Жезл розплавленого ядра готує",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Жезл розплавленого ядра кипить",
+
+
+
   "botania.subtitle.spreaderAddLens": "Мана-лінзу прикріплено до розсіювача",
   "botania.subtitle.spreaderCover": "Розсіювач закритий",
   "botania.subtitle.spreaderFire": "Розсіювач стріляє",

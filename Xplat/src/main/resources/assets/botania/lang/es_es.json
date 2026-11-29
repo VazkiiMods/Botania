@@ -58,8 +58,6 @@
   "botaniamisc.wandMode.function": "Modo función",
 
 
-
-
   "botaniamisc.brewOf": "Fermento de %s",
   "botaniamisc.needsCatalysts": "No importa cuan fuerte intentas empuja al lingote dentro del faro, no pasa nada, quizás tu configuración de pilones esté mal.",
   "botaniamisc.peacefulNoob": "Tratas de ofrecer el lingote pero las vibraciones de paz te previenen de hacerlo. Quizás tenga que hacer algo al respecto.",
@@ -4140,6 +4138,9 @@
   "botania.entry.bcIntegration": "Integración con Buildcraft",
 
   "botania.page.bcIntegration0": "Recientes avances en la tecnología de tuberías ha permitido $(item)compuertas$(0) para detectar $(thing)maná$(0) alrededor suyo. Una $(item)compuerta$(0) puede detectar si el contenedor de $(thing)maná$(0) está vacío, lleno o tiene algo de maná.$(p)Las $(item)compuertas$(0) pueden usar el disparador del $(item)detector de maná$(0) si pasa maná junto a la tubería. Además, pueden detectar si el $(item)altar rúnico$(0) está listo para crear runas.",
+
+
+
 
 
 

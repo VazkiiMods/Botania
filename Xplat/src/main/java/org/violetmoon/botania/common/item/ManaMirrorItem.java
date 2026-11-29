@@ -12,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -92,7 +91,7 @@ public class ManaMirrorItem extends Item {
 			if (receiver instanceof ManaPool pool) {
 				if (!world.isClientSide) {
 					bindPool(ctx.getItemInHand(), pool);
-					world.playSound(null, player.getX(), player.getY(), player.getZ(), BotaniaSounds.DING, SoundSource.PLAYERS, 1F, 1F);
+					player.playSound(BotaniaSounds.MIRROR_DING);
 				}
 				return InteractionResult.sidedSuccess(world.isClientSide());
 			}

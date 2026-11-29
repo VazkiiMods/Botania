@@ -50,11 +50,14 @@ public final class BotaniaItemProperties {
 		ClampedItemPropertyFunction isVuvuzela = (stack, world, entity, seed) -> stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains("vuvuzela") ? 1 : 0;
 		// same as goat horn:
 		ResourceLocation tootingId = ResourceLocation.withDefaultNamespace("tooting");
-		ClampedItemPropertyFunction isTooting = (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0;
+		ClampedItemPropertyFunction isUsingItem = (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0;
 		for (HornItem hornItem : Arrays.asList(BotaniaItems.HORN_OF_THE_WILD, BotaniaItems.HORN_OF_THE_CANOPY, BotaniaItems.HORN_OF_THE_COVERING)) {
 			consumer.accept(hornItem, vuvuzelaId, isVuvuzela);
-			consumer.accept(hornItem, tootingId, isTooting);
+			consumer.accept(hornItem, tootingId, isUsingItem);
 		}
+		// similarly for measuring with the Worldshaper's Sextant:
+		ResourceLocation measuringId = ResourceLocation.withDefaultNamespace("measuring");
+		consumer.accept(BotaniaItems.WORLDSHAPERS_SEXTANT, measuringId, isUsingItem);
 
 		consumer.accept(BotaniaItems.LEXICA_BOTANIA, botaniaRL("elven"), (stack, world, living, seed) -> LexicaBotaniaItem.isElven(stack) ? 1 : 0);
 		consumer.accept(BotaniaItems.BISCUIT_OF_TOTALITY, botaniaRL("totalbiscuit"),

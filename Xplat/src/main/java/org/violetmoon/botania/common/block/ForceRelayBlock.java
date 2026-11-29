@@ -118,7 +118,7 @@ public class ForceRelayBlock extends Block {
 
 				XplatAbstractions.INSTANCE.sendToNear(level, pos, new ParticleBeamEffectPacket(sourcePos, pos));
 			}
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), BotaniaSounds.DING, SoundSource.PLAYERS, 1F, 1F);
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), BotaniaSounds.WAND_DING, SoundSource.PLAYERS, 1F, 1F);
 			return true;
 		}
 

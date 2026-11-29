@@ -58,8 +58,6 @@
   "botaniamisc.wandMode.function": "機能モード",
 
 
-
-
   "botaniamisc.brewOf": "%sの醸造物",
   "botaniamisc.needsCatalysts": "コンフィグで触媒の柱(catalyst pylons)がオフになっているため、どれだけ一生懸命ビーコンにインゴットを押し当てても、なにも起こらないようだ。",
   "botaniamisc.peacefulNoob": "インゴットを捧げようとしたが、ピースフルでは出来ないようだ。難易度を変更しなければならない。",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "黒スイレンが溶ける",
   "botania.subtitle.dash": "高速飛翔する",
   "botania.subtitle.diceOfFate": "運命の賽が転がる",
-  "botania.subtitle.ding": "森の杖の音",
+  "botania.subtitle.wand_ding": "森の杖の音",
   "botania.subtitle.divaCharm": "歌姫が魅了する",
   "botania.subtitle.rodOfThePlentifulMantle": "地殻変動の杖が鳴る",
 
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "シュルク・ミー・ノットが爆発を起こす",
   "botania.subtitle.rodOfTheMoltenCore": "融解核の杖が精錬する",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "融解核の杖が高熱を放つ",
+
+
+
   "botania.subtitle.spreaderAddLens": "スプレッダーにマナレンズを付ける",
   "botania.subtitle.spreaderCover": "スプレッダーにカバーを付ける",
   "botania.subtitle.spreaderFire": "スプレッダーのふわふわ",

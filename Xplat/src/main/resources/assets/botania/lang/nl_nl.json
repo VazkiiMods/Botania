@@ -58,8 +58,6 @@
   "botaniamisc.wandMode.function": "Functie Modus",
 
 
-
-
   "botaniamisc.brewOf": "Brouwsel van %s",
   "botaniamisc.needsCatalysts": "Hoe hard je de staaf Terrastaal ook in het baken drukt, er lijkt niets te gebeuren, misschien is de configuratie van versnelzuilen verkeerd.",
   "botaniamisc.peacefulNoob": "Je probeert de staaf Terrastaal aan te bieden, maar de vreedzaamheid in je wereld voorkomt dat. Misschien moet je daar iets aan doen.",
@@ -4145,6 +4143,9 @@
   "botania.tagline.banners": "Vele nieuwe vaandel patronen",
   "botania.page.banners0": "Naast de $(item)Vaandels$(0) van de toekomst voegt $(item)Botania$(0) wel $(thing)15$(0) nieuwe iconen toe, die kunnen worden gemixed met de originele patronen en iconen.$(p)De volgende voorwerpen kunnen worden gebruikt naast een kleurstof op een werkbank om een icoon toe te voegen aan een $(item)Vaandel$(0): $(item)Ijzeren gereedschappen$(0), $(item)Vonk Uitbreidingen$(0), $(item)Rauwe Vis$(0), $(item)Levenshout en Droomhout Twijgjes$(0), $(item)Lexica Botania$(0), $(item)Terrastaal$(0) en de $(item)Kleine Aardappel$(0).",
   "botania.page.banners1": "De verschillende vaandels",
+
+
+
 
 
 

@@ -56,9 +56,7 @@
   "botaniamisc.wandMode.bind": "Bağlama Modu",
 
   "botaniamisc.wandMode.function": "Fonksiyon Modu",
-  "botaniamisc.sextantMode.circle": "Yatay Daire",
-  "botaniamisc.sextantMode.circle_x": "Dikey Daire Doğu/Batı",
-  "botaniamisc.sextantMode.circle_z": "Dikey Daire Kuzey/Güney",
+  "botaniamisc.sextantMode.circle": "Daire",
   "botaniamisc.sextantMode.sphere": "Küre",
   "botaniamisc.brewOf": "%s İksiri",
   "botaniamisc.needsCatalysts": "Külçeyi Beacona ne kadar zorlasanız da hiçbir şey olmuyor gibi. Belki de katalizör pilonlarınızın yapılandırması yanlıştır.",
@@ -2457,6 +2455,9 @@
   "botania.category.alfhomancy": "Alfheim Büyüsü",
 
   "botania.category.misc": "Çeşitli",
+
+
+
 
 
 

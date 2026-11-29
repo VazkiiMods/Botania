@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:item/generated",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [ 0, -120, 0 ],
+      "translation": [ 0, 2, 1 ],
+      "scale": [ 0.55, 0.55, 0.55 ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [ 0, 60, 0 ],
+      "translation": [ 0, 2, 1 ],
+      "scale": [ 0.55, 0.55, 0.55 ]
+    },
+    "firstperson_righthand": {
+      "rotation": [ 0, -90, 15 ],
+      "translation": [ 1.13, 3.2, 1.13 ],
+      "scale": [ 0.68, 0.68, 0.68 ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [ 0, 90, -15 ],
+      "translation": [ 1.13, 3.2, 1.13 ],
+      "scale": [ 0.68, 0.68, 0.68 ]
+    }
+  },
+  "overrides": [
+    {
+      "model": "botania:item/worldshapers_sextant_measuring",
+      "predicate": {
+        "minecraft:measuring": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "botania:item/worldshapers_sextant"
+  }
+}

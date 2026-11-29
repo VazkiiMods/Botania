@@ -25,6 +25,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -66,13 +67,13 @@ public class SextantItem extends Item {
 	public static final ResourceLocation MULTIBLOCK_ID = botaniaRL("worldshapers_sextant");
 	private static final int MAX_RADIUS = 256;
 
-	public SextantItem(Properties builder) {
-		super(builder);
+	public SextantItem(Properties properties) {
+		super(properties);
 	}
 
 	@Override
 	public UseAnim getUseAnimation(ItemStack stack) {
-		return UseAnim.BOW;
+		return UseAnim.SPYGLASS;
 	}
 
 	@Override
@@ -211,6 +212,7 @@ public class SextantItem extends Item {
 			return;
 		}
 
+		this.stopUsing(living);
 		double radius = calculateRadius(stack, living);
 		if (1 < radius && radius <= MAX_RADIUS) {
 			IStateMatcher matcher = PatchouliAPI.get().predicateMatcher(Blocks.COBBLESTONE, s -> !s.isAir());
@@ -224,6 +226,16 @@ public class SextantItem extends Item {
 						centerPos.pos(), Rotation.NONE);
 			}
 		}
+	}
+
+	@Override
+	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
+		this.stopUsing(livingEntity);
+		return stack;
+	}
+
+	private void stopUsing(LivingEntity user) {
+		user.playSound(BotaniaSounds.SEXTANT_STOP);
 	}
 
 	private static ShapeCreator defineCircleShapeCreator(Direction axis1, Direction axis2) {
@@ -268,7 +280,7 @@ public class SextantItem extends Item {
 				int nextMode = currentMode.ordinal() + 1;
 				setMode(stack, SextantMode.values()[nextMode >= numModes ? 0 : nextMode]);
 			} else {
-				player.playSound(BotaniaSounds.DING, 0.1F, 1F);
+				player.playSound(BotaniaSounds.SEXTANT_DING, 0.1F, 1F);
 			}
 		} else {
 			stack.remove(BotaniaDataComponents.BINDING_POS);
@@ -292,6 +304,8 @@ public class SextantItem extends Item {
 					BlockPos pos = rtr.getBlockPos();
 					stack.set(BotaniaDataComponents.BINDING_POS, GlobalPos.of(world.dimension(), pos));
 				}
+				player.playSound(BotaniaSounds.SEXTANT_START);
+				player.awardStat(Stats.ITEM_USED.get(this));
 				return ItemUtils.startUsingInstantly(world, player, hand);
 			}
 			return InteractionResultHolder.pass(stack);

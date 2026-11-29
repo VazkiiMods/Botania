@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "botania:item/worldshapers_sextant"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [ 0, -100, 0 ],
+      "translation": [ -1, 2, 2 ],
+      "scale": [ 0.55, 0.55, 0.55 ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [ 0, 80, 0 ],
+      "translation": [ -1, 2, 2 ],
+      "scale": [ 0.55, 0.55, 0.55 ]
+    },
+    "firstperson_righthand": {
+      "rotation": [ 0, -105, 15 ],
+      "translation": [ 6, -5, -8 ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [ 0, 75, -15 ],
+      "translation": [ 6, -5, -8 ]
+    }
+  }
+}

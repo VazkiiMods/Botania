@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-14T18:12:55.378719178	Botania/Botania item models
+// 1.21.1	2026-11-29T15:00:00.369062381	Botania/Botania item models
 d4b0ba0031453560fbcac5ba06e408d0ee6a8c4f assets/botania/models/item/abstruse_platform.json
 bf099805ffd7a8d3043459d5fa421695f2890c97 assets/botania/models/item/agricarnation.json
 c3ca3c034853dd545c042e51282bd3fee9398f6e assets/botania/models/item/agricarnation_petite.json
@@ -994,7 +994,6 @@ a81eab8490828942f78e9adf3c1f5e174ca0e887 assets/botania/models/item/will_of_kari
 23c06557fc94480a0edc9db99d1e4e0442df1dac assets/botania/models/item/will_of_verac.json
 0fe97c6beb9eb0bb3da2faea4a93cb1d8ee2f66f assets/botania/models/item/world_seed.json
 d10d943e300c480b9f124db0d28ea6df7feca7d7 assets/botania/models/item/worldshapers_astrolabe.json
-0bad94a2c8ced43e08ee79c3f0c4baf31fd42f3d assets/botania/models/item/worldshapers_sextant.json
 b9c859f4b47f774655fffebd76a1a1439c80afe5 assets/botania/models/item/yellow_covered_elven_mana_spreader.json
 e5e28d87bb8cc5798f352cfd23b3f7b1c8eefac4 assets/botania/models/item/yellow_covered_gaia_mana_spreader.json
 8056d3df982fea02e59ac852ae7537c3e8377282 assets/botania/models/item/yellow_covered_mana_spreader.json

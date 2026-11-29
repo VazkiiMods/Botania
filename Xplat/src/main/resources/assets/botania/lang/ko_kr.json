@@ -57,8 +57,6 @@
   "botaniamisc.wandMode.binding": "연결: %s",
   "botaniamisc.wandMode.function": "기능모드",
   "botaniamisc.sextantMode.circle": "수평 원형",
-  "botaniamisc.sextantMode.circle_x": "동서 수직 원형",
-  "botaniamisc.sextantMode.circle_z": "남북 수직 원형",
   "botaniamisc.sextantMode.sphere": "구형",
   "botaniamisc.brewOf": "%s의 양조품",
   "botaniamisc.needsCatalysts": "아무리 신호기에 주괴를 넣으려 해도 아무 일도 일어나지 않습니다. 수정탑의 배치가 잘못된 것 같습니다.",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "검은 연꽃이 녹아내림",
   "botania.subtitle.dash": "플레이어가 돌진함",
   "botania.subtitle.diceOfFate": "운명의 주사위가 구름",
-  "botania.subtitle.ding": "숲의 지팡이가 소리를 냄",
+  "botania.subtitle.wand_ding": "숲의 지팡이가 소리를 냄",
   "botania.subtitle.divaCharm": "디바의 부적이 메아리침",
   "botania.subtitle.rodOfThePlentifulMantle": "풍요 장막의 지팡이가 울림",
   "botania.subtitle.doit": "당장 해!!",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "셜크 미 낫이 쿵쾅거림",
   "botania.subtitle.rodOfTheMoltenCore": "용암 핵의 지팡이가 제련함",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "용암 핵의 지팡이가 끓어오름",
+
+
+
   "botania.subtitle.spreaderAddLens": "마나 렌즈가 공급기에 부착됨",
   "botania.subtitle.spreaderCover": "공급기가 덮임",
   "botania.subtitle.spreaderFire": "공급기가 발사함",

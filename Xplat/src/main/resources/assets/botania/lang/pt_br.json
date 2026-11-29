@@ -56,9 +56,7 @@
   "botaniamisc.wandMode.bind": "Modo de associação",
 
   "botaniamisc.wandMode.function": "Modo funcional",
-  "botaniamisc.sextantMode.circle": "Círculo Horizontal",
-  "botaniamisc.sextantMode.circle_x": "Círculo Vertical Leste/Oeste",
-  "botaniamisc.sextantMode.circle_z": "Círculo Vertical Norte/Sul",
+  "botaniamisc.sextantMode.circle": "Círculo",
   "botaniamisc.sextantMode.sphere": "Esfera",
   "botaniamisc.brewOf": "Elixir de %s",
   "botaniamisc.needsCatalysts": "Não importa o quanto você force a barra de Aço-Terra no Sinalizador, nada acontece, talvez a disposição dos pilões catalizadores esteja errada.",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "Lótus Negra dissolve-se",
   "botania.subtitle.dash": "Jogador dá investida",
   "botania.subtitle.diceOfFate": "Dado do Destino chocalha",
-  "botania.subtitle.ding": "Varinha da Floresta tintila",
+  "botania.subtitle.wand_ding": "Varinha da Floresta tintila",
   "botania.subtitle.divaCharm": "Amuleto da Diva ecoa",
   "botania.subtitle.rodOfThePlentifulMantle": "Cajado do Manto Rico dá estrondo",
   "botania.subtitle.doit": "FAÇA ISSO!!",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Shulk Me Not estala",
   "botania.subtitle.rodOfTheMoltenCore": "Cajado da Fusão Ígnea funde",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Cajado da Fusão Ígnea fervilha",
+
+
+
   "botania.subtitle.spreaderAddLens": "Lentes de Mana é colocado no dispersor",
   "botania.subtitle.spreaderCover": "Dispersor é coberto",
   "botania.subtitle.spreaderFire": "Dispersor dispara",

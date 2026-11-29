@@ -285,6 +285,7 @@ public class ItemModelProvider implements DataProvider {
 		items.remove(BotaniaItems.HORN_OF_THE_WILD);
 		items.remove(BotaniaItems.HORN_OF_THE_CANOPY);
 		items.remove(BotaniaItems.HORN_OF_THE_COVERING);
+		items.remove(BotaniaItems.WORLDSHAPERS_SEXTANT);
 
 		singleGeneratedOverride(BotaniaItems.FRUIT_OF_GRISAIA, botaniaRL("item/dasboot"), botaniaRL("boot"), 1, consumer);
 		items.remove(BotaniaItems.FRUIT_OF_GRISAIA);

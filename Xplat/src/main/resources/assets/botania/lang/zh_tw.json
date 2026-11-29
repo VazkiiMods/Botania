@@ -57,8 +57,6 @@
 
   "botaniamisc.wandMode.function": "工作模式",
   "botaniamisc.sextantMode.circle": "圓形模式",
-
-
   "botaniamisc.sextantMode.sphere": "球體模式",
   "botaniamisc.brewOf": "%s精釀",
   "botaniamisc.needsCatalysts": "無論你多麼努力地嘗試將泰拉鋼錠送入烽火台之中，什麼事都沒有發生。也許你用於儀式的水晶塔擺錯了位置。",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "黑蓮花溶解",
   "botania.subtitle.dash": "玩家向前猛衝",
   "botania.subtitle.diceOfFate": "命運之骰哐啷哐啷聲",
-  "botania.subtitle.ding": "森林法杖叮噹作響",
+  "botania.subtitle.wand_ding": "森林法杖叮噹作響",
   "botania.subtitle.divaCharm": "女王項鍊的回聲",
   "botania.subtitle.rodOfThePlentifulMantle": "占礦法杖嗡嗡作響",
 
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "勿落草爆炸",
   "botania.subtitle.rodOfTheMoltenCore": "熾心法杖熔煉",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "熾心法杖噼啪作響",
+
+
+
   "botania.subtitle.spreaderAddLens": "瑪那發射器裝入瑪那透鏡",
   "botania.subtitle.spreaderCover": "瑪那發射器套上羊毛",
   "botania.subtitle.spreaderFire": "瑪那發射器發射瑪那",

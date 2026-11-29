@@ -57,8 +57,6 @@
   "botaniamisc.wandMode.binding": "正在绑定: %s",
   "botaniamisc.wandMode.function": "工作模式",
   "botaniamisc.sextantMode.circle": "圆环模式",
-  "botaniamisc.sextantMode.circle_x": "垂直圆环 东/西",
-  "botaniamisc.sextantMode.circle_z": "垂直圆环 南/北",
   "botaniamisc.sextantMode.sphere": "球体模式",
   "botaniamisc.brewOf": "%s精酿",
   "botaniamisc.needsCatalysts": "无论你多么努力地尝试将泰拉钢锭送入信标之中，什么事都没有发生。也许你用于仪式的水晶塔摆错了位置。",
@@ -4163,7 +4161,7 @@
   "botania.subtitle.blackLotus": "黑莲花：溶解",
   "botania.subtitle.dash": "玩家：向前猛冲",
   "botania.subtitle.diceOfFate": "命运之骰：哐啷哐啷",
-  "botania.subtitle.ding": "森林法杖：叮当作响",
+  "botania.subtitle.wand_ding": "森林法杖：叮当作响",
   "botania.subtitle.divaCharm": "女王项链的回声",
   "botania.subtitle.rodOfThePlentifulMantle": "占矿法杖：嗡嗡作响",
 
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "勿落草：爆炸",
   "botania.subtitle.rodOfTheMoltenCore": "炽心法杖：烧炼",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "炽心法杖：噼啪作响",
+
+
+
   "botania.subtitle.spreaderAddLens": "魔力发射器：装入魔力透镜",
   "botania.subtitle.spreaderCover": "魔力发射器：套上羊毛",
   "botania.subtitle.spreaderFire": "魔力发射器：发射魔力",

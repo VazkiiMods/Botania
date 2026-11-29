@@ -210,7 +210,7 @@ public class ManaEnchanterBlockEntity extends BlockEntity implements ManaReceive
 							int enchantLvl = entry.getIntValue();
 							if (!hasEnchantAlready(ench) && isEnchantmentValid(ench)) {
 								this.enchants.add(new EnchantmentInstance(ench, enchantLvl));
-								level.playSound(null, worldPosition, BotaniaSounds.DING, SoundSource.BLOCKS, 1F, 1F);
+								level.playSound(null, worldPosition, BotaniaSounds.WAND_DING, SoundSource.BLOCKS, 1F, 1F);
 								addedEnch = true;
 								break;
 							}
