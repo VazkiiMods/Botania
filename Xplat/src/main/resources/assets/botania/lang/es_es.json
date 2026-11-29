@@ -4241,6 +4241,7 @@
 
 
 
+
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
   "botania.entry.enderAir": "Extrayendo el aire del Fin",
   "botania.page.enderAir0": "El aire presente en el vacío del $(item)Fin$(0) parece tener propiedades mutacionales. Haz clic derecho con una $(item)botella de cristal$(0) vacía estando en el Fin capturará aire, la cual puede lanzarse como cualquier poción arrojadiza, convirtiendo la $(item)piedra$(0) que toque en $(item)piedra del Fin$(0).",
