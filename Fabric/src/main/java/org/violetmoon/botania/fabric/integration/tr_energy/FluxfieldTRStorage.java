@@ -13,10 +13,9 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.mana.PowerGeneratorBlockEntity;
+import org.violetmoon.botania.common.block.block_entity.mana.ManaFluxfieldBlockEntity;
 
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.base.SimpleEnergyStorage;
@@ -33,9 +32,7 @@ public class FluxfieldTRStorage extends SimpleEnergyStorage {
 				continue;
 			}
 
-			BlockEntity be = level.getBlockEntity(neighbor);
-
-			EnergyStorage storage = EnergyStorage.SIDED.find(level, neighbor, level.getBlockState(neighbor), be, e.getOpposite());
+			EnergyStorage storage = EnergyStorage.SIDED.find(level, neighbor, e.getOpposite());
 			if (storage != null && storage.supportsInsertion()) {
 				try (Transaction transaction = Transaction.openOuter()) {
 					energy -= storage.insert(energy, transaction);
@@ -49,10 +46,10 @@ public class FluxfieldTRStorage extends SimpleEnergyStorage {
 		return energy;
 	}
 
-	private final PowerGeneratorBlockEntity generator;
+	private final ManaFluxfieldBlockEntity generator;
 
-	public FluxfieldTRStorage(PowerGeneratorBlockEntity generator) {
-		super(PowerGeneratorBlockEntity.MAX_ENERGY, 0, 0);
+	public FluxfieldTRStorage(ManaFluxfieldBlockEntity generator) {
+		super(ManaFluxfieldBlockEntity.MAX_ENERGY, 0, 0);
 		this.generator = generator;
 	}
 

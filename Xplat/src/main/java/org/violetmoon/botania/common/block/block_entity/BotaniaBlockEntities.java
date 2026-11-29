@@ -115,8 +115,8 @@ public class BotaniaBlockEntities {
 			"starfield_creator", StarfieldCreatorBlockEntity::new,
 			BotaniaBlocks.STARFIELD_CREATOR
 	);
-	public static final BlockEntityType<PowerGeneratorBlockEntity> MANA_FLUXFIELD = type(
-			"mana_fluxfield", PowerGeneratorBlockEntity::new,
+	public static final BlockEntityType<ManaFluxfieldBlockEntity> MANA_FLUXFIELD = type(
+			"mana_fluxfield", ManaFluxfieldBlockEntity::new,
 			BotaniaBlocks.MANA_FLUXFIELD
 	);
 	public static final BlockEntityType<BotanicalBreweryBlockEntity> BOTANICAL_BREWERY = type(

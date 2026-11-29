@@ -18,24 +18,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
 import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.mana.PowerGeneratorBlockEntity;
+import org.violetmoon.botania.common.block.block_entity.mana.ManaFluxfieldBlockEntity;
 
-public class PowerGeneratorBlock extends BotaniaEntityBlock {
+public class ManaFluxfieldBlock extends BotaniaEntityBlock {
 
-	public PowerGeneratorBlock(Properties properties) {
+	public ManaFluxfieldBlock(Properties properties) {
 		super(properties);
 	}
 
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-		return new PowerGeneratorBlockEntity(pos, state);
+		return new ManaFluxfieldBlockEntity(pos, state);
 	}
 
 	@Nullable
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
 		if (!level.isClientSide()) {
-			return createTickerHelper(type, BotaniaBlockEntities.MANA_FLUXFIELD, PowerGeneratorBlockEntity::serverTick);
+			return createTickerHelper(type, BotaniaBlockEntities.MANA_FLUXFIELD, ManaFluxfieldBlockEntity::serverTick);
 		}
 		return null;
 	}

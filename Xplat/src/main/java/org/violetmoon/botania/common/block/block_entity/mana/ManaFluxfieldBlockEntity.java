@@ -26,7 +26,7 @@ import org.violetmoon.botania.common.helper.NbtHelper;
 import org.violetmoon.botania.common.item.lens.PotencyLens;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-public class PowerGeneratorBlockEntity extends BlockEntity implements ManaReceiver {
+public class ManaFluxfieldBlockEntity extends BlockEntity implements ManaReceiver {
 	private static final int MANA_TO_ENERGY_UNITS = XplatAbstractions.INSTANCE.isNeoForge() ? 10 : 3;
 	private static final int MAX_MANA = PotencyLens.MAX_MANA_FACTOR * ManaSpreaderBlock.BURST_SIZE_GAIA;
 	public static final int MAX_ENERGY = MANA_TO_ENERGY_UNITS * MAX_MANA;
@@ -35,11 +35,11 @@ public class PowerGeneratorBlockEntity extends BlockEntity implements ManaReceiv
 	private static final String TAG_ENERGY = "energy";
 	private int energy = 0;
 
-	public PowerGeneratorBlockEntity(BlockPos pos, BlockState state) {
+	public ManaFluxfieldBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.MANA_FLUXFIELD, pos, state);
 	}
 
-	public static void serverTick(Level level, BlockPos pos, BlockState state, PowerGeneratorBlockEntity self) {
+	public static void serverTick(Level level, BlockPos pos, BlockState state, ManaFluxfieldBlockEntity self) {
 		int toTransfer = Math.min(self.energy, MAX_ENERGY_TRANSFER);
 		int unconsumed = XplatAbstractions.INSTANCE.transferEnergyToNeighbors(level, pos, toTransfer);
 		if (unconsumed != toTransfer) {

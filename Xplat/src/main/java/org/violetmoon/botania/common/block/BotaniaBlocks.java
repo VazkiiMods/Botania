@@ -1476,7 +1476,7 @@ public final class BotaniaBlocks {
 					.strength(3)
 					.requiresCorrectToolForDrops()));
 	public static final Block MANA_FLUXFIELD = make(LibBlockNames.MANA_FLUXFIELD,
-			new PowerGeneratorBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
+			new ManaFluxfieldBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
 	public static final Block MANA_PRISM = make(LibBlockNames.MANA_PRISM,
 			new ManaPrismBlock(BlockBehaviour.Properties.ofFullCopy(ALFGLASS)
 					.noCollission()));

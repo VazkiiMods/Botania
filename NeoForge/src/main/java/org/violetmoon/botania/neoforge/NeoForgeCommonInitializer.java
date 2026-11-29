@@ -84,7 +84,7 @@ import org.violetmoon.botania.common.block.block_entity.flower.BotaniaIslandType
 import org.violetmoon.botania.common.block.block_entity.flower.functional.LooniumBlockEntity;
 import org.violetmoon.botania.common.block.block_entity.flower.functional.TigerseyeBlockEntity;
 import org.violetmoon.botania.common.block.block_entity.flower.functional.VinculotusBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.mana.PowerGeneratorBlockEntity;
+import org.violetmoon.botania.common.block.block_entity.mana.ManaFluxfieldBlockEntity;
 import org.violetmoon.botania.common.block.red_string.RedStringInterceptorBlock;
 import org.violetmoon.botania.common.brew.BotaniaBrews;
 import org.violetmoon.botania.common.brew.BotaniaMobEffects;
@@ -484,7 +484,7 @@ public class NeoForgeCommonInitializer {
 
 					@Override
 					public int getMaxEnergyStored() {
-						return PowerGeneratorBlockEntity.MAX_ENERGY;
+						return ManaFluxfieldBlockEntity.MAX_ENERGY;
 					}
 
 					@Override
