@@ -14,8 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 
-import org.violetmoon.botania.api.item.ManaProficiencyArmor;
-import org.violetmoon.botania.api.mana.ManaDiscountArmor;
+import org.violetmoon.botania.api.item.capability.ManaDiscountArmor;
+import org.violetmoon.botania.api.item.capability.ManaProficiencyArmor;
 
 import org.jetbrains.annotations.Nullable;
 

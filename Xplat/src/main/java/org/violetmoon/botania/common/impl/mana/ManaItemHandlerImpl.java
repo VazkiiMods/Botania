@@ -16,15 +16,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.item.ManaProficiencyArmor;
+import org.violetmoon.botania.api.item.capability.ManaDiscountArmor;
 import org.violetmoon.botania.api.item.capability.ManaItem;
-import org.violetmoon.botania.api.mana.ManaDiscountArmor;
+import org.violetmoon.botania.api.item.capability.ManaProficiencyArmor;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
@@ -273,7 +272,8 @@ public class ManaItemHandlerImpl implements ManaItemHandler {
 		float discount = 0F;
 		for (int i = 0; i < player.getInventory().armor.size(); i++) {
 			ItemStack armor = player.getInventory().armor.get(i);
-			if (!armor.isEmpty() && armor.getItem() instanceof ManaDiscountArmor discountArmor) {
+			ManaDiscountArmor discountArmor = ManaDiscountArmor.LOOKUP.find(armor);
+			if (discountArmor != null) {
 				discount += discountArmor.getDiscount(armor, i, player, tool);
 			}
 		}
@@ -287,23 +287,22 @@ public class ManaItemHandlerImpl implements ManaItemHandler {
 
 	@Override
 	public boolean hasProficiency(Player player, ItemStack manaItem) {
-		boolean proficient = false;
+		return XplatAbstractions.INSTANCE.fireManaProficiencyEvent(player, manaItem, isProficient(player, manaItem));
+	}
 
+	private static boolean isProficient(Player player, ItemStack manaItem) {
 		for (EquipmentSlot e : EquipmentSlot.values()) {
 			if (e.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
 				continue;
 			}
 			ItemStack stack = player.getItemBySlot(e);
 			if (!stack.isEmpty()) {
-				Item item = stack.getItem();
-				if (item instanceof ManaProficiencyArmor armor
-						&& armor.shouldGiveProficiency(stack, e, player, manaItem)) {
-					proficient = true;
-					break;
+				ManaProficiencyArmor armor = ManaProficiencyArmor.LOOKUP.find(stack);
+				if (armor != null && armor.shouldGiveProficiency(stack, e, player, manaItem)) {
+					return true;
 				}
 			}
 		}
-
-		return XplatAbstractions.INSTANCE.fireManaProficiencyEvent(player, manaItem, proficient);
+		return false;
 	}
 }

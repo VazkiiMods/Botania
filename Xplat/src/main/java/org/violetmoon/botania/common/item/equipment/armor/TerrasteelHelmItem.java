@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.item.AncientWillContainer;
-import org.violetmoon.botania.api.mana.ManaDiscountArmor;
+import org.violetmoon.botania.api.item.capability.ManaDiscountArmor;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.common.BotaniaDamageTypes;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;

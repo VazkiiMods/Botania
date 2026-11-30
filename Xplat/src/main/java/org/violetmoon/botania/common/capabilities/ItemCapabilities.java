@@ -25,7 +25,9 @@ import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.item.capability.CoordBoundItem;
 import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.api.item.capability.HourglassMaterial;
+import org.violetmoon.botania.api.item.capability.ManaDiscountArmor;
 import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.item.capability.ManaProficiencyArmor;
 import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.impl.mana.DefaultManaItemImpl;
@@ -57,6 +59,8 @@ public final class ItemCapabilities {
 		registration.register(CoordBoundItem.LOOKUP);
 		registration.register(FlowerPlaceable.LOOKUP);
 		registration.register(HourglassMaterial.LOOKUP);
+		registration.register(ManaDiscountArmor.LOOKUP);
+		registration.register(ManaProficiencyArmor.LOOKUP);
 		registration.register(ManaItem.LOOKUP);
 		registration.register(Relic.LOOKUP);
 	}
@@ -98,6 +102,17 @@ public final class ItemCapabilities {
 				itemApi(HourglassMaterial.RED_SAND, Items.RED_SAND),
 				itemApi(HourglassMaterial.SOUL_SAND, Items.SOUL_SAND),
 				itemApi(HourglassMaterial.MANA_POWDER, BotaniaItems.MANA_POWDER)
+		));
+
+		registration.register(ManaDiscountArmor.LOOKUP, List.of(
+				itemApiSelf(
+						BotaniaItems.MANASTEEL_HELMET, BotaniaItems.ELEMENTIUM_HELMET,
+						BotaniaItems.TERRASTEEL_HELMET, BotaniaItems.MANAWEAVE_HELMET
+				)
+		));
+
+		registration.register(ManaProficiencyArmor.LOOKUP, List.of(
+				itemApiSelf(BotaniaItems.MANAWEAVE_HELMET)
 		));
 
 		registration.register(Relic.LOOKUP, List.of(
