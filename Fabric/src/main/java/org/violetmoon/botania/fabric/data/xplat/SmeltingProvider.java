@@ -9,6 +9,8 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
@@ -25,8 +27,6 @@ import net.minecraft.world.level.block.Block;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 import org.violetmoon.botania.data.recipes.BotaniaRecipeProvider;
-
-import java.util.concurrent.CompletableFuture;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 import static org.violetmoon.botania.data.util.BotaniaRecipeHelper.deriveRecipeId;

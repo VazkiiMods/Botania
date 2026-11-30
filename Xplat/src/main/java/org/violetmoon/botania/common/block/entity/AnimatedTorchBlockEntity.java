@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.HourglassTrigger;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.state.enums.TorchMode;
@@ -34,6 +33,8 @@ import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.AnimatedTorchBlock;
+
+import org.jetbrains.annotations.Nullable;
 
 public class AnimatedTorchBlockEntity extends BlockEntity implements ManaTrigger, Wandable, HourglassTrigger {
 	private static final int EVENT_TRIGGER_ROTATE = 0;

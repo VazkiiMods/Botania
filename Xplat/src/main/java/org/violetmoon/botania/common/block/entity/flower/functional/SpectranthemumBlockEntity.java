@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -20,7 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
@@ -32,7 +33,7 @@ import org.violetmoon.botania.common.proxy.Proxy;
 import org.violetmoon.botania.network.clientbound.ItemSmokeEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class SpectranthemumBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final String TAG_BIND_POS = "bindPos";

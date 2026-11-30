@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.crafting;
 
+import java.util.Optional;
+
 import net.minecraft.commands.CacheableFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -19,11 +21,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class BlockStateRecipe implements org.violetmoon.botania.api.recipe.BlockStateRecipe {
 	private final StateIngredient input;

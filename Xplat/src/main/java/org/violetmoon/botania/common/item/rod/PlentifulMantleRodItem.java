@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
+import java.util.Random;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -33,8 +35,6 @@ import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.network.clientbound.RodOfThePlentifulMantleEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Random;
 
 public class PlentifulMantleRodItem extends Item {
 

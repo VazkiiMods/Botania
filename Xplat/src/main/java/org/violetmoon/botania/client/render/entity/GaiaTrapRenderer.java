@@ -18,10 +18,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.phys.AABB;
 
-import org.joml.Matrix4f;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.entity.GaiaTrapEntity;
+
+import org.joml.Matrix4f;
 
 public class GaiaTrapRenderer extends EntityRenderer<GaiaTrapEntity> {
 

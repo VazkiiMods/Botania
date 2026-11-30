@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.corporea;
 
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -31,7 +33,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
@@ -43,7 +44,7 @@ import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.NbtHelper;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class CorporeaCrystalCubeBlockEntity extends BaseCorporeaBlockEntity implements CorporeaRequestor, Wandable, PhantomInkableBlock {
 	private static final String TAG_REQUEST_TARGET = "requestTarget";

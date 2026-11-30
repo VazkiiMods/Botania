@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.block.entity.redstring;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -20,11 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 public class RedStringInterceptorBlockEntity extends RedStringBlockEntity {
 	private static final Set<RedStringInterceptorBlockEntity> interceptors = new HashSet<>();

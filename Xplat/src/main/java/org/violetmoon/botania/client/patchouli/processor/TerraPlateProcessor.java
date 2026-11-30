@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.patchouli.processor;
 
+import java.util.List;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
@@ -19,8 +21,6 @@ import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
-
-import java.util.List;
 
 public class TerraPlateProcessor implements IComponentProcessor {
 	private TerrestrialAgglomerationRecipe recipe;

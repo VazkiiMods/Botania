@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.HolderLookup;
@@ -26,8 +28,6 @@ import org.violetmoon.botania.common.block.ShimmeringMushroomBlock;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.item.material.MysticalPetalItem;
 import org.violetmoon.botania.mixin.ShapedRecipeAccessor;
-
-import java.util.function.Function;
 
 public class WandOfTheForestRecipe extends ShapedRecipe {
 	public static final WrappingRecipeSerializer<WandOfTheForestRecipe> SERIALIZER = new Serializer();

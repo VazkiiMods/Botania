@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+import java.util.Optional;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -55,8 +56,7 @@ import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.List;
-import java.util.Optional;
+import com.google.common.collect.ImmutableList;
 
 public class LaputaShardItem extends Item implements LensEffectItem, TinyPlanetExempt, CustomCreativeTabContents {
 

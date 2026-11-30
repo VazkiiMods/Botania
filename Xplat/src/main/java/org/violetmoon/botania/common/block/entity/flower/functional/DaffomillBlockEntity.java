@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -20,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
@@ -29,7 +30,7 @@ import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.NbtHelper;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class DaffomillBlockEntity extends FunctionalFlowerBlockEntity implements Wandable {
 	private static final String TAG_WIND_TICKS = "windTicks";

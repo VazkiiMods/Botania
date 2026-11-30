@@ -18,9 +18,10 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.ResourceLocation;
 
-import org.lwjgl.glfw.GLFW;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.item.LexicaBotaniaItem;
+
+import org.lwjgl.glfw.GLFW;
 
 public class KonamiHandler {
 	private static final int[] KONAMI_CODE = {

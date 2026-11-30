@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.api.capability.registration;
 
+import java.util.Objects;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -17,10 +21,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Objects;
-import java.util.function.BiConsumer;
-import java.util.function.Predicate;
 
 public final class BlockRegistrationNoContext<A> {
 	private final @Nullable ProviderBlockEntity<A> blockEntityProvider;

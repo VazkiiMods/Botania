@@ -9,14 +9,14 @@
 
 package org.violetmoon.botania.fabric.attachments;
 
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
+import java.util.Map;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 
 import org.violetmoon.botania.api.attachment.DataIdBase;
 
-import java.util.Map;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 
 /**
  * Manages the mapping from Botania's data attachment IDs to Fabric's {@link AttachmentType}.

@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.stream.Stream;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 
@@ -25,11 +30,6 @@ import org.violetmoon.botania.api.BotaniaRegistries;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.api.recipe.StateIngredientType;
 import org.violetmoon.botania.common.helper.RegistryHelper;
-
-import java.util.Collection;
-import java.util.List;
-import java.util.function.BiConsumer;
-import java.util.stream.Stream;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

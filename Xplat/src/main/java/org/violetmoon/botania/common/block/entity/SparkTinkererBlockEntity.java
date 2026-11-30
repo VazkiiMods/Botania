@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.SimpleContainer;
@@ -19,11 +24,6 @@ import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
 import org.violetmoon.botania.api.mana.spark.ManaSpark;
 import org.violetmoon.botania.api.mana.spark.ManaSparkHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 
 public class SparkTinkererBlockEntity extends ExposedSimpleInventoryBlockEntity {
 	public SparkTinkererBlockEntity(BlockPos pos, BlockState state) {

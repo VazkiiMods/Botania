@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.helper;
 
+import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+
 import com.mojang.datafixers.util.Either;
 
 import net.minecraft.core.Holder;
@@ -19,11 +24,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-import java.util.stream.Stream;
 
 public class RegistryHelper {
 	@SuppressWarnings("unchecked")

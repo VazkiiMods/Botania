@@ -25,10 +25,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
+
+import org.jetbrains.annotations.Nullable;
 
 public class WeightLens extends Lens {
 	@Override

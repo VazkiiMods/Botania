@@ -9,9 +9,8 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -22,6 +21,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 import org.violetmoon.botania.common.crafting.RunicAltarRecipe;
@@ -29,8 +32,6 @@ import org.violetmoon.botania.common.crafting.recipe.HeadRecipe;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.ConventionalBotaniaTags;
 import org.violetmoon.botania.data.util.BotaniaRecipeHelper;
-
-import java.util.concurrent.CompletableFuture;
 
 public class RunicAltarProvider extends FabricRecipeProvider {
 

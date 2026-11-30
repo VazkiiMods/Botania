@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.mixin.client;
 
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -17,8 +19,6 @@ import net.minecraft.world.item.ItemStack;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
-
-import java.util.List;
 
 @Mixin(ItemRenderer.class)
 public interface ItemRendererAccessor {

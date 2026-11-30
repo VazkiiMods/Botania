@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.List;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -41,8 +43,6 @@ import org.violetmoon.botania.common.item.equipment.tool.ToolCommons;
 import org.violetmoon.botania.common.item.relic.KeyOfTheKingsLawItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.world.BotaniaExplosionDamageCalculator;
-
-import java.util.List;
 
 public class BabylonWeaponEntity extends LegallyDistinctThrowableProjectile {
 	private static final String TAG_CHARGING = "charging";

@@ -10,9 +10,9 @@ package org.violetmoon.botania.client.integration.jei;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import mezz.jei.api.gui.drawable.IDrawable;
-
 import net.minecraft.client.gui.GuiGraphics;
+
+import mezz.jei.api.gui.drawable.IDrawable;
 
 public class TerrestrialAgglomerationDrawable implements IDrawable {
 	private final IDrawable cornerBlock;

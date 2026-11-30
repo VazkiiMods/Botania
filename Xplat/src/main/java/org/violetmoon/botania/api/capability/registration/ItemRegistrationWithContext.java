@@ -9,14 +9,14 @@
 
 package org.violetmoon.botania.api.capability.registration;
 
+import java.util.Objects;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Objects;
-import java.util.function.BiConsumer;
-import java.util.function.Predicate;
 
 public final class ItemRegistrationWithContext<A, C> {
 	private final Provider<A, C> provider;

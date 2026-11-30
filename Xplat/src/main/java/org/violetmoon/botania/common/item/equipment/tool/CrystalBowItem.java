@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
+import java.util.List;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -30,8 +32,6 @@ import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
-
-import java.util.List;
 
 public class CrystalBowItem extends BowItem {
 

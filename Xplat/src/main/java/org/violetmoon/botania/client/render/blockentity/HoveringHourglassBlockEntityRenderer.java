@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -18,7 +20,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.client.model.BotaniaModelLayers;
@@ -28,7 +29,7 @@ import org.violetmoon.botania.common.block.HoveringHourglassBlock;
 import org.violetmoon.botania.common.block.entity.HoveringHourglassBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import java.util.Random;
+import org.jetbrains.annotations.Nullable;
 
 public class HoveringHourglassBlockEntityRenderer implements BlockEntityRenderer<HoveringHourglassBlockEntity> {
 	private static final double ANIM_HORIZONTAL_TICK_SCALE = 0.05;

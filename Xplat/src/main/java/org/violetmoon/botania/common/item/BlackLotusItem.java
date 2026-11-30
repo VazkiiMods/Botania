@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -22,8 +24,6 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.network.clientbound.BlackLotusDissolveEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public class BlackLotusItem extends Item implements ManaDissolvable {
 

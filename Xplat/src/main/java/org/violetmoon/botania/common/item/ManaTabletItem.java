@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+import java.util.Optional;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -27,9 +30,6 @@ import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.impl.mana.DefaultManaItemImpl;
-
-import java.util.List;
-import java.util.Optional;
 
 public class ManaTabletItem extends Item implements CustomCreativeTabContents {
 

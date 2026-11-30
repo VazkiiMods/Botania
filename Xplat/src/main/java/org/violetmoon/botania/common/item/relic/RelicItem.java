@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
+import java.util.List;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -17,8 +19,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.item.capability.Relic;
-
-import java.util.List;
 
 public class RelicItem extends Item {
 	public RelicItem(Properties properties) {

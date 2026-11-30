@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+
 import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -38,16 +42,13 @@ import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.violetmoon.botania.client.core.helper.CoreShaders;
 import org.violetmoon.botania.client.render.entity.GaiaGuardianRenderer;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.GaiaHeadBlockEntity;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.WeakHashMap;
+import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 public class GaiaHeadBlockEntityRenderer implements BlockEntityRenderer<GaiaHeadBlockEntity> {
 	public static final Map<SkullBlock.Type, SkullModelBase> models = new HashMap<>();

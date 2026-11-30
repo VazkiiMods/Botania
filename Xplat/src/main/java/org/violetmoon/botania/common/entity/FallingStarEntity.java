@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -25,8 +27,6 @@ import net.minecraft.world.phys.EntityHitResult;
 
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.xplat.BotaniaConfig;
-
-import java.util.List;
 
 public class FallingStarEntity extends LegallyDistinctThrowableProjectile {
 

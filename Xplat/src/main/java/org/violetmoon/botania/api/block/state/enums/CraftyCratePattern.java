@@ -8,13 +8,13 @@
  */
 package org.violetmoon.botania.api.block.state.enums;
 
-import com.google.common.base.Preconditions;
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+import java.util.Locale;
 
 import net.minecraft.util.StringRepresentable;
 
-import java.util.List;
-import java.util.Locale;
+import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableList;
 
 public enum CraftyCratePattern implements StringRepresentable {
 	NONE(true, true, true,

@@ -11,12 +11,13 @@ package org.violetmoon.botania.mixin.client;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.world.item.ItemStack;
 
+import org.violetmoon.botania.client.core.RecipeBookAccess;
+
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.violetmoon.botania.client.core.RecipeBookAccess;
 
 @Mixin(RecipeBookComponent.class)
 public class RecipeBookComponentMixin implements RecipeBookAccess {

@@ -8,6 +8,13 @@
  */
 package org.violetmoon.botania.common.item.equipment.armor;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -22,8 +29,6 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.Unmodifiable;
 import org.violetmoon.botania.api.item.AncientWillContainer;
 import org.violetmoon.botania.api.mana.ManaDiscountArmor;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
@@ -31,7 +36,8 @@ import org.violetmoon.botania.common.BotaniaDamageTypes;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.*;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 
 public class TerrasteelHelmItem extends TerrasteelArmorItem implements ManaDiscountArmor, AncientWillContainer {
 

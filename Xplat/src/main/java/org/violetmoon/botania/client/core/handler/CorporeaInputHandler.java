@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.client.core.handler;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -26,11 +31,6 @@ import org.violetmoon.botania.mixin.client.AbstractContainerScreenAccessor;
 import org.violetmoon.botania.mixin.client.RecipeBookComponentAccessor;
 import org.violetmoon.botania.mixin.client.RecipeBookPageAccessor;
 import org.violetmoon.botania.network.serverbound.IndexKeybindRequestPacket;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
 
 public class CorporeaInputHandler {
 

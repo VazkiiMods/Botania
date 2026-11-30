@@ -9,17 +9,17 @@
 
 package org.violetmoon.botania.mixin.client;
 
+import org.violetmoon.botania.common.handler.DogEnabler;
+
+import vazkii.patchouli.client.book.BookEntry;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-
 import org.jetbrains.annotations.UnknownNullability;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.violetmoon.botania.common.handler.DogEnabler;
-
-import vazkii.patchouli.client.book.BookEntry;
 
 @Mixin(BookEntry.class)
 public class BookEntryMixin {

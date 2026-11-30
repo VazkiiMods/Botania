@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.List;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -23,13 +27,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.api.recipe.StateIngredientType;
 
-import java.util.List;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
+import org.jetbrains.annotations.Nullable;
 
 public record BlockTagIngredient(TagKey<Block> tag) implements StateIngredient {
 

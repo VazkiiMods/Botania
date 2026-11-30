@@ -12,8 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.capability.ItemApiWithContext;
+
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

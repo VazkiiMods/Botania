@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -26,8 +28,6 @@ import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.MathHelper;
-
-import java.util.List;
 
 public class ShulkMeNotBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final int RADIUS = 8;

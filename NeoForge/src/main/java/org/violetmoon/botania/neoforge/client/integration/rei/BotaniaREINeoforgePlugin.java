@@ -9,9 +9,9 @@
 
 package org.violetmoon.botania.neoforge.client.integration.rei;
 
-import me.shedaniel.rei.forge.REIPluginClient;
-
 import org.violetmoon.botania.client.integration.rei.BotaniaREIPlugin;
+
+import me.shedaniel.rei.forge.REIPluginClient;
 
 /*
  * For some reason REI requires two different ways to register its plugins for (Neo)Forge and Fabric, respectively.

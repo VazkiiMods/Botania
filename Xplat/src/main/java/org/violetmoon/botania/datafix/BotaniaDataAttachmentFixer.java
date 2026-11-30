@@ -1,5 +1,7 @@
 package org.violetmoon.botania.datafix;
 
+import java.util.Map;
+
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.DataFix;
 import com.mojang.datafixers.TypeRewriteRule;
@@ -12,8 +14,6 @@ import com.mojang.serialization.Dynamic;
 import net.minecraft.util.datafix.fixes.References;
 
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Map;
 
 public class BotaniaDataAttachmentFixer extends DataFix {
 	public BotaniaDataAttachmentFixer(Schema outputSchema) {

@@ -8,7 +8,9 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
-import com.google.common.base.Suppliers;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.DyeColor;
@@ -27,9 +29,7 @@ import org.violetmoon.botania.api.mana.BasicLensItem;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.lens.LensItem;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
 
 public class LensDyeingRecipe extends CustomRecipe {
 	public static final RecipeSerializer<LensDyeingRecipe> SERIALIZER = new SimpleCraftingRecipeSerializer<>(LensDyeingRecipe::new);

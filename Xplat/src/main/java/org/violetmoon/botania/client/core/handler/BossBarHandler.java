@@ -8,8 +8,13 @@
  */
 package org.violetmoon.botania.client.core.handler;
 
+import java.util.Collections;
+import java.util.OptionalInt;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.*;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -24,8 +29,6 @@ import org.violetmoon.botania.client.core.helper.GuiGraphicsAddon;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
-
-import java.util.*;
 
 public final class BossBarHandler {
 

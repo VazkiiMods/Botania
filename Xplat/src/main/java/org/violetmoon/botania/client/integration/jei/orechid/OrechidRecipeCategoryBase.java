@@ -8,7 +8,19 @@
  */
 package org.violetmoon.botania.client.integration.jei.orechid;
 
+import java.util.stream.Stream;
+
 import com.mojang.blaze3d.systems.RenderSystem;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+import org.violetmoon.botania.api.recipe.OrechidRecipe;
+import org.violetmoon.botania.client.integration.jei.BotaniaRecipeCategoryBase;
+import org.violetmoon.botania.client.integration.shared.OrechidUIHelper;
 
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -18,19 +30,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.recipe.OrechidRecipe;
-import org.violetmoon.botania.client.integration.jei.BotaniaRecipeCategoryBase;
-import org.violetmoon.botania.client.integration.shared.OrechidUIHelper;
-
-import java.util.stream.Stream;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

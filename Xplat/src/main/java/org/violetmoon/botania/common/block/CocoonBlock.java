@@ -29,11 +29,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.CocoonBlockEntity;
 import org.violetmoon.botania.common.item.BotaniaItems;
+
+import org.jetbrains.annotations.Nullable;
 
 public class CocoonBlock extends BotaniaWaterloggedEntityBlock {
 

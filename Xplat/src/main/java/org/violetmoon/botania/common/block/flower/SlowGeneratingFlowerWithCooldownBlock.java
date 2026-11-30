@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -20,8 +22,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
-
-import java.util.function.Supplier;
 
 public class SlowGeneratingFlowerWithCooldownBlock extends SlowGeneratingFlowerBlock {
 

@@ -21,9 +21,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record SparkNetIndicatorEffectPacket(int sparkId1, int sparkId2) implements CustomPacketPayload {
 

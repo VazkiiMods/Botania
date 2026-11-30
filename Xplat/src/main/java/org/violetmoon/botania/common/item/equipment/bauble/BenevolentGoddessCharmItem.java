@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -29,8 +31,6 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.proxy.Proxy;
-
-import java.util.List;
 
 public class BenevolentGoddessCharmItem extends BaubleItem {
 

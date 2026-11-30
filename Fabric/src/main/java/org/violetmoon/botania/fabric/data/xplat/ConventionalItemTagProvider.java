@@ -10,8 +10,9 @@
 
 package org.violetmoon.botania.fabric.data.xplat;
 
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -22,15 +23,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.lib.ConventionalBotaniaTags;
 import org.violetmoon.botania.data.util.DummyTagLookup;
-
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 public class ConventionalItemTagProvider extends ItemTagsProvider {
 	private static final Set<TagKey<Item>> RELEVANT_TAGS = Set.of(

@@ -9,11 +9,11 @@
 
 package org.violetmoon.botania.client.patchouli.processor;
 
+import java.util.List;
+
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.recipe.RecipeWithReagent;
 import org.violetmoon.botania.client.patchouli.PatchouliUtils;
 
@@ -21,7 +21,8 @@ import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public abstract class ReagentRecipeProcessor<T extends RecipeWithReagent<?>> implements IComponentProcessor {
 	@Nullable

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.brew;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -25,8 +27,6 @@ import org.violetmoon.botania.common.brew.BotaniaBrews;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.item.CustomCreativeTabContents;
-
-import java.util.List;
 
 public class IncenseStickItem extends Item implements BrewItem, BrewContainer, CustomCreativeTabContents {
 

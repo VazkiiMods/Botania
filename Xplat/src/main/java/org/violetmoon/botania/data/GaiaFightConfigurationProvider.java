@@ -9,7 +9,12 @@
 
 package org.violetmoon.botania.data;
 
-import com.google.gson.JsonElement;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
 import com.mojang.serialization.JsonOps;
 
 import net.minecraft.core.HolderLookup;
@@ -30,11 +35,7 @@ import org.violetmoon.botania.common.config.ConfigDataManagerImpl;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
 
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
+import com.google.gson.JsonElement;
 
 public class GaiaFightConfigurationProvider implements DataProvider {
 

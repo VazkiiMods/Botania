@@ -10,6 +10,8 @@
 
 package org.violetmoon.botania.data.loot;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -21,8 +23,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
-
-import java.util.function.BiConsumer;
 
 public class BotaniaGiftLoot implements LootTableSubProvider {
 	@Override

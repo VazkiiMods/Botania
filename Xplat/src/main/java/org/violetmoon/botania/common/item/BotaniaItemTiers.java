@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+import java.util.function.Supplier;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -21,9 +24,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.List;
-import java.util.function.Supplier;
 
 public enum BotaniaItemTiers implements Tier {
 	MANASTEEL(

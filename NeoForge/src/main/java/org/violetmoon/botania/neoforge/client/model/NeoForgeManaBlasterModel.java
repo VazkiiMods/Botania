@@ -9,8 +9,8 @@
 
 package org.violetmoon.botania.neoforge.client.model;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
+import java.util.function.Function;
+
 import com.mojang.math.Transformation;
 
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -22,13 +22,15 @@ import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
+
 import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
 import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 
 import org.violetmoon.botania.client.model.ManaBlasterBakedModel;
 
-import java.util.function.Function;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
 
 public class NeoForgeManaBlasterModel implements IUnbakedGeometry<NeoForgeManaBlasterModel> {
 	private final ResourceLocation gunNoClip, gunClip;

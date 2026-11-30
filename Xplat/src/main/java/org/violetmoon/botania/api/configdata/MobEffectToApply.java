@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.api.configdata;
 
+import java.util.Objects;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -17,8 +19,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-
-import java.util.Objects;
 
 public class MobEffectToApply {
 	public static final Codec<MobEffectToApply> CODEC = RecordCodecBuilder.create(

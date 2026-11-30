@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 
@@ -35,8 +39,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4fStack;
 import org.violetmoon.botania.api.block.entity.PetalApothecary;
 import org.violetmoon.botania.api.entity.attachment.ItemSource;
 import org.violetmoon.botania.api.entity.attachment.ItemSources;
@@ -52,9 +54,8 @@ import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.helper.InventoryHelper;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4fStack;
 
 public class PetalApothecaryBlockEntity extends SimpleInventoryBlockEntity implements PetalApothecary {
 

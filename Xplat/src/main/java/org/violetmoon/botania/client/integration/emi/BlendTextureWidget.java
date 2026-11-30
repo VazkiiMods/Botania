@@ -11,10 +11,10 @@ package org.violetmoon.botania.client.integration.emi;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import dev.emi.emi.api.widget.TextureWidget;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
+
+import dev.emi.emi.api.widget.TextureWidget;
 
 public class BlendTextureWidget extends TextureWidget {
 

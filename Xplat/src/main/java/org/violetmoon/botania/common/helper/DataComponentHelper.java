@@ -10,19 +10,20 @@
 
 package org.violetmoon.botania.common.helper;
 
+import java.util.Collection;
+import java.util.Optional;
+
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.common.component.SingleItem;
 
-import java.util.Collection;
-import java.util.Optional;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Nullable;
 
 public final class DataComponentHelper {
 	/**

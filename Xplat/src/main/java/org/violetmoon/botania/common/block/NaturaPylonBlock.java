@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block;
 
+import java.util.Random;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -23,8 +25,6 @@ import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.PylonBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.xplat.BotaniaConfig;
-
-import java.util.Random;
 
 public class NaturaPylonBlock extends PylonBlock {
 

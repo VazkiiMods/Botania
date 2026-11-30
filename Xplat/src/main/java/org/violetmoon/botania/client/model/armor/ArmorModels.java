@@ -9,22 +9,23 @@
 
 package org.violetmoon.botania.client.model.armor;
 
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
+
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.model.BotaniaModelLayers;
 import org.violetmoon.botania.common.item.equipment.armor.ElementiumArmorItem;
 import org.violetmoon.botania.common.item.equipment.armor.ManasteelArmorItem;
 import org.violetmoon.botania.common.item.equipment.armor.ManaweaveArmorItem;
 import org.violetmoon.botania.common.item.equipment.armor.TerrasteelArmorItem;
 
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Map;
+import org.jetbrains.annotations.Nullable;
 
 public class ArmorModels {
 	private static Map<EquipmentSlot, ArmorModel> manasteel = Collections.emptyMap();

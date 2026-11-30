@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.mana;
 
+import java.util.List;
+import java.util.Optional;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -39,7 +42,6 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.internal.Colored;
 import org.violetmoon.botania.api.internal.OptionallyColored;
@@ -50,8 +52,7 @@ import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.entity.ManaBurstEntity;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.List;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaPoolBlock extends BotaniaWaterloggedEntityBlock implements OptionallyColored {
 	public static final int MAX_MANA = 1000000;

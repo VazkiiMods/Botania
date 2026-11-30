@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.neoforge.xplat;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -58,6 +62,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
@@ -81,8 +86,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import org.apache.commons.lang3.function.TriFunction;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
@@ -114,9 +117,8 @@ import org.violetmoon.botania.neoforge.mixin.AbstractFurnaceBlockEntityNeoForgeA
 import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Supplier;
+import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Nullable;
 
 public class NeoForgeXplatImpl implements XplatAbstractions {
 

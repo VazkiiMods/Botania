@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Predicate;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,11 +56,6 @@ import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.CustomCreativeTabContents;
 import org.violetmoon.botania.common.item.StoneOfTemperanceItem;
 import org.violetmoon.botania.common.item.relic.RingOfThorItem;
-
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.function.Predicate;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

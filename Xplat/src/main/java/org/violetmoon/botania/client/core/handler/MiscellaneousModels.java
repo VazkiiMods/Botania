@@ -8,14 +8,19 @@
  */
 package org.violetmoon.botania.client.core.handler;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.client.model.TinyPotatoModel;
@@ -29,12 +34,8 @@ import org.violetmoon.botania.common.item.equipment.bauble.ThirdEyeItem;
 import org.violetmoon.botania.common.item.relic.KeyOfTheKingsLawItem;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.stream.IntStream;
-import java.util.stream.Stream;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

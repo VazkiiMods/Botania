@@ -9,6 +9,11 @@
 
 package org.violetmoon.botania.common.capabilities;
 
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
 import com.mojang.datafixers.util.Function3;
 
 import net.minecraft.core.BlockPos;
@@ -45,11 +50,6 @@ import org.violetmoon.botania.common.block.mana.ManaDetectorBlock;
 import org.violetmoon.botania.common.block.mana.ManaVoidBlock;
 import org.violetmoon.botania.common.handler.ExoflameFurnaceHandler;
 import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
-
-import java.util.List;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.function.Predicate;
 
 public final class BlockCapabilities {
 

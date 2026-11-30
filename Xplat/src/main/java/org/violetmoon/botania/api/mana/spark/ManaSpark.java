@@ -8,14 +8,15 @@
  */
 package org.violetmoon.botania.api.mana.spark;
 
+import java.util.Collection;
+
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.entity.SparkEntity;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
 
-import java.util.Collection;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * An Entity that implements this is considered a Mana Spark.

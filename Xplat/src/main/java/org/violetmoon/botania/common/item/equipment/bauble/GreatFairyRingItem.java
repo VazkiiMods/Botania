@@ -8,8 +8,6 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
-import com.google.common.collect.Multimap;
-
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -17,6 +15,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.common.handler.PixieHandler;
+
+import com.google.common.collect.Multimap;
 
 public class GreatFairyRingItem extends BaubleItem {
 	public GreatFairyRingItem(Properties props) {

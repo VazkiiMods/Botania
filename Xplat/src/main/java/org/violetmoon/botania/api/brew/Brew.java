@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.api.brew;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -17,8 +18,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 
-import java.util.List;
-import java.util.function.Supplier;
+import com.google.common.collect.ImmutableList;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

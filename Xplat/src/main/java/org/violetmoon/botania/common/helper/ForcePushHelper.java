@@ -9,14 +9,14 @@
 
 package org.violetmoon.botania.common.helper;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Map;
 
 public class ForcePushHelper implements AutoCloseable {
 	/**

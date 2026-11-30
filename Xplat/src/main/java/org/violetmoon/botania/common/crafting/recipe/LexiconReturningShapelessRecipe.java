@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.HolderLookup;
@@ -24,8 +26,6 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.mixin.ShapelessRecipeAccessor;
-
-import java.util.function.Function;
 
 public class LexiconReturningShapelessRecipe extends ShapelessRecipe {
 	public static final WrappingRecipeSerializer<LexiconReturningShapelessRecipe> SERIALIZER = new LexiconReturningShapelessRecipe.Serializer();

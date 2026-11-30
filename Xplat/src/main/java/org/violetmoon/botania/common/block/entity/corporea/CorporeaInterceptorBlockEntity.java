@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity.corporea;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -21,10 +25,6 @@ import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.FilterHelper;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
 
 public class CorporeaInterceptorBlockEntity extends BaseCorporeaBlockEntity implements CorporeaInterceptor {
 	public CorporeaInterceptorBlockEntity(BlockPos pos, BlockState state) {

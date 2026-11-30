@@ -10,6 +10,7 @@
 package org.violetmoon.botania.neoforge.integration;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.neoforged.fml.InterModComms;
 
 import org.violetmoon.botania.common.item.BotaniaItems;

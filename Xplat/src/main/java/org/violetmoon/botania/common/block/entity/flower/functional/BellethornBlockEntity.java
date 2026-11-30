@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Witch;
@@ -19,9 +22,6 @@ import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
-
-import java.util.List;
-import java.util.function.Predicate;
 
 public class BellethornBlockEntity extends FunctionalFlowerBlockEntity {
 	public static final int RANGE = 6;

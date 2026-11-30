@@ -14,8 +14,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.LuminizerBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class LuminizerForkBlock extends LuminizerBlock {
 

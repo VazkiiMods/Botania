@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -26,7 +30,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.annotations.SoftImplement;
@@ -38,9 +41,7 @@ import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
+import org.jetbrains.annotations.Nullable;
 
 public class ShadedMesaRodItem extends Item {
 	private static final float RANGE = 3F;

@@ -8,7 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
-import com.google.common.collect.ImmutableList;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.Font;
@@ -35,7 +37,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
@@ -53,8 +54,8 @@ import org.violetmoon.botania.network.clientbound.FlowerTakeItemEffectPacket;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.google.common.collect.ImmutableList;
+import org.jetbrains.annotations.Nullable;
 
 public class RannuncarpusBlockEntity extends FunctionalFlowerBlockEntity implements Wandable {
 	private static final int PICKUP_RANGE = 2;

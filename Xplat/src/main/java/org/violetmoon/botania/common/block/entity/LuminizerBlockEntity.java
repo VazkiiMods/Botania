@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -30,7 +33,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
 import org.violetmoon.botania.api.block.entity.Bound;
@@ -41,8 +43,7 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import java.util.ArrayList;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

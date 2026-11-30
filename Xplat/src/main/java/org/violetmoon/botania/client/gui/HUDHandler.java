@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.client.gui;
 
-import com.google.common.collect.Iterables;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -37,7 +38,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.lwjgl.opengl.GL11;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.client.capability.MonocleHud;
 import org.violetmoon.botania.api.client.capability.WandHUD;
@@ -66,7 +66,8 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
+import com.google.common.collect.Iterables;
+import org.lwjgl.opengl.GL11;
 
 public final class HUDHandler {
 

@@ -20,9 +20,9 @@ import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record ArenaIndicatorEffectPacket(BlockPos pos) implements CustomPacketPayload {
 

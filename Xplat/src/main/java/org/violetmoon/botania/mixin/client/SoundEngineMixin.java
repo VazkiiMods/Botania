@@ -8,12 +8,18 @@
  */
 package org.violetmoon.botania.mixin.client;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.sounds.SoundSource;
+
+import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,11 +29,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
-
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 @Mixin(SoundEngine.class)
 public class SoundEngineMixin {

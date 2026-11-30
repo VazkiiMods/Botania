@@ -8,8 +8,7 @@
  */
 package org.violetmoon.botania.common.item;
 
-import com.google.common.base.Supplier;
-import com.google.common.base.Suppliers;
+import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentType;
@@ -38,7 +37,8 @@ import org.violetmoon.botania.common.helper.DataComponentHelper;
 
 import vazkii.patchouli.api.PatchouliAPI;
 
-import java.util.List;
+import com.google.common.base.Supplier;
+import com.google.common.base.Suppliers;
 
 public class LexicaBotaniaItem extends Item implements CustomCreativeTabContents {
 	@SuppressWarnings("unchecked")

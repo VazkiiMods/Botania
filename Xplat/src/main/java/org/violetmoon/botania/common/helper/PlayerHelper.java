@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.helper;
 
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.advancements.AdvancementHolder;
@@ -31,10 +35,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
-
-import java.util.List;
-import java.util.function.Predicate;
-import java.util.regex.Pattern;
 
 public final class PlayerHelper {
 

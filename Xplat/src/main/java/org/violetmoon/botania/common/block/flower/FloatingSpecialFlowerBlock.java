@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -17,10 +19,9 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 
-import java.util.function.Supplier;
+import org.jetbrains.annotations.Nullable;
 
 public class FloatingSpecialFlowerBlock extends FloatingFlowerBaseBlock {
 	private final Supplier<BlockEntityType<? extends SpecialFlowerBlockEntity>> blockEntityType;

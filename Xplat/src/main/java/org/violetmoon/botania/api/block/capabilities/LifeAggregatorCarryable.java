@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.api.block.capabilities;
 
+import java.util.Collection;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
@@ -23,10 +25,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 
-import java.util.Collection;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -9,9 +9,6 @@
 
 package org.violetmoon.botania.network.clientbound;
 
-import it.unimi.dsi.fastutil.ints.IntImmutableList;
-import it.unimi.dsi.fastutil.ints.IntList;
-
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -23,9 +20,11 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+import it.unimi.dsi.fastutil.ints.IntImmutableList;
+import it.unimi.dsi.fastutil.ints.IntList;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record ThundercallerEffectPacket(int attackerId, IntList targetIds) implements CustomPacketPayload {
 

@@ -12,13 +12,15 @@ package org.violetmoon.botania.neoforge.integration.corporea;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.corporea.CorporeaNode;
 import org.violetmoon.botania.api.corporea.CorporeaNodeDetector;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
+
+import org.jetbrains.annotations.Nullable;
 
 public class NeoForgeCapCorporeaNodeDetector implements CorporeaNodeDetector {
 	@Nullable

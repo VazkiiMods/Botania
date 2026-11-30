@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,10 +20,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.Biome;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 
-import java.util.function.Function;
+import org.jetbrains.annotations.Nullable;
 
 public class MarimorphosisRecipe extends OrechidRecipe {
 	public static final RecipeSerializer<MarimorphosisRecipe> SERIALIZER = new Serializer();

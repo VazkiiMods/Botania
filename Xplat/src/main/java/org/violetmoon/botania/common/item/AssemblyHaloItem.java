@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.Objects;
+import java.util.Optional;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -28,7 +31,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.*;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -46,12 +49,16 @@ import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4f;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.gui.crafting.AssemblyHaloContainer;
@@ -65,8 +72,8 @@ import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.network.clientbound.HaloCraftEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Objects;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 
 public class AssemblyHaloItem extends Item {
 

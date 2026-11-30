@@ -8,13 +8,14 @@
  */
 package org.violetmoon.botania.api.corporea;
 
-import net.minecraft.world.item.ItemStack;
-
-import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.entity.SparkEntity;
-
 import java.util.List;
 import java.util.Set;
+
+import net.minecraft.world.item.ItemStack;
+
+import org.violetmoon.botania.api.entity.SparkEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * An interface for a Corporea Spark. Includes functions for handling

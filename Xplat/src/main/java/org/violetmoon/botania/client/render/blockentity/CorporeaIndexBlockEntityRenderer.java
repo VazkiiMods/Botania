@@ -21,14 +21,15 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Quaternionf;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.client.model.BotaniaModelLayers;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
+
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
 
 public class CorporeaIndexBlockEntityRenderer implements BlockEntityRenderer<CorporeaIndexBlockEntity> {
 	private static final RenderType LAYER = RenderType.entityCutoutNoCull(ResourceLocation.parse(ResourcesLib.MODEL_CORPOREA_INDEX));

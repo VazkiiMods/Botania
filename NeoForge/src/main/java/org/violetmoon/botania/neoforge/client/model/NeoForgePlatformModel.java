@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.neoforge.client.model;
 
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -18,17 +20,17 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.PlatformBlock;
 import org.violetmoon.botania.common.block.entity.PlatformBlockEntity;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class NeoForgePlatformModel extends BakedModelWrapper<BakedModel> {
 	public static final ModelProperty<PlatformBlockEntity.PlatformData> PROPERTY = new ModelProperty<>();

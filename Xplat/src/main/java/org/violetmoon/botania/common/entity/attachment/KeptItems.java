@@ -9,12 +9,12 @@
 
 package org.violetmoon.botania.common.entity.attachment;
 
+import java.util.List;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.api.attachment.DataHolderId;
-
-import java.util.List;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

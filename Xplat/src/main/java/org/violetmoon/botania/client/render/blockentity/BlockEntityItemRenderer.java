@@ -8,8 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
-import com.google.common.base.Preconditions;
-import com.google.common.base.Suppliers;
+import java.util.function.Supplier;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -23,7 +23,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.violetmoon.botania.api.block.entity.Bound;
 
-import java.util.function.Supplier;
+import com.google.common.base.Preconditions;
+import com.google.common.base.Suppliers;
 
 public class BlockEntityItemRenderer {
 	private final Block block;

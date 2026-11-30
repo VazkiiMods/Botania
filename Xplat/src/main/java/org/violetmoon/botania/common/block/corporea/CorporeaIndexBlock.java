@@ -20,11 +20,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.corporea.BaseCorporeaBlockEntity;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class CorporeaIndexBlock extends BotaniaWaterloggedEntityBlock {
 	private static final VoxelShape SHAPE = box(2, 2, 2, 14, 14, 14);

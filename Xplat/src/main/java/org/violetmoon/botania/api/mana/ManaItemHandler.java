@@ -8,13 +8,13 @@
  */
 package org.violetmoon.botania.api.mana;
 
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.api.ServiceUtil;
-
-import java.util.Collections;
-import java.util.List;
 
 public interface ManaItemHandler {
 	ManaItemHandler INSTANCE = ServiceUtil.findService(ManaItemHandler.class, () -> new ManaItemHandler() {});

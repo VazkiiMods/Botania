@@ -8,17 +8,21 @@
  */
 package org.violetmoon.botania.common.brew;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 
-import org.violetmoon.botania.common.brew.effect.*;
+import org.violetmoon.botania.common.brew.effect.AbsolutionMobEffect;
+import org.violetmoon.botania.common.brew.effect.AllureMobEffect;
+import org.violetmoon.botania.common.brew.effect.BloodthirstMobEffect;
+import org.violetmoon.botania.common.brew.effect.EmptinessMobEffect;
+import org.violetmoon.botania.common.brew.effect.SoulCrossMobEffect;
 import org.violetmoon.botania.common.helper.RegistryHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

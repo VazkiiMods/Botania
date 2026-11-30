@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -24,10 +28,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.MathHelper;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public abstract class HornItem extends Item {
 	public HornItem(Properties props) {

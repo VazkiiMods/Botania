@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.client.gui.bag;
 
-import it.unimi.dsi.fastutil.ints.IntList;
+import java.util.List;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
@@ -29,7 +29,7 @@ import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.ColoredContentsPouchItem;
 
-import java.util.List;
+import it.unimi.dsi.fastutil.ints.IntList;
 
 public class ColoredContentsPouchMenu extends AbstractContainerMenu implements BotaniaMenuWithLockedSlot {
 	private final ItemStack pouch;

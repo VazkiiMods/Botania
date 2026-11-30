@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.test.block;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -20,16 +24,13 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.test.TestingUtil;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
+import org.jetbrains.annotations.Nullable;
 
 public class BindingTest {
 	//Empty 33x33x33 structure

@@ -20,9 +20,9 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public class DodgePacket implements CustomPacketPayload {
 	public static final DodgePacket INSTANCE = new DodgePacket();

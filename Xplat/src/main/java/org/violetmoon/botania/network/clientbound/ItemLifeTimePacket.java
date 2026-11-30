@@ -20,9 +20,9 @@ import net.minecraft.world.entity.player.Player;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record ItemLifeTimePacket(int entityId, short timeCounter) implements CustomPacketPayload {
 

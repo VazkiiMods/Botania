@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -31,9 +34,6 @@ import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TerraFirmaRodItem extends Item {
 	private static final int COST_PER = 55;

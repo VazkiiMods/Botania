@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.Arrays;
+import java.util.List;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -25,9 +28,6 @@ import org.violetmoon.botania.api.recipe.ProcessingRecipeInput;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Arrays;
-import java.util.List;
 
 public class PetalApothecaryRecipe implements org.violetmoon.botania.api.recipe.PetalApothecaryRecipe {
 	public static final RecipeSerializer<PetalApothecaryRecipe> SERIALIZER = new Serializer();

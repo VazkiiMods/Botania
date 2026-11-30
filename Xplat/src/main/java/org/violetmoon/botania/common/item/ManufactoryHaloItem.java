@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -28,8 +30,6 @@ import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
-
-import java.util.List;
 
 public class ManufactoryHaloItem extends AssemblyHaloItem {
 

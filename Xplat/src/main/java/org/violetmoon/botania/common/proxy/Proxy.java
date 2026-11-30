@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.proxy;
 
+import java.util.Locale;
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
@@ -17,16 +20,14 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import vazkii.patchouli.api.IMultiblock;
 
-import java.util.Locale;
-import java.util.function.Supplier;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public interface Proxy {
 	Proxy INSTANCE = make();

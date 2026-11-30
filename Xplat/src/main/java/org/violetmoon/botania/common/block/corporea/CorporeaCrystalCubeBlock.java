@@ -28,13 +28,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.corporea.BaseCorporeaBlockEntity;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaCrystalCubeBlockEntity;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
+
+import org.jetbrains.annotations.Nullable;
 
 public class CorporeaCrystalCubeBlock extends BotaniaWaterloggedEntityBlock {
 

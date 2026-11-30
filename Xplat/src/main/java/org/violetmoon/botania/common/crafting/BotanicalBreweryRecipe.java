@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.List;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -28,8 +30,6 @@ import org.violetmoon.botania.api.brew.BrewContainer;
 import org.violetmoon.botania.api.recipe.ProcessingRecipeInput;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
-
-import java.util.List;
 
 public class BotanicalBreweryRecipe implements org.violetmoon.botania.api.recipe.BotanicalBreweryRecipe {
 	public static final RecipeSerializer<BotanicalBreweryRecipe> SERIALIZER = new Serializer();

@@ -28,10 +28,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringInterceptorBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class RedStringInterceptorBlock extends RedStringBlock {
 

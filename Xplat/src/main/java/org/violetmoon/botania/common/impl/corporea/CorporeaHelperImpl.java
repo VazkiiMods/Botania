@@ -8,11 +8,15 @@
  */
 package org.violetmoon.botania.common.impl.corporea;
 
-import com.google.common.base.Predicates;
-
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntMaps;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.function.BiFunction;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -25,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.corporea.CorporeaHelper;
 import org.violetmoon.botania.api.corporea.CorporeaInterceptor;
 import org.violetmoon.botania.api.corporea.CorporeaNode;
@@ -36,15 +39,11 @@ import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaRetainerBlockEntity;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
-import java.util.function.BiFunction;
+import com.google.common.base.Predicates;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMaps;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import org.jetbrains.annotations.Nullable;
 
 public class CorporeaHelperImpl implements CorporeaHelper {
 	private final WeakHashMap<CorporeaSpark, Set<CorporeaNode>> cachedNetworks = new WeakHashMap<>();

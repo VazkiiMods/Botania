@@ -19,11 +19,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.entity.attachment.SlowDespawn;
+
+import org.jetbrains.annotations.UnknownNullability;
 
 public class LifeImbuerBlockEntity extends BlockEntity implements ManaReceiver {
 	private static final String TAG_MANA = "mana";

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -20,7 +22,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.lib.ResourcesLib;
@@ -34,7 +35,7 @@ import org.violetmoon.botania.common.block.PylonBlock;
 import org.violetmoon.botania.common.block.entity.PylonBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import java.util.Random;
+import org.jetbrains.annotations.Nullable;
 
 public class PylonBlockEntityRenderer implements BlockEntityRenderer<PylonBlockEntity> {
 

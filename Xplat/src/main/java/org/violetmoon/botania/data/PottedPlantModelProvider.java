@@ -9,8 +9,9 @@
 
 package org.violetmoon.botania.data;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
@@ -28,9 +29,8 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -17,12 +17,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.client.model.BellowsModel;
 import org.violetmoon.botania.client.model.BotaniaModelLayers;
 import org.violetmoon.botania.common.block.entity.mana.BellowsBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
+
+import org.jetbrains.annotations.Nullable;
 
 public class BellowsBlockEntityRenderer implements BlockEntityRenderer<BellowsBlockEntity> {
 	private static final ResourceLocation texture = ResourceLocation.parse(ResourcesLib.MODEL_BELLOWS);

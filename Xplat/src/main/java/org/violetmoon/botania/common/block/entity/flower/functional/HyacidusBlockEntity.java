@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -19,8 +21,6 @@ import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
-
-import java.util.List;
 
 public class HyacidusBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int RANGE = 6;

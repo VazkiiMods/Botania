@@ -1,14 +1,14 @@
 package org.violetmoon.botania.fabric.integration.speedrunigt;
 
-import com.redlimerl.speedrunigt.api.SpeedRunIGTApi;
-import com.redlimerl.speedrunigt.timer.InGameTimer;
-import com.redlimerl.speedrunigt.timer.category.RunCategory;
+import java.util.Collection;
+import java.util.stream.Collectors;
 
 import org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories;
 import org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories.BotaniaSpeedrunCategory;
 
-import java.util.Collection;
-import java.util.stream.Collectors;
+import com.redlimerl.speedrunigt.api.SpeedRunIGTApi;
+import com.redlimerl.speedrunigt.timer.InGameTimer;
+import com.redlimerl.speedrunigt.timer.category.RunCategory;
 
 public class BotaniaSpeedrunIGTPlugin implements SpeedRunIGTApi {
 	@Override

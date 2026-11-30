@@ -19,13 +19,14 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.joml.Matrix4f;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.LuminizerBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.common.item.equipment.bauble.ManaseerMonocleItem;
+
+import org.joml.Matrix4f;
 
 public class LuminizerBlockEntityRenderer implements BlockEntityRenderer<LuminizerBlockEntity> {
 

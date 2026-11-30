@@ -10,6 +10,10 @@
 
 package org.violetmoon.botania.data.loot;
 
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
@@ -31,10 +35,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
-
-import java.util.EnumSet;
-import java.util.Set;
-import java.util.function.BiConsumer;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

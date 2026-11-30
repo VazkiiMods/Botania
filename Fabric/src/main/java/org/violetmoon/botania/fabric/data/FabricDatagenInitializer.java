@@ -8,10 +8,8 @@
  */
 package org.violetmoon.botania.fabric.data;
 
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedResourceCondition;
-import net.fabricmc.fabric.impl.resource.conditions.conditions.NotResourceCondition;
+import java.util.List;
+
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -19,9 +17,28 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.fabricmc.fabric.impl.resource.conditions.conditions.AllModsLoadedResourceCondition;
+import net.fabricmc.fabric.impl.resource.conditions.conditions.NotResourceCondition;
+
 import org.violetmoon.botania.api.BotaniaAPI;
+import org.violetmoon.botania.common.BotaniaDamageTypes;
 import org.violetmoon.botania.common.block.BotaniaBannerPatterns;
-import org.violetmoon.botania.data.*;
+import org.violetmoon.botania.data.AdvancementProvider;
+import org.violetmoon.botania.data.BannerPatternProvider;
+import org.violetmoon.botania.data.BannerPatternTagsProvider;
+import org.violetmoon.botania.data.BlockTagProvider;
+import org.violetmoon.botania.data.BlockstateProvider;
+import org.violetmoon.botania.data.DamageTypeTagProvider;
+import org.violetmoon.botania.data.DataComponentTypeTagProvider;
+import org.violetmoon.botania.data.EntityTagProvider;
+import org.violetmoon.botania.data.FloatingFlowerModelProvider;
+import org.violetmoon.botania.data.GaiaFightConfigurationProvider;
+import org.violetmoon.botania.data.ItemModelProvider;
+import org.violetmoon.botania.data.ItemTagProvider;
+import org.violetmoon.botania.data.LooniumStructureConfigurationProvider;
+import org.violetmoon.botania.data.PottedPlantModelProvider;
 import org.violetmoon.botania.data.loot.BotaniaBlockLoot;
 import org.violetmoon.botania.data.loot.BotaniaChestLoot;
 import org.violetmoon.botania.data.loot.BotaniaEntityLoot;
@@ -46,10 +63,6 @@ import org.violetmoon.botania.fabric.data.xplat.RunicAltarProvider;
 import org.violetmoon.botania.fabric.data.xplat.SmeltingProvider;
 import org.violetmoon.botania.fabric.data.xplat.StonecuttingProvider;
 import org.violetmoon.botania.fabric.data.xplat.TerrestrialAgglomerationProvider;
-
-import java.util.List;
-
-import static org.violetmoon.botania.common.BotaniaDamageTypes.*;
 
 public class FabricDatagenInitializer implements DataGeneratorEntrypoint {
 	@SuppressWarnings("UnstableApiUsage")
@@ -120,9 +133,9 @@ public class FabricDatagenInitializer implements DataGeneratorEntrypoint {
 	}
 
 	protected static void damageTypeBC(BootstrapContext<DamageType> context) {
-		context.register(RELIC_DAMAGE, RELIC);
-		context.register(PLAYER_ATTACK_ARMOR_PIERCING, PLAYER_AP);
-		context.register(KEY_EXPLOSION, KEY);
-		context.register(PORTAL_BREAD_EXPLOSION, PORTAL);
+		context.register(BotaniaDamageTypes.RELIC_DAMAGE, BotaniaDamageTypes.RELIC);
+		context.register(BotaniaDamageTypes.PLAYER_ATTACK_ARMOR_PIERCING, BotaniaDamageTypes.PLAYER_AP);
+		context.register(BotaniaDamageTypes.KEY_EXPLOSION, BotaniaDamageTypes.KEY);
+		context.register(BotaniaDamageTypes.PORTAL_BREAD_EXPLOSION, BotaniaDamageTypes.PORTAL);
 	}
 }

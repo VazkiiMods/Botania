@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -22,10 +24,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public class PureDaisyRecipe extends BlockStateRecipe implements org.violetmoon.botania.api.recipe.PureDaisyRecipe {
 

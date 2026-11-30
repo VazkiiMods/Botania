@@ -8,7 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
-import com.google.common.base.Suppliers;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,11 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.google.common.base.Suppliers;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Set;
-import java.util.function.Supplier;
-import java.util.stream.IntStream;
 
 /**
  * Version of {@link SimpleInventoryBlockEntity} where the backing inventory is exposed to automation

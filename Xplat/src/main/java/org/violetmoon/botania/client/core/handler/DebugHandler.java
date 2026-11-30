@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.core.handler;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
@@ -15,8 +17,6 @@ import net.minecraft.world.level.Level;
 import org.violetmoon.botania.common.handler.ManaNetworkHandler;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public final class DebugHandler {
 

@@ -8,11 +8,11 @@
  */
 package org.violetmoon.botania.data.util;
 
-import com.google.gson.JsonObject;
+import java.util.Map;
 
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.Map;
+import com.google.gson.JsonObject;
 
 public class ModelOverride {
 	private final Map<ResourceLocation, Double> predicates;

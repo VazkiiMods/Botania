@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
-import it.unimi.dsi.fastutil.ints.IntList;
+import java.util.List;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
@@ -21,7 +21,7 @@ import net.minecraft.world.phys.HitResult;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
 
-import java.util.List;
+import it.unimi.dsi.fastutil.ints.IntList;
 
 public class CelebratoryLens extends Lens {
 

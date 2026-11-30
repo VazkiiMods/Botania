@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.client;
 
+import java.util.Arrays;
+import java.util.Locale;
+
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -20,16 +23,18 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
-import org.violetmoon.botania.common.item.*;
+import org.violetmoon.botania.common.item.BotaniaItems;
+import org.violetmoon.botania.common.item.BottledManaItem;
+import org.violetmoon.botania.common.item.HornItem;
+import org.violetmoon.botania.common.item.LexicaBotaniaItem;
+import org.violetmoon.botania.common.item.LifeAggregatorItem;
+import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.item.brew.BaseBrewItem;
 import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
 import org.violetmoon.botania.common.item.equipment.tool.TerraTruncatorItem;
 import org.violetmoon.botania.common.item.relic.FruitOfGrisaiaItem;
 import org.violetmoon.botania.common.item.rod.SkiesRodItem;
 import org.violetmoon.botania.network.TriConsumer;
-
-import java.util.Arrays;
-import java.util.Locale;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

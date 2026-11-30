@@ -9,9 +9,7 @@
 
 package org.violetmoon.botania.client.integration.emi;
 
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.WidgetHolder;
+import java.util.List;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
@@ -24,7 +22,9 @@ import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.crafting.StateIngredients;
 
-import java.util.List;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.WidgetHolder;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

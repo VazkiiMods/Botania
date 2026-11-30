@@ -8,13 +8,13 @@
  */
 package org.violetmoon.botania.common.world;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-
-import java.util.function.BiConsumer;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

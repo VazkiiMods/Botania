@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.client.model;
 
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 
@@ -16,9 +19,6 @@ import org.violetmoon.botania.client.model.armor.ManasteelArmorModel;
 import org.violetmoon.botania.client.model.armor.ManaweaveRobeModel;
 import org.violetmoon.botania.client.model.armor.TerrasteelArmorModel;
 import org.violetmoon.botania.client.render.blockentity.CorporeaIndexBlockEntityRenderer;
-
-import java.util.function.BiConsumer;
-import java.util.function.Supplier;
 
 public class BotaniaLayerDefinitions {
 	public static void init(BiConsumer<ModelLayerLocation, Supplier<LayerDefinition>> consumer) {

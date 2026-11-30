@@ -9,6 +9,8 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -22,8 +24,6 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.ConventionalBotaniaTags;
 import org.violetmoon.botania.data.recipes.BotaniaRecipeProvider;
 import org.violetmoon.botania.data.util.BotaniaRecipeHelper;
-
-import java.util.concurrent.CompletableFuture;
 
 public class TerrestrialAgglomerationProvider extends BotaniaRecipeProvider {
 	public TerrestrialAgglomerationProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

@@ -10,6 +10,8 @@
 
 package org.violetmoon.botania.fabric.data.fabric;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -24,8 +26,6 @@ import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.relic.DiceOfFateItem;
 import org.violetmoon.botania.data.ItemTagProvider;
-
-import java.util.concurrent.CompletableFuture;
 
 public class FabricItemTagProvider extends ItemTagProvider {
 

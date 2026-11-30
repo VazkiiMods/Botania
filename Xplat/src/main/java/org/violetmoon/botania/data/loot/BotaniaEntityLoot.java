@@ -10,6 +10,8 @@
 
 package org.violetmoon.botania.data.loot;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.advancements.critereon.EntityEquipmentPredicate;
 import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -45,8 +47,6 @@ import org.violetmoon.botania.common.loot.BindUuid;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
 import org.violetmoon.botania.common.loot.EnableRelics;
 import org.violetmoon.botania.common.loot.TrueGuardianKiller;
-
-import java.util.function.BiConsumer;
 
 // not extending EntityLootSubProvider, as that assumes 1:1 match with EntityTypes
 public class BotaniaEntityLoot implements LootTableSubProvider {

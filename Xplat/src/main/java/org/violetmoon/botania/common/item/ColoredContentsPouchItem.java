@@ -9,8 +9,9 @@
 
 package org.violetmoon.botania.common.item;
 
-import it.unimi.dsi.fastutil.ints.IntArrayList;
-import it.unimi.dsi.fastutil.ints.IntList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,9 +47,8 @@ import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.function.Consumer;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
 
 /**
  * A pouch-like item that stores colored items, i.e. items implementing the {@link Colored} interface. The pouch uses

@@ -15,17 +15,18 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.scores.Team;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
 import org.violetmoon.botania.common.block.entity.flower.functional.LooniumBlockEntity;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
 import org.violetmoon.botania.common.entity.attachment.LooniumDrop;
 import org.violetmoon.botania.common.item.EquestrianVirusItem;
 import org.violetmoon.botania.common.item.equipment.bauble.CrimsonPendantItem;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin {

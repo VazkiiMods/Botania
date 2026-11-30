@@ -8,19 +8,13 @@
  */
 package org.violetmoon.botania.fabric.integration.trinkets;
 
-import com.google.common.collect.Multimap;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import dev.emi.trinkets.api.SlotReference;
-import dev.emi.trinkets.api.Trinket;
-import dev.emi.trinkets.api.TrinketEnums;
-import dev.emi.trinkets.api.TrinketItem;
-import dev.emi.trinkets.api.TrinketsApi;
-import dev.emi.trinkets.api.client.TrinketRenderer;
-import dev.emi.trinkets.api.client.TrinketRendererRegistry;
-import dev.emi.trinkets.api.event.TrinketDropCallback;
-
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -38,6 +32,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+
 import org.violetmoon.botania.client.render.AccessoryRenderRegistry;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
@@ -45,10 +41,15 @@ import org.violetmoon.botania.common.item.ResoluteIvyItem;
 import org.violetmoon.botania.common.item.equipment.bauble.BaubleItem;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Predicate;
+import com.google.common.collect.Multimap;
+import dev.emi.trinkets.api.SlotReference;
+import dev.emi.trinkets.api.Trinket;
+import dev.emi.trinkets.api.TrinketEnums;
+import dev.emi.trinkets.api.TrinketItem;
+import dev.emi.trinkets.api.TrinketsApi;
+import dev.emi.trinkets.api.client.TrinketRenderer;
+import dev.emi.trinkets.api.client.TrinketRendererRegistry;
+import dev.emi.trinkets.api.event.TrinketDropCallback;
 
 public class TrinketsIntegration extends EquipmentHandler {
 	public static void init() {

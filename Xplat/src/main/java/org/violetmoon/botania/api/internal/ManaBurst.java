@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.api.internal;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -15,9 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
-import java.util.UUID;
 
 public interface ManaBurst {
 

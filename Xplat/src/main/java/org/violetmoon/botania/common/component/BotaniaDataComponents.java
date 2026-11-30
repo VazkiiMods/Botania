@@ -9,6 +9,13 @@
 
 package org.violetmoon.botania.common.component;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.BiConsumer;
+import java.util.function.UnaryOperator;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 
@@ -36,13 +43,6 @@ import org.violetmoon.botania.common.item.LaputaShardItem;
 import org.violetmoon.botania.common.item.ManaBlasterItem;
 import org.violetmoon.botania.common.item.relic.RingOfLokiItem;
 import org.violetmoon.botania.common.lib.LibComponentNames;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.function.BiConsumer;
-import java.util.function.UnaryOperator;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

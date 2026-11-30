@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.client.render.entity;
 
+import java.util.Objects;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
 
 import org.violetmoon.botania.common.entity.CorporeaSparkEntity;
-
-import java.util.Objects;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

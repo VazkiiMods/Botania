@@ -9,7 +9,8 @@
 
 package org.violetmoon.botania.common.item;
 
-import it.unimi.dsi.fastutil.ints.IntList;
+import java.util.Collections;
+import java.util.List;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -36,8 +37,7 @@ import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 
-import java.util.Collections;
-import java.util.List;
+import it.unimi.dsi.fastutil.ints.IntList;
 
 public class PetalPouchItem extends ColoredContentsPouchItem {
 	private static final RecipeCache RECIPE_CACHE = new RecipeCache(16);

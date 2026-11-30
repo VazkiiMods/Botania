@@ -13,12 +13,13 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.common.entity.attachment.UnethicalTnt;
+
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.common.entity.attachment.UnethicalTnt;
 
 @Mixin(PrimedTnt.class)
 public class PrimedTntMixin {

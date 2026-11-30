@@ -9,9 +9,12 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -38,6 +41,10 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.state.enums.CraftyCratePattern;
@@ -76,12 +83,6 @@ import org.violetmoon.botania.data.recipes.builder.TiaraWingsRecipeBuilder;
 import org.violetmoon.botania.data.recipes.builder.WrapperRecipeBuilder;
 import org.violetmoon.botania.fabric.data.FabricDatagenInitializer;
 import org.violetmoon.botania.mixin.RecipeProviderAccessor;
-
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

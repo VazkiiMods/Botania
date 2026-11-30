@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
@@ -21,8 +23,6 @@ import org.violetmoon.botania.common.entity.attachment.SlimeChunkSpawned;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public class NarslimmusBlockEntity extends GeneratingFlowerBlockEntity {
 

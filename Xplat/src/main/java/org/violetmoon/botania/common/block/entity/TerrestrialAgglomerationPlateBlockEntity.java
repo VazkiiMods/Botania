@@ -8,7 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
-import com.google.common.base.Suppliers;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -31,8 +33,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.TerraPlateState;
 import org.violetmoon.botania.api.entity.attachment.ItemSource;
@@ -54,9 +54,9 @@ import org.violetmoon.botania.common.proxy.Proxy;
 import vazkii.patchouli.api.IMultiblock;
 import vazkii.patchouli.api.PatchouliAPI;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public class TerrestrialAgglomerationPlateBlockEntity extends BlockEntity implements ManaSparkAttachable, ManaReceiver {
 	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(() -> PatchouliAPI.get().makeMultiblock(

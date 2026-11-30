@@ -9,7 +9,13 @@
 
 package org.violetmoon.botania.data;
 
-import com.google.gson.JsonElement;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
@@ -42,12 +48,7 @@ import org.violetmoon.botania.api.configdata.MobSpawnData;
 import org.violetmoon.botania.common.config.ConfigDataManagerImpl;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
 
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
+import com.google.gson.JsonElement;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

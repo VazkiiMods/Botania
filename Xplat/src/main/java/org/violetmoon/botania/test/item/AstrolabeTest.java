@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.test.item;
 
+import java.util.Objects;
+
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +31,6 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.apache.commons.lang3.mutable.MutableInt;
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.common.item.AstrolabeItem;
 import org.violetmoon.botania.common.item.BlackHoleTalismanItem;
@@ -39,7 +40,7 @@ import org.violetmoon.botania.common.item.equipment.tool.ToolCommons;
 import org.violetmoon.botania.common.item.rod.DepthsRodItem;
 import org.violetmoon.botania.test.TestingUtil;
 
-import java.util.Objects;
+import org.apache.commons.lang3.mutable.MutableInt;
 
 public class AstrolabeTest {
 	//region Tests with candles

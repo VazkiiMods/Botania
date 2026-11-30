@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.function.Predicate;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
-
-import java.util.function.Predicate;
 
 public class DreadthornBlockEntity extends BellethornBlockEntity {
 	public DreadthornBlockEntity(BlockPos pos, BlockState state) {

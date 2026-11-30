@@ -26,13 +26,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.client.gui.enderhand.HandOfEnderMenu;
 import org.violetmoon.botania.common.item.rod.ShiftingCrustRodItem;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
+
+import org.jetbrains.annotations.Nullable;
 
 public class EnderHandItem extends Item {
 

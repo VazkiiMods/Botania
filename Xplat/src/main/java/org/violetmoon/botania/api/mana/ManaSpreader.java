@@ -8,9 +8,9 @@
  */
 package org.violetmoon.botania.api.mana;
 
-import org.violetmoon.botania.api.internal.ManaBurst;
-
 import java.util.UUID;
+
+import org.violetmoon.botania.api.internal.ManaBurst;
 
 /**
  * Any {@link ManaCollector} that also implements this is considered a Mana Spreader,

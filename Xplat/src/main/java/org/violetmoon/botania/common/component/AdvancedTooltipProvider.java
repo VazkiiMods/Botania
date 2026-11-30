@@ -9,12 +9,12 @@
 
 package org.violetmoon.botania.common.component;
 
+import java.util.List;
+import java.util.function.Consumer;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
-
-import java.util.List;
-import java.util.function.Consumer;
 
 public interface AdvancedTooltipProvider {
 	void addToTooltip(

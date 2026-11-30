@@ -8,7 +8,25 @@
  */
 package org.violetmoon.botania.data;
 
-import com.google.gson.JsonElement;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,8 +66,6 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
-import org.apache.commons.lang3.function.TriConsumer;
-import org.slf4j.Logger;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.AlfheimPortalState;
@@ -73,25 +89,9 @@ import org.violetmoon.botania.data.util.BotaniaModelTemplates;
 import org.violetmoon.botania.mixin.BlockModelGeneratorsAccessor;
 import org.violetmoon.botania.mixin.TextureSlotAccessor;
 
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-import java.util.stream.Stream;
+import com.google.gson.JsonElement;
+import org.apache.commons.lang3.function.TriConsumer;
+import org.slf4j.Logger;
 
 import static net.minecraft.data.models.model.ModelLocationUtils.getModelLocation;
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;

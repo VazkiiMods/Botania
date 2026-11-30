@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Objects;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -27,14 +29,13 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaCrystalCubeBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.mixin.ItemEntityAccessor;
 
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -8,12 +8,12 @@
  */
 package org.violetmoon.botania.api.corporea;
 
+import java.util.function.Predicate;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-
-import java.util.function.Predicate;
 
 /**
  * An interface for a Corporea Request matcher. Accepts an ItemStack and returns whether it fulfills the request.

@@ -8,15 +8,15 @@
  */
 package org.violetmoon.botania.fabric.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.phys.Vec3;
 
+import org.violetmoon.botania.common.block.entity.flower.functional.VinculotusBlockEntity;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.violetmoon.botania.common.block.entity.flower.functional.VinculotusBlockEntity;
 
 @Mixin(EnderMan.class)
 public class EnderManFabricMixin {

@@ -9,13 +9,13 @@
 
 package org.violetmoon.botania.common.handler;
 
-import net.minecraft.world.level.block.Block;
-
-import org.jetbrains.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+
+import net.minecraft.world.level.block.Block;
+
+import org.jetbrains.annotations.Nullable;
 
 public class AxeStrippingData {
 	private static final Map<Block, Block> CUSTOM_STRIPPABLES = new HashMap<>();

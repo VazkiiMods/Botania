@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.ChatFormatting;
@@ -17,7 +19,10 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 
 import org.violetmoon.botania.api.item.CosmeticAttachable;
 import org.violetmoon.botania.api.item.CosmeticBauble;
@@ -26,8 +31,6 @@ import org.violetmoon.botania.client.render.AccessoryRenderer;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.proxy.Proxy;
-
-import java.util.List;
 
 public class ManaseerMonocleItem extends BaubleItem implements CosmeticBauble {
 

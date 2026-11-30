@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -27,8 +29,6 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.mixin.ItemEntityAccessor;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public class RingOfMagnetizationItem extends BaubleItem {
 

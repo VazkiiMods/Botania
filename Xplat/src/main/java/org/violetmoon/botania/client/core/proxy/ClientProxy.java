@@ -8,6 +8,12 @@
  */
 package org.violetmoon.botania.client.core.proxy;
 
+import java.time.LocalDateTime;
+import java.time.Month;
+import java.util.Locale;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -21,14 +27,11 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
-import org.lwjgl.glfw.GLFW;
-import org.violetmoon.botania.client.core.handler.*;
+import org.violetmoon.botania.client.core.handler.BossBarHandler;
 import org.violetmoon.botania.client.fx.BoltParticleOptions;
 import org.violetmoon.botania.client.fx.BoltRenderer;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
-import org.violetmoon.botania.common.item.*;
+import org.violetmoon.botania.common.item.SextantItem;
 import org.violetmoon.botania.common.proxy.Proxy;
 import org.violetmoon.botania.mixin.client.MultiblockVisualizationHandlerMixin;
 import org.violetmoon.botania.xplat.BotaniaConfig;
@@ -37,11 +40,9 @@ import vazkii.patchouli.api.IMultiblock;
 import vazkii.patchouli.api.PatchouliAPI;
 import vazkii.patchouli.client.handler.MultiblockVisualizationHandler;
 
-import java.time.LocalDateTime;
-import java.time.Month;
-import java.util.Locale;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
+import org.lwjgl.glfw.GLFW;
 
 public class ClientProxy implements Proxy {
 	private static boolean initialized;

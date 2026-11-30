@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.entity.attachment;
 
+import java.util.Objects;
+
 import com.mojang.serialization.Codec;
 
 import net.minecraft.resources.ResourceLocation;
@@ -16,8 +18,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.api.attachment.DataHolderId;
-
-import java.util.Objects;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
+import java.util.List;
+
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -16,8 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
-
-import java.util.List;
 
 public class DamagingLens extends Lens {
 

@@ -8,13 +8,13 @@
  */
 package org.violetmoon.botania.api.corporea;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntMaps;
+import java.util.Collections;
+import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Collections;
-import java.util.List;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 
 /**
  * Represents a completed {@link CorporeaRequest}

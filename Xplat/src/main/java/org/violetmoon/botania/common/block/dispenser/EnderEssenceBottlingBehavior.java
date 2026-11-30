@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.dispenser;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
@@ -20,8 +22,6 @@ import net.minecraft.world.phys.AABB;
 
 import org.violetmoon.botania.common.entity.EnderEssenceCloudEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
-
-import java.util.List;
 
 public class EnderEssenceBottlingBehavior extends OptionalDispenseItemBehavior {
 

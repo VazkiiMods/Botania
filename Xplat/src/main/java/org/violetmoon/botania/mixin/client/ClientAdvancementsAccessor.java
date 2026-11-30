@@ -9,10 +9,10 @@
 
 package org.violetmoon.botania.mixin.client;
 
+import vazkii.patchouli.client.base.ClientAdvancements;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
-
-import vazkii.patchouli.client.base.ClientAdvancements;
 
 @Mixin(ClientAdvancements.class)
 public interface ClientAdvancementsAccessor {

@@ -8,9 +8,9 @@
  */
 package org.violetmoon.botania.api.recipe;
 
-import it.unimi.dsi.fastutil.ints.Int2IntSortedMap;
-import it.unimi.dsi.fastutil.ints.Int2IntSortedMaps;
-import it.unimi.dsi.fastutil.ints.IntBidirectionalIterator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -22,9 +22,9 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import it.unimi.dsi.fastutil.ints.Int2IntSortedMap;
+import it.unimi.dsi.fastutil.ints.Int2IntSortedMaps;
+import it.unimi.dsi.fastutil.ints.IntBidirectionalIterator;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

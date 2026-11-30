@@ -8,12 +8,9 @@
  */
 package org.violetmoon.botania.client.integration.jei.crafting;
 
-import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
-import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -23,9 +20,12 @@ import org.violetmoon.botania.common.crafting.recipe.AncientWillRecipe;
 import org.violetmoon.botania.common.item.AncientWillItem;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 
 public class AncientWillRecipeWrapper implements ICraftingCategoryExtension<AncientWillRecipe> {
 	@Override

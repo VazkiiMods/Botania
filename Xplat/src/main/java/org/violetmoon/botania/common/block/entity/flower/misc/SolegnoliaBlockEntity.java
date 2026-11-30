@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.misc;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,10 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
-
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 public class SolegnoliaBlockEntity extends SpecialFlowerBlockEntity {
 	private static final double RANGE = 5;

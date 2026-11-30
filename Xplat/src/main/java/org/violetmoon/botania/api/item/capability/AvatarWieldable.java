@@ -14,11 +14,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.ApiStatus;
 import org.violetmoon.botania.api.block.entity.Avatar;
 import org.violetmoon.botania.api.capability.ItemApiWithContext;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
+
+import org.jetbrains.annotations.ApiStatus;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

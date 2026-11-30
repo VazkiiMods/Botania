@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
+import java.util.Optional;
+
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -15,16 +17,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.*;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.api.mana.ManaSpreader;
 import org.violetmoon.botania.common.helper.MathHelper;
 
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public class RedirectiveLens extends Lens {
 

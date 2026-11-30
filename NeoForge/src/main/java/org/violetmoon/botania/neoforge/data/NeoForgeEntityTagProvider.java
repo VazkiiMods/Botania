@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.neoforge.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -19,11 +21,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 
-import org.jetbrains.annotations.NotNull;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 
-import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.NotNull;
 
 public class NeoForgeEntityTagProvider extends IntrinsicHolderTagsProvider<EntityType<?>> {
 	public NeoForgeEntityTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

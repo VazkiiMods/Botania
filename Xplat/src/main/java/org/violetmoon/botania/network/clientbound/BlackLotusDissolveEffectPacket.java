@@ -19,9 +19,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.fx.WispParticleData;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record BlackLotusDissolveEffectPacket(BlockPos pos) implements CustomPacketPayload {
 

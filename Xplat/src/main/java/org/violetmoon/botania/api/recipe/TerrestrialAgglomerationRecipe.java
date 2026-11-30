@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.api.recipe;
 
+import java.util.Objects;
+
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -16,8 +18,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 
 import org.violetmoon.botania.common.lib.LibBlockNames;
-
-import java.util.Objects;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

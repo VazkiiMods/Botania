@@ -9,15 +9,16 @@
 
 package org.violetmoon.botania.neoforge.data.gog;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-
-import java.util.concurrent.CompletableFuture;
 
 public class GogDataMapsProvider extends DataMapProvider {
 	public GogDataMapsProvider(PackOutput packOutput,

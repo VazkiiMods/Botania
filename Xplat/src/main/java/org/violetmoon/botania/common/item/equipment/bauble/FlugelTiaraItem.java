@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -36,9 +40,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4f;
-import org.lwjgl.opengl.GL11;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
@@ -59,9 +60,9 @@ import org.violetmoon.botania.common.item.CustomCreativeTabContents;
 import org.violetmoon.botania.common.item.StoneOfTemperanceItem;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
+import org.lwjgl.opengl.GL11;
 
 public class FlugelTiaraItem extends BaubleItem implements CustomCreativeTabContents {
 

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -30,12 +32,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.capability.ManaCollisionGhost;
 import org.violetmoon.botania.common.block.entity.PlatformBlockEntity;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class PlatformBlock extends BotaniaEntityBlock implements ManaCollisionGhost {
 

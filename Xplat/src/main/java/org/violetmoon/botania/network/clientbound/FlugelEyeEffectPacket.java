@@ -19,9 +19,9 @@ import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.client.fx.WispParticleData;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record FlugelEyeEffectPacket(int entityId) implements CustomPacketPayload {
 

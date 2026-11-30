@@ -10,6 +10,9 @@
 
 package org.violetmoon.botania.data.recipes.builder;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
@@ -24,9 +27,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import org.violetmoon.botania.common.crafting.recipe.TiaraWingsRecipe;
 import org.violetmoon.botania.common.item.BotaniaItems;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 public class TiaraWingsRecipeBuilder {
 

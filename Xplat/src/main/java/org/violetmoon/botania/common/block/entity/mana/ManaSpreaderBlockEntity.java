@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.block.entity.mana;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.Font;
@@ -37,9 +42,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaAPIClient;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
@@ -68,10 +70,9 @@ import org.violetmoon.botania.common.handler.ManaNetworkHandler;
 import org.violetmoon.botania.common.item.LexicaBotaniaItem;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 		implements WandBindable, Bound, KeyLocked, ThrottledPacket<ManaSpreaderBlockEntity>, ManaSpreader, Wandable {

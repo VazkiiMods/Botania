@@ -21,11 +21,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.AnimalMode;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.EyeOfTheAncientsBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class EyeOfTheAncientsBlock extends BotaniaWaterloggedEntityBlock {
 

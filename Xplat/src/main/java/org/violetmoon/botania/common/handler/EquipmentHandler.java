@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.handler;
 
+import java.util.Arrays;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.function.Predicate;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -17,16 +22,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.common.item.equipment.bauble.BaubleItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.WeakHashMap;
-import java.util.function.Predicate;
+import org.jetbrains.annotations.UnknownNullability;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

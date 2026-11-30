@@ -15,9 +15,10 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
-import org.joml.Matrix4f;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.StarfieldCreatorBlockEntity;
+
+import org.joml.Matrix4f;
 
 public class StarfieldCreatorBlockEntityRenderer implements BlockEntityRenderer<StarfieldCreatorBlockEntity> {
 	public StarfieldCreatorBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {}

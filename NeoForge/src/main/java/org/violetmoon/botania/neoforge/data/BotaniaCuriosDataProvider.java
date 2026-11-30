@@ -10,15 +10,16 @@
 
 package org.violetmoon.botania.neoforge.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 
 import top.theillusivec4.curios.api.CuriosDataProvider;
-
-import java.util.concurrent.CompletableFuture;
 
 public class BotaniaCuriosDataProvider extends CuriosDataProvider {
 	public BotaniaCuriosDataProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {

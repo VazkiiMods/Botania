@@ -9,7 +9,9 @@
 
 package org.violetmoon.botania.api.configdata;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -24,10 +26,8 @@ import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootTable;
 
+import com.google.common.collect.ImmutableList;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
-import java.util.Optional;
 
 public class MobSpawnData extends WeightedEntry.IntrusiveBase {
 	public static final Codec<MobSpawnData> CODEC = RecordCodecBuilder.create(

@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
-import com.google.common.collect.ImmutableList;
+import java.util.ArrayList;
+import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -54,8 +55,7 @@ import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.StoneOfTemperanceItem;
 import org.violetmoon.botania.mixin.LevelAccessor;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.google.common.collect.ImmutableList;
 
 public class ShiftingCrustRodItem extends Item implements WireframeCoordinateListProvider {
 

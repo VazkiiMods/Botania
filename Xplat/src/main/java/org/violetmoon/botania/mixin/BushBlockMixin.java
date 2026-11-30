@@ -13,11 +13,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
+import org.violetmoon.botania.common.block.BotaniaGrassBlock;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.block.BotaniaGrassBlock;
 
 @Mixin(BushBlock.class)
 public class BushBlockMixin {

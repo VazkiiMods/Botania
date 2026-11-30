@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.List;
+import java.util.Optional;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.Font;
@@ -28,8 +31,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.brew.BrewContainer;
 import org.violetmoon.botania.api.brew.BrewItem;
 import org.violetmoon.botania.api.client.capability.WandHUD;
@@ -47,8 +48,8 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.helper.NbtHelper;
 
-import java.util.List;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public class BotanicalBreweryBlockEntity extends SimpleInventoryBlockEntity implements ManaReceiver {
 	private static final String TAG_MANA = "mana";

@@ -24,10 +24,11 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.block.entity.BotanicalBreweryBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
+
+import org.jetbrains.annotations.Nullable;
 
 public class BotanicalBreweryModel extends Model {
 	private static final ResourceLocation TEXTURE = ResourceLocation.parse(ResourcesLib.MODEL_BOTANICAL_BREWERY);

@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.client.patchouli.processor;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -23,8 +24,7 @@ import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import com.google.common.collect.ImmutableList;
 
 public class ElvenTradeProcessor implements IComponentProcessor {
 	private List<ElvenTradeRecipe> recipes;

@@ -9,9 +9,13 @@
 
 package org.violetmoon.botania.neoforge.network;
 
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -42,9 +46,6 @@ import org.violetmoon.botania.network.serverbound.IndexKeybindRequestPacket;
 import org.violetmoon.botania.network.serverbound.IndexStringRequestPacket;
 import org.violetmoon.botania.network.serverbound.JumpPacket;
 import org.violetmoon.botania.network.serverbound.LeftClickPacket;
-
-import java.util.function.BiConsumer;
-import java.util.function.Supplier;
 
 public class NeoForgePacketHandler {
 	public static void registerPayloadHandlers(final RegisterPayloadHandlersEvent event) {

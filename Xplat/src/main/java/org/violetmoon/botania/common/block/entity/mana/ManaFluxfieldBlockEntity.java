@@ -18,13 +18,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.mana.ManaSpreaderBlock;
 import org.violetmoon.botania.common.helper.NbtHelper;
 import org.violetmoon.botania.common.item.lens.PotencyLens;
 import org.violetmoon.botania.xplat.XplatAbstractions;
+
+import org.jetbrains.annotations.UnknownNullability;
 
 public class ManaFluxfieldBlockEntity extends BlockEntity implements ManaReceiver {
 	private static final int MANA_TO_ENERGY_UNITS = XplatAbstractions.INSTANCE.isNeoForge() ? 10 : 3;

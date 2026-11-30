@@ -8,6 +8,14 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
@@ -41,7 +49,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.LensEffectItem;
 import org.violetmoon.botania.api.mana.ManaCollector;
@@ -56,13 +63,7 @@ import org.violetmoon.botania.common.proxy.Proxy;
 import org.violetmoon.botania.mixin.ProjectileAccessor;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
-import java.util.Set;
-import java.util.UUID;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaBurstEntity extends ThrowableProjectile implements ManaBurst {
 	private static final String TAG_TICKS_EXISTED = "ticksExisted";

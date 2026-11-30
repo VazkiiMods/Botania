@@ -8,15 +8,15 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
-import me.shedaniel.rei.api.common.category.CategoryIdentifier;
-import me.shedaniel.rei.api.common.entry.EntryIngredient;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
+import java.util.List;
 
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import org.violetmoon.botania.api.recipe.RunicAltarRecipe;
 
-import java.util.List;
+import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.util.EntryIngredients;
 
 public class RunicAltarREIDisplay extends BotaniaRecipeDisplay<RunicAltarRecipe> {
 	private final List<EntryIngredient> catalysts;

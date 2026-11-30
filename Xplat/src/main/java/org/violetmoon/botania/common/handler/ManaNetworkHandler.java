@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.handler;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.internal.ManaNetwork;
@@ -16,11 +21,6 @@ import org.violetmoon.botania.api.mana.ManaCollector;
 import org.violetmoon.botania.api.mana.ManaNetworkAction;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Collections;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 public final class ManaNetworkHandler implements ManaNetwork {
 

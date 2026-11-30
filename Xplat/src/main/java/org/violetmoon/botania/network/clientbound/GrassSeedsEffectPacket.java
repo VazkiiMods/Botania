@@ -17,9 +17,9 @@ import net.minecraft.world.entity.player.Player;
 
 import org.violetmoon.botania.common.item.GrassSeedsItem;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record GrassSeedsEffectPacket(BlockPos pos, int color) implements CustomPacketPayload {
 

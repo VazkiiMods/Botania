@@ -8,11 +8,14 @@
  */
 package org.violetmoon.botania.api.internal;
 
+import java.util.Set;
+
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.api.mana.*;
-
-import java.util.Set;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaCollector;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
 
 /**
  * A basic interface for a world's Mana Network.

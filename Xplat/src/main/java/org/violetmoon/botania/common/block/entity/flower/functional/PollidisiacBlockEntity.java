@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.Font;
@@ -28,7 +32,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
@@ -41,9 +44,7 @@ import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.mixin.AnimalAccessor;
 import org.violetmoon.botania.mixin.MushroomCowAccessor;
 
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class PollidisiacBlockEntity extends FunctionalFlowerBlockEntity implements Wandable {
 	private static final int RANGE = 6;

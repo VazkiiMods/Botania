@@ -8,9 +8,43 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Supplier;
+import java.util.stream.StreamSupport;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+
+import org.violetmoon.botania.api.BotaniaAPI;
+import org.violetmoon.botania.api.item.AncientWillContainer;
+import org.violetmoon.botania.api.recipe.BotanicalBreweryRecipe;
+import org.violetmoon.botania.api.recipe.ElvenTradeRecipe;
+import org.violetmoon.botania.api.recipe.ManaInfusionRecipe;
+import org.violetmoon.botania.api.recipe.OrechidRecipe;
+import org.violetmoon.botania.api.recipe.PetalApothecaryRecipe;
+import org.violetmoon.botania.api.recipe.PureDaisyRecipe;
+import org.violetmoon.botania.api.recipe.RunicAltarRecipe;
+import org.violetmoon.botania.api.recipe.TerrestrialAgglomerationRecipe;
+import org.violetmoon.botania.client.core.handler.CorporeaInputHandler;
+import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
+import org.violetmoon.botania.common.handler.AxeStrippingData;
+import org.violetmoon.botania.common.item.AncientWillItem;
+import org.violetmoon.botania.common.item.BotaniaItems;
+import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
+import org.violetmoon.botania.common.item.lens.LensItem;
+import org.violetmoon.botania.common.lib.BotaniaTags;
+
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-
 import me.shedaniel.math.Point;
 import me.shedaniel.math.impl.PointHelper;
 import me.shedaniel.rei.api.client.REIRuntime;
@@ -28,31 +62,7 @@ import me.shedaniel.rei.api.common.util.EntryStacks;
 import me.shedaniel.rei.plugin.common.BuiltinPlugin;
 import me.shedaniel.rei.plugin.common.displays.DefaultStrippingDisplay;
 import me.shedaniel.rei.plugin.common.displays.crafting.DefaultCustomDisplay;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.item.AncientWillContainer;
-import org.violetmoon.botania.api.recipe.*;
-import org.violetmoon.botania.client.core.handler.CorporeaInputHandler;
-import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
-import org.violetmoon.botania.common.handler.AxeStrippingData;
-import org.violetmoon.botania.common.item.AncientWillItem;
-import org.violetmoon.botania.common.item.BotaniaItems;
-import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
-import org.violetmoon.botania.common.item.lens.LensItem;
-import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.*;
-import java.util.function.Supplier;
-import java.util.stream.StreamSupport;
 
 public class BotaniaREIPlugin implements REIClientPlugin {
 	private static final Supplier<ItemStack> HOVERED_STACK_GETTER = BotaniaREIPlugin::getHoveredREIStack;

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.function.Predicate;
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -18,8 +20,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import org.violetmoon.botania.mixin.ItemEntityAccessor;
-
-import java.util.function.Predicate;
 
 public class ThrownItemEntity extends ItemEntity {
 	public ThrownItemEntity(EntityType<ThrownItemEntity> type, Level world) {

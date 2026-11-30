@@ -8,15 +8,15 @@
  */
 package org.violetmoon.botania.common.impl.corporea;
 
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.corporea.CorporeaRequest;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
-
-import java.util.Collections;
-import java.util.List;
 
 public class DummyCorporeaNode extends AbstractCorporeaNode {
 	public DummyCorporeaNode(Level world, BlockPos pos, CorporeaSpark spark) {

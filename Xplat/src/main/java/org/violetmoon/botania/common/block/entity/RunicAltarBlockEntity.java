@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -37,9 +40,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
-import org.lwjgl.opengl.GL11;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.entity.attachment.ItemSource;
 import org.violetmoon.botania.api.entity.attachment.ItemSources;
@@ -60,8 +60,9 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.ArrayList;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
+import org.lwjgl.opengl.GL11;
 
 public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements ManaReceiver, Wandable {
 	private static final String TAG_MANA = "mana";

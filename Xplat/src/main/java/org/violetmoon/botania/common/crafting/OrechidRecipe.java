@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -28,12 +30,10 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 
-import java.util.Optional;
-
 import io.netty.buffer.ByteBuf;
+import org.jetbrains.annotations.Nullable;
 
 public class OrechidRecipe extends BlockStateRecipe implements org.violetmoon.botania.api.recipe.OrechidRecipe {
 	public static final RecipeSerializer<OrechidRecipe> SERIALIZER = new Serializer();

@@ -14,8 +14,9 @@ import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
+
+import org.jetbrains.annotations.Nullable;
 
 public final class SleepingHandler {
 

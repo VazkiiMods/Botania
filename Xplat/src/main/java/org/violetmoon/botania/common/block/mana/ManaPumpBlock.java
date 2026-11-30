@@ -26,12 +26,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.mana.ManaPumpBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class ManaPumpBlock extends BotaniaWaterloggedEntityBlock implements RedstoneSensitiveBlock {
 

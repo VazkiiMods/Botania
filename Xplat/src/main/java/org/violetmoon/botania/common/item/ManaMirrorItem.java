@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.Objects;
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceKey;
@@ -22,8 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.entity.Bound;
 import org.violetmoon.botania.api.item.capability.CoordBoundItem;
 import org.violetmoon.botania.api.mana.ManaBarTooltip;
@@ -35,8 +36,8 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.impl.mana.DefaultManaItemImpl;
 
-import java.util.Objects;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 public class ManaMirrorItem extends Item {
 

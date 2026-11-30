@@ -8,8 +8,6 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
-import com.google.common.collect.Multimap;
-
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
@@ -23,6 +21,8 @@ import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.BotaniaTags;
+
+import com.google.common.collect.Multimap;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

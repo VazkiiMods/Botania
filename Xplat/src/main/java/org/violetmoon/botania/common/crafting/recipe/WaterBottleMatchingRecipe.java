@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.NonNullList;
@@ -29,8 +31,6 @@ import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.mixin.ShapedRecipeAccessor;
 import org.violetmoon.botania.mixin.ShapedRecipePatternAccessor;
-
-import java.util.function.Function;
 
 public class WaterBottleMatchingRecipe extends ShapedRecipe {
 	public static final WrappingRecipeSerializer<WaterBottleMatchingRecipe> SERIALIZER = new Serializer();

@@ -9,8 +9,12 @@
 
 package org.violetmoon.botania.neoforge.client.model;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+
 import com.mojang.math.Transformation;
 
 import net.minecraft.client.renderer.RenderType;
@@ -31,6 +35,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
@@ -38,8 +43,6 @@ import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
 import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.entity.FloatingFlower;
 import org.violetmoon.botania.api.block.entity.IslandType;
@@ -47,11 +50,10 @@ import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.common.block.entity.flower.BotaniaIslandTypes;
 import org.violetmoon.botania.common.block.entity.flower.FloatingFlowerBlockEntity;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 public class NeoForgeFloatingFlowerModel implements IUnbakedGeometry<NeoForgeFloatingFlowerModel> {
 	public static final ModelProperty<FloatingFlower> FLOATING_PROPERTY = new ModelProperty<>();

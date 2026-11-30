@@ -15,10 +15,11 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import org.apache.commons.lang3.mutable.MutableFloat;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
+
+import org.apache.commons.lang3.mutable.MutableFloat;
 
 public class CloakOfBalanceItem extends CloakOfVirtueItem {
 

@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.neoforge.client;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -17,13 +20,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import org.violetmoon.botania.client.render.blockentity.BlockEntityItemRenderer;
 import org.violetmoon.botania.client.render.entity.EntityRenderers;
-
-import java.util.IdentityHashMap;
-import java.util.Map;
 
 public class NeoForgeBlockEntityItemRendererHelper {
 	// Nulls in ctor call are fine, we don't use those fields

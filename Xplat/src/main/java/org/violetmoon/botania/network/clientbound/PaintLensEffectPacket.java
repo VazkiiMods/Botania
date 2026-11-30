@@ -22,9 +22,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record PaintLensEffectPacket(BlockPos pos, DyeColor color) implements CustomPacketPayload {
 

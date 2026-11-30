@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.patchouli.component;
 
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,8 +20,6 @@ import org.violetmoon.botania.xplat.BotaniaConfig;
 
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
-
-import java.util.List;
 
 /**
  * Base custom Patchouli component that draws a rotating circle of items.

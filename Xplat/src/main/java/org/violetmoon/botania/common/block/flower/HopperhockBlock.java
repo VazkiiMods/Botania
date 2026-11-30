@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.level.block.Block;
@@ -19,8 +21,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.HopperhockFilterType;
-
-import java.util.function.Supplier;
 
 public class HopperhockBlock extends PoweredSpecialFlowerBlock {
 

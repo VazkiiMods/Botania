@@ -8,9 +8,9 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
-import it.unimi.dsi.fastutil.objects.Object2LongArrayMap;
-import it.unimi.dsi.fastutil.objects.Object2LongMap;
-import it.unimi.dsi.fastutil.objects.Object2LongMaps;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -28,7 +28,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.Avatar;
 import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
@@ -45,9 +44,10 @@ import org.violetmoon.botania.network.clientbound.AvatarSkiesRodEffectPacket;
 import org.violetmoon.botania.network.clientbound.AvatarSkiesRodUpdatePacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import it.unimi.dsi.fastutil.objects.Object2LongArrayMap;
+import it.unimi.dsi.fastutil.objects.Object2LongMap;
+import it.unimi.dsi.fastutil.objects.Object2LongMaps;
+import org.jetbrains.annotations.Nullable;
 
 public class SkiesRodItem extends Item {
 

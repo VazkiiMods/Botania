@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Locale;
+import java.util.Objects;
+import java.util.regex.Pattern;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -37,8 +41,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Quaternionf;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
@@ -51,9 +53,8 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.block.TinyPotatoBlockItem;
 import org.violetmoon.botania.common.item.equipment.bauble.FlugelTiaraItem;
 
-import java.util.Locale;
-import java.util.Objects;
-import java.util.regex.Pattern;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

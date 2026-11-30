@@ -8,6 +8,12 @@
  */
 package org.violetmoon.botania.data;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+import java.util.stream.IntStream;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -58,12 +64,6 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.LaputaShardItem;
 import org.violetmoon.botania.common.item.equipment.bauble.FlugelTiaraItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
-import java.util.stream.IntStream;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

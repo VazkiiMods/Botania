@@ -8,13 +8,22 @@
  */
 package org.violetmoon.botania.client.patchouli;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
@@ -22,8 +31,7 @@ import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import vazkii.patchouli.api.IVariable;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import org.jetbrains.annotations.Nullable;
 
 public class PatchouliUtils {
 	private static boolean crafttweakerInfoNote = false;

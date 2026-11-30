@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.NonNullList;
@@ -24,8 +26,6 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import org.violetmoon.botania.common.block.mana.ManaSpreaderBlock;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.mixin.ShapelessRecipeAccessor;
-
-import java.util.function.Function;
 
 public class ShapelessUncoverSpreaderRecipe extends ShapelessRecipe {
 	public static final WrappingRecipeSerializer<ShapelessUncoverSpreaderRecipe> SERIALIZER = new Serializer();

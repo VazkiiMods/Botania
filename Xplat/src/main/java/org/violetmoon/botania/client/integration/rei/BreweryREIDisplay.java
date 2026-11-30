@@ -8,9 +8,8 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
-import me.shedaniel.rei.api.common.category.CategoryIdentifier;
-import me.shedaniel.rei.api.common.entry.EntryIngredient;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
+import java.util.ArrayList;
+import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -19,8 +18,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import org.violetmoon.botania.api.recipe.BotanicalBreweryRecipe;
 import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
 
-import java.util.ArrayList;
-import java.util.List;
+import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.util.EntryIngredients;
 
 public class BreweryREIDisplay extends BotaniaRecipeDisplay<BotanicalBreweryRecipe> {
 	private final EntryIngredient containers;

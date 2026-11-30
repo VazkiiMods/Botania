@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+import java.util.Locale;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -15,9 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 import org.violetmoon.botania.api.item.AncientWillContainer;
-
-import java.util.List;
-import java.util.Locale;
 
 public class AncientWillItem extends Item {
 	public final AncientWillContainer.AncientWillType type;

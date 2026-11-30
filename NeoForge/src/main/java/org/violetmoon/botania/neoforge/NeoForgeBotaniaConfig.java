@@ -8,7 +8,11 @@
  */
 package org.violetmoon.botania.neoforge;
 
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.resources.ResourceLocation;
+
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -16,13 +20,11 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Collections;
-import java.util.List;
+import org.apache.commons.lang3.tuple.Pair;
 
 @EventBusSubscriber(modid = BotaniaAPI.MODID)
 public final class NeoForgeBotaniaConfig {

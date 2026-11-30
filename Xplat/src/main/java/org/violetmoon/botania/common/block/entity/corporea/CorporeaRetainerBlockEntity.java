@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity.corporea;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiFunction;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.ChatFormatting;
@@ -26,7 +30,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.client.capability.WandHUD;
@@ -37,9 +40,7 @@ import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.BiFunction;
+import org.jetbrains.annotations.Nullable;
 
 public class CorporeaRetainerBlockEntity extends BlockEntity implements Wandable {
 	private static final String TAG_REQUEST_POS = "requestPos";

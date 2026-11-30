@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -22,9 +25,6 @@ import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.CellularBlockEntity;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.helper.NbtHelper;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class DandelifeonBlockEntity extends GeneratingFlowerBlockEntity {
 	public static final int RANGE = 12;

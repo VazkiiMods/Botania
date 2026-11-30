@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
+import java.util.function.Consumer;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,7 +24,10 @@ import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
@@ -36,8 +41,6 @@ import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.mixin.AbstractCauldronBlockAccessor;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.function.Consumer;
 
 public class SeasRodItem extends Item {
 

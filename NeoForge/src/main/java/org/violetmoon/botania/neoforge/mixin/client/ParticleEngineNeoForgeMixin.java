@@ -9,7 +9,7 @@
 
 package org.violetmoon.botania.neoforge.mixin.client;
 
-import com.llamalad7.mixinextras.sugar.Local;
+import java.util.function.Predicate;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.particle.ParticleEngine;
@@ -17,15 +17,15 @@ import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.culling.Frustum;
 
+import org.violetmoon.botania.client.fx.BotaniaParticleRenderType;
+
+import com.llamalad7.mixinextras.sugar.Local;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.client.fx.BotaniaParticleRenderType;
-
-import java.util.function.Predicate;
 
 @Mixin(ParticleEngine.class)
 public class ParticleEngineNeoForgeMixin {

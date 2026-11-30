@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -25,8 +27,6 @@ import net.minecraft.world.level.Level;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
-
-import java.util.List;
 
 public class StoneOfTemperanceItem extends Item {
 

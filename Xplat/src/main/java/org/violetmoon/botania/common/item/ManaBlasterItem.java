@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.NonNullList;
@@ -27,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.BasicLensItem;
 import org.violetmoon.botania.api.mana.BurstProperties;
 import org.violetmoon.botania.api.mana.ControlLensItem;
@@ -43,7 +44,7 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaBlasterItem extends Item {
 

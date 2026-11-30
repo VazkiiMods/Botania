@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.neoforge.data;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistrySetBuilder;
@@ -29,6 +33,7 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -47,10 +52,6 @@ import org.violetmoon.botania.neoforge.data.gog.GogGlobalLootModifierProvider;
 import org.violetmoon.botania.neoforge.data.gog.GogRecipeProvider;
 import org.violetmoon.botania.neoforge.data.gog.GogSoundDefinitionProvider;
 import org.violetmoon.botania.neoforge.data.gog.GogWorldPresetTagsProvider;
-
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

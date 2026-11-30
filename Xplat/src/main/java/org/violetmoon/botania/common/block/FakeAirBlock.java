@@ -25,8 +25,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.FakeAirBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class FakeAirBlock extends AirBlock implements EntityBlock, LiquidBlockContainer {
 

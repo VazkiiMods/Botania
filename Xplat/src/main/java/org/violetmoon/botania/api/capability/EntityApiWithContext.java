@@ -12,8 +12,9 @@ package org.violetmoon.botania.api.capability;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Abstract ID for a Botania entity capability API with a context type.

@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.crafting;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.BiConsumer;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -16,10 +21,31 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.common.crafting.recipe.*;
-
-import java.util.*;
-import java.util.function.BiConsumer;
+import org.violetmoon.botania.common.crafting.recipe.AncientWillRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ArmorUpgradeRecipe;
+import org.violetmoon.botania.common.crafting.recipe.BlackHoleTalismanExtractRecipe;
+import org.violetmoon.botania.common.crafting.recipe.CompositeLensRecipe;
+import org.violetmoon.botania.common.crafting.recipe.CosmeticAttachRecipe;
+import org.violetmoon.botania.common.crafting.recipe.CosmeticRemoveRecipe;
+import org.violetmoon.botania.common.crafting.recipe.HeadRecipe;
+import org.violetmoon.botania.common.crafting.recipe.LaputaShardUpgradeRecipe;
+import org.violetmoon.botania.common.crafting.recipe.LensDyeingRecipe;
+import org.violetmoon.botania.common.crafting.recipe.LexiconReturningShapelessRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ManaBlasterClipRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ManaBlasterLensRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ManaBlasterRemoveLensRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ManaUpgradeRecipe;
+import org.violetmoon.botania.common.crafting.recipe.MergeVialRecipe;
+import org.violetmoon.botania.common.crafting.recipe.PhantomInkRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ResoluteIvyRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ShapelessManaUpgradeRecipe;
+import org.violetmoon.botania.common.crafting.recipe.ShapelessUncoverSpreaderRecipe;
+import org.violetmoon.botania.common.crafting.recipe.SpellbindingClothRecipe;
+import org.violetmoon.botania.common.crafting.recipe.SplitLensRecipe;
+import org.violetmoon.botania.common.crafting.recipe.TerraShattererTippingRecipe;
+import org.violetmoon.botania.common.crafting.recipe.TiaraWingsRecipe;
+import org.violetmoon.botania.common.crafting.recipe.WandOfTheForestRecipe;
+import org.violetmoon.botania.common.crafting.recipe.WaterBottleMatchingRecipe;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.UUID;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -18,11 +20,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.mixin.ProjectileAccessor;
 
-import java.util.UUID;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaStormEntity extends Entity implements TraceableEntity {
 	private static final String TAG_TIME = "time";

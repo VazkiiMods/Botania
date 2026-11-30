@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -32,10 +36,6 @@ import net.minecraft.world.level.material.Fluids;
 
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.entity.PixieEntity;
-
-import java.util.List;
-import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class BottledManaItem extends Item {
 	public static final int SWIGS = 6;

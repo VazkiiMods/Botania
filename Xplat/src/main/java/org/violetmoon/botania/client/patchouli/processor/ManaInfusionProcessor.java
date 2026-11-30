@@ -8,14 +8,13 @@
  */
 package org.violetmoon.botania.client.patchouli.processor;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.recipe.ManaInfusionRecipe;
 import org.violetmoon.botania.client.patchouli.PatchouliUtils;
@@ -25,7 +24,8 @@ import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
 
-import java.util.List;
+import com.google.common.collect.ImmutableList;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaInfusionProcessor implements IComponentProcessor {
 	@SuppressWarnings("NotNullFieldNotInitialized")

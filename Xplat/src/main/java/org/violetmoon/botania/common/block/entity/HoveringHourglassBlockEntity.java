@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.HourglassTrigger;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.client.capability.WandHUD;
@@ -40,6 +39,8 @@ import org.violetmoon.botania.client.integration.shared.LocaleHelper;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.HoveringHourglassBlock;
 import org.violetmoon.botania.common.helper.NbtHelper;
+
+import org.jetbrains.annotations.Nullable;
 
 public class HoveringHourglassBlockEntity extends ExposedSimpleInventoryBlockEntity implements ManaTrigger, Wandable {
 	private static final String TAG_TIME = "time";

@@ -8,13 +8,13 @@
  */
 package org.violetmoon.botania.api.item;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 /**
  * An item that implements this will allow for various wireframes to be drawn

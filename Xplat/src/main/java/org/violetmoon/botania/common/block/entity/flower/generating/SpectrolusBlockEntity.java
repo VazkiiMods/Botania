@@ -8,6 +8,13 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+import java.util.function.Predicate;
+import java.util.stream.IntStream;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.Font;
@@ -32,7 +39,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
@@ -45,12 +51,7 @@ import org.violetmoon.botania.network.clientbound.FlowerTakeItemEffectPacket;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
-import java.util.function.Predicate;
-import java.util.stream.IntStream;
+import org.jetbrains.annotations.UnknownNullability;
 
 public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 	public static final String TAG_NEXT_COLOR = "nextColor";

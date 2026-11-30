@@ -9,10 +9,10 @@
 
 package org.violetmoon.botania.api.block.state.enums;
 
+import java.util.function.Predicate;
+
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.animal.Animal;
-
-import java.util.function.Predicate;
 
 public enum AnimalMode implements StringRepresentable, Predicate<Animal> {
 	ALL("all_animals", Animal::isAlive),

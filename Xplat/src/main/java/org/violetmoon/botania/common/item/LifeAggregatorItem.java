@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
@@ -40,8 +42,6 @@ import org.violetmoon.botania.common.advancements.UseItemSuccessTrigger;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.PlayerHelper;
-
-import java.util.List;
 
 public class LifeAggregatorItem extends Item {
 

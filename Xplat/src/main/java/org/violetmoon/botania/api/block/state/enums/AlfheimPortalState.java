@@ -8,9 +8,9 @@
  */
 package org.violetmoon.botania.api.block.state.enums;
 
-import net.minecraft.util.StringRepresentable;
-
 import java.util.Locale;
+
+import net.minecraft.util.StringRepresentable;
 
 public enum AlfheimPortalState implements StringRepresentable {
 	OFF,

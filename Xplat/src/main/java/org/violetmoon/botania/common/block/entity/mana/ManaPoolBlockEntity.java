@@ -8,11 +8,11 @@
  */
 package org.violetmoon.botania.common.block.entity.mana;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
-
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -38,10 +38,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.apache.commons.lang3.mutable.MutableInt;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
-import org.lwjgl.opengl.GL11;
 import org.violetmoon.botania.api.BotaniaAPIClient;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
@@ -70,8 +66,12 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.ManaTabletItem;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.ArrayList;
-import java.util.List;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import org.apache.commons.lang3.mutable.MutableInt;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
+import org.lwjgl.opengl.GL11;
 
 public class ManaPoolBlockEntity extends BlockEntity implements ManaPool, KeyLocked, ManaSparkAttachable,
 		ThrottledPacket<ManaPoolBlockEntity>, Wandable {

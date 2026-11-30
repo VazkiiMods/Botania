@@ -11,11 +11,12 @@ package org.violetmoon.botania.mixin;
 
 import net.minecraft.world.entity.item.ItemEntity;
 
+import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
 
 @Mixin(ItemEntity.class)
 public class ItemEntityMixin_UpdateLifetimeData {

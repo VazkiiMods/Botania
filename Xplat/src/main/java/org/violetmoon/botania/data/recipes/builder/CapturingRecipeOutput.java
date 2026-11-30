@@ -10,19 +10,20 @@
 
 package org.violetmoon.botania.data.recipes.builder;
 
+import java.util.Optional;
+import java.util.function.Consumer;
+
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 
+import org.violetmoon.botania.xplat.XplatAbstractions;
+
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.apache.commons.lang3.tuple.Triple;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
-import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Optional;
-import java.util.function.Consumer;
 
 public class CapturingRecipeOutput {
 	private final MutableObject<@UnknownNullability ResourceLocation> partialRecipeId = new MutableObject<>();

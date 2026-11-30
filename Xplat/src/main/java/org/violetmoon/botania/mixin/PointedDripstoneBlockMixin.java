@@ -9,19 +9,19 @@
 
 package org.violetmoon.botania.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
+import java.util.function.Predicate;
 
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 
+import org.violetmoon.botania.common.block.PetalApothecaryBlock;
+
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Slice;
-import org.violetmoon.botania.common.block.PetalApothecaryBlock;
-
-import java.util.function.Predicate;
 
 @Mixin(PointedDripstoneBlock.class)
 public class PointedDripstoneBlockMixin {

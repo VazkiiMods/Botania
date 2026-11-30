@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.client.core.handler;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -25,8 +28,6 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4f;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.client.model.BotaniaBookModel;
 import org.violetmoon.botania.client.model.BotaniaModelLayers;
@@ -35,8 +36,8 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.LexicaBotaniaItem;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.ArrayList;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

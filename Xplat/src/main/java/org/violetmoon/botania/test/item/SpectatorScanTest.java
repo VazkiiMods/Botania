@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.test.item;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -33,10 +37,6 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.equipment.bauble.SpectatorItem;
 import org.violetmoon.botania.mixin.AbstractHorseAccessor;
 import org.violetmoon.botania.test.TestingUtil;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.function.BiConsumer;
 
 public class SpectatorScanTest {
 	private static final BlockPos POSITION_CHEST_NORMAL = new BlockPos(17, 16, 16);

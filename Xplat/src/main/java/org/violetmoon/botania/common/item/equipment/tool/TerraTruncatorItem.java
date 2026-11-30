@@ -8,8 +8,11 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.longs.LongSet;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.PriorityQueue;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +36,8 @@ import org.violetmoon.botania.common.helper.SpatialBitSet;
 import org.violetmoon.botania.common.item.StoneOfTemperanceItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.*;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 
 public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBreaker, SpecialBlockBreakingHandler {
 

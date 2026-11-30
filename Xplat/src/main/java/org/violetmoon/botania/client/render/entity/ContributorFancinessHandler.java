@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.entity;
 
+import java.util.Locale;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -25,8 +27,6 @@ import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
 import org.violetmoon.botania.common.handler.ContributorList;
-
-import java.util.*;
 
 public final class ContributorFancinessHandler extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 

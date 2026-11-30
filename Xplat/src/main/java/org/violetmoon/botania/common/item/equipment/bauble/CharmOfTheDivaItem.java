@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -41,9 +44,6 @@ import org.violetmoon.botania.mixin.CreeperAccessor;
 import org.violetmoon.botania.mixin.EntityAccessor;
 import org.violetmoon.botania.network.clientbound.DivaCharmEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
-import java.util.function.Predicate;
 
 public class CharmOfTheDivaItem extends BaubleItem {
 	public static final int MANA_COST = 250;

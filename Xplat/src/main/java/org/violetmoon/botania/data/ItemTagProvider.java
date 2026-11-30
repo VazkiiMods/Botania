@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.data;
 
+import java.util.Comparator;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -31,11 +36,6 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.lens.LensItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.data.util.DummyTagLookup;
-
-import java.util.Comparator;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Predicate;
 
 public class ItemTagProvider extends ItemTagsProvider {
 	private static final Set<TagKey<Item>> REQUIRED_TAGS = Set.of(

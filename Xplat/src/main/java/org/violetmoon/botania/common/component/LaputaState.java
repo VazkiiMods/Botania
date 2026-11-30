@@ -10,6 +10,8 @@
 
 package org.violetmoon.botania.common.component;
 
+import java.util.Optional;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -20,11 +22,8 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
-
 import io.netty.buffer.ByteBuf;
+import org.jetbrains.annotations.Nullable;
 
 public record LaputaState(BlockState blockState, Optional<CustomData> blockEntityData, @Nullable BlockPos nextPos, int yStart, int i, int j, int k) {
 

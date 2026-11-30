@@ -8,8 +8,6 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
-import com.google.common.base.Preconditions;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -31,9 +29,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.ProcessingRecipeInput;
 import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
+
+import com.google.common.base.Preconditions;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class SimpleInventoryBlockEntity extends BlockEntity implements Clearable {
 

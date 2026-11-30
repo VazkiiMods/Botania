@@ -8,10 +8,10 @@
  */
 package org.violetmoon.botania.api.corporea;
 
-import net.minecraft.world.item.ItemStack;
-
 import java.util.List;
 import java.util.Set;
+
+import net.minecraft.world.item.ItemStack;
 
 /**
  * A BlockEntity that implements this will be able to intercept corporea

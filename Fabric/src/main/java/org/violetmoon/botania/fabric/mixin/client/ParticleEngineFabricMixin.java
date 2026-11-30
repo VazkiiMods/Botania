@@ -8,14 +8,19 @@
  */
 package org.violetmoon.botania.fabric.mixin.client;
 
-import com.google.common.collect.ImmutableList;
-import com.llamalad7.mixinextras.sugar.Local;
+import java.util.List;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.LightTexture;
 
+import org.violetmoon.botania.client.fx.BotaniaParticleRenderType;
+import org.violetmoon.botania.client.fx.FXSparkle;
+import org.violetmoon.botania.client.fx.FXWisp;
+
+import com.google.common.collect.ImmutableList;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,11 +30,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.client.fx.BotaniaParticleRenderType;
-import org.violetmoon.botania.client.fx.FXSparkle;
-import org.violetmoon.botania.client.fx.FXWisp;
-
-import java.util.List;
 
 @Mixin(ParticleEngine.class)
 public class ParticleEngineFabricMixin {

@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.xplat;
 
+import java.util.List;
+import java.util.function.Supplier;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -52,9 +55,6 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 
-import org.apache.commons.lang3.function.TriFunction;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.ServiceUtil;
 import org.violetmoon.botania.api.attachment.DataIdBase;
@@ -72,8 +72,9 @@ import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 
-import java.util.List;
-import java.util.function.Supplier;
+import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories.BotaniaSpeedrunCategory;
 

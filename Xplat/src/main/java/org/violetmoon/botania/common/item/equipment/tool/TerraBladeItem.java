@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
+import java.util.List;
+
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,7 +26,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.BurstProperties;
@@ -35,7 +36,7 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.network.serverbound.LeftClickPacket;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class TerraBladeItem extends SwordItem implements LensEffectItem {
 

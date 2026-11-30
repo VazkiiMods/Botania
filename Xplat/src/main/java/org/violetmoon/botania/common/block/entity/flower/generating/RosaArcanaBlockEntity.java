@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.ArrayList;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -40,8 +41,7 @@ import org.violetmoon.botania.network.clientbound.FlowerTakeItemEffectPacket;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.List;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 
 public class RosaArcanaBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final int MANA_PER_XP = 50;

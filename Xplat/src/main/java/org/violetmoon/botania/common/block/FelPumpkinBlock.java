@@ -34,10 +34,11 @@ import net.minecraft.world.level.block.state.predicate.BlockStatePredicate;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
 import org.violetmoon.botania.mixin.MobAccessor;
+
+import org.jetbrains.annotations.Nullable;
 
 public class FelPumpkinBlock extends Block {
 	public static final MapCodec<FelPumpkinBlock> CODEC = simpleCodec(FelPumpkinBlock::new);

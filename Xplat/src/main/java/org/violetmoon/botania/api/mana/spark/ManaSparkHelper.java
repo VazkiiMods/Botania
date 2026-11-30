@@ -8,17 +8,18 @@
  */
 package org.violetmoon.botania.api.mana.spark;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.ManaPool;
 
-import java.util.List;
-import java.util.function.Predicate;
+import org.jetbrains.annotations.Nullable;
 
 public final class ManaSparkHelper {
 

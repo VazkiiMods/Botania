@@ -8,9 +8,11 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
-import com.google.common.base.Suppliers;
-
-import it.unimi.dsi.fastutil.ints.IntList;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -27,17 +29,14 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.brew.BrewContainer;
 import org.violetmoon.botania.api.recipe.ProcessingRecipeInput;
 import org.violetmoon.botania.api.recipe.RecipeWithCatalysts;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.stream.IntStream;
+import com.google.common.base.Suppliers;
+import it.unimi.dsi.fastutil.ints.IntList;
+import org.jetbrains.annotations.Nullable;
 
 public final class RecipeUtils {
 	/**

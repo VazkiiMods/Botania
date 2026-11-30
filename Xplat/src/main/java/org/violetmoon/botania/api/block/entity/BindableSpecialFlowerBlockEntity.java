@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.api.block.entity;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Predicate;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.Font;
@@ -34,7 +39,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaAPIClient;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
@@ -44,10 +48,7 @@ import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.Predicate;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Superclass of flowers that can be bound to some kind of target with the Wand of the Forest,

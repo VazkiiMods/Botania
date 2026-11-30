@@ -8,6 +8,12 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
@@ -43,12 +49,6 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.network.clientbound.FlowerTakeItemEffectPacket;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Optional;
 
 public class GourmaryllisBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final String TAG_COOLDOWN = "cooldown";

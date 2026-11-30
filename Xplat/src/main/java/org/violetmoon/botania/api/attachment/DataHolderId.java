@@ -9,15 +9,16 @@
 
 package org.violetmoon.botania.api.attachment;
 
+import java.util.function.Supplier;
+
 import com.mojang.serialization.Codec;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 
-import java.util.function.Supplier;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Abstract ID for a Botania data attachment. Attached data should be treated as immutable.

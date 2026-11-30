@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -36,7 +38,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.item.capability.HourglassMaterial;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
@@ -44,7 +45,7 @@ import org.violetmoon.botania.common.block.entity.HoveringHourglassBlockEntity;
 import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
 
-import java.util.function.BiConsumer;
+import org.jetbrains.annotations.Nullable;
 
 public class HoveringHourglassBlock extends BotaniaWaterloggedEntityBlock {
 	/**

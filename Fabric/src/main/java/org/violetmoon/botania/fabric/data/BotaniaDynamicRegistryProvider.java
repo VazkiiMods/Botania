@@ -9,13 +9,21 @@
 
 package org.violetmoon.botania.fabric.data;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
-import net.minecraft.core.HolderLookup;
-
 import java.util.concurrent.CompletableFuture;
 
-import static org.violetmoon.botania.common.BotaniaDamageTypes.*;
+import net.minecraft.core.HolderLookup;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
+
+import static org.violetmoon.botania.common.BotaniaDamageTypes.KEY;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.KEY_EXPLOSION;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.PLAYER_AP;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.PLAYER_ATTACK_ARMOR_PIERCING;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.PORTAL;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.PORTAL_BREAD_EXPLOSION;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.RELIC;
+import static org.violetmoon.botania.common.BotaniaDamageTypes.RELIC_DAMAGE;
 
 public class BotaniaDynamicRegistryProvider extends FabricDynamicRegistryProvider {
 

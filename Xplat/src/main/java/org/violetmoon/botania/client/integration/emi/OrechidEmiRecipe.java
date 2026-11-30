@@ -9,11 +9,8 @@
 
 package org.violetmoon.botania.client.integration.emi;
 
-import dev.emi.emi.api.recipe.EmiRecipeCategory;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.TextWidget;
-import dev.emi.emi.api.widget.WidgetHolder;
+import java.util.List;
+import java.util.stream.Stream;
 
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
@@ -21,12 +18,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.OrechidRecipe;
 import org.violetmoon.botania.client.integration.shared.OrechidUIHelper;
 
-import java.util.List;
-import java.util.stream.Stream;
+import dev.emi.emi.api.recipe.EmiRecipeCategory;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.TextWidget;
+import dev.emi.emi.api.widget.WidgetHolder;
+import org.jetbrains.annotations.Nullable;
 
 public class OrechidEmiRecipe extends BotaniaEmiRecipe {
 	private final EmiIngredient orechid;

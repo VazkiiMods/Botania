@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.helper;
 
+import java.util.List;
+import java.util.function.Function;
+
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -24,14 +27,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 import org.violetmoon.botania.mixin.HopperBlockEntityAccessor;
 import org.violetmoon.botania.mixin.InventoryAccessor;
 
-import java.util.List;
-import java.util.function.Function;
+import org.jetbrains.annotations.Nullable;
 
 public class InventoryHelper {
 

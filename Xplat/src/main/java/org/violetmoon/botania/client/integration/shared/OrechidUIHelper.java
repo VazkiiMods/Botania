@@ -9,8 +9,8 @@
 
 package org.violetmoon.botania.client.integration.shared;
 
-import it.unimi.dsi.fastutil.ints.IntIntImmutablePair;
-import it.unimi.dsi.fastutil.ints.IntIntPair;
+import java.text.NumberFormat;
+import java.util.stream.Stream;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -18,12 +18,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.OrechidRecipe;
 import org.violetmoon.botania.common.handler.OrechidManager;
 
-import java.text.NumberFormat;
-import java.util.stream.Stream;
+import it.unimi.dsi.fastutil.ints.IntIntImmutablePair;
+import it.unimi.dsi.fastutil.ints.IntIntPair;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Shared helper methods for the various recipe display mod plugins.

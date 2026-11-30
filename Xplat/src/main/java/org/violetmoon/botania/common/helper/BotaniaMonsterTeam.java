@@ -9,13 +9,13 @@
 
 package org.violetmoon.botania.common.helper;
 
+import java.util.Collection;
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.scores.PlayerTeam;
-
-import java.util.Collection;
-import java.util.List;
 
 public class BotaniaMonsterTeam extends PlayerTeam {
 	public BotaniaMonsterTeam(String name) {

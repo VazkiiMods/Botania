@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.loot;
 
+import java.util.List;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -21,8 +23,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import org.violetmoon.botania.api.item.capability.Relic;
-
-import java.util.List;
 
 public class BindUuid extends LootItemConditionalFunction {
 	public static final MapCodec<BindUuid> CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).apply(instance, BindUuid::new));

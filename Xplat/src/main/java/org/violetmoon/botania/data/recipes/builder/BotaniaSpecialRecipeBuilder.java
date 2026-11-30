@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.data.recipes.builder;
 
+import java.util.function.Function;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-
-import java.util.function.Function;
 
 public class BotaniaSpecialRecipeBuilder {
 	private final Function<CraftingBookCategory, Recipe<?>> factory;

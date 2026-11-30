@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.helper;
 
+import java.util.function.Function;
+import java.util.stream.Stream;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
@@ -15,9 +18,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.function.Function;
-import java.util.stream.Stream;
 
 public final class ColorHelper {
 	public static final Function<DyeColor, Block> STAINED_GLASS_MAP = color -> BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(color.getSerializedName() + "_stained_glass"));

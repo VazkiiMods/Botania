@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.api.entity.attachment;
 
+import java.lang.ref.WeakReference;
+import java.util.UUID;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -17,12 +20,10 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.attachment.DataHolderId;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
 
-import java.lang.ref.WeakReference;
-import java.util.UUID;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

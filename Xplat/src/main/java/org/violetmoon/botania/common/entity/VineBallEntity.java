@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.common.entity;
 
-import com.google.common.collect.ImmutableMap;
+import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,7 +36,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.Map;
+import com.google.common.collect.ImmutableMap;
 
 public class VineBallEntity extends ThrowableProjectile implements ItemSupplier {
 	private static final EntityDataAccessor<Float> GRAVITY = SynchedEntityData.defineId(VineBallEntity.class, EntityDataSerializers.FLOAT);

@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -39,10 +43,6 @@ import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public class EnderEssenceFlaskEntity extends ThrowableProjectile implements ItemSupplier {
 	public static final int PARTICLE_COLOR = 0xFF000008;

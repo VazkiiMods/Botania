@@ -9,13 +9,13 @@
 
 package org.violetmoon.botania.client.render;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class AccessoryRenderRegistry {
 	private static final Map<Item, AccessoryRenderer> REGISTRATIONS = new HashMap<>();

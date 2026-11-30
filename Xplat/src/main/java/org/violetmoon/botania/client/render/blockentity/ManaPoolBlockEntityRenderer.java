@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Objects;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -27,8 +29,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.capabilities.PoolOverlayProvider;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
@@ -36,7 +36,8 @@ import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

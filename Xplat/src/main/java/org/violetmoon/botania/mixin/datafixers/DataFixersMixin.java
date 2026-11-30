@@ -1,6 +1,8 @@
 package org.violetmoon.botania.mixin.datafixers;
 
-import com.llamalad7.mixinextras.sugar.Local;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+
 import com.mojang.datafixers.DataFixerBuilder;
 import com.mojang.datafixers.schemas.Schema;
 
@@ -8,19 +10,18 @@ import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.util.datafix.fixes.BlockRenameFix;
 import net.minecraft.util.datafix.fixes.ItemRenameFix;
 
+import org.violetmoon.botania.datafix.BotaniaDataAttachmentFixer;
+import org.violetmoon.botania.datafix.BotaniaDataFixers;
+import org.violetmoon.botania.datafix.BotaniaEntityDataFix;
+import org.violetmoon.botania.datafix.V3807_5;
+
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.datafix.BotaniaDataAttachmentFixer;
-import org.violetmoon.botania.datafix.BotaniaDataFixers;
-import org.violetmoon.botania.datafix.BotaniaEntityDataFix;
-import org.violetmoon.botania.datafix.V3807_5;
-
-import java.util.Map;
-import java.util.function.UnaryOperator;
 
 @Mixin(DataFixers.class)
 public class DataFixersMixin {

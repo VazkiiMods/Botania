@@ -11,12 +11,13 @@ package org.violetmoon.botania.fabric.mixin.client;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 
+import org.violetmoon.botania.client.core.handler.KonamiHandler;
+import org.violetmoon.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.client.core.handler.KonamiHandler;
-import org.violetmoon.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
 
 @Mixin(KeyboardHandler.class)
 public class KeyboardHandlerFabricMixin {

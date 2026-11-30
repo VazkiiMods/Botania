@@ -10,6 +10,10 @@
 
 package org.violetmoon.botania.common.block.mana;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundSource;
@@ -32,10 +36,6 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.mixin.ArmadilloAccessor;
 import org.violetmoon.botania.mixin.LivingEntityAccessor;
 import org.violetmoon.botania.mixin.MushroomCowAccessor;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public class DrumOfTheGatheringBlock extends DrumBlock {
 

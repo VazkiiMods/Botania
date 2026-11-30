@@ -8,15 +8,15 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.entity.attachment.KeptItems;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ResoluteIvyItem extends Item {
 

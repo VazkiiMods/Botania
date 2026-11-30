@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
+import java.util.Locale;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,8 +23,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.mixin.LivingEntityAccessor;
-
-import java.util.Locale;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

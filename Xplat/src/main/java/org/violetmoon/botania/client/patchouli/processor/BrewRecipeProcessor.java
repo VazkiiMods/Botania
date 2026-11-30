@@ -8,12 +8,13 @@
  */
 package org.violetmoon.botania.client.patchouli.processor;
 
+import java.util.Arrays;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.BotanicalBreweryRecipe;
 import org.violetmoon.botania.client.patchouli.PatchouliUtils;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
@@ -23,7 +24,7 @@ import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
 
-import java.util.Arrays;
+import org.jetbrains.annotations.Nullable;
 
 public class BrewRecipeProcessor implements IComponentProcessor {
 	@Nullable

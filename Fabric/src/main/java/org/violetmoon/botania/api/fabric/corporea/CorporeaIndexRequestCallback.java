@@ -8,9 +8,10 @@
  */
 package org.violetmoon.botania.api.fabric.corporea;
 
+import net.minecraft.server.level.ServerPlayer;
+
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
-import net.minecraft.server.level.ServerPlayer;
 
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;

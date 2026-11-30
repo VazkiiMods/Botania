@@ -14,11 +14,12 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.common.lib.BotaniaTags;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.lib.BotaniaTags;
 
 @Mixin(Bee.class)
 public abstract class BeeMixin extends Animal {

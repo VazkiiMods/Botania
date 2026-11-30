@@ -8,14 +8,12 @@
  */
 package org.violetmoon.botania.common.crafting;
 
-import com.google.common.base.Preconditions;
+import java.util.List;
+import java.util.stream.Stream;
+
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
-import it.unimi.dsi.fastutil.ints.IntArrayList;
-import it.unimi.dsi.fastutil.ints.IntList;
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -36,8 +34,10 @@ import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
 import org.violetmoon.botania.mixin.IngredientAccessor;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
-import java.util.stream.Stream;
+import com.google.common.base.Preconditions;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 
 public class RunicAltarRecipe implements org.violetmoon.botania.api.recipe.RunicAltarRecipe {
 	public static final RecipeSerializer<RunicAltarRecipe> SERIALIZER = new Serializer();

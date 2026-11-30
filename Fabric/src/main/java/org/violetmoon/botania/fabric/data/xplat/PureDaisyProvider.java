@@ -9,6 +9,8 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.commands.CacheableFunction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -19,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
@@ -28,7 +29,7 @@ import org.violetmoon.botania.common.crafting.StateIngredients;
 import org.violetmoon.botania.data.recipes.BotaniaRecipeProvider;
 import org.violetmoon.botania.data.util.BotaniaRecipeHelper;
 
-import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -26,9 +26,9 @@ import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.client.fx.FlowerItemPickupParticle;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record FlowerTakeItemEffectPacket(int itemId, BlockPos pos, int amount, boolean onFire) implements CustomPacketPayload {
 

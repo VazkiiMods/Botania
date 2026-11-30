@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.handler;
 
+import java.util.List;
+import java.util.function.Supplier;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -28,9 +31,6 @@ import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.helper.RegistryHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.equipment.armor.ElementiumHelmItem;
-
-import java.util.List;
-import java.util.function.Supplier;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

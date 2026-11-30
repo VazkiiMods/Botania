@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.block;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -19,8 +21,6 @@ import net.minecraft.world.level.block.Block;
 
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
-
-import java.util.List;
 
 public class SpecialFlowerBlockItem extends BlockItem {
 

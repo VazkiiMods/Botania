@@ -9,16 +9,16 @@
 
 package org.violetmoon.botania.api.block.state.enums;
 
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+import java.util.function.UnaryOperator;
+
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Rotation;
 
 import org.violetmoon.botania.common.block.AnimatedTorchBlock;
-
-import java.util.List;
-import java.util.Locale;
-import java.util.Random;
-import java.util.function.UnaryOperator;
 
 public enum TorchMode implements StringRepresentable {
 	TOGGLE(Direction::getOpposite),

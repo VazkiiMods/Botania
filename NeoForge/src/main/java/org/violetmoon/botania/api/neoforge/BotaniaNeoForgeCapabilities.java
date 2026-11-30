@@ -9,17 +9,20 @@
 
 package org.violetmoon.botania.api.neoforge;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.capabilities.ItemCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.capability.ApiIdBlock;
 import org.violetmoon.botania.api.capability.ApiIdEntity;
 import org.violetmoon.botania.api.capability.ApiIdItem;
@@ -38,8 +41,7 @@ import org.violetmoon.botania.api.capability.registration.EntityRegistrationWith
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationNoContext;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithContext;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
+import org.jetbrains.annotations.UnknownNullability;
 
 public final class BotaniaNeoForgeCapabilities {
 	private static final Map<ApiIdBlock<?>, BlockCapability<?, ?>> FOR_BLOCKS = new IdentityHashMap<>();

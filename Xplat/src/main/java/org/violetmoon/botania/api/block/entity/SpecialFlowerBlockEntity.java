@@ -26,7 +26,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
 import org.violetmoon.botania.common.annotations.SoftImplement;
@@ -34,6 +33,8 @@ import org.violetmoon.botania.common.block.entity.mana.ThrottledPacket;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringSpooferBlockEntity;
 import org.violetmoon.botania.common.block.flower.FloatingSpecialFlowerBlock;
 import org.violetmoon.botania.common.lib.BotaniaTags;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Common superclass of all magical flower block entities

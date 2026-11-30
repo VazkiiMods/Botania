@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.common.capabilities;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -44,9 +47,6 @@ import org.violetmoon.botania.common.item.rod.LandsRodItem;
 import org.violetmoon.botania.common.item.rod.PlentifulMantleRodItem;
 import org.violetmoon.botania.common.item.rod.SkiesRodItem;
 import org.violetmoon.botania.common.item.rod.UnstableReservoirRodItem;
-
-import java.util.List;
-import java.util.function.Predicate;
 
 public final class ItemCapabilities {
 

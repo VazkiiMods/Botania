@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.generating;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
@@ -29,9 +32,6 @@ import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.mixin.FlowingFluidAccessor;
-
-import java.util.Arrays;
-import java.util.Collections;
 
 public abstract class FluidGeneratorBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final String TAG_BURN_TIME = "burnTime";

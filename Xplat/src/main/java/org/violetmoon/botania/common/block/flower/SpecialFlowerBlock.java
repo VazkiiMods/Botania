@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -25,12 +27,11 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.mixin.BaseEntityBlockAccessor;
 
-import java.util.function.Supplier;
+import org.jetbrains.annotations.Nullable;
 
 public class SpecialFlowerBlock extends FlowerBlock implements EntityBlock {
 	private static final VoxelShape SHAPE = box(4, 0, 4, 12, 16, 12);

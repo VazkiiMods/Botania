@@ -9,18 +9,18 @@
 
 package org.violetmoon.botania.client.integration.emi;
 
-import dev.emi.emi.api.recipe.EmiPatternCraftingRecipe;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.GeneratedSlotWidget;
-import dev.emi.emi.api.widget.SlotWidget;
+import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.api.item.AncientWillContainer;
 import org.violetmoon.botania.common.item.AncientWillItem;
 
-import java.util.List;
+import dev.emi.emi.api.recipe.EmiPatternCraftingRecipe;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.GeneratedSlotWidget;
+import dev.emi.emi.api.widget.SlotWidget;
 
 public class AncientWillEmiRecipe extends EmiPatternCraftingRecipe {
 	private final EmiStack container;

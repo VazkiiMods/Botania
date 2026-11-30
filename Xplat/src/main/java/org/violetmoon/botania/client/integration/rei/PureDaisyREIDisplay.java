@@ -8,19 +8,18 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
-import com.google.common.collect.ImmutableList;
-
-import me.shedaniel.rei.api.common.category.CategoryIdentifier;
-import me.shedaniel.rei.api.common.entry.EntryIngredient;
-import me.shedaniel.rei.api.common.entry.EntryStack;
-import me.shedaniel.rei.api.common.util.EntryStacks;
+import java.util.Collections;
 
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.recipe.PureDaisyRecipe;
 
-import java.util.Collections;
+import com.google.common.collect.ImmutableList;
+import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.entry.EntryStack;
+import me.shedaniel.rei.api.common.util.EntryStacks;
 
 public class PureDaisyREIDisplay extends BotaniaRecipeDisplay<PureDaisyRecipe> {
 

@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
+import java.util.Optional;
+import java.util.function.Predicate;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.world.entity.Entity;
@@ -17,9 +20,6 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.common.helper.MathHelper;
-
-import java.util.Optional;
-import java.util.function.Predicate;
 
 public class MagnetizingLens extends Lens {
 

@@ -9,16 +9,16 @@
 
 package org.violetmoon.botania.fabric.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import java.nio.file.Path;
 
 import net.minecraft.data.HashCache;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
 import org.violetmoon.botania.fabric.data.FabricDatagenMixinHelper;
 
-import java.nio.file.Path;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Patches HashCache to write its results using system-agnostic paths, so that the datagen cache files can be committed.

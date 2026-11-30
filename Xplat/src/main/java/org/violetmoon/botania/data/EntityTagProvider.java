@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,8 +20,6 @@ import net.minecraft.world.entity.EntityType;
 
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.concurrent.CompletableFuture;
 
 public class EntityTagProvider extends IntrinsicHolderTagsProvider<EntityType<?>> {
 	public EntityTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

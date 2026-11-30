@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.redstring;
 
+import java.util.Objects;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -17,10 +19,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.Bound;
 
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class RedStringBlockEntity extends BlockEntity implements Bound {
 	@Nullable

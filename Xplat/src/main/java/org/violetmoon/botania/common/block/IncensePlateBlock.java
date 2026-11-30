@@ -38,10 +38,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.IncensePlateBlockEntity;
 import org.violetmoon.botania.xplat.XplatAbstractions;
+
+import org.jetbrains.annotations.Nullable;
 
 public class IncensePlateBlock extends BotaniaWaterloggedEntityBlock {
 

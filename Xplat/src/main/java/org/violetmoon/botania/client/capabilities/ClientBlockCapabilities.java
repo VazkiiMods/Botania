@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.client.capabilities;
 
+import java.util.List;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 
@@ -41,8 +43,6 @@ import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.ManaPrismBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.ManaSpreaderBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.SpreaderTurntableBlockEntity;
-
-import java.util.List;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 import static org.violetmoon.botania.common.capabilities.BlockCapabilities.blockApi;

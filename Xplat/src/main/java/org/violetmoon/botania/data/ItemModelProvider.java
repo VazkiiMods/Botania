@@ -8,10 +8,23 @@
  */
 package org.violetmoon.botania.data;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,7 +51,8 @@ import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
 
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.common.block.*;
+import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.LuminizerBlock;
 import org.violetmoon.botania.common.block.ShimmeringMushroomBlock;
 import org.violetmoon.botania.common.block.flower.BotaniaFlowerBlock;
 import org.violetmoon.botania.common.block.flower.FloatingFlowerBaseBlock;
@@ -58,14 +72,10 @@ import org.violetmoon.botania.data.util.OverrideHolder;
 import org.violetmoon.botania.data.util.SimpleModelSupplierWithOverrides;
 import org.violetmoon.botania.mixin.TextureSlotAccessor;
 
-import java.math.BigDecimal;
-import java.util.*;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

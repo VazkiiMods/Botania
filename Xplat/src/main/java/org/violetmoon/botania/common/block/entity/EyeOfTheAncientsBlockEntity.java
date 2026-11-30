@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.ChatFormatting;
@@ -27,15 +30,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.AnimalMode;
 import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 
-import java.util.ArrayList;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class EyeOfTheAncientsBlockEntity extends BlockEntity implements Wandable {
 	public static final int RANGE = 6;

@@ -16,10 +16,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringComparatorBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class RedStringComparatorBlock extends RedStringBlock {
 

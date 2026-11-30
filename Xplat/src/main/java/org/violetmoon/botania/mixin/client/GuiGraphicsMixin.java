@@ -9,18 +9,18 @@
 
 package org.violetmoon.botania.mixin.client;
 
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import java.util.function.Supplier;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 
+import org.violetmoon.botania.client.core.helper.GuiGraphicsAddon;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.violetmoon.botania.client.core.helper.GuiGraphicsAddon;
-
-import java.util.function.Supplier;
 
 /**
  * Since GuiGraphics::blit (all overloads) now applies a shader explicitly, this helper allows skipping it.

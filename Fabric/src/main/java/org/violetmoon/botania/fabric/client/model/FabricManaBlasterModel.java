@@ -9,8 +9,10 @@
 
 package org.violetmoon.botania.fabric.client.model;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Function;
 
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -23,14 +25,12 @@ import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.model.ManaBlasterBakedModel;
 import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.function.Function;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import org.jetbrains.annotations.Nullable;
 
 /*
  * NB: We extend BlockModel only as an artifact of where we inject our mixin.

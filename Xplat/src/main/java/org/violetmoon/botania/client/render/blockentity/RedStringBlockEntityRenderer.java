@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -27,8 +29,6 @@ import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
-
-import java.util.Random;
 
 public class RedStringBlockEntityRenderer<T extends RedStringBlockEntity> implements BlockEntityRenderer<T> {
 	// 0 -> none, 10 -> full

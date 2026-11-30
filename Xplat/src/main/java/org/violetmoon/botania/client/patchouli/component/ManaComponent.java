@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.patchouli.component;
 
+import java.util.function.UnaryOperator;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,8 +22,6 @@ import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IVariable;
-
-import java.util.function.UnaryOperator;
 
 /**
  * A custom component that renders a mana bar.

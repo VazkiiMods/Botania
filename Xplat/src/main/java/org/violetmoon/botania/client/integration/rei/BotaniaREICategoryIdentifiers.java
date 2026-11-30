@@ -8,9 +8,16 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
-import me.shedaniel.rei.api.common.category.CategoryIdentifier;
+import org.violetmoon.botania.common.crafting.BotanicalBreweryRecipe;
+import org.violetmoon.botania.common.crafting.ElvenTradeRecipe;
+import org.violetmoon.botania.common.crafting.ManaInfusionRecipe;
+import org.violetmoon.botania.common.crafting.OrechidRecipe;
+import org.violetmoon.botania.common.crafting.PetalApothecaryRecipe;
+import org.violetmoon.botania.common.crafting.PureDaisyRecipe;
+import org.violetmoon.botania.common.crafting.RunicAltarRecipe;
+import org.violetmoon.botania.common.crafting.TerrestrialAgglomerationRecipe;
 
-import org.violetmoon.botania.common.crafting.*;
+import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 
 public class BotaniaREICategoryIdentifiers {
 	public static final CategoryIdentifier<BreweryREIDisplay> BREWERY = CategoryIdentifier.of(BotanicalBreweryRecipe.TYPE_ID);

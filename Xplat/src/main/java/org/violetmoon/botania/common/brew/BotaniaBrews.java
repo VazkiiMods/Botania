@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.brew;
 
+import java.util.Arrays;
+import java.util.function.BiConsumer;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -15,9 +18,6 @@ import net.minecraft.world.item.alchemy.PotionContents;
 
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.common.lib.LibBrewNames;
-
-import java.util.Arrays;
-import java.util.function.BiConsumer;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

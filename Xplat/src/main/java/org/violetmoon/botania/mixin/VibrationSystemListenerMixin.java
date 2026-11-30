@@ -13,11 +13,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.vibrations.VibrationSystem;
 import net.minecraft.world.phys.Vec3;
 
+import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
 
 @Mixin(VibrationSystem.Listener.class)
 public class VibrationSystemListenerMixin {

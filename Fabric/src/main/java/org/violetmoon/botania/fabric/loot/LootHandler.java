@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.fabric.loot;
 
+import java.util.function.Consumer;
+
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
@@ -17,8 +19,6 @@ import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.function.Consumer;
 
 /**
  * Fabric-specific loot table injection. Neoforge has global loot modifiers for this.

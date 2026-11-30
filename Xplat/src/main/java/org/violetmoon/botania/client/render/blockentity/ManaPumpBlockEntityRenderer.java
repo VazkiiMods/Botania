@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Objects;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -23,8 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.block.entity.mana.ManaPumpBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
-
-import java.util.Objects;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

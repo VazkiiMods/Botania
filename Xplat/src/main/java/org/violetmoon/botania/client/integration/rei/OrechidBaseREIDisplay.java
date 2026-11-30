@@ -8,17 +8,17 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
-import me.shedaniel.rei.api.common.display.Display;
-import me.shedaniel.rei.api.common.entry.EntryIngredient;
-import me.shedaniel.rei.api.common.util.EntryStacks;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import org.violetmoon.botania.api.recipe.OrechidRecipe;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.stream.Collectors;
+import me.shedaniel.rei.api.common.display.Display;
+import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import me.shedaniel.rei.api.common.util.EntryStacks;
 
 public abstract class OrechidBaseREIDisplay implements Display {
 	private final List<EntryIngredient> stone;

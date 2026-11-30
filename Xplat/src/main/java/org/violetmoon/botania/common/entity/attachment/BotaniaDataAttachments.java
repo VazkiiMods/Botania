@@ -9,14 +9,14 @@
 
 package org.violetmoon.botania.common.entity.attachment;
 
+import java.util.function.Consumer;
+
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.entity.attachment.EnderEssenceCaptured;
 import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
 import org.violetmoon.botania.api.entity.attachment.ItemSource;
 import org.violetmoon.botania.api.entity.attachment.PhantomInked;
-
-import java.util.function.Consumer;
 
 public final class BotaniaDataAttachments {
 

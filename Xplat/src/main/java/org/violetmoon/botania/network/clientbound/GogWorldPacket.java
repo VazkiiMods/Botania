@@ -14,9 +14,9 @@ import net.minecraft.world.entity.player.Player;
 
 import org.violetmoon.botania.client.core.SkyblockWorldInfo;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public class GogWorldPacket implements CustomPacketPayload {
 

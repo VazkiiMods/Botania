@@ -10,6 +10,9 @@
 
 package org.violetmoon.botania.data.loot;
 
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
@@ -20,9 +23,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public final class BotaniaLootTableProvider {
 	private BotaniaLootTableProvider() {}

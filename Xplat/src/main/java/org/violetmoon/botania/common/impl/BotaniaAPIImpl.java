@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.impl;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Direction;
@@ -25,7 +30,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaRegistries;
 import org.violetmoon.botania.api.attachment.DataIdBase;
@@ -52,10 +56,7 @@ import org.violetmoon.botania.common.item.BotaniaItemTiers;
 import org.violetmoon.botania.common.item.relic.RingOfLokiItem;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
+import org.jetbrains.annotations.Nullable;
 
 public class BotaniaAPIImpl implements BotaniaAPI {
 

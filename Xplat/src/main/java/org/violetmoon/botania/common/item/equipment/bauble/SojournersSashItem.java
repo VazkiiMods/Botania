@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.UUID;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -34,8 +36,6 @@ import org.violetmoon.botania.client.render.AccessoryRenderRegistry;
 import org.violetmoon.botania.client.render.AccessoryRenderer;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.proxy.Proxy;
-
-import java.util.UUID;
 
 public class SojournersSashItem extends BaubleItem {
 

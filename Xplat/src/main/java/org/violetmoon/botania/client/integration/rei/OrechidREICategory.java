@@ -8,6 +8,17 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
+import java.util.List;
+import java.util.stream.Stream;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+
+import org.violetmoon.botania.api.recipe.OrechidRecipe;
+import org.violetmoon.botania.client.integration.shared.OrechidUIHelper;
+import org.violetmoon.botania.common.block.BotaniaBlocks;
+
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.Renderer;
@@ -18,18 +29,7 @@ import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.util.EntryStacks;
-
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
-
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.recipe.OrechidRecipe;
-import org.violetmoon.botania.client.integration.shared.OrechidUIHelper;
-import org.violetmoon.botania.common.block.BotaniaBlocks;
-
-import java.util.List;
-import java.util.stream.Stream;
 
 import static org.violetmoon.botania.client.integration.rei.PureDaisyREICategory.setupPureDaisyDisplay;
 

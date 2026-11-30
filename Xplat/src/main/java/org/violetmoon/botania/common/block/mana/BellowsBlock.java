@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.mana;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -31,13 +33,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.mana.BellowsBlockEntity;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 
-import java.util.function.BiConsumer;
+import org.jetbrains.annotations.Nullable;
 
 public class BellowsBlock extends BotaniaEntityBlock {
 

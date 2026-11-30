@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
-import com.google.common.base.Predicates;
+import java.util.List;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -21,12 +21,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
-import org.apache.commons.lang3.mutable.MutableFloat;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 
-import java.util.List;
+import com.google.common.base.Predicates;
+import org.apache.commons.lang3.mutable.MutableFloat;
 
 public class CloakOfSinItem extends CloakOfVirtueItem {
 

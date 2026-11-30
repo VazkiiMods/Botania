@@ -26,10 +26,11 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-import org.joml.Quaternionf;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.RunicAltarBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
+
+import org.joml.Quaternionf;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

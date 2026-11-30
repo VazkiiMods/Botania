@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.api.corporea;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.function.BiFunction;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -16,12 +20,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.ServiceUtil;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.function.BiFunction;
+import org.jetbrains.annotations.Nullable;
 
 public interface CorporeaHelper {
 	CorporeaHelper INSTANCE = ServiceUtil.findService(CorporeaHelper.class, () -> new CorporeaHelper() {});

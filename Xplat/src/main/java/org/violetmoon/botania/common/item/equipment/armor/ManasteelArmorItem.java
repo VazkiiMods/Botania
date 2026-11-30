@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.armor;
 
-import com.google.common.base.Suppliers;
+import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -18,7 +19,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 
 import org.violetmoon.botania.api.item.PhantomInkable;
 import org.violetmoon.botania.client.gui.TooltipHandler;
@@ -29,8 +33,7 @@ import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.List;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
 
 public class ManasteelArmorItem extends ArmorItem implements PhantomInkable {
 

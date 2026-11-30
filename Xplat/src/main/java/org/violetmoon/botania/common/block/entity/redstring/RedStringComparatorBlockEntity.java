@@ -8,13 +8,13 @@
  */
 package org.violetmoon.botania.common.block.entity.redstring;
 
+import java.util.Objects;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
-
-import java.util.Objects;
 
 public class RedStringComparatorBlockEntity extends RedStringBlockEntity {
 	private int comparatorValue = 0;

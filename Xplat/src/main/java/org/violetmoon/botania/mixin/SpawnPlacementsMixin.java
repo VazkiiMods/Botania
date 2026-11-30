@@ -16,11 +16,12 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.ServerLevelAccessor;
 
+import org.violetmoon.botania.common.brew.effect.BloodthirstMobEffect;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.brew.effect.BloodthirstMobEffect;
 
 @Mixin(SpawnPlacements.class)
 public class SpawnPlacementsMixin {

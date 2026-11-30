@@ -9,25 +9,25 @@
 
 package org.violetmoon.botania.fabric.mixin;
 
-import com.google.common.collect.ImmutableMap;
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.llamalad7.mixinextras.sugar.Local;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Collection;
+import java.util.Map;
 
 import net.minecraft.WorldVersion;
 import net.minecraft.data.HashCache;
 
+import org.violetmoon.botania.fabric.data.FabricDatagenMixinHelper;
+
+import com.google.common.collect.ImmutableMap;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.fabric.data.FabricDatagenMixinHelper;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Collection;
-import java.util.Map;
 
 /**
  * Patches HashCache to only write cache files that are missing or contain a changed set of hashes.

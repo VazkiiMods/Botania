@@ -8,12 +8,9 @@
  */
 package org.violetmoon.botania.client.integration.jei.crafting;
 
-import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
-import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.StreamSupport;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -25,9 +22,12 @@ import org.violetmoon.botania.common.crafting.recipe.CompositeLensRecipe;
 import org.violetmoon.botania.common.item.lens.LensItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.StreamSupport;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.ingredient.ICraftingGridHelper;
+import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 
 public class CompositeLensRecipeWrapper implements ICraftingCategoryExtension<CompositeLensRecipe> {
 	private final List<Item> allLenses;

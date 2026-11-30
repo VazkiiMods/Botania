@@ -9,10 +9,12 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
+import java.util.Arrays;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+
 import com.mojang.authlib.properties.PropertyMap;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -22,6 +24,9 @@ import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 import org.violetmoon.botania.common.crafting.PetalApothecaryRecipe;
@@ -30,10 +35,6 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.lib.ConventionalBotaniaTags;
 import org.violetmoon.botania.data.util.BotaniaRecipeHelper;
 import org.violetmoon.botania.fabric.data.FabricDatagenInitializer;
-
-import java.util.Arrays;
-import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 
 public class PetalApothecaryProvider extends FabricRecipeProvider {
 	private static final Ingredient DEFAULT_REAGENT = Ingredient.of(BotaniaTags.Items.SEED_APOTHECARY_REAGENT);

@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.neoforge.data.gog;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
@@ -26,11 +28,10 @@ import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
+
 import net.neoforged.neoforge.common.Tags;
 
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
-
-import java.util.function.BiConsumer;
 
 public class GogBlockLootSubProvider implements LootTableSubProvider {
 	public GogBlockLootSubProvider(HolderLookup.Provider provider) {}

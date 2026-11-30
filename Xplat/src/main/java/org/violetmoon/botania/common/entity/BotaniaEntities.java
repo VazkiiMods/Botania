@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,8 +20,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 
 import org.violetmoon.botania.common.lib.LibEntityNames;
-
-import java.util.function.BiConsumer;
 
 public final class BotaniaEntities {
 	public static final EntityType<ManaBurstEntity> MANA_BURST = EntityType.Builder.<ManaBurstEntity>of(

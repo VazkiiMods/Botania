@@ -8,8 +8,7 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
-import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
+import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -31,7 +30,8 @@ import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.List;
+import com.google.common.collect.HashMultimap;
+import com.google.common.collect.Multimap;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

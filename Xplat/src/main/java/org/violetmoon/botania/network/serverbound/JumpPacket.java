@@ -17,9 +17,9 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.equipment.bauble.CirrusAmuletItem;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public class JumpPacket implements CustomPacketPayload {
 	public static final JumpPacket INSTANCE = new JumpPacket();

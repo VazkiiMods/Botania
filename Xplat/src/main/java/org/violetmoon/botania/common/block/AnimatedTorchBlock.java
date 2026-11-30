@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -35,14 +37,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.TorchMode;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.block.entity.AnimatedTorchBlockEntity;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 
-import java.util.function.BiConsumer;
+import org.jetbrains.annotations.Nullable;
 
 public class AnimatedTorchBlock extends BotaniaWaterloggedEntityBlock {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

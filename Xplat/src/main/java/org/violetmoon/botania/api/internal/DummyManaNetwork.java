@@ -8,12 +8,15 @@
  */
 package org.violetmoon.botania.api.internal;
 
-import net.minecraft.world.level.Level;
-
-import org.violetmoon.botania.api.mana.*;
-
 import java.util.Collections;
 import java.util.Set;
+
+import net.minecraft.world.level.Level;
+
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaCollector;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
 
 public class DummyManaNetwork implements ManaNetwork {
 

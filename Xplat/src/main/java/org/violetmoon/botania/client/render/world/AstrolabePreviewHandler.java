@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.world;
 
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -33,8 +35,6 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.item.AstrolabeItem;
-
-import java.util.List;
 
 public final class AstrolabePreviewHandler {
 	public static void onWorldRenderLast(PoseStack ms, RenderBuffers buffers, Level level) {

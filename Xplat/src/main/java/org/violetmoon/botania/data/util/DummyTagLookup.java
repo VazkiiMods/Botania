@@ -10,13 +10,13 @@
 
 package org.violetmoon.botania.data.util;
 
-import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.tags.TagBuilder;
-import net.minecraft.tags.TagKey;
-
 import java.util.Collection;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+
+import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.tags.TagBuilder;
+import net.minecraft.tags.TagKey;
 
 /**
  * Provides a collection of tags that are considered to be existing already, so they can be used without having to

@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.Objects;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
@@ -20,8 +22,6 @@ import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.common.item.brew.BaseBrewItem;
-
-import java.util.Objects;
 
 public class MergeVialRecipe extends CustomRecipe {
 	public static final RecipeSerializer<MergeVialRecipe> SERIALIZER = new SimpleCraftingRecipeSerializer<>(MergeVialRecipe::new);

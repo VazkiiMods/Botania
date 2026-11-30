@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -19,8 +21,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.FlowerBlock;
 
 import org.violetmoon.botania.common.item.CustomCreativeTabContents;
-
-import java.util.List;
 
 public class FlowerMotifBlock extends FlowerBlock implements CustomCreativeTabContents {
 	private final boolean hidden;

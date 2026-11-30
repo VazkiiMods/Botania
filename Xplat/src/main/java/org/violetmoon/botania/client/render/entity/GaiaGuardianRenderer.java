@@ -21,11 +21,12 @@ import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.PlayerModelPart;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.core.helper.CoreShaders;
 import org.violetmoon.botania.client.model.GaiaGuardianModel;
 import org.violetmoon.botania.client.model.armor.ArmorModels;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class GaiaGuardianRenderer extends HumanoidMobRenderer<GaiaGuardianEntity, GaiaGuardianModel> {
 

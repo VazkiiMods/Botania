@@ -9,21 +9,23 @@
 
 package org.violetmoon.botania.neoforge.data.gog;
 
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.WorldPresetTags;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
+
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-import org.jetbrains.annotations.NotNull;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.neoforge.data.NeoForgeDatagenInitializer;
 
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.NotNull;
 
 public class GogWorldPresetTagsProvider extends TagsProvider<WorldPreset> {
 	public GogWorldPresetTagsProvider(PackOutput output,

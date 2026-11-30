@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -26,12 +28,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.internal.Colored;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.item.material.MysticalPetalItem;
 
-import java.util.function.Function;
+import org.jetbrains.annotations.Nullable;
 
 public class BuriedPetalBlock extends BushBlock implements TallFlowerGrower, Colored {
 	public static final MapCodec<BuriedPetalBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(

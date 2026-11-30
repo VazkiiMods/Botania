@@ -9,8 +9,6 @@
 
 package org.violetmoon.botania.network.clientbound;
 
-import it.unimi.dsi.fastutil.HashCommon;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -19,9 +17,10 @@ import net.minecraft.world.entity.player.Player;
 
 import org.violetmoon.botania.common.item.rod.PlentifulMantleRodItem;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+import it.unimi.dsi.fastutil.HashCommon;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record RodOfThePlentifulMantleEffectPacket(BlockPos center, byte range, boolean randomize) implements CustomPacketPayload {
 

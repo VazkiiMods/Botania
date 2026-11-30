@@ -9,14 +9,14 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Function;
+
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.function.Function;
 
 public class MysticalFlowerBlock extends BotaniaFlowerBlock implements TallFlowerGrower {
 	public static final int STEW_DURATION = 4;

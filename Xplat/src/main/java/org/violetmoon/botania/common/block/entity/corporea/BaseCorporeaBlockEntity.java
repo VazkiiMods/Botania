@@ -13,9 +13,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.corporea.CorporeaHelper;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
+
+import org.jetbrains.annotations.Nullable;
 
 public abstract class BaseCorporeaBlockEntity extends BlockEntity {
 

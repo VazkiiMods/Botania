@@ -10,6 +10,12 @@
 
 package org.violetmoon.botania.common.component;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.OptionalInt;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -17,11 +23,8 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.Nullable;
-
-import java.util.*;
-
 import io.netty.buffer.ByteBuf;
+import org.jetbrains.annotations.Nullable;
 
 public class StoredIds {
 	public static final StoredIds EMPTY = new StoredIds(new ResourceLocation[0]);

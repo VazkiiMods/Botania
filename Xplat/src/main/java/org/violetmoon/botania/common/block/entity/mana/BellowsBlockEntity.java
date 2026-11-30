@@ -27,11 +27,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.handler.ExoflameFurnaceHandler;
 import org.violetmoon.botania.mixin.AbstractFurnaceBlockEntityAccessor;
+
+import org.jetbrains.annotations.Nullable;
 
 public class BellowsBlockEntity extends BlockEntity {
 	private static final String TAG_ACTIVE = "active";

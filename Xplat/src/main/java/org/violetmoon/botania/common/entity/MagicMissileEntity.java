@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -34,9 +37,6 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.helper.VecHelper;
-
-import java.util.List;
-import java.util.function.Predicate;
 
 public class MagicMissileEntity extends ThrowableProjectile {
 	private static final String TAG_TIME = "time";

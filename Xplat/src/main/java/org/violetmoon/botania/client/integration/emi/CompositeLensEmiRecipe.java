@@ -9,18 +9,18 @@
 
 package org.violetmoon.botania.client.integration.emi;
 
-import dev.emi.emi.api.recipe.EmiPatternCraftingRecipe;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.GeneratedSlotWidget;
-import dev.emi.emi.api.widget.SlotWidget;
+import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import org.violetmoon.botania.common.item.lens.LensItem;
 
-import java.util.List;
+import dev.emi.emi.api.recipe.EmiPatternCraftingRecipe;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.GeneratedSlotWidget;
+import dev.emi.emi.api.widget.SlotWidget;
 
 public class CompositeLensEmiRecipe extends EmiPatternCraftingRecipe {
 	private static final EmiStack SLIME = EmiStack.of(Items.SLIME_BALL);

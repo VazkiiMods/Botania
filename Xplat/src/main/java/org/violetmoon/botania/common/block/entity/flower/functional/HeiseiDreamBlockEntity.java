@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -23,10 +27,6 @@ import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.mixin.HurtByTargetGoalAccessor;
 import org.violetmoon.botania.mixin.MobAccessor;
-
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 public class HeiseiDreamBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int RANGE = 5;

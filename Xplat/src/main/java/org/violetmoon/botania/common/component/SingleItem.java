@@ -10,14 +10,14 @@
 
 package org.violetmoon.botania.common.component;
 
+import java.util.Objects;
+
 import com.mojang.serialization.Codec;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-
-import java.util.Objects;
 
 public record SingleItem(ItemStack item) {
 	public static final Codec<SingleItem> CODEC = ItemStack.SINGLE_ITEM_CODEC

@@ -8,8 +8,8 @@
  */
 package org.violetmoon.botania.common.world;
 
-import com.google.common.collect.BiMap;
-import com.google.common.collect.HashBiMap;
+import java.util.Map;
+import java.util.UUID;
 
 import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
@@ -22,8 +22,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.Map;
-import java.util.UUID;
+import com.google.common.collect.BiMap;
+import com.google.common.collect.HashBiMap;
 
 public class SkyblockSavedData extends SavedData {
 	private static final String NAME = "gog_skyblock_islands";

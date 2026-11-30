@@ -9,16 +9,16 @@
 
 package org.violetmoon.botania.client.integration.emi;
 
-import dev.emi.emi.api.recipe.EmiCraftingRecipe;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
+import java.util.List;
 
 import net.minecraft.resources.ResourceLocation;
 
 import org.violetmoon.botania.common.crafting.recipe.TiaraWingsRecipe;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.List;
+import dev.emi.emi.api.recipe.EmiCraftingRecipe;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
 
 public class TiaraWingsEmiRecipe extends EmiCraftingRecipe {
 	public TiaraWingsEmiRecipe(TiaraWingsRecipe recipe, ResourceLocation id) {

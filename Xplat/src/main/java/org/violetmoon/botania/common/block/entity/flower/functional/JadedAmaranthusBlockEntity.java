@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,8 +23,6 @@ import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
-
-import java.util.Optional;
 
 public class JadedAmaranthusBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int COST = 100;

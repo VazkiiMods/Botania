@@ -18,11 +18,12 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.BifrostBlockEntity;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.mixin.BaseEntityBlockAccessor;
+
+import org.jetbrains.annotations.Nullable;
 
 public class BifrostBridgeBlock extends BifrostBlock implements EntityBlock {
 

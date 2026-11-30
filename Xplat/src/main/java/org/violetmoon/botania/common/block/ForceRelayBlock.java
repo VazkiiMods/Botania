@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -29,7 +32,6 @@ import net.minecraft.world.level.block.state.properties.PistonType;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
@@ -39,8 +41,7 @@ import org.violetmoon.botania.common.item.lens.ForceLens;
 import org.violetmoon.botania.network.clientbound.ParticleBeamEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.HashMap;
-import java.util.Map;
+import org.jetbrains.annotations.Nullable;
 
 public class ForceRelayBlock extends Block {
 

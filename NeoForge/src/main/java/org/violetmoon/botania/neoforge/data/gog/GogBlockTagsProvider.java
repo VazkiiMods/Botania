@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.neoforge.data.gog;
 
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -19,12 +22,10 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
-import org.jetbrains.annotations.NotNull;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.data.util.DummyTagLookup;
 
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.NotNull;
 
 import static org.violetmoon.botania.api.BotaniaAPI.gogRL;
 

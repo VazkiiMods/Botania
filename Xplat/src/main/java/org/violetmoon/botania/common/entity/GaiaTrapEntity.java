@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.List;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundSource;
@@ -21,8 +23,6 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
-
-import java.util.List;
 
 public class GaiaTrapEntity extends Entity {
 	public GaiaGuardianEntity summoner;

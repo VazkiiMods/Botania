@@ -9,12 +9,11 @@
 
 package org.violetmoon.botania.mixin;
 
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 

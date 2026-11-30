@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.common.item;
 
-import com.google.common.annotations.VisibleForTesting;
+import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -37,14 +37,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.NoteBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.CacophoniumBlockEntity;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.mixin.MobAccessor;
 
-import java.util.List;
+import com.google.common.annotations.VisibleForTesting;
+import org.jetbrains.annotations.Nullable;
 
 public class CacophoniumItem extends Item {
 

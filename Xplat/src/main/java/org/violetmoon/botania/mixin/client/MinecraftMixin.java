@@ -13,6 +13,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.sounds.Music;
 
+import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
+import org.violetmoon.botania.common.handler.BotaniaSounds;
+
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
-import org.violetmoon.botania.common.handler.BotaniaSounds;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {

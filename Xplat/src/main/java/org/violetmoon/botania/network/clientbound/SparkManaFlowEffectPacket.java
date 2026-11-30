@@ -23,9 +23,9 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record SparkManaFlowEffectPacket(int sparkId1, int sparkId2, DyeColor network) implements CustomPacketPayload {
 

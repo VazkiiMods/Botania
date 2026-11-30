@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.client.render;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -20,8 +22,6 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.ShimmeringMushroomBlock;
 import org.violetmoon.botania.common.block.flower.FloatingFlowerBaseBlock;
-
-import java.util.function.BiConsumer;
 
 public final class BlockRenderLayers {
 	public static boolean skipPlatformBlocks;

@@ -8,6 +8,14 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
+import java.util.function.Function;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,14 +38,6 @@ import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.network.clientbound.PaintLensEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Queue;
-import java.util.Set;
-import java.util.function.Function;
 
 public class PaintslingerLens extends Lens {
 

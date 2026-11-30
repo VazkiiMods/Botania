@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -96,10 +101,6 @@ import org.violetmoon.botania.common.item.equipment.bauble.TaintedBloodPendantIt
 import org.violetmoon.botania.common.item.equipment.bauble.TectonicGirdleItem;
 import org.violetmoon.botania.common.item.equipment.bauble.ThirdEyeItem;
 import org.violetmoon.botania.common.item.equipment.bauble.TinyPlanetItem;
-import org.violetmoon.botania.common.item.equipment.tool.SoulscribeItem;
-import org.violetmoon.botania.common.item.equipment.tool.StarcallerItem;
-import org.violetmoon.botania.common.item.equipment.tool.ThundercallerItem;
-import org.violetmoon.botania.common.item.equipment.tool.VitreousPickaxeItem;
 import org.violetmoon.botania.common.item.equipment.tool.CrystalBowItem;
 import org.violetmoon.botania.common.item.equipment.tool.ElementiumAxeItem;
 import org.violetmoon.botania.common.item.equipment.tool.ElementiumHoeItem;
@@ -112,9 +113,13 @@ import org.violetmoon.botania.common.item.equipment.tool.ManasteelHoeItem;
 import org.violetmoon.botania.common.item.equipment.tool.ManasteelPickaxeItem;
 import org.violetmoon.botania.common.item.equipment.tool.ManasteelShearsItem;
 import org.violetmoon.botania.common.item.equipment.tool.ManasteelShovelItem;
+import org.violetmoon.botania.common.item.equipment.tool.SoulscribeItem;
+import org.violetmoon.botania.common.item.equipment.tool.StarcallerItem;
 import org.violetmoon.botania.common.item.equipment.tool.TerraBladeItem;
 import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
 import org.violetmoon.botania.common.item.equipment.tool.TerraTruncatorItem;
+import org.violetmoon.botania.common.item.equipment.tool.ThundercallerItem;
+import org.violetmoon.botania.common.item.equipment.tool.VitreousPickaxeItem;
 import org.violetmoon.botania.common.item.lens.BoreLens;
 import org.violetmoon.botania.common.item.lens.BounceLens;
 import org.violetmoon.botania.common.item.lens.CelebratoryLens;
@@ -172,11 +177,6 @@ import org.violetmoon.botania.common.item.rod.UnstableReservoirRodItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.lib.LibItemNames;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.BiConsumer;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

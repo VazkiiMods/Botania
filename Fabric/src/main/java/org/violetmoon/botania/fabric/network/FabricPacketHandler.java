@@ -8,12 +8,15 @@
  */
 package org.violetmoon.botania.fabric.network;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import java.util.function.BiConsumer;
+
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 import org.violetmoon.botania.network.clientbound.ArenaIndicatorEffectPacket;
 import org.violetmoon.botania.network.clientbound.AvatarSkiesRodEffectPacket;
@@ -41,8 +44,6 @@ import org.violetmoon.botania.network.serverbound.IndexKeybindRequestPacket;
 import org.violetmoon.botania.network.serverbound.IndexStringRequestPacket;
 import org.violetmoon.botania.network.serverbound.JumpPacket;
 import org.violetmoon.botania.network.serverbound.LeftClickPacket;
-
-import java.util.function.BiConsumer;
 
 public final class FabricPacketHandler {
 	public static void init() {

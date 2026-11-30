@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.client.render;
 
+import java.util.Optional;
+import java.util.Random;
+import java.util.function.Predicate;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
@@ -44,10 +48,6 @@ import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
 import org.violetmoon.botania.common.item.lens.LensItem;
 import org.violetmoon.botania.common.item.material.MysticalPetalItem;
 import org.violetmoon.botania.mixin.client.MinecraftAccessor;
-
-import java.util.Optional;
-import java.util.Random;
-import java.util.function.Predicate;
 
 public final class ColorHandler {
 

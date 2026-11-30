@@ -1,5 +1,14 @@
 package org.violetmoon.botania.mixin.datafixers;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.OptionalDynamic;
@@ -10,17 +19,14 @@ import net.minecraft.util.datafix.fixes.ItemStackComponentizationFix;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.SpawnData;
 
+import org.violetmoon.botania.common.helper.ColorHelper;
+import org.violetmoon.botania.datafix.BotaniaDataFixers;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.common.helper.ColorHelper;
-import org.violetmoon.botania.datafix.BotaniaDataFixers;
-
-import java.util.*;
-import java.util.stream.IntStream;
-import java.util.stream.Stream;
 
 @Mixin(ItemStackComponentizationFix.class)
 public abstract class ItemStackComponentizationFixMixin {

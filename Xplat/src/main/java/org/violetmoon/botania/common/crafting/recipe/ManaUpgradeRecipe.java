@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.HolderLookup;
@@ -21,8 +23,6 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.mixin.ShapedRecipeAccessor;
-
-import java.util.function.Function;
 
 public class ManaUpgradeRecipe extends ShapedRecipe {
 	public static final WrappingRecipeSerializer<ManaUpgradeRecipe> SERIALIZER = new Serializer();

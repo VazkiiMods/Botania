@@ -9,8 +9,15 @@
 
 package org.violetmoon.botania.common.helper;
 
-import it.unimi.dsi.fastutil.Pair;
-import it.unimi.dsi.fastutil.SortedPair;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,19 +37,12 @@ import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.mixin.BaseRailBlockAccessor;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
+import it.unimi.dsi.fastutil.Pair;
+import it.unimi.dsi.fastutil.SortedPair;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Implements block state manipulation operations for the {@link org.violetmoon.botania.common.item.WandOfTheForestItem}

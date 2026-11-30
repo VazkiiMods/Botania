@@ -8,17 +8,18 @@
  */
 package org.violetmoon.botania.common.impl.corporea;
 
+import java.util.Locale;
+import java.util.StringJoiner;
+import java.util.regex.Pattern;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import org.apache.commons.lang3.text.WordUtils;
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 
-import java.util.Locale;
-import java.util.StringJoiner;
-import java.util.regex.Pattern;
+import org.apache.commons.lang3.text.WordUtils;
 
 public class CorporeaStringMatcher implements CorporeaRequestMatcher {
 

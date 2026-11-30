@@ -9,6 +9,11 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -27,11 +32,6 @@ import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 import org.violetmoon.botania.data.recipes.BotaniaRecipeProvider;
 import org.violetmoon.botania.data.util.BotaniaRecipeHelper;
-
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

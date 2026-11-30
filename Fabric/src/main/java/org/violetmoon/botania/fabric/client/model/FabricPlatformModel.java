@@ -8,8 +8,8 @@
  */
 package org.violetmoon.botania.fabric.client.model;
 
-import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
-import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
+import java.util.function.Supplier;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
@@ -17,11 +17,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
+import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
+
 import org.violetmoon.botania.common.block.PlatformBlock;
 import org.violetmoon.botania.common.block.entity.PlatformBlockEntity;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.function.Supplier;
 
 public class FabricPlatformModel extends ForwardingBakedModel {
 	public FabricPlatformModel(BakedModel original) {

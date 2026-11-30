@@ -9,11 +9,8 @@
 
 package org.violetmoon.botania.fabric.client.xplat;
 
-import com.google.common.base.Supplier;
-import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -33,12 +30,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+
 import org.violetmoon.botania.api.fabric.item.TinyPotatoRenderCallback;
 import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.fabric.client.ExtendedTexture;
 import org.violetmoon.botania.fabric.client.model.FabricPlatformModel;
 import org.violetmoon.botania.fabric.integration.sodium.SodiumFabricHelper;
 import org.violetmoon.botania.xplat.XplatAbstractions;
+
+import com.google.common.base.Supplier;
+import com.google.common.base.Suppliers;
 
 public class FabricClientXplatImpl implements ClientXplatAbstractions {
 	@Override

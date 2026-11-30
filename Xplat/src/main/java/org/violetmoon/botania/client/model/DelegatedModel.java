@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.model;
 
+import java.util.List;
+
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -18,8 +20,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public class DelegatedModel implements BakedModel {
 	protected final BakedModel originalModel;

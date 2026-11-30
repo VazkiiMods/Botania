@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.client.patchouli.component;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.UnaryOperator;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import vazkii.patchouli.api.IVariable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.UnaryOperator;
 
 /**
  * Patchouli custom component that draws a rotating circle of items from a provided list.

@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.api.entity.attachment;
 
+import java.util.function.BiPredicate;
+import java.util.function.Predicate;
+
 import com.mojang.serialization.Codec;
 
 import net.minecraft.resources.ResourceLocation;
@@ -19,9 +22,6 @@ import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.function.BiPredicate;
-import java.util.function.Predicate;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

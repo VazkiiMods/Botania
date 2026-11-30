@@ -9,13 +9,13 @@
 
 package org.violetmoon.botania.common.handler;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.world.level.ItemLike;
 
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
-
-import java.util.function.BiConsumer;
 
 public class CompostingData {
 	public static void init(BiConsumer<ItemLike, Float> registrationMethod) {

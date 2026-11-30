@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.integration.corporea;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 import net.minecraft.Util;
 import net.minecraft.world.level.Level;
 
@@ -15,8 +18,6 @@ import org.violetmoon.botania.api.corporea.CorporeaNode;
 import org.violetmoon.botania.api.corporea.CorporeaNodeDetector;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.common.impl.corporea.DummyCorporeaNode;
-
-import java.util.*;
 
 /**
  * Responsible for taking a world position and trying to produce an

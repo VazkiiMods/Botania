@@ -10,6 +10,11 @@
 
 package org.violetmoon.botania.data.loot;
 
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.UnaryOperator;
+
 import net.minecraft.advancements.critereon.EntityEquipmentPredicate;
 import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 import net.minecraft.advancements.critereon.EntityPredicate;
@@ -59,11 +64,6 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
-
-import java.util.List;
-import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.UnaryOperator;
 
 public class BotaniaEquipmentLoot implements LootTableSubProvider {
 	public static final int COLOR_ENDERMAN_BODY = 0x1d1d21; // (black)

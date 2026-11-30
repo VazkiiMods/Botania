@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.client.gui.monocle;
 
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.ChatFormatting;
@@ -25,8 +27,6 @@ import net.minecraft.world.item.ItemStack;
 import org.violetmoon.botania.api.client.capability.MonocleHud;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.helper.FilterHelper;
-
-import java.util.List;
 
 public record ItemFrameHud(ItemFrame itemFrame) implements MonocleHud {
 	private static final int MAX_CONTENTS_COLUMNS = 9;

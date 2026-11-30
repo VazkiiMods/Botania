@@ -9,11 +9,11 @@
 
 package org.violetmoon.botania.api;
 
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ServiceLoader;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+
+import org.jetbrains.annotations.Nullable;
 
 public class ServiceUtil {
 	/**

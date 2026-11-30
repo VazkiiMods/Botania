@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.misc;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.core.BlockPos;
@@ -21,10 +25,6 @@ import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
-
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 public class BergamuteBlockEntity extends SpecialFlowerBlockEntity {
 	private static final int RANGE = 4;

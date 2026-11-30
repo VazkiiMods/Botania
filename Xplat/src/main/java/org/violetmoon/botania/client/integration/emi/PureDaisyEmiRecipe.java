@@ -9,10 +9,7 @@
 
 package org.violetmoon.botania.client.integration.emi;
 
-import dev.emi.emi.api.recipe.EmiRecipe;
-import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.WidgetHolder;
+import java.util.List;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -20,7 +17,10 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import org.violetmoon.botania.api.recipe.PureDaisyRecipe;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 
-import java.util.List;
+import dev.emi.emi.api.recipe.EmiRecipe;
+import dev.emi.emi.api.stack.EmiIngredient;
+import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.WidgetHolder;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -13,8 +13,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.ManaDiscountArmor;
+
+import org.jetbrains.annotations.Nullable;
 
 public class ElementiumHelmItem extends ElementiumArmorItem implements ManaDiscountArmor {
 	public ElementiumHelmItem(Type type, Holder<ArmorMaterial> material, double pixieChance, Properties properties) {

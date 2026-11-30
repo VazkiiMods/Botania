@@ -15,8 +15,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Abstract ID for a Botania block capability API with a context type.

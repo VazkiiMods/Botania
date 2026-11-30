@@ -10,6 +10,12 @@
 
 package org.violetmoon.botania.data;
 
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
@@ -19,12 +25,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.entity.BannerPattern;
 
 import org.violetmoon.botania.common.block.BotaniaBannerPatterns;
-
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 public class BannerPatternProvider implements DataProvider {
 	private final PackOutput.PathProvider pathProvider;

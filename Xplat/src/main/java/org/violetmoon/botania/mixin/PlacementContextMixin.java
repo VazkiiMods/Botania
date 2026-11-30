@@ -16,13 +16,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 
+import org.violetmoon.botania.common.world.SkyblockChunkGenerator;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.world.SkyblockChunkGenerator;
 
 /**
  * Based on code from CarpetSkyAdditions. Ensures terrain-sensitive structures generate where they should.

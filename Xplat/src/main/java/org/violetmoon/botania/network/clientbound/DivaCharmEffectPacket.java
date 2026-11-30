@@ -18,9 +18,9 @@ import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record DivaCharmEffectPacket(int entityId) implements CustomPacketPayload {
 

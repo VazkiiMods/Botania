@@ -9,11 +9,6 @@
 
 package org.violetmoon.botania.client.integration.ears;
 
-import com.unascribed.ears.api.EarsFeatureType;
-import com.unascribed.ears.api.OverrideResult;
-import com.unascribed.ears.api.registry.EarsInhibitorRegistry;
-import com.unascribed.ears.api.registry.EarsStateOverriderRegistry;
-
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +18,11 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.item.PhantomInkable;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.item.equipment.bauble.FlugelTiaraItem;
+
+import com.unascribed.ears.api.EarsFeatureType;
+import com.unascribed.ears.api.OverrideResult;
+import com.unascribed.ears.api.registry.EarsInhibitorRegistry;
+import com.unascribed.ears.api.registry.EarsStateOverriderRegistry;
 
 public class EarsIntegration {
 	public static void register() {

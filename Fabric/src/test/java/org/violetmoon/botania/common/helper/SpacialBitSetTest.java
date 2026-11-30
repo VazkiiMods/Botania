@@ -9,12 +9,12 @@
 
 package org.violetmoon.botania.common.helper;
 
+import java.util.function.Predicate;
+
 import net.minecraft.core.BlockPos;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
-import java.util.function.Predicate;
 
 public class SpacialBitSetTest {
 	public static final BlockPos initPos = new BlockPos(1, 2, 3);

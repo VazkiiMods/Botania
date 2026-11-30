@@ -11,8 +11,9 @@ package org.violetmoon.botania.api.mana;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.ManaItem;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Items with this tooltip component will render a mana bar above the tooltip.

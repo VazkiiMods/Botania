@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -28,8 +30,6 @@ import org.violetmoon.botania.common.advancements.UseItemSuccessTrigger;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.entity.PinkWitherEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
-
-import java.util.List;
 
 public class PinkinatorItem extends Item {
 

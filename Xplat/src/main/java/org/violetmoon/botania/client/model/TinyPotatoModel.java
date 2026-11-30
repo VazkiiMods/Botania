@@ -15,9 +15,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.client.render.blockentity.TinyPotatoBlockEntityRenderer;
+
+import org.jetbrains.annotations.Nullable;
 
 public class TinyPotatoModel extends DelegatedModel {
 	public TinyPotatoModel(BakedModel originalModel) {

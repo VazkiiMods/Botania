@@ -8,6 +8,18 @@
  */
 package org.violetmoon.botania.client.integration.jei;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+
+import org.violetmoon.botania.api.BotaniaAPI;
+import org.violetmoon.botania.api.recipe.BotanicalBreweryRecipe;
+import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
+
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -15,19 +27,7 @@ import mezz.jei.api.recipe.IFocus;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
-
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.recipe.BotanicalBreweryRecipe;
-import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

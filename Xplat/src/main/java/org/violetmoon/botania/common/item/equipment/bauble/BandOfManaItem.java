@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.Optional;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -23,8 +25,6 @@ import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.impl.mana.DefaultManaItemImpl;
 import org.violetmoon.botania.common.item.CustomCreativeTabContents;
 import org.violetmoon.botania.common.item.ManaTabletItem;
-
-import java.util.Optional;
 
 public class BandOfManaItem extends BaubleItem implements CustomCreativeTabContents {
 

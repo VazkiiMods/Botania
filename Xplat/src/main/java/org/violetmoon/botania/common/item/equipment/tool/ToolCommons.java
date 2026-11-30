@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
+import java.util.function.Predicate;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -32,14 +34,13 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.component.ManaRepair;
 import org.violetmoon.botania.common.item.BotaniaItemTiers;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.function.Predicate;
+import org.jetbrains.annotations.Nullable;
 
 public final class ToolCommons {
 

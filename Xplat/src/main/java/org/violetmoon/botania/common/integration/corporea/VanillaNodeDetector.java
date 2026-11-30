@@ -19,12 +19,13 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.corporea.CorporeaNode;
 import org.violetmoon.botania.api.corporea.CorporeaNodeDetector;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.common.impl.corporea.SidedVanillaCorporeaNode;
 import org.violetmoon.botania.common.impl.corporea.VanillaCorporeaNode;
+
+import org.jetbrains.annotations.Nullable;
 
 public class VanillaNodeDetector implements CorporeaNodeDetector {
 	@Nullable

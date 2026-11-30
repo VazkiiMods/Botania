@@ -8,10 +8,10 @@
  */
 package org.violetmoon.botania.common.advancements;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.function.BiConsumer;
 
 public class BotaniaCriteriaTriggers {
 	public static void init(BiConsumer<CriterionTrigger<?>, ResourceLocation> r) {

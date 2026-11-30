@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.misc;
 
+import java.util.Arrays;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -19,7 +21,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.recipe.PureDaisyRecipe;
@@ -29,7 +30,7 @@ import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.crafting.BlockStateRecipe;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 
-import java.util.Arrays;
+import org.jetbrains.annotations.Nullable;
 
 public class PureDaisyBlockEntity extends SpecialFlowerBlockEntity {
 	private static final String TAG_POSITION = "position";

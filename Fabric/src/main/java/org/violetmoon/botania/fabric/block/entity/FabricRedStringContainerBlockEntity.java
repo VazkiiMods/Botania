@@ -9,8 +9,8 @@
 
 package org.violetmoon.botania.fabric.block.entity;
 
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import java.util.EnumMap;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,11 +21,13 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+
 import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.fabric.block.capabilities.RedStringContainerStorage;
 
-import java.util.EnumMap;
+import org.jetbrains.annotations.Nullable;
 
 public class FabricRedStringContainerBlockEntity extends RedStringContainerBlockEntity {
 	@Nullable

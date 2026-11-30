@@ -1,6 +1,9 @@
 package org.violetmoon.botania.mixin.datafixers;
 
-import com.google.common.collect.ImmutableSet;
+import java.util.Map;
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
+
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.templates.TypeTemplate;
@@ -10,15 +13,12 @@ import net.minecraft.util.datafix.fixes.WriteAndReadFix;
 import net.minecraft.util.datafix.schemas.V1460;
 import net.minecraft.util.datafix.schemas.V99;
 
+import com.google.common.collect.ImmutableSet;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.Map;
-import java.util.function.Supplier;
-import java.util.stream.IntStream;
 
 /**
  * This mixin serves the same purpose as vanilla's {@link V99} class,

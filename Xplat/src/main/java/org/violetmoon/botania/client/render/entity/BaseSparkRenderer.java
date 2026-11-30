@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.client.render.entity;
 
+import java.util.Objects;
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -21,14 +24,12 @@ import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 
-import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix4f;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.entity.SparkBaseEntity;
 
-import java.util.Objects;
-import java.util.Random;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

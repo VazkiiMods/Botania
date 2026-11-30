@@ -8,8 +8,9 @@
  */
 package org.violetmoon.botania.client.patchouli.component;
 
-import com.google.common.collect.ImmutableList;
-import com.google.gson.annotations.SerializedName;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.UnaryOperator;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
@@ -22,9 +23,8 @@ import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 
 import vazkii.patchouli.api.IVariable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.UnaryOperator;
+import com.google.common.collect.ImmutableList;
+import com.google.gson.annotations.SerializedName;
 
 /**
  * Patchouli custom component that draws a rotating circle of items from the defined recipe.

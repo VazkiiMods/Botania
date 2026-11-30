@@ -9,9 +9,11 @@
 
 package org.violetmoon.botania.neoforge.attachments;
 
-import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
+import java.util.Map;
+import java.util.function.Supplier;
 
 import net.minecraft.world.entity.item.PrimedTnt;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.EntityEvent;
@@ -23,8 +25,7 @@ import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.common.entity.attachment.BotaniaDataAttachments;
 import org.violetmoon.botania.common.entity.attachment.UnethicalTnt;
 
-import java.util.Map;
-import java.util.function.Supplier;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 
 public final class NeoForgeEntityAttachments {
 	private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =

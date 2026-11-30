@@ -1,14 +1,12 @@
 #Organize Import Order
 #Sat Mar 07 20:20:06 CET 2020
-11=\#
-10=java
-9=javax
-8=vazkii
-7=top
-6=org
-5=net
-4=mezz
-3=me
-2=it
-1=dev
-0=com
+0=java
+1=javax
+2=com.mojang
+3=net.minecraft
+4=net.fabricmc
+5=net.neoforged
+6=org.violetmoon
+7=vazkii
+8=
+9=\#

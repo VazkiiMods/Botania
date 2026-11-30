@@ -8,7 +8,9 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
-import com.google.common.collect.ImmutableList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -32,8 +34,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.Unmodifiable;
 import org.violetmoon.botania.api.item.SequentialBreaker;
 import org.violetmoon.botania.api.item.WireframeCoordinateListProvider;
 import org.violetmoon.botania.api.item.capability.Relic;
@@ -46,9 +46,9 @@ import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.equipment.tool.ToolCommons;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import com.google.common.collect.ImmutableList;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.Unmodifiable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

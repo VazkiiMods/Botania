@@ -8,7 +8,10 @@
  */
 package org.violetmoon.botania.data.recipes;
 
-import com.google.common.collect.Sets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
@@ -23,10 +26,7 @@ import net.minecraft.world.item.crafting.Recipe;
 
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
+import com.google.common.collect.Sets;
 
 // [VanillaCopy] RecipeProvider's non-static implementation, except getName() is not final
 public abstract class BotaniaRecipeProvider implements DataProvider {

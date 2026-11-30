@@ -8,12 +8,12 @@
  */
 package org.violetmoon.botania.api.block.entity;
 
+import java.util.Locale;
+
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-
-import java.util.Locale;
 
 /**
  * Base Interface for the Petal Apothecary block entity

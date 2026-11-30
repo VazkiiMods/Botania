@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
@@ -23,6 +22,8 @@ import org.violetmoon.botania.api.mana.ManaPool;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+
+import org.jetbrains.annotations.Nullable;
 
 public class ManastarBlockEntity extends SpecialFlowerBlockEntity {
 

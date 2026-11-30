@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -29,7 +31,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.brew.BotaniaBrews;
@@ -38,7 +39,7 @@ import org.violetmoon.botania.common.helper.NbtHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.brew.IncenseStickItem;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class IncensePlateBlockEntity extends ExposedSimpleInventoryBlockEntity implements WorldlyContainer {
 	private static final String TAG_TIME_LEFT = "timeLeft";

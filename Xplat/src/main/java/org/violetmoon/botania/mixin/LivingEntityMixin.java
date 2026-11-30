@@ -9,9 +9,6 @@
 
 package org.violetmoon.botania.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -19,14 +16,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 
+import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
+import org.violetmoon.botania.api.item.BlockChangedListenerBauble;
+import org.violetmoon.botania.common.handler.EquipmentHandler;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
-import org.violetmoon.botania.api.item.BlockChangedListenerBauble;
-import org.violetmoon.botania.common.handler.EquipmentHandler;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {

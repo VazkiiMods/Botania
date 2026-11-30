@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.block;
 
-import com.google.common.collect.Iterables;
+import java.util.ArrayList;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,8 +34,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.common.block.entity.LuminizerBlockEntity;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.google.common.collect.Iterables;
 
 public class LuminizerLauncherBlock extends Block implements SimpleWaterloggedBlock {
 

@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.common.block.entity.redstring;
 
+import java.util.Objects;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.Objects;
 
 public class RedStringContainerBlockEntity extends RedStringBlockEntity {
 	public RedStringContainerBlockEntity(BlockPos pos, BlockState state) {

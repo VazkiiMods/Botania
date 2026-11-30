@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.client.render.entity;
 
+import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.Function;
+
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -56,10 +60,6 @@ import org.violetmoon.botania.client.render.blockentity.TinyPotatoBlockEntityRen
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
-
-import java.util.Map;
-import java.util.function.Consumer;
-import java.util.function.Function;
 
 public final class EntityRenderers {
 	public interface EntityRendererConsumer {

@@ -9,8 +9,6 @@
 
 package org.violetmoon.botania.client.model;
 
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Iterables;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.HumanoidModel;
@@ -19,6 +17,9 @@ import net.minecraft.world.entity.HumanoidArm;
 
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
+
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.Iterables;
 
 // [VanillaCopy] PlayerModel, only the parts relevant to the Gaia Guardian
 public class GaiaGuardianModel extends HumanoidModel<GaiaGuardianEntity> {

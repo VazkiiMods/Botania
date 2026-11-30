@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.api.configdata;
 
+import java.util.List;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -22,8 +24,6 @@ import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

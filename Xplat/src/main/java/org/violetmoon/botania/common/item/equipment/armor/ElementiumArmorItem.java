@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.armor;
 
-import com.google.common.base.Suppliers;
+import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -26,8 +27,7 @@ import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.handler.PixieHandler;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.List;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.block.mana;
 
-import com.google.common.base.Suppliers;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,7 +45,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.internal.OptionallyColored;
@@ -60,8 +60,8 @@ import org.violetmoon.botania.common.item.CustomCreativeTabContents;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 
-import java.util.Optional;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaSpreaderBlock extends BotaniaWaterloggedEntityBlock
 		implements OptionallyColored, CustomCreativeTabContents {

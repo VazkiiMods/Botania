@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,8 +22,6 @@ import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.block.entity.flower.FloatingFlowerBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 import org.violetmoon.botania.xplat.BotaniaConfig;
-
-import java.util.Random;
 
 public class FloatingFlowerBlockEntityRenderer implements BlockEntityRenderer<FloatingFlowerBlockEntity> {
 

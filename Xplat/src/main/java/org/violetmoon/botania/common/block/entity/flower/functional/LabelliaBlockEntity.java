@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,8 +36,6 @@ import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.network.clientbound.FlowerTakeItemEffectPacket;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public class LabelliaBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int PICKUP_RANGE = 0;

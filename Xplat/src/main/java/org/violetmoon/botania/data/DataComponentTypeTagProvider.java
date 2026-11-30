@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -19,8 +21,6 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.resources.ResourceKey;
 
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.concurrent.CompletableFuture;
 
 public class DataComponentTypeTagProvider extends IntrinsicHolderTagsProvider<DataComponentType<?>> {
 

@@ -9,8 +9,9 @@
 
 package org.violetmoon.botania.neoforge.client.integration.sodium;
 
-import net.caffeinemc.mods.sodium.api.texture.SpriteUtil;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+
+import net.caffeinemc.mods.sodium.api.texture.SpriteUtil;
 
 // Would love to have this in Xplat, but sodium-common is a Loom project.
 public class SodiumNeoforgeHelper {

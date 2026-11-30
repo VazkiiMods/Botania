@@ -9,13 +9,13 @@
 
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.Arrays;
+import java.util.List;
+
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.api.recipe.ProcessingRecipeInput;
-
-import java.util.Arrays;
-import java.util.List;
 
 public class StacksProcessingRecipeInput implements ProcessingRecipeInput {
 	private final ItemStack[] stacks;

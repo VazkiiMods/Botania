@@ -23,7 +23,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.lib.ResourcesLib;
@@ -31,6 +30,8 @@ import org.violetmoon.botania.client.model.AvatarModel;
 import org.violetmoon.botania.client.model.BotaniaModelLayers;
 import org.violetmoon.botania.common.block.entity.AvatarBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
+
+import org.jetbrains.annotations.Nullable;
 
 public class AvatarBlockEntityRenderer implements BlockEntityRenderer<AvatarBlockEntity> {
 

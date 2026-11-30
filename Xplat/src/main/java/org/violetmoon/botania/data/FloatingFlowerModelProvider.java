@@ -8,8 +8,9 @@
  */
 package org.violetmoon.botania.data;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,9 +32,8 @@ import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.block.flower.FloatingFlowerBaseBlock;
 import org.violetmoon.botania.common.item.GrassSeedsItem;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

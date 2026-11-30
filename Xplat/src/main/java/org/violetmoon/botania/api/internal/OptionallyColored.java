@@ -9,9 +9,9 @@
 
 package org.violetmoon.botania.api.internal;
 
-import net.minecraft.world.item.DyeColor;
-
 import java.util.Optional;
+
+import net.minecraft.world.item.DyeColor;
 
 /**
  * Specifies an optional color of a thing. That doesn't necessarily mean that thing is dyeable.

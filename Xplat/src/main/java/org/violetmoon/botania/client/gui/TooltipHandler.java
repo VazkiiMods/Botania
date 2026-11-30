@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.gui;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -16,8 +18,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import org.violetmoon.botania.common.item.ResoluteIvyItem;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public final class TooltipHandler {
 

@@ -25,11 +25,12 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.LuminizerBlockEntity;
 import org.violetmoon.botania.common.entity.LuminizerMoverEntity;
 import org.violetmoon.botania.common.item.PhantomInkItem;
+
+import org.jetbrains.annotations.Nullable;
 
 public class LuminizerBlock extends BotaniaWaterloggedEntityBlock {
 

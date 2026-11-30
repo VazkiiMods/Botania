@@ -8,11 +8,12 @@
  */
 package org.violetmoon.botania.api.neoforge.mana;
 
+import java.util.List;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.Event;
 
-import java.util.List;
+import net.neoforged.bus.api.Event;
 
 /**
  * Fired when the mod is gathering all items on a player that have mana.

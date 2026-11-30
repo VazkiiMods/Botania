@@ -9,14 +9,14 @@
 
 package org.violetmoon.botania.api.entity.attachment;
 
+import java.util.function.BiConsumer;
+
 import com.mojang.serialization.Codec;
 
 import net.minecraft.resources.ResourceLocation;
 
 import org.violetmoon.botania.api.BotaniaRegistries;
 import org.violetmoon.botania.common.helper.RegistryHelper;
-
-import java.util.function.BiConsumer;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

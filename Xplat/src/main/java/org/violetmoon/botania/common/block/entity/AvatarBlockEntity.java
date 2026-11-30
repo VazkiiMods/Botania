@@ -20,11 +20,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.block.entity.Avatar;
 import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.common.block.AvatarBlock;
+
+import org.jetbrains.annotations.UnknownNullability;
 
 public class AvatarBlockEntity extends SimpleInventoryBlockEntity implements Avatar, ManaReceiver {
 	private static final int MAX_MANA = 6400;

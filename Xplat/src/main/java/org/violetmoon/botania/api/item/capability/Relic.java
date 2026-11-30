@@ -8,13 +8,14 @@
  */
 package org.violetmoon.botania.api.item.capability;
 
+import java.util.UUID;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.capability.ItemApiNoContext;
 
-import java.util.UUID;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

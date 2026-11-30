@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.neoforge.data.gog;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
@@ -18,8 +20,6 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
-
-import java.util.function.BiConsumer;
 
 public class GogBlockUseLootProvider implements LootTableSubProvider {
 	public GogBlockUseLootProvider(HolderLookup.Provider provider) {}

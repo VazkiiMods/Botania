@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.function.Predicate;
+
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,8 +24,6 @@ import net.minecraft.world.level.Level;
 import org.violetmoon.botania.common.entity.VineBallEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.PlayerHelper;
-
-import java.util.function.Predicate;
 
 public class LivingwoodSlingshotItem extends Item {
 

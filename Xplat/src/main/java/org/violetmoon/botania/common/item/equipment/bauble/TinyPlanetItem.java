@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
-import com.google.common.base.Predicates;
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,7 @@ import org.violetmoon.botania.client.render.AccessoryRenderer;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.List;
+import com.google.common.base.Predicates;
 
 public class TinyPlanetItem extends BaubleItem {
 

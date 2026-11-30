@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -23,10 +27,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 public class FloralFertilizerItem extends Item {
 	private static final int RANGE = 3;

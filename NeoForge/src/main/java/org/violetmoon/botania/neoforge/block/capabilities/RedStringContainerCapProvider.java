@@ -11,14 +11,16 @@ package org.violetmoon.botania.neoforge.block.capabilities;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.common.util.Lazy;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.EmptyItemHandler;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class RedStringContainerCapProvider implements ICapabilityProvider<RedStringContainerBlockEntity, @Nullable Direction, IItemHandler> {
 	private static final Lazy<IItemHandler> EMPTY = Lazy.of(EmptyItemHandler::new);

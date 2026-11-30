@@ -8,6 +8,12 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -28,7 +34,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.CoordBoundItem;
 import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
@@ -40,11 +45,7 @@ import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.network.clientbound.FlugelEyeEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

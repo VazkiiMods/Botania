@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +36,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.client.gui.ItemsRemainingRenderHandler;
@@ -44,9 +47,7 @@ import org.violetmoon.botania.common.item.equipment.tool.ToolCommons;
 import org.violetmoon.botania.common.item.relic.RingOfLokiItem;
 import org.violetmoon.botania.common.item.rod.ShiftingCrustRodItem;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
 
 public class AstrolabeItem extends Item {
 

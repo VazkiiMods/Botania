@@ -10,11 +10,11 @@ package org.violetmoon.botania.client.integration.rei;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import me.shedaniel.math.FloatingPoint;
-import me.shedaniel.math.Point;
-
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
+
+import me.shedaniel.math.FloatingPoint;
+import me.shedaniel.math.Point;
 
 interface CategoryUtils {
 	/**

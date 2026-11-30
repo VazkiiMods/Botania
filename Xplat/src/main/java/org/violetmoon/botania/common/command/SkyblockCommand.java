@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.command;
 
+import java.util.UUID;
+
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -32,8 +34,6 @@ import org.violetmoon.botania.common.world.IslandPos;
 import org.violetmoon.botania.common.world.SkyblockChunkGenerator;
 import org.violetmoon.botania.common.world.SkyblockSavedData;
 import org.violetmoon.botania.common.world.SkyblockWorldEvents;
-
-import java.util.UUID;
 
 public class SkyblockCommand {
 	private static final SimpleCommandExceptionType NOT_SKYBLOCK_WORLD = new SimpleCommandExceptionType(

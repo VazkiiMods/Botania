@@ -8,6 +8,14 @@
  */
 package org.violetmoon.botania.common.block;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.function.ToIntFunction;
+import java.util.stream.Stream;
+
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.dispenser.BlockSource;
@@ -57,7 +65,6 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.entity.PetalApothecary;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.AlfheimPortalState;
@@ -138,13 +145,7 @@ import org.violetmoon.botania.common.item.block.SpecialFlowerBlockItem;
 import org.violetmoon.botania.common.item.block.TinyPotatoBlockItem;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.function.ToIntFunction;
-import java.util.stream.Stream;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

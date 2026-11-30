@@ -9,10 +9,14 @@
 
 package org.violetmoon.botania.api.fabric;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+
+import net.minecraft.util.Unit;
+
 import net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup;
 import net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup;
 import net.fabricmc.fabric.api.lookup.v1.item.ItemApiLookup;
-import net.minecraft.util.Unit;
 
 import org.violetmoon.botania.api.capability.ApiIdBlock;
 import org.violetmoon.botania.api.capability.ApiIdEntity;
@@ -31,9 +35,6 @@ import org.violetmoon.botania.api.capability.registration.EntityRegistrationNoCo
 import org.violetmoon.botania.api.capability.registration.EntityRegistrationWithContext;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationNoContext;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithContext;
-
-import java.util.IdentityHashMap;
-import java.util.Map;
 
 public final class BotaniaFabricCapabilities {
 	private static final Map<ApiIdBlock<?>, BlockApiLookup<?, ?>> FOR_BLOCKS = new IdentityHashMap<>();

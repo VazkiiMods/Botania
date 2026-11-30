@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.patchouli.component;
 
+import java.util.function.UnaryOperator;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,8 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IVariable;
-
-import java.util.function.UnaryOperator;
 
 /**
  * Patchouli custom component that draws provided stacks arranged like the Terrestial Agglomeration Plate multiblock.

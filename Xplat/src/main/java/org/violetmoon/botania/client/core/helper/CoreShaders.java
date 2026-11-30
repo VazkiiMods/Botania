@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.core.helper;
 
+import java.util.function.Consumer;
+
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
@@ -15,11 +17,10 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.network.TriConsumer;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.function.Consumer;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

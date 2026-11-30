@@ -9,18 +9,19 @@
 
 package org.violetmoon.botania.neoforge.integration.corporea;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
 import net.neoforged.neoforge.items.IItemHandler;
 
 import org.violetmoon.botania.api.corporea.CorporeaRequest;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.common.impl.corporea.AbstractCorporeaNode;
 
-import java.util.List;
+import com.google.common.collect.ImmutableList;
 
 public class NeoForgeCapCorporeaNode extends AbstractCorporeaNode {
 	protected final IItemHandler inv;

@@ -21,9 +21,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.network.CompressedPosition;
 
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
-
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public record ItemSmokeEffectPacket(Vec3 position, int itemId, int numParticles) implements CustomPacketPayload {
 

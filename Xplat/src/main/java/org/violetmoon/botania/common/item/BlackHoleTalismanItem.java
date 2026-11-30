@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +36,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.client.gui.ItemsRemainingRenderHandler;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
@@ -42,7 +43,7 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public class BlackHoleTalismanItem extends Item {
 

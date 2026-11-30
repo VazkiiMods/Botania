@@ -9,8 +9,6 @@
 
 package org.violetmoon.botania.neoforge.client.xplat;
 
-import com.google.common.base.Supplier;
-import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -29,17 +27,21 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.neoforge.item.TinyPotatoRenderEvent;
 import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.neoforge.client.integration.embeddium.EmbeddiumHelper;
 import org.violetmoon.botania.neoforge.client.integration.sodium.SodiumNeoforgeHelper;
 import org.violetmoon.botania.neoforge.client.model.NeoForgePlatformModel;
 import org.violetmoon.botania.xplat.XplatAbstractions;
+
+import com.google.common.base.Supplier;
+import com.google.common.base.Suppliers;
+import org.jetbrains.annotations.Nullable;
 
 public class NeoForgeClientXplatImpl implements ClientXplatAbstractions {
 	@Override

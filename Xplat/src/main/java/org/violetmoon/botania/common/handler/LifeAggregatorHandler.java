@@ -18,9 +18,10 @@ import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
 import org.violetmoon.botania.mixin.BaseSpawnerAccessor;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * LifeAggregatorCarryable implementations for vanilla blocks the Life Aggregator should be able to pick up by default.

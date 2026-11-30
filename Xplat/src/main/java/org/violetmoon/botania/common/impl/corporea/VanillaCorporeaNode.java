@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.common.impl.corporea;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import org.violetmoon.botania.api.corporea.CorporeaRequest;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 
-import java.util.List;
+import com.google.common.collect.ImmutableList;
 
 public class VanillaCorporeaNode extends AbstractCorporeaNode {
 

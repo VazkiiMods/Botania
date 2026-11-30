@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
+import java.util.List;
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +17,6 @@ import net.minecraft.world.phys.AABB;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.ManaSpreader;
-
-import java.util.List;
 
 public class TripwireLens extends Lens {
 

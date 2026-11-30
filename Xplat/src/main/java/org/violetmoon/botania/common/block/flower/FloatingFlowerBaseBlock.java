@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -30,7 +34,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.entity.FloatingFlower;
 import org.violetmoon.botania.api.block.entity.FloatingFlowerProvider;
@@ -43,9 +46,7 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class FloatingFlowerBaseBlock extends BotaniaWaterloggedEntityBlock {
 	private static final VoxelShape SHAPE = box(1.6, 1.6, 1.6, 14.4, 14.4, 14.4);

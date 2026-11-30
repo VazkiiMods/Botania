@@ -14,9 +14,10 @@ import com.mojang.serialization.Codec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
+import org.violetmoon.botania.api.BotaniaAPI;
+
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.BotaniaAPI;
 
 /**
  * Abstract parent class for a Botania data attachment identifier.

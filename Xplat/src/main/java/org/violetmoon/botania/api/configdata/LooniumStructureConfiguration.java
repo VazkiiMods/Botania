@@ -9,7 +9,10 @@
 
 package org.violetmoon.botania.api.configdata;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -19,11 +22,8 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride;
 
+import com.google.common.collect.ImmutableList;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Function;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

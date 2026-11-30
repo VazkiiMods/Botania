@@ -1,5 +1,8 @@
 package org.violetmoon.botania.datafix;
 
+import java.util.Map;
+import java.util.function.Supplier;
+
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.templates.TypeTemplate;
@@ -7,9 +10,6 @@ import com.mojang.datafixers.types.templates.TypeTemplate;
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
 import net.minecraft.util.datafix.schemas.V100;
-
-import java.util.Map;
-import java.util.function.Supplier;
 
 // Let's hope no other mod chooses this one specifically; We need a unique schema to register new entities since we're
 // also datafixing old ones to match the new types.

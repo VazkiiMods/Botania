@@ -8,7 +8,10 @@
  */
 package org.violetmoon.botania.common.crafting;
 
-import com.google.common.base.Suppliers;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.HolderLookup;
@@ -28,9 +31,7 @@ import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
 
 public class LexiconElvenTradeRecipe implements ElvenTradeRecipe {
 	public static final LexiconElvenTradeRecipe INSTANCE = new LexiconElvenTradeRecipe();

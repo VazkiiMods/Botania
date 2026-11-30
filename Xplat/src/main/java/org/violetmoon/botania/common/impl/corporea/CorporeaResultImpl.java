@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.common.impl.corporea;
 
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.api.corporea.CorporeaNode;
 import org.violetmoon.botania.api.corporea.CorporeaResult;
 
-import java.util.List;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 
 public record CorporeaResultImpl(List<ItemStack> stacks, int matchedCount, int extractedCount,
 		Object2IntMap<CorporeaNode> matchCountsByNode) implements CorporeaResult {

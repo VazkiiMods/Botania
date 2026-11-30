@@ -10,7 +10,9 @@
 
 package org.violetmoon.botania.fabric.data.xplat;
 
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalFluidTags;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -18,11 +20,10 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalFluidTags;
+
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.data.util.DummyTagLookup;
-
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 public class ConventionalFluidTagProvider extends IntrinsicHolderTagsProvider<Fluid> {
 	private static final Set<TagKey<Fluid>> RELEVANT_TAGS = Set.of(

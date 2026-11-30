@@ -16,14 +16,15 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
+import org.violetmoon.botania.api.item.capability.BlockProvider;
+import org.violetmoon.botania.common.lib.BotaniaTags;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.api.item.capability.BlockProvider;
-import org.violetmoon.botania.common.lib.BotaniaTags;
 
 @Mixin(Inventory.class)
 public class InventoryMixin {

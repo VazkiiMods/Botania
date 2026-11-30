@@ -8,9 +8,6 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
-import com.google.common.base.Predicates;
-import com.google.common.collect.Iterables;
-
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -23,6 +20,9 @@ import net.minecraft.world.phys.AABB;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.item.BotaniaItems;
+
+import com.google.common.base.Predicates;
+import com.google.common.collect.Iterables;
 
 public class InfluenceLens extends Lens {
 

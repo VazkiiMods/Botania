@@ -8,11 +8,16 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.stream.IntStream;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
-import net.minecraft.world.*;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,8 +35,6 @@ import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.helper.InventoryHelper;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.stream.IntStream;
 
 public class BaubleBoxItem extends Item {
 	public static final int SIZE = 24;

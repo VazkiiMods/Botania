@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
@@ -23,8 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
-
-import java.util.function.Supplier;
 
 public class PoweredSpecialFlowerBlock extends SpecialFlowerBlock implements RedstoneSensitiveBlock {
 	public PoweredSpecialFlowerBlock(Holder<MobEffect> stewEffect, int stewDuration, Properties props,

@@ -8,12 +8,13 @@
  */
 package org.violetmoon.botania.api.neoforge.recipe;
 
+import java.util.List;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.bus.api.Event;
 
-import java.util.List;
+import net.neoforged.bus.api.Event;
 
 /**
  * An event fired when an Elven Portal updates. The portal's

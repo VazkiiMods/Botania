@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.handler;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -16,10 +20,6 @@ import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
 
 import org.violetmoon.botania.common.helper.RegistryHelper;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

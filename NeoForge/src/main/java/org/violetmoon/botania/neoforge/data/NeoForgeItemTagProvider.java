@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.neoforge.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -20,11 +22,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-import org.jetbrains.annotations.NotNull;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.NotNull;
 
 public class NeoForgeItemTagProvider extends ItemTagsProvider {
 	public NeoForgeItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,

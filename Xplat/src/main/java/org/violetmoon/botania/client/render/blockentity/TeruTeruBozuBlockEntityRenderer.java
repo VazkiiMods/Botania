@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.blockentity;
 
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -17,7 +19,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.client.lib.ResourcesLib;
@@ -26,7 +27,7 @@ import org.violetmoon.botania.client.model.TeruTeruBozuModel;
 import org.violetmoon.botania.common.block.entity.TeruTeruBozuBlockEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import java.util.Random;
+import org.jetbrains.annotations.Nullable;
 
 public class TeruTeruBozuBlockEntityRenderer implements BlockEntityRenderer<TeruTeruBozuBlockEntity> {
 

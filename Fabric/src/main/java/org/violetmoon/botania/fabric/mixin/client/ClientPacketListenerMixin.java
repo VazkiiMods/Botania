@@ -13,13 +13,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket;
 
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
+import org.violetmoon.botania.common.handler.BotaniaRecipeIngredientsCache;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
-import org.violetmoon.botania.common.handler.BotaniaRecipeIngredientsCache;
 
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {

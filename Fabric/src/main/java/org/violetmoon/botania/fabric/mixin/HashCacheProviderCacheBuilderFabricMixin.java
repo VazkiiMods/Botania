@@ -9,20 +9,20 @@
 
 package org.violetmoon.botania.fabric.mixin;
 
+import java.nio.file.Path;
+import java.util.Map;
+
+import net.minecraft.data.HashCache;
+
+import org.violetmoon.botania.fabric.data.FabricDatagenMixinHelper;
+
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSortedMap;
 import com.google.common.hash.HashCode;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-
-import net.minecraft.data.HashCache;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.violetmoon.botania.fabric.data.FabricDatagenMixinHelper;
-
-import java.nio.file.Path;
-import java.util.Map;
 
 /**
  * Patches HashCache to write its in sorted order, so that the datagen cache files can be committed.

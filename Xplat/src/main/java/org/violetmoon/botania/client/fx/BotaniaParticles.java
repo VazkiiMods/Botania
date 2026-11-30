@@ -8,14 +8,14 @@
  */
 package org.violetmoon.botania.client.fx;
 
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.ResourceLocation;
-
-import java.util.function.BiConsumer;
-import java.util.function.Function;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

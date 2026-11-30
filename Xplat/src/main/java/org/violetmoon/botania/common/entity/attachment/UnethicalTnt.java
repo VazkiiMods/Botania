@@ -9,7 +9,8 @@
 
 package org.violetmoon.botania.common.entity.attachment;
 
-import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,8 +24,7 @@ import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import org.violetmoon.botania.api.attachment.DataMarkerId;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.WeakHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

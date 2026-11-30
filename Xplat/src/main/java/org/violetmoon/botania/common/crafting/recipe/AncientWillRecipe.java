@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.crafting.recipe;
 
+import java.util.Objects;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
@@ -21,8 +23,6 @@ import net.minecraft.world.level.Level;
 import org.violetmoon.botania.api.item.AncientWillContainer;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.item.AncientWillItem;
-
-import java.util.Objects;
 
 public class AncientWillRecipe extends CustomRecipe {
 	public static final RecipeSerializer<AncientWillRecipe> SERIALIZER = new SimpleCraftingRecipeSerializer<>(AncientWillRecipe::new);

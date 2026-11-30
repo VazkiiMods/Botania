@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.loot;
 
-import com.google.common.collect.ImmutableSet;
+import java.util.Set;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.entity.player.Player;
@@ -20,7 +21,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 import org.violetmoon.botania.common.helper.PlayerHelper;
 
-import java.util.Set;
+import com.google.common.collect.ImmutableSet;
 
 public class RealPlayerCondition implements LootItemCondition {
 	public static final RealPlayerCondition INSTANCE = new RealPlayerCondition();

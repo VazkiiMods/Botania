@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.gui.bag;
 
+import java.util.List;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -30,8 +32,6 @@ import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.common.item.ColoredContentsPouchItem;
-
-import java.util.List;
 
 public class ColoredContentsPouchScreen extends AbstractContainerScreen<ColoredContentsPouchMenu> {
 

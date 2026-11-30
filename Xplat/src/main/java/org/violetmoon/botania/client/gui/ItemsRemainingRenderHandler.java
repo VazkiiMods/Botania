@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.gui;
 
+import java.text.NumberFormat;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.ChatFormatting;
@@ -20,12 +22,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.client.integration.shared.LocaleHelper;
 import org.violetmoon.botania.network.clientbound.UpdateItemsRemainingPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.text.NumberFormat;
+import org.jetbrains.annotations.Nullable;
 
 public final class ItemsRemainingRenderHandler {
 

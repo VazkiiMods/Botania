@@ -9,21 +9,23 @@
 
 package org.violetmoon.botania.fabric.block.capabilities;
 
+import java.util.Iterator;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+
 import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 
-import java.util.Iterator;
+import org.jetbrains.annotations.Nullable;
 
 public class RedStringContainerStorage implements Storage<ItemVariant> {
 	private final RedStringContainerBlockEntity container;

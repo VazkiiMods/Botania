@@ -8,6 +8,18 @@
  */
 package org.violetmoon.botania.common.entity;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.ChatFormatting;
@@ -34,7 +46,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.api.item.capability.ManaItem;
@@ -54,17 +65,7 @@ import org.violetmoon.botania.network.clientbound.SparkManaFlowEffectPacket;
 import org.violetmoon.botania.network.clientbound.SparkNetIndicatorEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
+import org.jetbrains.annotations.Nullable;
 
 public class ManaSparkEntity extends SparkBaseEntity implements ManaSpark {
 	private static final int TRANSFER_RATE = 1000;

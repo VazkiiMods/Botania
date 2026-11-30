@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
+import java.util.List;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -20,8 +22,6 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-
-import java.util.List;
 
 public class ElementiumShearsItem extends ManasteelShearsItem {
 

@@ -8,17 +8,17 @@
  */
 package org.violetmoon.botania.data.util;
 
-import com.google.gson.JsonArray;
-import com.mojang.datafixers.util.Pair;
-
-import net.minecraft.resources.ResourceLocation;
-
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import com.mojang.datafixers.util.Pair;
+
+import net.minecraft.resources.ResourceLocation;
+
+import com.google.gson.JsonArray;
+import org.jetbrains.annotations.Nullable;
 
 public class OverrideHolder {
 	final List<ModelOverride> modelOverrides = new ArrayList<>();

@@ -10,6 +10,12 @@
 
 package org.violetmoon.botania.common.item;
 
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,12 +28,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.RegistryHelper;
-
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Supplier;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

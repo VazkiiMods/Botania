@@ -9,9 +9,9 @@
 
 package org.violetmoon.botania.test;
 
-import org.violetmoon.botania.xplat.BotaniaConfig;
-
 import java.util.List;
+
+import org.violetmoon.botania.xplat.BotaniaConfig;
 
 /**
  * Convenience class to allow mocking of one or more config values by overriding

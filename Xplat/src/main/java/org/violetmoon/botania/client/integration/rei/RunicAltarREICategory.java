@@ -8,6 +8,18 @@
  */
 package org.violetmoon.botania.client.integration.rei;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+import org.violetmoon.botania.api.BotaniaAPI;
+import org.violetmoon.botania.client.gui.HUDHandler;
+import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
+
 import me.shedaniel.math.FloatingPoint;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
@@ -19,18 +31,6 @@ import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.util.EntryStacks;
-
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-
-import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.client.gui.HUDHandler;
-import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class RunicAltarREICategory implements DisplayCategory<RunicAltarREIDisplay> {
 	private final EntryStack<ItemStack> altar = EntryStacks.of(new ItemStack(BotaniaBlocks.RUNIC_ALTAR));

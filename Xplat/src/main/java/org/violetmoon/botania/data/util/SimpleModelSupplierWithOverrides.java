@@ -8,12 +8,12 @@
  */
 package org.violetmoon.botania.data.util;
 
+import net.minecraft.data.models.model.DelegatedModel;
+import net.minecraft.resources.ResourceLocation;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
-import net.minecraft.data.models.model.DelegatedModel;
-import net.minecraft.resources.ResourceLocation;
 
 public class SimpleModelSupplierWithOverrides extends DelegatedModel {
 	private final OverrideHolder overrides;

@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.test.block;
 
+import java.util.List;
+import java.util.Objects;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -26,15 +29,13 @@ import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.mixin.MushroomCowAccessor;
 import org.violetmoon.botania.test.TestingUtil;
 
-import java.util.List;
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
 
 public class DrumBlockTest {
 	private static final String TEMPLATE = "botania:block/drum_of_the_gathering";

@@ -10,6 +10,8 @@
 
 package org.violetmoon.botania.fabric.data.fabric;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -18,8 +20,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
 import org.violetmoon.botania.data.BlockTagProvider;
-
-import java.util.concurrent.CompletableFuture;
 
 public class FabricBlockTagProvider extends BlockTagProvider {
 

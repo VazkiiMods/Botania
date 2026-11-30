@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
+import java.util.Set;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.FastColor;
@@ -30,8 +32,6 @@ import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.mixin.CreeperAccessor;
 import org.violetmoon.botania.mixin.MobAccessor;
 import org.violetmoon.botania.mixin.NearestAttackableTargetGoalAccessor;
-
-import java.util.Set;
 
 public class TigerseyeBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int RANGE = 10;

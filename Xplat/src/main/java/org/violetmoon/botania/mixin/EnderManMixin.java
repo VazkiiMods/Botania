@@ -14,11 +14,12 @@ import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.common.block.entity.flower.functional.VinculotusBlockEntity;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.block.entity.flower.functional.VinculotusBlockEntity;
 
 @Mixin(EnderMan.class)
 public abstract class EnderManMixin extends Monster {

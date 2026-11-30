@@ -21,18 +21,22 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.client.core.SkyblockWorldInfo;
+import org.violetmoon.botania.client.render.world.SkyblockSkyRenderer;
+import org.violetmoon.botania.client.render.world.WorldOverlays;
+import org.violetmoon.botania.xplat.BotaniaConfig;
+
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.client.core.SkyblockWorldInfo;
-import org.violetmoon.botania.client.render.world.SkyblockSkyRenderer;
-import org.violetmoon.botania.client.render.world.WorldOverlays;
-import org.violetmoon.botania.xplat.BotaniaConfig;
 
 /**
  * This Mixin implements the Garden of Glass skybox and some in-world overlays.

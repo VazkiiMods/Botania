@@ -9,20 +9,21 @@
 
 package org.violetmoon.botania.neoforge.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.damagesource.DamageSource;
+
 import net.neoforged.neoforge.common.damagesource.IDeathMessageProvider;
 
+import org.violetmoon.botania.common.BotaniaDamageTypes;
+import org.violetmoon.botania.common.block.entity.AlfheimPortalBlockEntity;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Slice;
-import org.violetmoon.botania.common.BotaniaDamageTypes;
-import org.violetmoon.botania.common.block.entity.AlfheimPortalBlockEntity;
 
 // FIXME: This is not how it's supposed to be done, but I don't feel like extending NeoForge-extendable enums right now
 @Mixin(IDeathMessageProvider.class)

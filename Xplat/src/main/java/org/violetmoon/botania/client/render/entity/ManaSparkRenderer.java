@@ -15,9 +15,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.entity.ManaSparkEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 public class ManaSparkRenderer extends BaseSparkRenderer<ManaSparkEntity> {
 

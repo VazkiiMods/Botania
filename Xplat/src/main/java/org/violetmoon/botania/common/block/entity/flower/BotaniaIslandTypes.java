@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block.entity.flower;
 
+import java.util.function.BiConsumer;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Items;
@@ -16,8 +18,6 @@ import net.minecraft.world.item.Items;
 import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.common.item.BotaniaItems;
-
-import java.util.function.BiConsumer;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

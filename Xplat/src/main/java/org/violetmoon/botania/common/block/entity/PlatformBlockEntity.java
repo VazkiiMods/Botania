@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
+import java.util.Optional;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
@@ -27,13 +29,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.block.PlatformBlock;
 
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public class PlatformBlockEntity extends BlockEntity implements Wandable, PhantomInkableBlock {
 	private static final String TAG_CAMO = "camo";

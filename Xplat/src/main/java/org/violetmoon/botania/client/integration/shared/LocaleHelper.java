@@ -9,13 +9,13 @@
 
 package org.violetmoon.botania.client.integration.shared;
 
-import net.minecraft.Util;
-
-import org.violetmoon.botania.common.proxy.Proxy;
-
 import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.util.Arrays;
+
+import net.minecraft.Util;
+
+import org.violetmoon.botania.common.proxy.Proxy;
 
 public class LocaleHelper {
 	private static final String[] ENGLISH_ORDINAL_SUFFIXES = Util.make(new String[10], suffixes -> {

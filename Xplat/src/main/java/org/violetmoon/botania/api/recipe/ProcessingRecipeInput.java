@@ -9,11 +9,11 @@
 
 package org.violetmoon.botania.api.recipe;
 
+import java.util.List;
+
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
-
-import java.util.List;
 
 /**
  * A recipe input type for "processing" type multi-item recipes, which are effectively fancy shapeless crafting recipes

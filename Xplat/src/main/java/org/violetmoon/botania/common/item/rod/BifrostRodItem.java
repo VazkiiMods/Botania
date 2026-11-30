@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.rod;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -36,8 +38,6 @@ import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BifrostBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.item.material.SelfReturningItem;
-
-import java.util.List;
 
 public class BifrostRodItem extends SelfReturningItem {
 

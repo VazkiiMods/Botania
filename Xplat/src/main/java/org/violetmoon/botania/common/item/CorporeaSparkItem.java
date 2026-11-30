@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -25,8 +27,6 @@ import org.violetmoon.botania.common.entity.CorporeaSparkEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.impl.corporea.DummyCorporeaNode;
 import org.violetmoon.botania.common.lib.BotaniaTags;
-
-import java.util.List;
 
 public class CorporeaSparkItem extends Item {
 

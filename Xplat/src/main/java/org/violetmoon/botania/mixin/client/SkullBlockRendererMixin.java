@@ -8,7 +8,7 @@
  */
 package org.violetmoon.botania.mixin.client;
 
-import com.google.common.collect.ImmutableMap;
+import java.util.Map;
 
 import net.minecraft.client.model.SkullModelBase;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -19,6 +19,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.SkullBlock;
 
+import org.violetmoon.botania.client.model.GaiaHeadModel;
+import org.violetmoon.botania.client.render.blockentity.GaiaHeadBlockEntityRenderer;
+import org.violetmoon.botania.common.block.GaiaHeadBlock;
+
+import com.google.common.collect.ImmutableMap;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,11 +31,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-import org.violetmoon.botania.client.model.GaiaHeadModel;
-import org.violetmoon.botania.client.render.blockentity.GaiaHeadBlockEntityRenderer;
-import org.violetmoon.botania.common.block.GaiaHeadBlock;
-
-import java.util.Map;
 
 @Mixin(SkullBlockRenderer.class)
 public abstract class SkullBlockRendererMixin {

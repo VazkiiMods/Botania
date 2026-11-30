@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.client.render.entity;
 
+import java.util.Random;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -21,13 +23,12 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
-import org.joml.Matrix4f;
 import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.entity.BabylonWeaponEntity;
 import org.violetmoon.botania.common.helper.VecHelper;
 
-import java.util.Random;
+import org.joml.Matrix4f;
 
 public class BabylonWeaponRenderer extends EntityRenderer<BabylonWeaponEntity> {
 

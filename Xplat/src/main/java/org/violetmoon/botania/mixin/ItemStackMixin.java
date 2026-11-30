@@ -14,13 +14,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.api.mana.ManaItemHandler;
+import org.violetmoon.botania.common.component.BotaniaDataComponents;
+import org.violetmoon.botania.common.component.ManaRepair;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.api.mana.ManaItemHandler;
-import org.violetmoon.botania.common.component.BotaniaDataComponents;
-import org.violetmoon.botania.common.component.ManaRepair;
 
 @Mixin(ItemStack.class)
 public class ItemStackMixin {

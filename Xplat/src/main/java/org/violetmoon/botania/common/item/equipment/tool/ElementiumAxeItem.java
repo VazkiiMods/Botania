@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
+import java.util.Optional;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -19,8 +21,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 import org.violetmoon.botania.common.annotations.SoftImplement;
-
-import java.util.Optional;
 
 public class ElementiumAxeItem extends ManasteelAxeItem {
 

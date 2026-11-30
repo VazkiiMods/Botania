@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.api.configdata;
 
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -19,10 +23,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 
 public record MobAttributeModifier(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation) {
 

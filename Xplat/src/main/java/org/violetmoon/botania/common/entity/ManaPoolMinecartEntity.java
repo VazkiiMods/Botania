@@ -26,7 +26,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.mana.ManaPool;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.fx.WispParticleData;
@@ -36,6 +35,8 @@ import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.ManaPumpBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.item.BotaniaItems;
+
+import org.jetbrains.annotations.Nullable;
 
 public class ManaPoolMinecartEntity extends AbstractMinecart {
 	private static final int TRANSFER_RATE = 10000;

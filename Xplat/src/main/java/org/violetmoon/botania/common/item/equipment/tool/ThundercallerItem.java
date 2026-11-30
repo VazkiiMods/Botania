@@ -8,8 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.tool;
 
-import it.unimi.dsi.fastutil.ints.IntArrayList;
-import it.unimi.dsi.fastutil.ints.IntList;
+import java.util.List;
+import java.util.function.Predicate;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,8 +23,8 @@ import net.minecraft.world.phys.AABB;
 import org.violetmoon.botania.network.clientbound.ThundercallerEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
-import java.util.function.Predicate;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
 
 public class ThundercallerItem extends SwordItem {
 	public ThundercallerItem(Tier tier, Properties properties) {
