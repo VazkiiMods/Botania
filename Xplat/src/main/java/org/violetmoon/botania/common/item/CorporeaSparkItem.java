@@ -12,23 +12,27 @@ import java.util.List;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.corporea.CorporeaHelper;
+import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.entity.CorporeaSparkEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.impl.corporea.DummyCorporeaNode;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-public class CorporeaSparkItem extends Item {
+public class CorporeaSparkItem extends Item implements FlowerPlaceable {
 
 	public CorporeaSparkItem(Properties properties) {
 		super(properties);
@@ -82,5 +86,10 @@ public class CorporeaSparkItem extends Item {
 		if (stack.is(BotaniaItems.CREATIVE_CORPOREA_SPARK)) {
 			tooltip.add(Component.translatable("botaniamisc.creativeSpark").withStyle(ChatFormatting.GRAY));
 		}
+	}
+
+	@Override
+	public boolean tryPlace(SpecialFlowerBlockEntity flower, BlockPlaceContext ctx) {
+		return attachSpark(ctx.getLevel(), ctx.getClickedPos().relative(Direction.DOWN), ctx.getItemInHand(), ItemStack.EMPTY);
 	}
 }

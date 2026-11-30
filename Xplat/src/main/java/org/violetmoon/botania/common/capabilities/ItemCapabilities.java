@@ -23,6 +23,7 @@ import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithCo
 import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.item.capability.CoordBoundItem;
+import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.api.item.capability.HourglassMaterial;
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.item.capability.Relic;
@@ -54,6 +55,7 @@ public final class ItemCapabilities {
 		registration.register(AvatarWieldable.LOOKUP);
 		registration.register(BlockProvider.LOOKUP);
 		registration.register(CoordBoundItem.LOOKUP);
+		registration.register(FlowerPlaceable.LOOKUP);
 		registration.register(HourglassMaterial.LOOKUP);
 		registration.register(ManaItem.LOOKUP);
 		registration.register(Relic.LOOKUP);
@@ -85,6 +87,10 @@ public final class ItemCapabilities {
 				itemApi(WandOfTheForestItem.CoordBoundItemImpl::new,
 						BotaniaItems.WAND_OF_THE_FOREST, BotaniaItems.WAND_OF_THE_ELVEN_FOREST
 				)
+		));
+
+		registration.register(FlowerPlaceable.LOOKUP, List.of(
+				itemApiSelf(BotaniaItems.MANA_SPARK, BotaniaItems.CORPOREA_SPARK)
 		));
 
 		registration.register(HourglassMaterial.LOOKUP, List.of(
@@ -130,5 +136,10 @@ public final class ItemCapabilities {
 
 	public static <A> ItemRegistrationNoContext<A> itemApi(A singleton, ItemLike... items) {
 		return ItemRegistrationNoContext.forItems(stack -> singleton, items);
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <A> ItemRegistrationNoContext<A> itemApiSelf(ItemLike... items) {
+		return ItemRegistrationNoContext.forItems(stack -> (A) stack.getItem(), items);
 	}
 }

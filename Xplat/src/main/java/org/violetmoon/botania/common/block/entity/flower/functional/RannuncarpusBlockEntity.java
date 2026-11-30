@@ -44,7 +44,7 @@ import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.HopperhockFilterType;
 import org.violetmoon.botania.api.block.state.enums.RannuncarpusMode;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
-import org.violetmoon.botania.api.item.FlowerPlaceable;
+import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -104,7 +104,8 @@ public class RannuncarpusBlockEntity extends FunctionalFlowerBlockEntity impleme
 				continue;
 			}
 
-			if (stackItem instanceof BlockItem || stackItem instanceof FlowerPlaceable) {
+			FlowerPlaceable flowerPlaceable = getFlowerPlaceable(stack);
+			if (flowerPlaceable != null) {
 				BlockPos coords = getCandidatePosition(getLevel().getRandom(), stack);
 				if (coords == null) {
 					continue;
@@ -112,32 +113,35 @@ public class RannuncarpusBlockEntity extends FunctionalFlowerBlockEntity impleme
 				int prevCount = stack.getCount();
 				BlockPlaceContext ctx = getBlockPlaceContext(stack, coords);
 
-				boolean success = false;
-				if (stackItem instanceof FlowerPlaceable flowerPlaceable) {
-					success = flowerPlaceable.tryPlace(this, ctx);
-				}
-				if (!success && stackItem instanceof BlockItem blockItem) {
-					success = blockItem.place(ctx).consumesAction();
+				if (!flowerPlaceable.tryPlace(this, ctx)) {
+					continue;
 				}
 
-				if (success) {
-					if (BotaniaConfig.common().flowerItemPickupAnimations() && prevCount > stack.getCount()) {
-						XplatAbstractions.instance().sendToTracking(item,
-								FlowerTakeItemEffectPacket.create(item.getId(),
-										getEffectivePos(), prevCount - stack.getCount()));
-					}
-					if (BotaniaConfig.common().blockBreakParticles()) {
-						BlockState state = getLevel().getBlockState(ctx.getClickedPos());
-						getLevel().levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, coords, Block.getId(state));
-					}
-					if (getMana() > 1) {
-						addMana(-1);
-					}
-					EntityHelper.syncItem(item);
-					return;
+				if (BotaniaConfig.common().flowerItemPickupAnimations() && prevCount > stack.getCount()) {
+					XplatAbstractions.instance().sendToTracking(item,
+							FlowerTakeItemEffectPacket.create(item.getId(),
+									getEffectivePos(), prevCount - stack.getCount()));
 				}
+				if (BotaniaConfig.common().blockBreakParticles()) {
+					BlockState state = getLevel().getBlockState(ctx.getClickedPos());
+					getLevel().levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, coords, Block.getId(state));
+				}
+				if (getMana() > 1) {
+					addMana(-1);
+				}
+				EntityHelper.syncItem(item);
+				return;
 			}
 		}
+	}
+
+	private static @Nullable FlowerPlaceable getFlowerPlaceable(ItemStack stack) {
+		FlowerPlaceable flowerPlaceable = FlowerPlaceable.LOOKUP.find(stack);
+		if (stack.getItem() instanceof BlockItem blockItem) {
+			FlowerPlaceable blockItemPlaceable = FlowerPlaceable.forBlockItem(blockItem);
+			return flowerPlaceable != null ? flowerPlaceable.or(blockItemPlaceable) : blockItemPlaceable;
+		}
+		return flowerPlaceable;
 	}
 
 	@Override

@@ -9,19 +9,23 @@
 package org.violetmoon.botania.common.item;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
 import org.violetmoon.botania.api.mana.spark.ManaSparkHelper;
 import org.violetmoon.botania.common.entity.ManaSparkEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;
 
-public class ManaSparkItem extends Item {
+public class ManaSparkItem extends Item implements FlowerPlaceable {
 
 	public ManaSparkItem(Properties properties) {
 		super(properties);
@@ -60,5 +64,10 @@ public class ManaSparkItem extends Item {
 			}
 		}
 		return false;
+	}
+
+	@Override
+	public boolean tryPlace(SpecialFlowerBlockEntity flower, BlockPlaceContext ctx) {
+		return attachSpark(ctx.getLevel(), ctx.getClickedPos().relative(Direction.DOWN), ctx.getItemInHand(), ItemStack.EMPTY);
 	}
 }
