@@ -21,7 +21,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 
 import org.violetmoon.botania.common.crafting.recipe.TerraShattererTippingRecipe;
 import org.violetmoon.botania.common.item.BotaniaItems;
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
+import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
 
 import java.util.Collections;
 import java.util.List;

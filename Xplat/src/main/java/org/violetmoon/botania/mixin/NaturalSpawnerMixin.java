@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.violetmoon.botania.common.brew.effect.BloodthirstMobEffect;
 import org.violetmoon.botania.common.brew.effect.EmptinessMobEffect;
-import org.violetmoon.botania.common.internal_caps.SlimeChunkSpawned;
+import org.violetmoon.botania.common.entity.attachment.SlimeChunkSpawned;
 
 @Mixin(NaturalSpawner.class)
 public class NaturalSpawnerMixin {

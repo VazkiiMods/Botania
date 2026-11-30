@@ -18,7 +18,7 @@ import org.violetmoon.botania.client.capabilities.ClientEntityCapabilities;
  * Central entry point for Botania's own client-side capability API registration logic.
  *
  * @implNote Botania's item capabilities are all registered in common code, so no calls for that happen here.
- * @see org.violetmoon.botania.common.BotaniaCapabilities
+ * @see org.violetmoon.botania.common.capabilities.BotaniaCapabilities
  */
 public final class BotaniaClientCapabilities {
 

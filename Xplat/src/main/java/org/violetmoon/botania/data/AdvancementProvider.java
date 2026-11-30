@@ -8,8 +8,22 @@
  */
 package org.violetmoon.botania.data;
 
-import net.minecraft.advancements.*;
-import net.minecraft.advancements.critereon.*;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.AdvancementType;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.DisplayInfo;
+import net.minecraft.advancements.critereon.ConsumeItemTrigger;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.ImpossibleTrigger;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.KilledTrigger;
+import net.minecraft.advancements.critereon.MinMaxBounds;
+import net.minecraft.advancements.critereon.NbtPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,10 +41,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
-import org.violetmoon.botania.common.advancements.*;
+import org.violetmoon.botania.common.advancements.AlfheimPortalBreadTrigger;
+import org.violetmoon.botania.common.advancements.AlfheimPortalTrigger;
+import org.violetmoon.botania.common.advancements.CorporeaRequestTrigger;
+import org.violetmoon.botania.common.advancements.GaiaGuardianNoArmorTrigger;
+import org.violetmoon.botania.common.advancements.LokiPlaceTrigger;
+import org.violetmoon.botania.common.advancements.ManaBlasterTrigger;
+import org.violetmoon.botania.common.advancements.RelicBindTrigger;
+import org.violetmoon.botania.common.advancements.UseItemSuccessTrigger;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaIndexBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.LooniumBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.LooniumBlockEntity;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.item.BotaniaItems;

@@ -93,7 +93,9 @@ import org.violetmoon.botania.api.capability.ItemApiNoContext;
 import org.violetmoon.botania.api.capability.ItemApiWithContext;
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
-import org.violetmoon.botania.api.mana.*;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.api.neoforge.BotaniaNeoForgeCapabilities;
 import org.violetmoon.botania.api.neoforge.corporea.CorporeaIndexRequestEvent;
 import org.violetmoon.botania.api.neoforge.corporea.CorporeaRequestEvent;
@@ -102,12 +104,12 @@ import org.violetmoon.botania.api.neoforge.mana.ManaItemsEvent;
 import org.violetmoon.botania.api.neoforge.mana.ManaNetworkEvent;
 import org.violetmoon.botania.api.neoforge.mana.ManaProficiencyEvent;
 import org.violetmoon.botania.api.neoforge.recipe.ElvenPortalUpdateEvent;
-import org.violetmoon.botania.common.block.block_entity.red_string.RedStringContainerBlockEntity;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories;
+import org.violetmoon.botania.neoforge.attachments.NeoForgeEntityAttachments;
 import org.violetmoon.botania.neoforge.integration.curios.CurioIntegration;
-import org.violetmoon.botania.neoforge.internal_caps.NeoForgeInternalEntityCapabilities;
 import org.violetmoon.botania.neoforge.mixin.AbstractFurnaceBlockEntityNeoForgeAccessor;
 import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
@@ -188,17 +190,17 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 	@Nullable
 	@Override
 	public <T> T getEntityData(DataIdBase<T> id, Entity entity) {
-		return entity.getExistingDataOrNull(NeoForgeInternalEntityCapabilities.getAttachmentTypeById(id));
+		return entity.getExistingDataOrNull(NeoForgeEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	@Override
 	public <T> void setEntityData(DataIdBase<T> id, Entity entity, T data) {
-		entity.setData(NeoForgeInternalEntityCapabilities.getAttachmentTypeById(id), data);
+		entity.setData(NeoForgeEntityAttachments.getAttachmentTypeById(id), data);
 	}
 
 	@Override
 	public void removeEntityData(DataIdBase<?> id, Entity entity) {
-		entity.removeData(NeoForgeInternalEntityCapabilities.getAttachmentTypeById(id));
+		entity.removeData(NeoForgeEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	@Override

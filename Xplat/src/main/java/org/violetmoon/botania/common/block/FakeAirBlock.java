@@ -15,14 +15,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.AirBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.common.block.block_entity.FakeAirBlockEntity;
+import org.violetmoon.botania.common.block.entity.FakeAirBlockEntity;
 
 public class FakeAirBlock extends AirBlock implements EntityBlock, LiquidBlockContainer {
 

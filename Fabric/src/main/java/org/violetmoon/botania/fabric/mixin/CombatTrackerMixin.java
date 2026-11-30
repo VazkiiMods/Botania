@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.violetmoon.botania.common.BotaniaDamageTypes;
-import org.violetmoon.botania.common.block.block_entity.AlfheimPortalBlockEntity;
+import org.violetmoon.botania.common.block.entity.AlfheimPortalBlockEntity;
 
 @Mixin(CombatTracker.class)
 public class CombatTrackerMixin {

@@ -30,11 +30,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.violetmoon.botania.api.block.Bound;
+import org.violetmoon.botania.api.block.entity.Bound;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.block.LuminizerBlock;
-import org.violetmoon.botania.common.block.block_entity.LuminizerBlockEntity;
+import org.violetmoon.botania.common.block.entity.LuminizerBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 
 public class LuminizerMoverEntity extends Entity {

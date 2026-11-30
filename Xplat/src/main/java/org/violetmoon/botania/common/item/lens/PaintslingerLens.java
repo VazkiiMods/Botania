@@ -25,13 +25,18 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import org.violetmoon.botania.api.BotaniaAPI;
+import org.violetmoon.botania.api.entity.SparkEntity;
 import org.violetmoon.botania.api.internal.ManaBurst;
-import org.violetmoon.botania.api.item.SparkEntity;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.network.clientbound.PaintLensEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Queue;
+import java.util.Set;
 import java.util.function.Function;
 
 public class PaintslingerLens extends Lens {

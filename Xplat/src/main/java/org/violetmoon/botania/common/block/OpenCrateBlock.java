@@ -25,9 +25,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.OpenCrateBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.OpenCrateBlockEntity;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 
 public class OpenCrateBlock extends BotaniaEntityBlock {
 

@@ -33,11 +33,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import org.violetmoon.botania.common.PlayerAccess;
-import org.violetmoon.botania.common.block.block_entity.EnderOverseerBlockEntity;
+import org.violetmoon.botania.common.block.entity.EnderOverseerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.handler.PixieHandler;
-import org.violetmoon.botania.common.item.equipment.armor.terrasteel.TerrasteelHelmItem;
-import org.violetmoon.botania.common.item.equipment.bauble.*;
+import org.violetmoon.botania.common.item.equipment.armor.TerrasteelHelmItem;
+import org.violetmoon.botania.common.item.equipment.bauble.CloakOfVirtueItem;
+import org.violetmoon.botania.common.item.equipment.bauble.FlugelTiaraItem;
+import org.violetmoon.botania.common.item.equipment.bauble.RingOfMagnetizationItem;
+import org.violetmoon.botania.common.item.equipment.bauble.SojournersSashItem;
 
 @Mixin(Player.class)
 public abstract class PlayerFabricMixin extends LivingEntity {

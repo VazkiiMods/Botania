@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
-import org.violetmoon.botania.client.render.block_entity.BlockEntityItemRenderer;
+import org.violetmoon.botania.client.render.blockentity.BlockEntityItemRenderer;
 import org.violetmoon.botania.client.render.entity.EntityRenderers;
 
 import java.util.IdentityHashMap;

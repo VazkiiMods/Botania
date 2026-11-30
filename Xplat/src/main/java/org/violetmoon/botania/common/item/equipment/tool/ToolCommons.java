@@ -38,7 +38,6 @@ import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.component.ManaRepair;
 import org.violetmoon.botania.common.item.BotaniaItemTiers;
 import org.violetmoon.botania.common.item.BotaniaItems;
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
 
 import java.util.function.Predicate;
 

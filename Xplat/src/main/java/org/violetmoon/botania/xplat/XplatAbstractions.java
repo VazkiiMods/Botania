@@ -66,8 +66,10 @@ import org.violetmoon.botania.api.capability.ItemApiNoContext;
 import org.violetmoon.botania.api.capability.ItemApiWithContext;
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
-import org.violetmoon.botania.api.mana.*;
-import org.violetmoon.botania.common.block.block_entity.red_string.RedStringContainerBlockEntity;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 
 import java.util.List;

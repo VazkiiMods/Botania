@@ -20,8 +20,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.flower.generating.EntropinnyumBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.flower.generating.EntropinnyumBlockEntity;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.test.TestingUtil;
 

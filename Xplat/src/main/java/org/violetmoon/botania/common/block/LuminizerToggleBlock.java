@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.common.block.block_entity.LuminizerBlockEntity;
+import org.violetmoon.botania.common.block.entity.LuminizerBlockEntity;
 
 public class LuminizerToggleBlock extends LuminizerPoweredBlock {
 

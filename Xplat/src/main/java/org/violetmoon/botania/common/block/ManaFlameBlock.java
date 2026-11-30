@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.client.fx.WispParticleData;
-import org.violetmoon.botania.common.block.block_entity.ManaFlameBlockEntity;
+import org.violetmoon.botania.common.block.entity.ManaFlameBlockEntity;
 import org.violetmoon.botania.common.helper.InventoryHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.xplat.XplatAbstractions;

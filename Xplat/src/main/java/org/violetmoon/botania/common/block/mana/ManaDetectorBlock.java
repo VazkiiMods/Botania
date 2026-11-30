@@ -21,8 +21,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
-import org.violetmoon.botania.api.mana.ManaCollisionGhost;
-import org.violetmoon.botania.api.mana.ManaTrigger;
+import org.violetmoon.botania.api.mana.capability.ManaCollisionGhost;
+import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 
 public class ManaDetectorBlock extends Block implements ManaCollisionGhost {

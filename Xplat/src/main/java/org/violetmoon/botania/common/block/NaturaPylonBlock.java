@@ -16,11 +16,11 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
-import org.violetmoon.botania.api.state.enums.AlfheimPortalState;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.enums.AlfheimPortalState;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.fx.WispParticleData;
-import org.violetmoon.botania.common.block.block_entity.PylonBlockEntity;
+import org.violetmoon.botania.common.block.entity.PylonBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 

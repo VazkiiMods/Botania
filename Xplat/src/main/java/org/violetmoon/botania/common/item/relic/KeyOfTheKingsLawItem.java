@@ -19,7 +19,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import org.violetmoon.botania.api.item.Relic;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.entity.BabylonWeaponEntity;

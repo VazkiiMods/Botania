@@ -25,8 +25,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.SparkTinkererBlockEntity;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.common.block.entity.SparkTinkererBlockEntity;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 

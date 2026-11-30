@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.api.mana.spark.ManaSparkAttachable;
+import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
 import org.violetmoon.botania.api.mana.spark.ManaSparkHelper;
 import org.violetmoon.botania.common.entity.ManaSparkEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;

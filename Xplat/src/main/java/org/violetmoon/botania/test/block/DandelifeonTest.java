@@ -15,7 +15,7 @@ import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.flower.generating.DandelifeonBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.generating.DandelifeonBlockEntity;
 
 public class DandelifeonTest {
 	private static final String TEMPLATE = "botania:block/dandelifeon_transfer";

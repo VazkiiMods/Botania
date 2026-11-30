@@ -19,7 +19,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
-import org.violetmoon.botania.api.mana.ManaItem;
+import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.mixin.ShapedRecipeAccessor;
 
 import java.util.function.Function;

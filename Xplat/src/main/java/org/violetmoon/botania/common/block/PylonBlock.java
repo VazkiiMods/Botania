@@ -23,8 +23,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.annotations.SoftImplement;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.PylonBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.PylonBlockEntity;
 
 public abstract class PylonBlock extends BotaniaWaterloggedEntityBlock {
 	private static final VoxelShape SHAPE = box(2, 0, 2, 14, 21, 14);

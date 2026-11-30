@@ -23,8 +23,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.CacophoniumBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.CacophoniumBlockEntity;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.CacophoniumItem;
 import org.violetmoon.botania.test.TestingUtil;

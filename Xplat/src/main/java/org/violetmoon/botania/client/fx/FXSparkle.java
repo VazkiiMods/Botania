@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.lwjgl.opengl.GL11;
 import org.violetmoon.botania.client.core.helper.CoreShaders;
-import org.violetmoon.botania.xplat.ClientXplatAbstractions;
+import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 
 public class FXSparkle extends TextureSheetParticle {
 	private final boolean corrupt;

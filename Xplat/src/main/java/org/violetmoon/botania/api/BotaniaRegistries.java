@@ -13,9 +13,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 
-import org.violetmoon.botania.api.block.IslandType;
+import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.brew.Brew;
-import org.violetmoon.botania.api.internal.ItemSource;
+import org.violetmoon.botania.api.entity.attachment.ItemSource;
 import org.violetmoon.botania.api.recipe.StateIngredientType;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;

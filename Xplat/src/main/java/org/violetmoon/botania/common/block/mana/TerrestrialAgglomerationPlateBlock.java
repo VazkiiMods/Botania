@@ -32,15 +32,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.internal.ItemSource;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
-import org.violetmoon.botania.api.state.enums.TerraPlateState;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.enums.TerraPlateState;
+import org.violetmoon.botania.api.entity.attachment.ItemSource;
+import org.violetmoon.botania.api.entity.attachment.ItemSources;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.TerrestrialAgglomerationPlateBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.TerrestrialAgglomerationPlateBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaRecipeIngredientsCache;
-import org.violetmoon.botania.common.internal_caps.ItemSources;
 
 public class TerrestrialAgglomerationPlateBlock extends BotaniaWaterloggedEntityBlock {
 

@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
-import org.violetmoon.botania.api.block_entity.SpecialFlowerBlockEntity;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
-import org.violetmoon.botania.api.state.enums.AnimalMode;
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.enums.AnimalMode;
 
 import java.util.function.Supplier;
 

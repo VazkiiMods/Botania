@@ -24,7 +24,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
-import org.violetmoon.botania.common.item.equipment.armor.terrasteel.TerrasteelHelmItem;
+import org.violetmoon.botania.common.item.equipment.armor.TerrasteelHelmItem;
 
 public class TerrasteelHelmetLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 	public TerrasteelHelmetLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer) {

@@ -13,7 +13,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertPosException;
 import net.minecraft.gametest.framework.GameTestHelper;
 
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaRetainerBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaRetainerBlockEntity;
 
 public class InterceptorTest {
 

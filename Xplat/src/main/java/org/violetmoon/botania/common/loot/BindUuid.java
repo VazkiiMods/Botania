@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-import org.violetmoon.botania.api.item.Relic;
+import org.violetmoon.botania.api.item.capability.Relic;
 
 import java.util.List;
 

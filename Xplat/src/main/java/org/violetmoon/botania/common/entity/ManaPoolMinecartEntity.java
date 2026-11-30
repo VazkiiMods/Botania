@@ -32,8 +32,8 @@ import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaPumpBlockEntity;
+import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
+import org.violetmoon.botania.common.block.entity.mana.ManaPumpBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.item.BotaniaItems;
 

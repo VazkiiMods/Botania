@@ -15,8 +15,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.mana.ManaBarTooltip;
-import org.violetmoon.botania.api.mana.ManaItem;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.DataComponentHelper;

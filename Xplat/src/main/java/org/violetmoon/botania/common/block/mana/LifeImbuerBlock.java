@@ -20,9 +20,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.LifeImbuerBlockEntity;
+import org.violetmoon.botania.common.block.entity.LifeImbuerBlockEntity;
 
 public class LifeImbuerBlock extends BotaniaWaterloggedEntityBlock {
 

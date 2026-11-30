@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.common.block.block_entity.flower.generating.RosaArcanaBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.generating.RosaArcanaBlockEntity;
 import org.violetmoon.botania.common.helper.MathHelper;
 
 @Mixin(ExperienceOrb.class)

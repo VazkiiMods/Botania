@@ -14,7 +14,7 @@ import me.shedaniel.rei.api.common.util.EntryIngredients;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import org.violetmoon.botania.api.recipe.ElvenTradeRecipe;
-import org.violetmoon.botania.common.block.block_entity.AlfheimPortalBlockEntity;
+import org.violetmoon.botania.common.block.entity.AlfheimPortalBlockEntity;
 
 public class ElvenTradeREIDisplay extends BotaniaRecipeDisplay<ElvenTradeRecipe> {
 

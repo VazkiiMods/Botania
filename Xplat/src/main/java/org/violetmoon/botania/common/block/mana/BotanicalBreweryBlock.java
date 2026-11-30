@@ -31,9 +31,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.BotanicalBreweryBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.BotanicalBreweryBlockEntity;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 import org.violetmoon.botania.common.helper.InventoryHelper;
 
 public class BotanicalBreweryBlock extends BotaniaWaterloggedEntityBlock {

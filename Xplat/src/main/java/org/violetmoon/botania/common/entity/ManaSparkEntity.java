@@ -27,18 +27,21 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.WandHUD;
-import org.violetmoon.botania.api.mana.ManaItem;
+import org.violetmoon.botania.api.client.capability.WandHUD;
+import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.mana.ManaPool;
 import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
 import org.violetmoon.botania.api.mana.spark.ManaSpark;
-import org.violetmoon.botania.api.mana.spark.ManaSparkAttachable;
 import org.violetmoon.botania.api.mana.spark.ManaSparkHelper;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.helper.ColorHelper;
@@ -51,7 +54,17 @@ import org.violetmoon.botania.network.clientbound.SparkManaFlowEffectPacket;
 import org.violetmoon.botania.network.clientbound.SparkNetIndicatorEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 public class ManaSparkEntity extends SparkBaseEntity implements ManaSpark {
 	private static final int TRANSFER_RATE = 1000;

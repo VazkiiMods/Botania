@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.UnknownNullability;
+import org.violetmoon.botania.api.block.capabilities.PoolOverlayProvider;
 import org.violetmoon.botania.api.mana.ManaReceiver;
-import org.violetmoon.botania.api.mana.PoolOverlayProvider;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;

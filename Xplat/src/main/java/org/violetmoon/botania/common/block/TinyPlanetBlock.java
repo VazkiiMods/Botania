@@ -19,9 +19,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.mana.ManaCollisionGhost;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.TinyPlanetBlockEntity;
+import org.violetmoon.botania.api.mana.capability.ManaCollisionGhost;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.TinyPlanetBlockEntity;
 
 public class TinyPlanetBlock extends BotaniaWaterloggedEntityBlock implements ManaCollisionGhost {
 

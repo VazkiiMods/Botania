@@ -18,10 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
-import org.violetmoon.botania.api.state.enums.AlfheimPortalState;
-import org.violetmoon.botania.common.block.block_entity.AlfheimPortalBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.enums.AlfheimPortalState;
+import org.violetmoon.botania.common.block.entity.AlfheimPortalBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 
 public class AlfheimPortalBlock extends BotaniaEntityBlock {
 

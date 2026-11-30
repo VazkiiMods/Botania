@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.common.item.equipment.armor.terrasteel.TerrasteelArmorItem;
+import org.violetmoon.botania.common.item.equipment.armor.TerrasteelArmorItem;
 
 @Mixin(PiglinAi.class)
 public class PiglinAiFabricMixin {

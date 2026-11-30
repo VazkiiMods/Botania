@@ -13,7 +13,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.model.SkullModelBase;
 
-import org.violetmoon.botania.client.render.block_entity.GaiaHeadBlockEntityRenderer;
+import org.violetmoon.botania.client.render.blockentity.GaiaHeadBlockEntityRenderer;
 
 public class GaiaHeadModel extends SkullModelBase {
 	@Override

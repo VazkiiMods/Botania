@@ -18,7 +18,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.violetmoon.botania.api.item.Relic;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.mixin.LivingEntityAccessor;
 

@@ -30,8 +30,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
-import org.violetmoon.botania.common.block.block_entity.flower.generating.GourmaryllisBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.flower.generating.RafflowsiaBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.generating.GourmaryllisBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.generating.RafflowsiaBlockEntity;
 import org.violetmoon.botania.common.item.LaputaShardItem;
 import org.violetmoon.botania.common.item.ManaBlasterItem;
 import org.violetmoon.botania.common.item.relic.RingOfLokiItem;

@@ -11,7 +11,7 @@ package org.violetmoon.botania.api.capability;
 
 import net.minecraft.world.item.ItemStack;
 
-import org.violetmoon.botania.api.item.SparkEntity;
+import org.violetmoon.botania.api.entity.SparkEntity;
 
 /**
  * Base interface for block/entity capabilities that allow attaching some form of spark entity.

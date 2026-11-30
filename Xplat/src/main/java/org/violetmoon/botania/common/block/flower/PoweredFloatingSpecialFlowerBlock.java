@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.api.block_entity.SpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 
 import java.util.function.Supplier;
 

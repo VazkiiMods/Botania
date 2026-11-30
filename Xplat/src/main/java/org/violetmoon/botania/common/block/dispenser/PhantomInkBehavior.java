@@ -17,11 +17,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 
-import org.jetbrains.annotations.NotNull;
-import org.violetmoon.botania.api.block.PhantomInkableBlock;
+import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 
 public class PhantomInkBehavior extends OptionalDispenseItemBehavior {
-	@NotNull
 	@Override
 	protected ItemStack execute(BlockSource source, ItemStack stack) {
 		Level world = source.level();

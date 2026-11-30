@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.corporea.BaseCorporeaBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaFunnelBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.BaseCorporeaBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaFunnelBlockEntity;
 
 public class CorporeaFunnelBlock extends BotaniaEntityBlock {
 

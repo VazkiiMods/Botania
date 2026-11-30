@@ -27,7 +27,7 @@ import org.violetmoon.botania.common.entity.PixieEntity;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.helper.RegistryHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
-import org.violetmoon.botania.common.item.equipment.armor.elementium.ElementiumHelmItem;
+import org.violetmoon.botania.common.item.equipment.armor.ElementiumHelmItem;
 
 import java.util.List;
 import java.util.function.Supplier;

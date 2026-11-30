@@ -31,12 +31,12 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.mana.BasicLensItem;
-import org.violetmoon.botania.api.mana.ManaCollisionGhost;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.mana.capability.ManaCollisionGhost;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaPrismBlockEntity;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.common.block.entity.mana.ManaPrismBlockEntity;
 import org.violetmoon.botania.common.entity.ManaBurstEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 

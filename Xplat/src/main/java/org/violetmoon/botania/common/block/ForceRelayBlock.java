@@ -31,15 +31,16 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.WandBindable;
-import org.violetmoon.botania.api.block.Wandable;
+import org.violetmoon.botania.api.block.capabilities.WandBindable;
+import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.ForcePushHelper;
 import org.violetmoon.botania.common.item.lens.ForceLens;
 import org.violetmoon.botania.network.clientbound.ParticleBeamEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ForceRelayBlock extends Block {
 

@@ -26,11 +26,24 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.corporea.*;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaRetainerBlockEntity;
+import org.violetmoon.botania.api.corporea.CorporeaHelper;
+import org.violetmoon.botania.api.corporea.CorporeaInterceptor;
+import org.violetmoon.botania.api.corporea.CorporeaNode;
+import org.violetmoon.botania.api.corporea.CorporeaRequest;
+import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
+import org.violetmoon.botania.api.corporea.CorporeaResult;
+import org.violetmoon.botania.api.corporea.CorporeaSpark;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaRetainerBlockEntity;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.BiFunction;
 
 public class CorporeaHelperImpl implements CorporeaHelper {

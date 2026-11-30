@@ -15,7 +15,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
-import org.violetmoon.botania.api.mana.ManaTrigger;
+import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.entity.ManaStormEntity;
 import org.violetmoon.botania.mixin.ProjectileAccessor;

@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
 
 import org.violetmoon.botania.common.annotations.SoftImplement;
-import org.violetmoon.botania.common.internal_caps.SpectralFloatTicks;
+import org.violetmoon.botania.common.entity.attachment.SpectralFloatTicks;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
 public class SpectralRailBlock extends BaseRailBlock {

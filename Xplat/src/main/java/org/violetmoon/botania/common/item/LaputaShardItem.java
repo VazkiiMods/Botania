@@ -28,7 +28,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -40,7 +44,7 @@ import net.minecraft.world.phys.HitResult;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.api.mana.BurstProperties;
 import org.violetmoon.botania.api.mana.LensEffectItem;
-import org.violetmoon.botania.api.mana.TinyPlanetExcempt;
+import org.violetmoon.botania.api.mana.TinyPlanetExempt;
 import org.violetmoon.botania.common.advancements.UseItemSuccessTrigger;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.component.LaputaState;
@@ -54,7 +58,7 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import java.util.List;
 import java.util.Optional;
 
-public class LaputaShardItem extends Item implements LensEffectItem, TinyPlanetExcempt, CustomCreativeTabContents {
+public class LaputaShardItem extends Item implements LensEffectItem, TinyPlanetExempt, CustomCreativeTabContents {
 
 	public static final int MAX_LEVEL = 20;
 	private static final int BASE_RANGE = 13;

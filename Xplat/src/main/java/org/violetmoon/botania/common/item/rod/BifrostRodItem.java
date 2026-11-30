@@ -27,13 +27,13 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.violetmoon.botania.api.block.Avatar;
-import org.violetmoon.botania.api.item.AvatarWieldable;
+import org.violetmoon.botania.api.block.entity.Avatar;
+import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.BifrostBlockEntity;
+import org.violetmoon.botania.common.block.entity.BifrostBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.item.material.SelfReturningItem;
 

@@ -43,12 +43,12 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.block.PetalApothecary;
-import org.violetmoon.botania.api.block.PetalApothecary.State;
+import org.violetmoon.botania.api.block.entity.PetalApothecary;
+import org.violetmoon.botania.api.block.entity.PetalApothecary.State;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.PetalApothecaryBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.PetalApothecaryBlockEntity;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 import org.violetmoon.botania.common.helper.InventoryHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.rod.SeasRodItem;

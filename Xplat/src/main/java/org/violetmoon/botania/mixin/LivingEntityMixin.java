@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.api.internal.GaiaFightParticipant;
+import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
 import org.violetmoon.botania.api.item.BlockChangedListenerBauble;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 

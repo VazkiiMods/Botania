@@ -14,9 +14,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.api.block_entity.BindableSpecialFlowerBlockEntity;
-import org.violetmoon.botania.api.block_entity.FunctionalFlowerBlockEntity;
-import org.violetmoon.botania.api.block_entity.GeneratingFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.BindableSpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.mana.ManaCollector;
 import org.violetmoon.botania.api.mana.ManaPool;
 import org.violetmoon.botania.api.mana.ManaReceiver;

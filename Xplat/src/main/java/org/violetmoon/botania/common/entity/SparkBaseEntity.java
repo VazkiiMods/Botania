@@ -19,8 +19,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.api.item.SparkEntity;
-import org.violetmoon.botania.api.mana.ManaCollisionGhost;
+import org.violetmoon.botania.api.entity.SparkEntity;
+import org.violetmoon.botania.api.mana.capability.ManaCollisionGhost;
 
 public abstract class SparkBaseEntity extends Entity implements SparkEntity, ManaCollisionGhost {
 	private static final String TAG_INVIS = "invis";

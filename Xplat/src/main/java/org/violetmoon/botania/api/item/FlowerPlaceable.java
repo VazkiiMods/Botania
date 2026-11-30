@@ -10,7 +10,7 @@ package org.violetmoon.botania.api.item;
 
 import net.minecraft.world.item.context.BlockPlaceContext;
 
-import org.violetmoon.botania.api.block_entity.SpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 
 /**
  * An Item that implements this can be placed by a Rannuncarpus.

@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import org.violetmoon.botania.api.block.LifeAggregatorCarryable;
+import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.advancements.UseItemSuccessTrigger;

@@ -18,10 +18,10 @@ import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.api.block.Bound;
-import org.violetmoon.botania.client.render.block_entity.ManaPoolBlockEntityRenderer;
+import org.violetmoon.botania.api.block.entity.Bound;
+import org.violetmoon.botania.client.render.blockentity.ManaPoolBlockEntityRenderer;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
+import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.entity.ManaPoolMinecartEntity;
 

@@ -23,8 +23,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.block.Avatar;
-import org.violetmoon.botania.api.item.AvatarWieldable;
+import org.violetmoon.botania.api.block.entity.Avatar;
+import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.lib.ResourcesLib;

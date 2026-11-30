@@ -16,8 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 
+import org.violetmoon.botania.api.entity.attachment.EnderEssenceCaptured;
 import org.violetmoon.botania.common.entity.EnderEssenceCloudEntity;
-import org.violetmoon.botania.common.internal_caps.EnderEssenceCaptured;
 
 public class SoulscribeItem extends SwordItem {
 

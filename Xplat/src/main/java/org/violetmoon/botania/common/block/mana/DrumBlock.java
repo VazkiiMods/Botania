@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
-import org.violetmoon.botania.api.mana.ManaTrigger;
+import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 
 public abstract class DrumBlock extends Block implements SimpleWaterloggedBlock {

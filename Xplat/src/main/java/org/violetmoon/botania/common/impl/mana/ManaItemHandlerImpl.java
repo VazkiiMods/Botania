@@ -24,10 +24,14 @@ import net.minecraft.world.item.enchantment.Enchantments;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.item.ManaProficiencyArmor;
-import org.violetmoon.botania.api.mana.*;
+import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.mana.ManaDiscountArmor;
+import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class ManaItemHandlerImpl implements ManaItemHandler {
 	@Override

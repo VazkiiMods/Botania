@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaFluxfieldBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.mana.ManaFluxfieldBlockEntity;
 
 public class ManaFluxfieldBlock extends BotaniaEntityBlock {
 

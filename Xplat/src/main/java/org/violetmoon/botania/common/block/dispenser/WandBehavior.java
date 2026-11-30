@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.api.block.Wandable;
+import org.violetmoon.botania.api.block.capabilities.Wandable;
 
 public class WandBehavior extends OptionalDispenseItemBehavior {
 

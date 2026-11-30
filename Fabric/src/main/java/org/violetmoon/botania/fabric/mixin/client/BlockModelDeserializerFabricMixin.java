@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.fabric.client.FabricFloatingFlowerModel;
-import org.violetmoon.botania.fabric.client.FabricManaBlasterModel;
+import org.violetmoon.botania.fabric.client.model.FabricFloatingFlowerModel;
+import org.violetmoon.botania.fabric.client.model.FabricManaBlasterModel;
 
 import java.lang.reflect.Type;
 

@@ -19,7 +19,7 @@ import net.minecraft.world.phys.HitResult;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.ManaFlameBlockEntity;
+import org.violetmoon.botania.common.block.entity.ManaFlameBlockEntity;
 
 public class FlashLens extends Lens {
 

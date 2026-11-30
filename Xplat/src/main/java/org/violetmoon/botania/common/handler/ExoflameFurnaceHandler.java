@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.ExoflameHeatable;
+import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
 import org.violetmoon.botania.mixin.AbstractFurnaceBlockEntityAccessor;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 

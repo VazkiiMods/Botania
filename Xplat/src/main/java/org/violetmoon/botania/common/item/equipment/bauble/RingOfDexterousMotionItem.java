@@ -19,10 +19,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
+import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.network.serverbound.DodgePacket;
-import org.violetmoon.botania.xplat.ClientXplatAbstractions;
 
 public class RingOfDexterousMotionItem extends BaubleItem {
 

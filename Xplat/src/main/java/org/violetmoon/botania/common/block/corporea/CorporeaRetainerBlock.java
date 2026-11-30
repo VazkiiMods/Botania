@@ -18,10 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaRetainerBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaRetainerBlockEntity;
 
 public class CorporeaRetainerBlock extends BotaniaEntityBlock {
 

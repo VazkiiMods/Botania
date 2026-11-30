@@ -46,7 +46,7 @@ import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 import org.violetmoon.botania.common.handler.AxeStrippingData;
 import org.violetmoon.botania.common.item.AncientWillItem;
 import org.violetmoon.botania.common.item.BotaniaItems;
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
+import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
 import org.violetmoon.botania.common.item.lens.LensItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 

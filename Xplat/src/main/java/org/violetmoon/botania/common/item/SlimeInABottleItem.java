@@ -14,8 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
+import org.violetmoon.botania.common.entity.attachment.SlimeChunkSpawned;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
-import org.violetmoon.botania.common.internal_caps.SlimeChunkSpawned;
 
 public class SlimeInABottleItem extends Item {
 

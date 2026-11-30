@@ -20,12 +20,12 @@ import net.minecraft.world.item.ItemStack;
 
 import org.violetmoon.botania.client.core.RecipeBookAccess;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaIndexBlockEntity;
+import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
 import org.violetmoon.botania.mixin.client.AbstractContainerScreenAccessor;
 import org.violetmoon.botania.mixin.client.RecipeBookComponentAccessor;
 import org.violetmoon.botania.mixin.client.RecipeBookPageAccessor;
 import org.violetmoon.botania.network.serverbound.IndexKeybindRequestPacket;
-import org.violetmoon.botania.xplat.ClientXplatAbstractions;
 
 import java.util.ArrayList;
 import java.util.List;

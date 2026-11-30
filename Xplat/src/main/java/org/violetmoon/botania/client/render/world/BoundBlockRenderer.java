@@ -9,7 +9,9 @@
 package org.violetmoon.botania.client.render.world;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.*;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 
@@ -28,8 +30,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.item.CoordBoundItem;
 import org.violetmoon.botania.api.item.WireframeCoordinateListProvider;
+import org.violetmoon.botania.api.item.capability.CoordBoundItem;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.mixin.client.LevelRendererAccessor;

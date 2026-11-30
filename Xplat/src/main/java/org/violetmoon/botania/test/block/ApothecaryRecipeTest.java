@@ -16,7 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.api.block.PetalApothecary;
+import org.violetmoon.botania.api.block.entity.PetalApothecary;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.PetalApothecaryBlock;
 import org.violetmoon.botania.common.item.BotaniaItems;

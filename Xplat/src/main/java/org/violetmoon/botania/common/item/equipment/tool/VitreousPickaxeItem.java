@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.violetmoon.botania.api.item.SpecialBlockBreakingHandler;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.item.BotaniaItemTiers;
-import org.violetmoon.botania.common.item.equipment.tool.manasteel.ManasteelPickaxeItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
 public class VitreousPickaxeItem extends ManasteelPickaxeItem implements SpecialBlockBreakingHandler {

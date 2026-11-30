@@ -108,16 +108,18 @@ import org.violetmoon.botania.api.fabric.mana.ManaItemsCallback;
 import org.violetmoon.botania.api.fabric.mana.ManaNetworkCallback;
 import org.violetmoon.botania.api.fabric.mana.ManaProficiencyCallback;
 import org.violetmoon.botania.api.fabric.recipe.ElvenPortalUpdateCallback;
-import org.violetmoon.botania.api.mana.*;
-import org.violetmoon.botania.common.block.block_entity.red_string.RedStringContainerBlockEntity;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.proxy.Proxy;
-import org.violetmoon.botania.fabric.block_entity.FabricRedStringContainerBlockEntity;
+import org.violetmoon.botania.fabric.attachments.FabricEntityAttachments;
+import org.violetmoon.botania.fabric.block.entity.FabricRedStringContainerBlockEntity;
+import org.violetmoon.botania.fabric.integration.energy.FluxfieldTRStorage;
 import org.violetmoon.botania.fabric.integration.speedrunigt.BotaniaSpeedrunIGTPlugin;
-import org.violetmoon.botania.fabric.integration.tr_energy.FluxfieldTRStorage;
 import org.violetmoon.botania.fabric.integration.trinkets.TrinketsIntegration;
-import org.violetmoon.botania.fabric.internal_caps.FabricInternalEntityAttachments;
 import org.violetmoon.botania.fabric.mixin.AbstractFurnaceBlockEntityFabricAccessor;
 import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
@@ -205,17 +207,17 @@ public class FabricXplatImpl implements XplatAbstractions {
 	@Nullable
 	@Override
 	public <T> T getEntityData(DataIdBase<T> id, Entity entity) {
-		return entity.getAttached(FabricInternalEntityAttachments.getAttachmentTypeById(id));
+		return entity.getAttached(FabricEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	@Override
 	public <T> void setEntityData(DataIdBase<T> id, Entity entity, T data) {
-		entity.setAttached(FabricInternalEntityAttachments.getAttachmentTypeById(id), data);
+		entity.setAttached(FabricEntityAttachments.getAttachmentTypeById(id), data);
 	}
 
 	@Override
 	public void removeEntityData(DataIdBase<?> id, Entity entity) {
-		entity.removeAttached(FabricInternalEntityAttachments.getAttachmentTypeById(id));
+		entity.removeAttached(FabricEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	private static class SingleStackEntityStorage extends SingleStackStorage {

@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.violetmoon.botania.common.block.block_entity.CacophoniumBlockEntity;
+import org.violetmoon.botania.common.block.entity.CacophoniumBlockEntity;
 
 public class CacophoniumBlock extends BotaniaEntityBlock {
 	protected CacophoniumBlock(Properties properties) {

@@ -29,7 +29,7 @@ import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.OrechidBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.OrechidBlockEntity;
 import org.violetmoon.botania.common.crafting.ManaInfusionRecipe;
 import org.violetmoon.botania.common.crafting.OrechidRecipe;
 import org.violetmoon.botania.common.crafting.PetalApothecaryRecipe;

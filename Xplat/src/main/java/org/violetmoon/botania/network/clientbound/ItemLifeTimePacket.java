@@ -17,7 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 
-import org.violetmoon.botania.common.internal_caps.ItemLifetime;
+import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;

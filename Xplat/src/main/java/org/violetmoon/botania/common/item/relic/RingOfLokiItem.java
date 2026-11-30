@@ -34,9 +34,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
-import org.violetmoon.botania.api.item.Relic;
 import org.violetmoon.botania.api.item.SequentialBreaker;
 import org.violetmoon.botania.api.item.WireframeCoordinateListProvider;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.common.advancements.LokiPlaceTrigger;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;

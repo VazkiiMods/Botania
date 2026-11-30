@@ -16,7 +16,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import org.violetmoon.botania.api.item.BlockProvider;
+import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 
 public class DepthsRodItem extends Item {

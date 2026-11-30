@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity;
+import org.violetmoon.botania.common.block.entity.mana.ManaSpreaderBlockEntity;
 import org.violetmoon.botania.common.entity.ManaBurstEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;

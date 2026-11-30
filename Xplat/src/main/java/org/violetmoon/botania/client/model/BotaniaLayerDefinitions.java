@@ -15,7 +15,7 @@ import org.violetmoon.botania.client.model.armor.ElementiumArmorModel;
 import org.violetmoon.botania.client.model.armor.ManasteelArmorModel;
 import org.violetmoon.botania.client.model.armor.ManaweaveRobeModel;
 import org.violetmoon.botania.client.model.armor.TerrasteelArmorModel;
-import org.violetmoon.botania.client.render.block_entity.CorporeaIndexBlockEntityRenderer;
+import org.violetmoon.botania.client.render.blockentity.CorporeaIndexBlockEntityRenderer;
 
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;

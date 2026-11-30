@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.api.internal.Colored;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.fx.WispParticleData;
-import org.violetmoon.botania.common.block.block_entity.PylonBlockEntity;
+import org.violetmoon.botania.common.block.entity.PylonBlockEntity;
 import org.violetmoon.botania.common.item.material.MysticalPetalItem;
 
 public class ManaPylonBlock extends PylonBlock {

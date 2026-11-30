@@ -35,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.ManaFlameBlockEntity;
+import org.violetmoon.botania.common.block.entity.ManaFlameBlockEntity;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.equipment.tool.ToolCommons;
 import org.violetmoon.botania.common.lib.BotaniaTags;

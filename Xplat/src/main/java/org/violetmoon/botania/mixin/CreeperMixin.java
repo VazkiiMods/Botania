@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.TigerseyeBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.TigerseyeBlockEntity;
 
 @Mixin(Creeper.class)
 public class CreeperMixin extends Monster {

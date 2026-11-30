@@ -26,10 +26,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.ManaEnchanterBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.ManaEnchanterBlockEntity;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
 
 public class ManaEnchanterBlock extends BotaniaEntityBlock {

@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.violetmoon.botania.api.block.Bound;
+import org.violetmoon.botania.api.block.entity.Bound;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.helper.ForcePushHelper;

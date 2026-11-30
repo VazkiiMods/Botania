@@ -11,8 +11,9 @@ package org.violetmoon.botania.api.mana.spark;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.item.SparkEntity;
+import org.violetmoon.botania.api.entity.SparkEntity;
 import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
 
 import java.util.Collection;
 

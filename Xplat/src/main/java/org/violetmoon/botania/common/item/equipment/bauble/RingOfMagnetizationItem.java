@@ -17,8 +17,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.item.Relic;
-import org.violetmoon.botania.api.mana.ManaItem;
+import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.EquipmentHandler;

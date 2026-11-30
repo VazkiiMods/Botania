@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.item.BlockProvider;
+import org.violetmoon.botania.api.item.capability.BlockProvider;
 
 public class BlockProviderHelper {
 	public static BlockProvider asBlockProvider(ItemStack stack, Player player) {

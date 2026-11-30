@@ -23,9 +23,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.api.block.Avatar;
-import org.violetmoon.botania.api.item.AvatarWieldable;
-import org.violetmoon.botania.api.item.BlockProvider;
+import org.violetmoon.botania.api.block.entity.Avatar;
+import org.violetmoon.botania.api.item.capability.AvatarWieldable;
+import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.fx.SparkleParticleData;

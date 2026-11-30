@@ -26,7 +26,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 import org.violetmoon.botania.mixin.HopperBlockEntityAccessor;
 import org.violetmoon.botania.mixin.InventoryAccessor;
 

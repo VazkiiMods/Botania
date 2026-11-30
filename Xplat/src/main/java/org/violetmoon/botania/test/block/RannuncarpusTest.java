@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.SeaPickleBlock;
 import net.minecraft.world.phys.AABB;
 
-import org.violetmoon.botania.common.block.block_entity.flower.functional.RannuncarpusBlockEntity;
-import org.violetmoon.botania.common.internal_caps.ItemLifetime;
+import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.common.block.entity.flower.functional.RannuncarpusBlockEntity;
 import org.violetmoon.botania.test.TestingUtil;
 
 public class RannuncarpusTest {

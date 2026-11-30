@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-import org.violetmoon.botania.common.block.block_entity.flower.misc.BergamuteBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.mixin.ArmadilloAccessor;

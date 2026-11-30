@@ -37,11 +37,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.api.item.AvatarWieldable;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
-import org.violetmoon.botania.common.block.block_entity.AvatarBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.item.capability.AvatarWieldable;
+import org.violetmoon.botania.common.block.entity.AvatarBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 
 public class AvatarBlock extends BotaniaWaterloggedEntityBlock implements RedstoneSensitiveBlock {
 

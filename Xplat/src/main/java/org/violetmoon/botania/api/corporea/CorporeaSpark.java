@@ -11,7 +11,7 @@ package org.violetmoon.botania.api.corporea;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.item.SparkEntity;
+import org.violetmoon.botania.api.entity.SparkEntity;
 
 import java.util.List;
 import java.util.Set;

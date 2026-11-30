@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.RegistryBuilder;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaRegistries;
-import org.violetmoon.botania.api.block.IslandType;
+import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.api.recipe.StateIngredientType;
 

@@ -20,10 +20,10 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.violetmoon.botania.api.internal.GaiaFightParticipant;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.LooniumBlockEntity;
+import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
+import org.violetmoon.botania.common.block.entity.flower.functional.LooniumBlockEntity;
 import org.violetmoon.botania.common.entity.GaiaGuardianEntity;
-import org.violetmoon.botania.common.internal_caps.LooniumDrop;
+import org.violetmoon.botania.common.entity.attachment.LooniumDrop;
 import org.violetmoon.botania.common.item.EquestrianVirusItem;
 import org.violetmoon.botania.common.item.equipment.bauble.CrimsonPendantItem;
 

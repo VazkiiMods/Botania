@@ -21,7 +21,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-import org.violetmoon.botania.common.block.block_entity.flower.misc.BergamuteBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.MathHelper;
 

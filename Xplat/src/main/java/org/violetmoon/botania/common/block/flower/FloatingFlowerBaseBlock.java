@@ -32,13 +32,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.FloatingFlower;
-import org.violetmoon.botania.api.block.FloatingFlowerProvider;
-import org.violetmoon.botania.api.block.IslandType;
-import org.violetmoon.botania.api.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.block.entity.FloatingFlower;
+import org.violetmoon.botania.api.block.entity.FloatingFlowerProvider;
+import org.violetmoon.botania.api.block.entity.IslandType;
+import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.client.patchouli.PatchouliUtils;
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.flower.FloatingFlowerBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.FloatingFlowerBlockEntity;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;

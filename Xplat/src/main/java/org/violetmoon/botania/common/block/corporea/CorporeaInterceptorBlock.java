@@ -20,8 +20,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.common.block.BotaniaEntityBlock;
-import org.violetmoon.botania.common.block.block_entity.corporea.BaseCorporeaBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaInterceptorBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.BaseCorporeaBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaInterceptorBlockEntity;
 
 public class CorporeaInterceptorBlock extends BotaniaEntityBlock {
 

@@ -16,7 +16,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-import org.violetmoon.botania.api.block.MonocleHud;
+import org.violetmoon.botania.api.client.capability.MonocleHud;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 
 /**

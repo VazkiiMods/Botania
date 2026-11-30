@@ -14,7 +14,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.common.block.block_entity.CellularBlockEntity;
+import org.violetmoon.botania.common.block.entity.CellularBlockEntity;
 
 public class CellularBlock extends BotaniaEntityBlock {
 
