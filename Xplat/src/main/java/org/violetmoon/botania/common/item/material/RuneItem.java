@@ -11,7 +11,7 @@ package org.violetmoon.botania.common.item.material;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import org.violetmoon.botania.api.item.CustomApothecaryColor;
+import org.violetmoon.botania.api.item.capability.CustomApothecaryColor;
 
 public class RuneItem extends Item implements CustomApothecaryColor {
 

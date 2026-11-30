@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import org.violetmoon.botania.api.internal.Colored;
-import org.violetmoon.botania.api.item.CustomApothecaryColor;
+import org.violetmoon.botania.api.item.capability.CustomApothecaryColor;
 
 public class MysticalPetalItem extends ItemNameBlockItem implements CustomApothecaryColor, Colored {
 	public final DyeColor color;

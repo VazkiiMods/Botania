@@ -12,10 +12,13 @@ package org.violetmoon.botania.common.capabilities;
 import java.util.List;
 import java.util.function.Predicate;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
+import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationNoContext;
@@ -23,6 +26,7 @@ import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithCo
 import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.item.capability.CoordBoundItem;
+import org.violetmoon.botania.api.item.capability.CustomApothecaryColor;
 import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.api.item.capability.HourglassMaterial;
 import org.violetmoon.botania.api.item.capability.ManaDiscountArmor;
@@ -57,6 +61,7 @@ public final class ItemCapabilities {
 		registration.register(AvatarWieldable.LOOKUP);
 		registration.register(BlockProvider.LOOKUP);
 		registration.register(CoordBoundItem.LOOKUP);
+		registration.register(CustomApothecaryColor.LOOKUP);
 		registration.register(FlowerPlaceable.LOOKUP);
 		registration.register(HourglassMaterial.LOOKUP);
 		registration.register(ManaDiscountArmor.LOOKUP);
@@ -91,6 +96,26 @@ public final class ItemCapabilities {
 				itemApi(WandOfTheForestItem.CoordBoundItemImpl::new,
 						BotaniaItems.WAND_OF_THE_FOREST, BotaniaItems.WAND_OF_THE_ELVEN_FOREST
 				)
+		));
+
+		//noinspection SuspiciousToArrayCall
+		registration.register(CustomApothecaryColor.LOOKUP, List.of(
+				// shimmering mushrooms
+				itemApi(stack -> stack.getItem() instanceof BlockItem blockItem
+						&& blockItem.getBlock() instanceof CustomApothecaryColor customColor
+								? customColor
+								: null,
+						BuiltInRegistries.BLOCK.stream()
+								.filter(CustomApothecaryColor.class::isInstance)
+								.filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace()
+										.equals(BotaniaAPI.MODID))
+								.toArray(ItemLike[]::new)),
+				// petals and runes
+				itemApiSelf(BuiltInRegistries.ITEM.stream()
+						.filter(CustomApothecaryColor.class::isInstance)
+						.filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace()
+								.equals(BotaniaAPI.MODID))
+						.toArray(ItemLike[]::new))
 		));
 
 		registration.register(FlowerPlaceable.LOOKUP, List.of(

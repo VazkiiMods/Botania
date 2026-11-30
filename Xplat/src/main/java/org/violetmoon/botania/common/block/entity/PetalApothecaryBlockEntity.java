@@ -42,7 +42,7 @@ import net.minecraft.world.phys.AABB;
 import org.violetmoon.botania.api.block.entity.PetalApothecary;
 import org.violetmoon.botania.api.entity.attachment.ItemSource;
 import org.violetmoon.botania.api.entity.attachment.ItemSources;
-import org.violetmoon.botania.api.item.CustomApothecaryColor;
+import org.violetmoon.botania.api.item.capability.CustomApothecaryColor;
 import org.violetmoon.botania.api.recipe.PetalApothecaryRecipe;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
@@ -165,15 +165,6 @@ public class PetalApothecaryBlockEntity extends SimpleInventoryBlockEntity imple
 		return false;
 	}
 
-	@Nullable
-	private CustomApothecaryColor getFlowerComponent(ItemStack stack) {
-		CustomApothecaryColor c = null;
-		if (stack.getItem() instanceof CustomApothecaryColor color) {
-			c = color;
-		}
-		return c;
-	}
-
 	public void saveLastRecipe(Ingredient reagent) {
 		var recipe = new ArrayList<ItemStack>();
 		for (int i = 0; i < inventorySize(); i++) {
@@ -254,7 +245,7 @@ public class PetalApothecaryBlockEntity extends SimpleInventoryBlockEntity imple
 			}
 
 			if (Math.random() >= 0.97) {
-				CustomApothecaryColor comp = self.getFlowerComponent(stackAt);
+				CustomApothecaryColor comp = CustomApothecaryColor.LOOKUP.find(stackAt);
 
 				int color = comp == null ? 0x888888 : comp.getParticleColor(stackAt);
 				float red = (color >> 16 & 0xFF) / 255F;
