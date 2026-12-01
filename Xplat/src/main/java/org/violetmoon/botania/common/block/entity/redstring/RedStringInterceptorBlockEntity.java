@@ -30,7 +30,7 @@ public class RedStringInterceptorBlockEntity extends RedStringBlockEntity {
 	private static final Set<RedStringInterceptorBlockEntity> interceptors = new HashSet<>();
 
 	public RedStringInterceptorBlockEntity(BlockPos pos, BlockState state) {
-		super(BotaniaBlockEntities.RED_STRING_INTERCEPTOR, pos, state);
+		super(BotaniaBlockEntities.RED_STRINGED_INTERCEPTOR, pos, state);
 	}
 
 	public static void commonTick(Level level, BlockPos worldPosition, BlockState state, RedStringInterceptorBlockEntity self) {

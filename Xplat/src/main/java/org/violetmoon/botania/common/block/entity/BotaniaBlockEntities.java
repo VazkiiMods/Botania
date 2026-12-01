@@ -266,7 +266,7 @@ public class BotaniaBlockEntities {
 			"cellular_block", CellularBlockEntity::new,
 			BotaniaBlocks.CELLULAR_BLOCK
 	);
-	public static final BlockEntityType<RedStringInterceptorBlockEntity> RED_STRING_INTERCEPTOR = type(
+	public static final BlockEntityType<RedStringInterceptorBlockEntity> RED_STRINGED_INTERCEPTOR = type(
 			"red_stringed_interceptor", RedStringInterceptorBlockEntity::new,
 			BotaniaBlocks.RED_STRINGED_INTERCEPTOR
 	);

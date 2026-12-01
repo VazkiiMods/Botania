@@ -119,7 +119,7 @@ public final class EntityRenderers {
 		consumer.register(BotaniaBlockEntities.RED_STRINGED_CONTAINER, RedStringBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.RED_STRINGED_DISPENSER, RedStringBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.RED_STRINGED_NUTRIFIER, RedStringBlockEntityRenderer::new);
-		consumer.register(BotaniaBlockEntities.RED_STRING_INTERCEPTOR, RedStringBlockEntityRenderer::new);
+		consumer.register(BotaniaBlockEntities.RED_STRINGED_INTERCEPTOR, RedStringBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.RED_STRINGED_SPOOFER, RedStringBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.MANA_PRISM, ManaPrismBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.CORPOREA_INDEX, CorporeaIndexBlockEntityRenderer::new);
