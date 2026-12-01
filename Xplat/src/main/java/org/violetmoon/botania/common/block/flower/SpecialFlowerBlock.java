@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
-import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.mixin.BaseEntityBlockAccessor;
 
 import org.jetbrains.annotations.Nullable;
@@ -51,8 +51,7 @@ public class SpecialFlowerBlock extends FlowerBlock implements EntityBlock {
 
 	@Override
 	protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.is(BotaniaBlocks.RED_STRINGED_SPOOFER)
-				|| super.mayPlaceOn(state, level, pos);
+		return super.mayPlaceOn(state, level, pos) || state.is(BotaniaTags.Blocks.FLOWER_POSITION_SPOOFERS);
 	}
 
 	@Override

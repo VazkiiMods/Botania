@@ -49,4 +49,8 @@ public final class BlockApiNoContext<A> extends ApiIdBlock<A> {
 	public CachedBlockApi<A> createCache(ServerLevel level, BlockPos pos) {
 		return BotaniaAPI.instance().createBlockApiCache(this, level, pos);
 	}
+
+	public CachedBlockApi<A> wrapUncached(Level level, BlockPos pos) {
+		return state -> find(level, pos, state, null);
+	}
 }

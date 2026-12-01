@@ -15,6 +15,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -28,9 +29,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
+import org.violetmoon.botania.api.capability.CachedBlockApi;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.block.entity.mana.ThrottledPacket;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringSpooferBlockEntity;
 import org.violetmoon.botania.common.block.flower.FloatingSpecialFlowerBlock;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
@@ -48,8 +49,8 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 
 	private final FloatingFlower floatingData = new FloatingFlowerImpl();
 
-	@Nullable
-	private BlockPos positionOverride;
+	private @Nullable CachedBlockApi<Bound> spooferCache;
+	private @Nullable BlockPos positionOverride;
 	private boolean isFloating;
 	private long cachedSeed;
 	private boolean markedForSync;
@@ -69,13 +70,34 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 		this.cachedSeed = state.getSeed(getBlockPos()) & SEED_MASK;
 	}
 
+	@Nullable
+	protected Bound getSpoofer() {
+		if (level == null) {
+			return null;
+		}
+
+		BlockPos below = worldPosition.below();
+		BlockState belowState = level.getBlockState(below);
+		if (!belowState.is(BotaniaTags.Blocks.FLOWER_POSITION_SPOOFERS)) {
+			return null;
+		}
+
+		if (spooferCache == null) {
+			spooferCache = level instanceof ServerLevel serverLevel
+					? Bound.LOOKUP.createCache(serverLevel, below)
+					: Bound.LOOKUP.wrapUncached(level, below);
+		}
+
+		return spooferCache.find(belowState);
+	}
+
 	public static void commonTick(Level level, BlockPos worldPosition, BlockState state, SpecialFlowerBlockEntity self) {
 		if (self.isFloating != state.is(BotaniaTags.Blocks.FLOATING_FLOWERS)) {
 			BotaniaAPI.LOGGER.error("Special flower changed floating state, this is not supported!", new Throwable());
 			self.isFloating = !self.isFloating;
 		}
-		BlockEntity tileBelow = level.getBlockEntity(worldPosition.below());
-		self.positionOverride = tileBelow instanceof RedStringSpooferBlockEntity relay ? relay.getBinding() : null;
+		Bound spoofer = self.getSpoofer();
+		self.positionOverride = spoofer != null ? spoofer.getBinding() : null;
 
 		if (self.redstoneRecheck) {
 			if (level.hasNeighborSignal(worldPosition) && state.hasProperty(BlockStateProperties.POWERED)) {

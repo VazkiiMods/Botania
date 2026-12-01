@@ -419,6 +419,11 @@ public class BotaniaTags {
 
 		public static final TagKey<Block> WOODEN_WALLS = tag("wooden_walls");
 
+		/**
+		 * Blocks that, if they have the Bound capability, allow repositioning a special flower's area of effect.
+		 */
+		public static final TagKey<Block> FLOWER_POSITION_SPOOFERS = tag("flower_position_spoofers");
+
 		public static final TagKey<Block> GOG_PEBBLE_SOURCES =
 				TagKey.create(Registries.BLOCK, gogRL("pebble_sources"));
 

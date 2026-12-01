@@ -493,6 +493,8 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 		// for Diagonal Windows compatibility (DW adds its version of the block to the tag automatically)
 		tag(BotaniaTags.Blocks.FEL_BLAZE_BASE).add(Blocks.IRON_BARS);
 
+		tag(BotaniaTags.Blocks.FLOWER_POSITION_SPOOFERS).add(BotaniaBlocks.RED_STRINGED_SPOOFER);
+
 		registerMiningTags();
 	}
 
