@@ -304,9 +304,11 @@ public class WandOfTheForestItem extends Item implements CustomCreativeTabConten
 			}
 
 			var pos = ClientProxy.INSTANCE.getClientHit();
-			if (pos instanceof BlockHitResult bHit && pos.getType() == HitResult.Type.BLOCK
-					&& level.getBlockEntity(bHit.getBlockPos()) instanceof Bound boundTile) {
-				return boundTile.getBinding();
+			if (pos instanceof BlockHitResult bHit && pos.getType() == HitResult.Type.BLOCK) {
+				Bound boundTile = Bound.LOOKUP.find(level, bHit.getBlockPos());
+				if (boundTile != null) {
+					return boundTile.getBinding();
+				}
 			}
 
 			return null;

@@ -32,6 +32,7 @@ import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
+import org.violetmoon.botania.api.block.entity.Bound;
 import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.BlockRegistrationNoContext;
@@ -54,6 +55,7 @@ import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
 public final class BlockCapabilities {
 
 	public static void registerLookups(ApiIdRegistration registration) {
+		registration.register(Bound.LOOKUP);
 		registration.register(EdibleBlockWithEffects.LOOKUP);
 		registration.register(ExoflameHeatable.LOOKUP);
 		registration.register(HourglassTrigger.LOOKUP);
@@ -69,6 +71,46 @@ public final class BlockCapabilities {
 
 	@SuppressWarnings("unchecked")
 	public static void registerProviders(ApiProviderRegistration registration) {
+		BlockEntityType<?>[] bindableFlowers = new BlockEntityType<?>[] {
+				// generating flowers
+				BotaniaBlockEntities.DANDELIFEON, BotaniaBlockEntities.ENDOFLAME,
+				BotaniaBlockEntities.ENTROPINNYUM, BotaniaBlockEntities.GOURMARYLLIS,
+				BotaniaBlockEntities.HYDROANGEAS, BotaniaBlockEntities.KEKIMURUS,
+				BotaniaBlockEntities.MUNCHDEW, BotaniaBlockEntities.NARSLIMMUS,
+				BotaniaBlockEntities.RAFFLOWSIA, BotaniaBlockEntities.ROSA_ARCANA,
+				BotaniaBlockEntities.SHULK_ME_NOT, BotaniaBlockEntities.SPECTROLUS,
+				BotaniaBlockEntities.THERMALILY,
+
+				// functional flowers
+				BotaniaBlockEntities.AGRICARNATION, BotaniaBlockEntities.AGRICARNATION_PETITE,
+				BotaniaBlockEntities.BELLETHORNE, BotaniaBlockEntities.BELLETHORNE_PETITE,
+				BotaniaBlockEntities.BUBBELL, BotaniaBlockEntities.BUBBELL_PETITE,
+				BotaniaBlockEntities.CLAYCONIA, BotaniaBlockEntities.CLAYCONIA_PETITE,
+				BotaniaBlockEntities.DAFFOMILL, BotaniaBlockEntities.DREADTHORN,
+				BotaniaBlockEntities.EXOFLAME, BotaniaBlockEntities.FALLEN_KANADE,
+				BotaniaBlockEntities.HEISEI_DREAM, BotaniaBlockEntities.HOPPERHOCK,
+				BotaniaBlockEntities.HOPPERHOCK_PETITE, BotaniaBlockEntities.HYACIDUS,
+				BotaniaBlockEntities.JADED_AMARANTHUS, BotaniaBlockEntities.JIYUULIA,
+				BotaniaBlockEntities.JIYUULIA_PETITE, BotaniaBlockEntities.LABELLIA,
+				BotaniaBlockEntities.LOONIUM, BotaniaBlockEntities.MARIMORPHOSIS,
+				BotaniaBlockEntities.MARIMORPHOSIS_PETITE, BotaniaBlockEntities.MEDUMONE,
+				BotaniaBlockEntities.ORECHID, BotaniaBlockEntities.ORECHID_IGNEM,
+				BotaniaBlockEntities.POLLIDISIAC, BotaniaBlockEntities.RANNUNCARPUS,
+				BotaniaBlockEntities.RANNUNCARPUS_PETITE, BotaniaBlockEntities.SPECTRANTHEMUM,
+				BotaniaBlockEntities.TANGLEBERRIE, BotaniaBlockEntities.TANGLEBERRIE_PETITE,
+				BotaniaBlockEntities.TIGERSEYE, BotaniaBlockEntities.VINCULOTUS
+		};
+
+		registration.register(Bound.LOOKUP, List.of(
+				blockEntityApiSelf(bindableFlowers),
+				blockEntityApiSelf(
+						BotaniaBlockEntities.RED_STRINGED_COMPARATOR, BotaniaBlockEntities.RED_STRINGED_CONTAINER,
+						BotaniaBlockEntities.RED_STRINGED_DISPENSER, BotaniaBlockEntities.RED_STRINGED_INTERCEPTOR,
+						BotaniaBlockEntities.RED_STRINGED_NUTRIFIER, BotaniaBlockEntities.RED_STRINGED_SPOOFER,
+						BotaniaBlockEntities.LUMINIZER
+				)
+		));
+
 		registration.register(EdibleBlockWithEffects.LOOKUP, List.of(
 				blockApiSelf(BotaniaBlocks.MUTATED_GRASS_BLOCK, BotaniaBlocks.INFUSED_GRASS_BLOCK)
 		));
@@ -153,38 +195,8 @@ public final class BlockCapabilities {
 		));
 
 		registration.register(WandBindable.LOOKUP, List.of(
-				blockEntityApiSelfContext(
-						// generating flowers
-						BotaniaBlockEntities.DANDELIFEON, BotaniaBlockEntities.ENDOFLAME,
-						BotaniaBlockEntities.ENTROPINNYUM, BotaniaBlockEntities.GOURMARYLLIS,
-						BotaniaBlockEntities.HYDROANGEAS, BotaniaBlockEntities.KEKIMURUS,
-						BotaniaBlockEntities.MUNCHDEW, BotaniaBlockEntities.NARSLIMMUS,
-						BotaniaBlockEntities.RAFFLOWSIA, BotaniaBlockEntities.ROSA_ARCANA,
-						BotaniaBlockEntities.SHULK_ME_NOT, BotaniaBlockEntities.SPECTROLUS,
-						BotaniaBlockEntities.THERMALILY,
-
-						// functional flowers
-						BotaniaBlockEntities.AGRICARNATION, BotaniaBlockEntities.AGRICARNATION_PETITE,
-						BotaniaBlockEntities.BELLETHORNE, BotaniaBlockEntities.BELLETHORNE_PETITE,
-						BotaniaBlockEntities.BUBBELL, BotaniaBlockEntities.BUBBELL_PETITE,
-						BotaniaBlockEntities.CLAYCONIA, BotaniaBlockEntities.CLAYCONIA_PETITE,
-						BotaniaBlockEntities.DAFFOMILL, BotaniaBlockEntities.DREADTHORN,
-						BotaniaBlockEntities.EXOFLAME, BotaniaBlockEntities.FALLEN_KANADE,
-						BotaniaBlockEntities.HEISEI_DREAM, BotaniaBlockEntities.HOPPERHOCK,
-						BotaniaBlockEntities.HOPPERHOCK_PETITE, BotaniaBlockEntities.HYACIDUS,
-						BotaniaBlockEntities.JADED_AMARANTHUS, BotaniaBlockEntities.JIYUULIA,
-						BotaniaBlockEntities.JIYUULIA_PETITE, BotaniaBlockEntities.LABELLIA,
-						BotaniaBlockEntities.LOONIUM, BotaniaBlockEntities.MARIMORPHOSIS,
-						BotaniaBlockEntities.MARIMORPHOSIS_PETITE, BotaniaBlockEntities.MEDUMONE,
-						BotaniaBlockEntities.ORECHID, BotaniaBlockEntities.ORECHID_IGNEM,
-						BotaniaBlockEntities.POLLIDISIAC, BotaniaBlockEntities.RANNUNCARPUS,
-						BotaniaBlockEntities.RANNUNCARPUS_PETITE, BotaniaBlockEntities.SPECTRANTHEMUM,
-						BotaniaBlockEntities.TANGLEBERRIE, BotaniaBlockEntities.TANGLEBERRIE_PETITE,
-						BotaniaBlockEntities.TIGERSEYE, BotaniaBlockEntities.VINCULOTUS,
-
-						// other
-						BotaniaBlockEntities.LUMINIZER, BotaniaBlockEntities.MANA_SPREADER
-				),
+				blockEntityApiSelfContext(bindableFlowers),
+				blockEntityApiSelfContext(BotaniaBlockEntities.LUMINIZER, BotaniaBlockEntities.MANA_SPREADER),
 				blockApiContext(ForceRelayBlock.ForceRelayBindable::new, BotaniaBlocks.FORCE_RELAY)
 		));
 	}

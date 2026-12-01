@@ -9,15 +9,23 @@
 package org.violetmoon.botania.api.block.entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+
+import org.violetmoon.botania.api.capability.BlockApiNoContext;
 
 import org.jetbrains.annotations.Nullable;
 
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
+
 /**
- * Any BlockEntity that implements this is technically bound
+ * Any block that has this capability is technically bound
  * to something, and the binding will be shown when hovering
  * over with a Wand of the Forest.
  */
 public interface Bound {
+	ResourceLocation ID = botaniaRL("bound");
+	BlockApiNoContext<Bound> LOOKUP = new BlockApiNoContext<>(ID, Bound.class);
+
 	/**
 	 * @deprecated use {@code null} instead
 	 */
