@@ -25,7 +25,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -58,6 +57,7 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 
 	// will be non-null and fully populated on server side whenever it matters; always null on client side
 	private @UnknownNullability EnumMap<Direction, BlockInventoryAccess> adjacentInventories;
+	private @Nullable BlockPos cachedInventoryPosition;
 
 	protected HopperhockBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -67,30 +67,24 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 		this(BotaniaBlockEntities.HOPPERHOCK, pos, state);
 	}
 
-	@Override
-	public void setLevel(Level level) {
-		super.setLevel(level);
-		if (level instanceof ServerLevel serverLevel) {
-			initAdjacentInventories(serverLevel);
-		}
-	}
-
 	private void initAdjacentInventories(ServerLevel level) {
 		EnumMap<Direction, BlockInventoryAccess> inventories = new EnumMap<>(Direction.class);
 		XplatAbstractions xplatAbstractions = XplatAbstractions.instance();
+		BlockPos effectivePos = getEffectivePos();
 		for (Direction dir : Direction.values()) {
 			BlockInventoryAccess inventoryAccess =
-					xplatAbstractions.getInventoryAccess(level, getBlockPos().relative(dir), dir.getOpposite(), true);
+					xplatAbstractions.getInventoryAccess(level, effectivePos.relative(dir), dir.getOpposite(), true);
 			inventories.put(dir, inventoryAccess);
 		}
 		this.adjacentInventories = inventories;
+		this.cachedInventoryPosition = effectivePos;
 	}
 
 	@Override
 	public void tickFlower() {
 		super.tickFlower();
 
-		if (getLevel().isClientSide() || isPowered()) {
+		if (!(getLevel() instanceof ServerLevel serverLevel) || isPowered()) {
 			return;
 		}
 
@@ -98,6 +92,10 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 
 		BlockPos inPos = getBlockPos();
 		BlockPos outPos = getEffectivePos();
+
+		if (!outPos.equals(cachedInventoryPosition)) {
+			initAdjacentInventories(serverLevel);
+		}
 
 		List<ItemEntity> items = getLevel().getEntitiesOfClass(ItemEntity.class,
 				MathHelper.inflateBoxAround(inPos, range),
