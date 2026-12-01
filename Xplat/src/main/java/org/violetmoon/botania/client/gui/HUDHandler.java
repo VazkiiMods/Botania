@@ -64,7 +64,6 @@ import org.violetmoon.botania.common.item.equipment.bauble.ManaseerMonocleItem;
 import org.violetmoon.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
-import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import com.google.common.collect.Iterables;
 import org.lwjgl.opengl.GL11;
@@ -89,9 +88,9 @@ public final class HUDHandler {
 				player.sendSystemMessage(Component.translatable("botaniamisc.optifine_warning"));
 			} catch (ClassNotFoundException ignored) {}
 
-			if (XplatAbstractions.instance().getBotaniaVersion().contains("SNAPSHOT")) {
-				player.sendSystemMessage(Component.translatable("botaniamisc.dev_build_warning"));
-			}
+//			if (XplatAbstractions.instance().getBotaniaVersion().contains("SNAPSHOT")) {
+//				player.sendSystemMessage(Component.translatable("botaniamisc.dev_build_warning"));
+//			}
 			didWarningsCheck = true;
 		}
 	}
