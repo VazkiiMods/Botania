@@ -52,7 +52,7 @@ public class RedStringBlockEntityRenderer<T extends RedStringBlockEntity> implem
 			return;
 		}
 
-		Direction dir = tile.getOrientation();
+		Direction dir = tile.getFacing();
 		BlockPos bind = tile.getBinding();
 
 		if (bind != null) {

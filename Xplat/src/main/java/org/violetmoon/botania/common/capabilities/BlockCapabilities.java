@@ -30,6 +30,7 @@ import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
 import org.violetmoon.botania.api.block.capabilities.HourglassTrigger;
 import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
+import org.violetmoon.botania.api.block.capabilities.RedStringDispenserTarget;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
 import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.entity.Bound;
@@ -50,6 +51,7 @@ import org.violetmoon.botania.common.block.entity.ManaEnchanterBlockEntity;
 import org.violetmoon.botania.common.block.mana.DrumBlock;
 import org.violetmoon.botania.common.block.mana.ManaDetectorBlock;
 import org.violetmoon.botania.common.block.mana.ManaVoidBlock;
+import org.violetmoon.botania.common.block.redstring.VanillaRedStringDispenserTarget;
 import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
 
 public final class BlockCapabilities {
@@ -65,6 +67,7 @@ public final class BlockCapabilities {
 		registration.register(ManaSparkAttachable.LOOKUP);
 		registration.register(ManaTrigger.LOOKUP);
 		registration.register(PhantomInkableBlock.LOOKUP);
+		registration.register(RedStringDispenserTarget.LOOKUP);
 		registration.register(Wandable.LOOKUP);
 		registration.register(WandBindable.LOOKUP);
 	}
@@ -175,6 +178,10 @@ public final class BlockCapabilities {
 						BotaniaBlockEntities.LUMINIZER, BotaniaBlockEntities.PLATFORM,
 						BotaniaBlockEntities.CORPOREA_CRYSTAL_CUBE
 				)
+		));
+
+		registration.register(RedStringDispenserTarget.LOOKUP, List.of(
+				blockApi(VanillaRedStringDispenserTarget::new, Blocks.DISPENSER, Blocks.DROPPER, Blocks.CRAFTER)
 		));
 
 		registration.register(Wandable.LOOKUP, List.of(

@@ -55,6 +55,7 @@ import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -113,6 +114,7 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories;
 import org.violetmoon.botania.neoforge.attachments.NeoForgeEntityAttachments;
+import org.violetmoon.botania.neoforge.block.entity.NeoForgeRedStringContainerBlockEntity;
 import org.violetmoon.botania.neoforge.integration.curios.CurioIntegration;
 import org.violetmoon.botania.neoforge.mixin.AbstractFurnaceBlockEntityNeoForgeAccessor;
 import org.violetmoon.botania.xplat.BlockInventoryAccess;
@@ -659,20 +661,8 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean isRedStringContainerTarget(Level level, BlockPos pos) {
-		BlockState state = level.getBlockState(pos);
-		BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
-		for (Direction dir : Direction.values()) {
-			if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, be, dir) != null) {
-				return true;
-			}
-		}
-		return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, be, null) != null;
-	}
-
-	@Override
-	public RedStringContainerBlockEntity newRedStringContainer(BlockPos pos, BlockState state) {
-		return new RedStringContainerBlockEntity(pos, state);
+	public RedStringContainerBlockEntity<?> newRedStringContainer(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		return new NeoForgeRedStringContainerBlockEntity(type, pos, state);
 	}
 
 	@Override

@@ -77,16 +77,11 @@ import org.violetmoon.botania.common.block.entity.mana.ManaPumpBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.ManaSplitterBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.ManaSpreaderBlockEntity;
 import org.violetmoon.botania.common.block.entity.mana.SpreaderTurntableBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringComparatorBlockEntity;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringDispenserBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringInterceptorBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringNutrifierBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringSpooferBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.block.mana.ManaSpreaderBlock;
 import org.violetmoon.botania.common.helper.ColorHelper;
-import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
@@ -182,24 +177,28 @@ public class BotaniaBlockEntities {
 			"terrestrial_agglomeration_plate", TerrestrialAgglomerationPlateBlockEntity::new,
 			BotaniaBlocks.TERRESTRIAL_AGGLOMERATION_PLATE
 	);
-	public static final BlockEntityType<RedStringContainerBlockEntity> RED_STRINGED_CONTAINER = type(
-			"red_stringed_container", XplatAbstractions.INSTANCE::newRedStringContainer,
+	public static final BlockEntityType<RedStringContainerBlockEntity<?>> RED_STRINGED_CONTAINER = type(
+			"red_stringed_container", BotaniaBlocks.RED_STRINGED_CONTAINER::newBlockEntity,
 			BotaniaBlocks.RED_STRINGED_CONTAINER
 	);
-	public static final BlockEntityType<RedStringDispenserBlockEntity> RED_STRINGED_DISPENSER = type(
-			"red_stringed_dispenser", RedStringDispenserBlockEntity::new,
+	public static final BlockEntityType<RedStringContainerBlockEntity<?>> RED_STRINGED_DISPENSER = type(
+			"red_stringed_dispenser", BotaniaBlocks.RED_STRINGED_DISPENSER::newBlockEntity,
 			BotaniaBlocks.RED_STRINGED_DISPENSER
 	);
-	public static final BlockEntityType<RedStringNutrifierBlockEntity> RED_STRINGED_NUTRIFIER = type(
-			"red_stringed_nutrifier", RedStringNutrifierBlockEntity::new,
+	public static final BlockEntityType<RedStringBlockEntity> RED_STRINGED_INTERCEPTOR = type(
+			"red_stringed_interceptor", BotaniaBlocks.RED_STRINGED_INTERCEPTOR::newBlockEntity,
+			BotaniaBlocks.RED_STRINGED_INTERCEPTOR
+	);
+	public static final BlockEntityType<RedStringBlockEntity> RED_STRINGED_NUTRIFIER = type(
+			"red_stringed_nutrifier", BotaniaBlocks.RED_STRINGED_NUTRIFIER::newBlockEntity,
 			BotaniaBlocks.RED_STRINGED_NUTRIFIER
 	);
-	public static final BlockEntityType<RedStringComparatorBlockEntity> RED_STRINGED_COMPARATOR = type(
-			"red_stringed_comparator", RedStringComparatorBlockEntity::new,
+	public static final BlockEntityType<RedStringBlockEntity> RED_STRINGED_COMPARATOR = type(
+			"red_stringed_comparator", BotaniaBlocks.RED_STRINGED_COMPARATOR::newBlockEntity,
 			BotaniaBlocks.RED_STRINGED_COMPARATOR
 	);
-	public static final BlockEntityType<RedStringSpooferBlockEntity> RED_STRINGED_SPOOFER = type(
-			"red_stringed_spoofer", RedStringSpooferBlockEntity::new,
+	public static final BlockEntityType<RedStringBlockEntity> RED_STRINGED_SPOOFER = type(
+			"red_stringed_spoofer", BotaniaBlocks.RED_STRINGED_SPOOFER::newBlockEntity,
 			BotaniaBlocks.RED_STRINGED_SPOOFER
 	);
 	public static final BlockEntityType<ManaFlameBlockEntity> MANA_FLAME = type(
@@ -265,10 +264,6 @@ public class BotaniaBlockEntities {
 	public static final BlockEntityType<CellularBlockEntity> CELLULAR_BLOCK = type(
 			"cellular_block", CellularBlockEntity::new,
 			BotaniaBlocks.CELLULAR_BLOCK
-	);
-	public static final BlockEntityType<RedStringInterceptorBlockEntity> RED_STRINGED_INTERCEPTOR = type(
-			"red_stringed_interceptor", RedStringInterceptorBlockEntity::new,
-			BotaniaBlocks.RED_STRINGED_INTERCEPTOR
 	);
 	public static final BlockEntityType<GaiaHeadBlockEntity> GAIA_HEAD = type(
 			"gaia_head", GaiaHeadBlockEntity::new,

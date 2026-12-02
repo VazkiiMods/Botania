@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.datafixers.util.Function3;
@@ -151,7 +152,6 @@ import org.violetmoon.botania.common.world.BotaniaFeatures;
 import org.violetmoon.botania.common.world.SkyblockChunkGenerator;
 import org.violetmoon.botania.common.world.SkyblockWorldEvents;
 import org.violetmoon.botania.fabric.attachments.FabricEntityAttachments;
-import org.violetmoon.botania.fabric.block.capabilities.RedStringContainerStorage;
 import org.violetmoon.botania.fabric.block.entity.FabricRedStringContainerBlockEntity;
 import org.violetmoon.botania.fabric.integration.corporea.FabricTransferCorporeaNodeDetector;
 import org.violetmoon.botania.fabric.integration.energy.FluxfieldTRStorage;
@@ -376,11 +376,9 @@ public class FabricCommonInitializer implements ModInitializer {
 				BotaniaItems.EXTRAPOLATED_BUCKET
 		);
 
-		// TODO: NeoForge uses the same capability for both, check if these can be combined
-		ItemStorage.SIDED.registerForBlockEntity(FabricRedStringContainerBlockEntity::getStorage,
-				BotaniaBlockEntities.RED_STRINGED_CONTAINER);
-		ItemStorage.SIDED.registerForBlockEntity(RedStringContainerStorage::new,
-				BotaniaBlockEntities.RED_STRINGED_DISPENSER);
+		Stream.of(BotaniaBlockEntities.RED_STRINGED_CONTAINER, BotaniaBlockEntities.RED_STRINGED_DISPENSER)
+				.forEach(blockEntity -> ItemStorage.SIDED.registerForBlockEntity(
+						FabricRedStringContainerBlockEntity::getStorage, blockEntity));
 
 		if (XplatAbstractions.INSTANCE.isModLoaded("team_reborn_energy")) {
 			FluxfieldTRStorage.register();

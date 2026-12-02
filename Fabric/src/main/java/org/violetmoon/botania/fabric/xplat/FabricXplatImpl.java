@@ -60,6 +60,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -709,23 +710,8 @@ public class FabricXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean isRedStringContainerTarget(Level level, BlockPos pos) {
-		if (level.isClientSide()) {
-			return false;
-		}
-		BlockState state = level.getBlockState(pos);
-		BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
-		for (Direction value : Direction.values()) {
-			if (ItemStorage.SIDED.find(level, pos, state, be, value) != null) {
-				return true;
-			}
-		}
-		return ItemStorage.SIDED.find(level, pos, state, be, null) != null;
-	}
-
-	@Override
-	public RedStringContainerBlockEntity newRedStringContainer(BlockPos pos, BlockState state) {
-		return new FabricRedStringContainerBlockEntity(pos, state);
+	public RedStringContainerBlockEntity<?> newRedStringContainer(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		return new FabricRedStringContainerBlockEntity(type, pos, state);
 	}
 
 	@Override

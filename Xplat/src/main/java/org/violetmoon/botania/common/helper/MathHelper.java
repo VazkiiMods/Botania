@@ -49,6 +49,12 @@ public final class MathHelper {
 		return dx * dx + dy * dy + dz * dz;
 	}
 
+	public static int manhattanDistance(Vec3i pos1, Vec3i pos2) {
+		return Math.abs(pos1.getX() - pos2.getX())
+				+ Math.abs(pos1.getY() - pos2.getY())
+				+ Math.abs(pos1.getZ() - pos2.getZ());
+	}
+
 	public static long distSqr2D(int xDiff, int zDiff) {
 		return (long) xDiff * xDiff + (long) zDiff * zDiff;
 	}

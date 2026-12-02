@@ -15,49 +15,50 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringNutrifierBlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 
 public class RedStringNutrifierBlock extends RedStringBlock implements BonemealableBlock {
 
-	public RedStringNutrifierBlock(BlockBehaviour.Properties builder) {
-		super(builder);
+	public RedStringNutrifierBlock(BlockBehaviour.Properties properties) {
+		super(properties);
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
-		return world.getBlockEntity(pos, BotaniaBlockEntities.RED_STRINGED_NUTRIFIER)
-				.map(be -> be.canGrow(world)).orElse(false);
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+		Binding binding = updateBindingIfInvalidOrStale(level, pos, state);
+		return binding != null && binding.blockState().getBlock() instanceof BonemealableBlock mealable
+				&& mealable.isValidBonemealTarget(level, binding.pos(), binding.blockState());
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level world, RandomSource rand, BlockPos pos, BlockState state) {
-		return world.getBlockEntity(pos, BotaniaBlockEntities.RED_STRINGED_NUTRIFIER)
-				.map(be -> be.canUseBonemeal(world, rand)).orElse(false);
+	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+		Binding binding = updateBindingIfInvalidOrStale(level, pos, state);
+		return binding != null && binding.blockState().getBlock() instanceof BonemealableBlock mealable
+				&& mealable.isBonemealSuccess(level, random, binding.pos(), binding.blockState());
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel world, RandomSource rand, BlockPos pos, BlockState state) {
-		world.getBlockEntity(pos, BotaniaBlockEntities.RED_STRINGED_NUTRIFIER)
-				.ifPresent(be -> be.grow(world, rand));
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+		Binding binding = updateBindingIfInvalidOrStale(level, pos, state);
+		if (binding != null && binding.blockState().getBlock() instanceof BonemealableBlock mealable) {
+			mealable.performBonemeal(level, random, binding.pos(), binding.blockState());
+		}
 	}
 
 	@Override
 	public RedStringBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-		return new RedStringNutrifierBlockEntity(pos, state);
+		return new RedStringBlockEntity(BotaniaBlockEntities.RED_STRINGED_NUTRIFIER, pos, state);
 	}
 
-	@Nullable
 	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return createTickerHelper(type, BotaniaBlockEntities.RED_STRINGED_NUTRIFIER, RedStringNutrifierBlockEntity::commonTick);
+	protected boolean isValidTarget(RedStringBlockEntity redStringBlockEntity, Level level,
+			BlockPos targetPos, BlockState targetState, @Nullable BlockEntity targetEntity) {
+		return targetState.getBlock() instanceof BonemealableBlock;
 	}
 }

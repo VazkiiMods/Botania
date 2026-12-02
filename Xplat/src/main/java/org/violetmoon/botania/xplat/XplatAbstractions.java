@@ -49,6 +49,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -183,9 +184,7 @@ public interface XplatAbstractions {
 	boolean requiresCustomTesting(Ingredient ingredient);
 	boolean matchesWithCustomTestIngredients(List<ItemStack> nonEmptyStacks, List<Ingredient> ingredients);
 
-	// Red string container
-	boolean isRedStringContainerTarget(Level level, BlockPos pos);
-	RedStringContainerBlockEntity newRedStringContainer(BlockPos pos, BlockState state);
+	RedStringContainerBlockEntity<?> newRedStringContainer(BlockEntityType<?> type, BlockPos pos, BlockState state);
 
 	BlockSetType registerBlockSetType(
 			String name,

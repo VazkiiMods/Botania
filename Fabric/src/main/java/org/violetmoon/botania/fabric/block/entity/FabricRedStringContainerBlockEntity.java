@@ -10,94 +10,108 @@
 package org.violetmoon.botania.fabric.block.entity;
 
 import java.util.EnumMap;
+import java.util.Iterator;
 
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.SidedStorageBlockEntity;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 
+import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
-import org.violetmoon.botania.fabric.block.capabilities.RedStringContainerStorage;
 
 import org.jetbrains.annotations.Nullable;
 
-public class FabricRedStringContainerBlockEntity extends RedStringContainerBlockEntity {
-	@Nullable
-	private RedStringContainerStorage storage;
-	private final EnumMap<Direction, RedStringContainerStorage> directionalStorages = new EnumMap<>(Direction.class);
-	@Nullable
-	private BlockPos clientPos;
+public class FabricRedStringContainerBlockEntity extends RedStringContainerBlockEntity<Storage<ItemVariant>>
+		implements SidedStorageBlockEntity {
+	private final RedStringContainerStorage storage = new RedStringContainerStorage(null);
+	private final EnumMap<Direction, RedStringContainerStorage> directionalStorages = Util.make(
+			new EnumMap<>(Direction.class),
+			map -> {
+				for (Direction side : Direction.values()) {
+					map.put(side, new RedStringContainerStorage(side));
+				}
+			}
+	);
 
-	public FabricRedStringContainerBlockEntity(BlockPos pos, BlockState state) {
-		super(pos, state);
+	public FabricRedStringContainerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
+		super(type, pos, blockState);
+	}
+
+	@Override
+	protected ContainerLookup<Storage<ItemVariant>> makeContainerSupplier(Level level, BlockPos pos) {
+		if (level instanceof ServerLevel serverLevel) {
+			return BlockApiCache.create(ItemStorage.SIDED, serverLevel, pos)::find;
+		} else {
+			return dir -> level.isLoaded(pos) ? ItemStorage.SIDED.find(level, pos, dir) : null;
+		}
 	}
 
 	@Nullable
-	public static Storage<ItemVariant> getStorage(RedStringContainerBlockEntity container, @Nullable Direction direction) {
-		if (container instanceof FabricRedStringContainerBlockEntity c) {
-			return c.storage(direction);
+	public static Storage<ItemVariant> getStorage(RedStringBlockEntity container, @Nullable Direction direction) {
+		if (container instanceof FabricRedStringContainerBlockEntity containerBlockEntity) {
+			return containerBlockEntity.getItemStorage(direction);
 		}
 		return null;
 	}
 
-	public Storage<ItemVariant> storage(@Nullable Direction direction) {
-		if (direction == null) {
-			if (storage == null) {
-				storage = new RedStringContainerStorage(this, null);
-			}
-			return storage;
+	@Override
+	public Storage<ItemVariant> getItemStorage(@Nullable Direction side) {
+		return side == null ? storage : directionalStorages.get(side);
+	}
+
+	private class RedStringContainerStorage implements Storage<ItemVariant> {
+
+		private final @Nullable Direction side;
+
+		public RedStringContainerStorage(@Nullable Direction side) {
+			this.side = side;
 		}
-		return directionalStorages.computeIfAbsent(direction, dir -> new RedStringContainerStorage(this, dir));
-	}
 
-	@Override
-	public void onBound(@Nullable BlockPos pos) {
-		level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-	}
-
-	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-		var tag = super.getUpdateTag(registries);
-		// We cannot query for the storage api on the client - so we send the binding position.
-		BlockPos binding = getBinding();
-		// TODO: could be replaced by block state properties, if we accept the binding range is fixed
-		if (binding == null) {
-			// hack: empty NBT gets the packet ignored but we don't want that
-			tag.putByte("-", (byte) 0);
-		} else {
-			tag.putInt("bindX", binding.getX());
-			tag.putInt("bindY", binding.getY());
-			tag.putInt("bindZ", binding.getZ());
+		private Storage<ItemVariant> getStorage() {
+			Storage<ItemVariant> storage = getBoundContainer(side);
+			return storage != null ? storage : Storage.empty();
 		}
-		return tag;
-	}
 
-	@Override
-	protected void loadAdditional(CompoundTag cmp, HolderLookup.Provider registries) {
-		if (cmp.contains("bindX")) {
-			clientPos = new BlockPos(cmp.getInt("bindX"), cmp.getInt("bindY"), cmp.getInt("bindZ"));
-		} else {
-			clientPos = null;
+		@Override
+		public long insert(ItemVariant resource, long maxAmount, TransactionContext transaction) {
+			return getStorage().insert(resource, maxAmount, transaction);
 		}
-	}
 
-	@Nullable
-	@Override
-	public Packet<ClientGamePacketListener> getUpdatePacket() {
-		return ClientboundBlockEntityDataPacket.create(this);
-	}
+		@Override
+		public long extract(ItemVariant resource, long maxAmount, TransactionContext transaction) {
+			return getStorage().extract(resource, maxAmount, transaction);
+		}
 
-	@Nullable
-	@Override
-	public BlockPos getBinding() {
-		return level.isClientSide() ? clientPos : super.getBinding();
+		@Override
+		public Iterator<StorageView<ItemVariant>> iterator() {
+			return getStorage().iterator();
+		}
+
+		@Override
+		public Iterator<StorageView<ItemVariant>> nonEmptyIterator() {
+			return getStorage().nonEmptyIterator();
+		}
+
+		@Override
+		public Iterable<StorageView<ItemVariant>> nonEmptyViews() {
+			return getStorage().nonEmptyViews();
+		}
+
+		@Override
+		public long getVersion() {
+			return getStorage().getVersion() + ((long) FabricRedStringContainerBlockEntity.this.getVersion() << 24);
+		}
 	}
 }

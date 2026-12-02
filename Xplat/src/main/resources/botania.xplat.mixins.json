@@ -49,6 +49,7 @@
     "ItemMixin",
     "ItemStackMixin",
     "LevelAccessor",
+    "LevelMixin",
     "LiquidBlockAccessor",
     "LivingEntityAccessor",
     "LivingEntityMixin",

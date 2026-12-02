@@ -9,29 +9,31 @@
 package org.violetmoon.botania.common.block.redstring;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
+import org.violetmoon.botania.api.block.capabilities.RedStringDispenserTarget;
+import org.violetmoon.botania.api.capability.BlockApiAccess;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.redstring.RedStringBlockEntity;
-import org.violetmoon.botania.common.block.entity.redstring.RedStringDispenserBlockEntity;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
+import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import org.jetbrains.annotations.Nullable;
 
-public class RedStringDispenserBlock extends RedStringBlock {
+public class RedStringDispenserBlock extends RedStringBlock implements SecondaryLookupProvider<RedStringDispenserTarget> {
 
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-	public RedStringDispenserBlock(BlockBehaviour.Properties builder) {
-		super(builder);
+	public RedStringDispenserBlock(BlockBehaviour.Properties properties) {
+		super(properties);
 		registerDefaultState(defaultBlockState().setValue(POWERED, false));
 	}
 
@@ -42,27 +44,50 @@ public class RedStringDispenserBlock extends RedStringBlock {
 	}
 
 	@Override
-	public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
-		boolean power = world.getBestNeighborSignal(pos) > 0;
-		boolean powered = state.getValue(POWERED);
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos,
+			boolean movedByPiston) {
+		boolean isPowered = level.getBestNeighborSignal(pos) > 0;
+		boolean wasPowered = state.getValue(POWERED);
 
-		if (power && !powered) {
-			world.getBlockEntity(pos, BotaniaBlockEntities.RED_STRINGED_DISPENSER)
-					.ifPresent(RedStringDispenserBlockEntity::tickDispenser);
-			world.setBlock(pos, state.setValue(POWERED, true), Block.UPDATE_INVISIBLE);
-		} else if (!power && powered) {
-			world.setBlock(pos, state.setValue(POWERED, false), Block.UPDATE_INVISIBLE);
+		if (isPowered != wasPowered) {
+			level.setBlock(pos, state.setValue(POWERED, isPowered), Block.UPDATE_CLIENTS);
+			if (isPowered && state.hasBlockEntity()) {
+				BlockEntity blockEntity = level.getBlockEntity(pos);
+				if (!(blockEntity instanceof RedStringContainerBlockEntity<?> containerBlockEntity)) {
+					return;
+				}
+				Binding binding = updateBinding(level, containerBlockEntity);
+				if (binding == null) {
+					return;
+				}
+				BlockApiAccess<RedStringDispenserTarget> blockApiAccess = containerBlockEntity.getBlockApiAccess();
+				if (blockApiAccess == null) {
+					return;
+				}
+				RedStringDispenserTarget dispenser = blockApiAccess.find(binding.blockState());
+				if (dispenser != null) {
+					dispenser.triggerDispense();
+				}
+			}
 		}
 	}
 
 	@Override
-	public RedStringBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-		return new RedStringDispenserBlockEntity(pos, state);
+	public RedStringContainerBlockEntity<?> newBlockEntity(BlockPos pos, BlockState state) {
+		return XplatAbstractions.instance().newRedStringContainer(BotaniaBlockEntities.RED_STRINGED_DISPENSER, pos, state);
 	}
 
-	@Nullable
 	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		return createTickerHelper(type, BotaniaBlockEntities.RED_STRINGED_DISPENSER, RedStringDispenserBlockEntity::commonTick);
+	protected boolean isValidTarget(RedStringBlockEntity redStringBlockEntity, Level level,
+			BlockPos targetPos, BlockState targetState, @Nullable BlockEntity targetEntity) {
+		return redStringBlockEntity instanceof RedStringContainerBlockEntity<?> containerBlockEntity
+				&& containerBlockEntity.hasBlockApiAt(targetPos, targetState);
+	}
+
+	@Override
+	public BlockApiAccess<RedStringDispenserTarget> provideLookup(Level level, BlockPos pos) {
+		return level instanceof ServerLevel serverLevel
+				? RedStringDispenserTarget.LOOKUP.createCache(serverLevel, pos)
+				: RedStringDispenserTarget.LOOKUP.wrapUncached(level, pos);
 	}
 }

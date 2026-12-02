@@ -8,56 +8,77 @@
  */
 package org.violetmoon.botania.common.block.entity.redstring;
 
+import java.util.List;
 import java.util.Objects;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.block.entity.Bound;
+import org.violetmoon.botania.common.block.redstring.RedStringBlock;
+import org.violetmoon.botania.common.helper.MathHelper;
 
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
-public abstract class RedStringBlockEntity extends BlockEntity implements Bound {
-	@Nullable
-	private BlockPos binding;
+public class RedStringBlockEntity extends BlockEntity implements Bound {
+	private long lastBindingUpdate = -1;
+	private @Nullable BlockPos binding;
+	private @UnknownNullability Direction facing;
+	private @Nullable List<BlockPos> bindingCandidates;
+	private int version;
 
-	protected RedStringBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-		super(type, pos, state);
+	public RedStringBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
+		super(type, pos, blockState);
 	}
 
-	public static void commonTick(Level level, BlockPos pos_, BlockState state, RedStringBlockEntity self) {
-		Direction dir = self.getOrientation();
-		int range = self.getRange();
-		BlockPos currBinding = self.getBinding();
-		self.setBinding(null);
+	@Override
+	public void setLevel(Level level) {
+		super.setLevel(level);
+		updateFacing(level, getBlockState());
+	}
 
-		for (int i = 0; i < range; i++) {
-			pos_ = pos_.relative(dir);
-			if (level.isEmptyBlock(pos_)) {
-				continue;
-			}
+	@SuppressWarnings("deprecation")
+	@Override
+	public void setBlockState(BlockState blockState) {
+		super.setBlockState(blockState);
 
-			BlockEntity tile = level.getBlockEntity(pos_);
-			if (tile instanceof RedStringBlockEntity) {
-				continue;
-			}
-
-			if (self.acceptBlock(pos_)) {
-				self.setBinding(pos_);
-				if (!Objects.equals(currBinding, pos_)) {
-					self.onBound(pos_);
-				}
-				return;
-			}
+		if (level != null) {
+			updateFacing(level, blockState);
 		}
-		if (!level.isClientSide() && !Objects.equals(currBinding, self.binding)) {
-			self.onBound(self.binding);
+	}
+
+	protected void updateFacing(Level level, BlockState blockState) {
+		RedStringBlock block = (RedStringBlock) blockState.getBlock();
+		Direction newFacing = blockState.getValue(BlockStateProperties.FACING);
+
+		if (facing != newFacing) {
+			if (bindingCandidates != null) {
+				block.removeMappingCandidates(level, this, bindingCandidates);
+			}
+
+			facing = newFacing;
+			bindingCandidates = getBindingCandidates(getBlockPos(), facing, getRange());
+			binding = null;
+			lastBindingUpdate = -1;
+			version++;
+
+			block.addMappingCandidates(level, this, bindingCandidates);
+		}
+	}
+
+	@Override
+	public void setRemoved() {
+		super.setRemoved();
+
+		if (level != null && bindingCandidates != null) {
+			RedStringBlock block = (RedStringBlock) getBlockState().getBlock();
+			block.removeMappingCandidates(level, this, bindingCandidates);
 		}
 	}
 
@@ -65,27 +86,68 @@ public abstract class RedStringBlockEntity extends BlockEntity implements Bound 
 		return 8;
 	}
 
-	public abstract boolean acceptBlock(BlockPos pos);
+	private static List<BlockPos> getBindingCandidates(BlockPos pos, Direction direction, int range) {
+		final BlockPos[] positions = new BlockPos[range];
 
-	public void onBound(@Nullable BlockPos pos) {}
+		for (int offset = 0; offset < range; offset++) {
+			positions[offset] = pos.relative(direction, offset + 1);
+		}
+
+		return List.of(positions);
+	}
 
 	@Nullable
 	@Override
 	public BlockPos getBinding() {
+		if (!isRemoved() && isBindingStale()
+				&& getBlockState().getBlock() instanceof RedStringBlock redStringBlock) {
+			//noinspection DataFlowIssue (isBindingStale already ensures that level != null)
+			redStringBlock.updateBinding(level, this);
+		}
 		return binding;
 	}
 
+	@Nullable
+	public BlockPos getPotentiallyStaleBinding() {
+		return binding;
+	}
+
+	public boolean isBindingStale() {
+		return level != null && lastBindingUpdate != level.getGameTime();
+	}
+
 	public void setBinding(@Nullable BlockPos binding) {
-		this.binding = binding;
+		if (!Objects.equals(binding, this.binding)) {
+			if (binding != null) {
+				BlockPos blockPos = getBlockPos();
+				int newDist = MathHelper.manhattanDistance(blockPos, binding);
+				if (newDist > getRange() || bindingCandidates == null || !bindingCandidates.contains(binding)) {
+					throw new IllegalArgumentException(
+							"Invalid binding position %s from %s".formatted(binding, blockPos));
+				}
+			}
+
+			this.binding = binding;
+			version++;
+		}
+		if (level != null) {
+			// should typically not be called if there's no level, but you never know
+			lastBindingUpdate = level.getGameTime();
+		}
 	}
 
-	public Direction getOrientation() {
-		return getBlockState().getValue(BlockStateProperties.FACING);
+	public List<BlockPos> getBindingCandidates() {
+		return bindingCandidates == null ? List.of() : bindingCandidates;
 	}
 
-	public BlockState getStateAtBinding() {
-		BlockPos binding = getBinding();
-		return binding == null ? Blocks.AIR.defaultBlockState() : level.getBlockState(binding);
+	public Direction getFacing() {
+		return facing;
 	}
 
+	/**
+	 * A value that changes when this
+	 */
+	public int getVersion() {
+		return version;
+	}
 }
