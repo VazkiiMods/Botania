@@ -30,10 +30,7 @@ import net.minecraft.world.level.chunk.PalettedContainer;
 
 import org.violetmoon.botania.api.block.state.enums.HopperhockFilterType;
 
-import com.google.common.collect.HashBiMap;
-import com.google.common.collect.ImmutableListMultimap;
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.ListMultimap;
+import com.google.common.collect.*;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,7 +53,10 @@ public class ChunkStorageMigration {
 								? old
 								: color + "_" + old
 						);
-						return new FakeBlockstate(newId, ImmutableMap.of("outputting", outputting));
+						return new FakeBlockstate(newId, ImmutableMap.of(
+								"outputting", outputting,
+								"waterlogged", oldBlockState.properties.get("waterlogged")
+						));
 					};
 				})
 				.put("botania:mana_spreader", be -> {
@@ -432,7 +432,9 @@ public class ChunkStorageMigration {
 			PalettedContainer<FakeBlockstate> blocks = PALETTED_STATES_CODEC.decode(NbtOps.INSTANCE, blockStates).getOrThrow().getFirst();
 			for (Map.Entry<BlockPos, BlockStateMigration> migration : migrations.entrySet()) {
 				int x = migration.getKey().getX(), y = migration.getKey().getY(), z = migration.getKey().getZ();
-				blocks.set(x, y, z, migration.getValue().migrateBlockState(blocks.get(x, y, z)));
+				FakeBlockstate newState = migration.getValue().migrateBlockState(blocks.get(x, y, z));
+				FAKE_REGISTRY.getId(newState);
+				blocks.set(x, y, z, newState);
 			}
 			Tag tag = PALETTED_STATES_CODEC.encodeStart(NbtOps.INSTANCE, blocks).getOrThrow();
 			section.put("block_states", tag);
@@ -508,10 +510,43 @@ public class ChunkStorageMigration {
 		}
 	}
 
+	public static final PalettedContainer.Strategy SECTION_FAKE_STATES = new PalettedContainer.Strategy(4) {
+		@Override
+		public <A> PalettedContainer.Configuration<A> getConfiguration(IdMap<A> registry, int bits) {
+			return switch (bits) {
+				case 0 -> new PalettedContainer.Configuration<>(SINGLE_VALUE_PALETTE_FACTORY, bits);
+				case 1, 2, 3, 4 -> new PalettedContainer.Configuration<>(LINEAR_PALETTE_FACTORY, 4);
+				default -> new PalettedContainer.Configuration<>(HASHMAP_PALETTE_FACTORY, bits);
+			};
+		}
+	};
+
+	public static final IdMap<FakeBlockstate> FAKE_REGISTRY = new OnDemandIdProvider<>();
+
 	public static final Codec<PalettedContainer<FakeBlockstate>> PALETTED_STATES_CODEC = PalettedContainer.codecRW(
-			new OnDemandIdProvider<>(),
+			new IdMap<>() {
+				@Override
+				public int getId(FakeBlockstate value) {
+					return -1;
+				}
+
+				@Override
+				public @Nullable FakeBlockstate byId(int id) {
+					return null;
+				}
+
+				@Override
+				public int size() {
+					return 0;
+				}
+
+				@Override
+				public Iterator<FakeBlockstate> iterator() {
+					return ImmutableList.<FakeBlockstate>of().stream().iterator();
+				}
+			},
 			FakeBlockstate.CODEC,
-			PalettedContainer.Strategy.SECTION_STATES,
+			SECTION_FAKE_STATES,
 			new FakeBlockstate(ResourceLocation.parse("minecraft:air"), ImmutableMap.of())
 	);
 
@@ -526,7 +561,7 @@ public class ChunkStorageMigration {
 		}
 
 		@Override
-		public int getId(T t) {
+		public int getId(@NotNull T t) {
 			if (map.containsValue(t)) {
 				return map.inverse().get(t);
 			}
@@ -549,7 +584,7 @@ public class ChunkStorageMigration {
 		}
 
 		@Override
-		public @NotNull Iterator<T> iterator() {
+		public Iterator<T> iterator() {
 			return map.values().iterator();
 		}
 	}

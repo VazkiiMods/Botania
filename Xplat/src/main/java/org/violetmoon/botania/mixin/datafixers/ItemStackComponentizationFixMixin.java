@@ -50,8 +50,8 @@ public abstract class ItemStackComponentizationFixMixin {
 
 	@Inject(method = "fixItemStack", at = @At("TAIL"))
 	private static void fixItemStack(ItemStackComponentizationFix.ItemStackData stack, Dynamic<?> tag, CallbackInfo ci) {
-		botania_moveBooleanTagToUnitComponent(stack, "phantomInk", "botania_phantom_inked", tag);
-		botania_moveBooleanTagToUnitComponent(stack, "Botania_keepIvy", "resolute_ivy", tag);
+		botania_moveBooleanTagToUnitComponent(stack, "phantomInk", "botania:phantom_inked", tag);
+		botania_moveBooleanTagToUnitComponent(stack, "Botania_keepIvy", "botania:resolute_ivy", tag);
 
 		if (stack.is(Set.of("botania:bauble_box", "botania:flower_bag"))) {
 			List<Dynamic<?>> contents = new ArrayList<>();

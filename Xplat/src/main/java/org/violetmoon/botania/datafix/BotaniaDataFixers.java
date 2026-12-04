@@ -426,6 +426,7 @@ public class BotaniaDataFixers {
 		items.put("botania:laputa_shard", "botania:shard_of_laputa");
 		items.put("botania:virus_necrodermal", "botania:necrodermal_virus");
 		items.put("botania:virus_nullodermal", "botania:nullodermal_virus");
+		items.put("botania:pool_minecart", "botania:mana_pool_minecart");
 
 		items.put("botania:spark", "botania:mana_spark");
 		items.put("botania:corpoea_spark_master", "botania:master_corporea_spark");
@@ -439,7 +440,6 @@ public class BotaniaDataFixers {
 
 		items.put("botania:keep_ivy", "botania:resolute_ivy");
 
-		// These will be kept as uncraftable in 1.21.1 and removed in the next major version
 		items.put("botania:placeholder", "botania:crafting_placeholder");
 		items.put("botania:pattern_1_1", "botania:crafting_pattern_1_1");
 		items.put("botania:pattern_2_2", "botania:crafting_pattern_2_2");

@@ -85,6 +85,7 @@ public class BotaniaEntityDataFix extends EntityRenameFix {
 									dynamic.get("lastCollisionZ").get()
 							).resultOrPartial())
 			));
+			case "botania:pool_minecart" -> Pair.of("botania:mana_pool_minecart", typed);
 			case "botania:ender_air_bottle" -> Pair.of("botania:ender_essence_flask", typed);
 			case "botania:mana_storm" -> Pair.of("botania:manastorm_epicenter", typed);
 			case "botania:babylon_weapon" -> Pair.of("botania:treasury_weapon", typed);
