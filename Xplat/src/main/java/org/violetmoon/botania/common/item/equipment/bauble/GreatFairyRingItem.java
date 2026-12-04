@@ -1,0 +1,32 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.common.item.equipment.bauble;
+
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.ItemStack;
+
+import org.violetmoon.botania.common.handler.PixieHandler;
+
+import com.google.common.collect.Multimap;
+
+public class GreatFairyRingItem extends BaubleItem {
+	public GreatFairyRingItem(Properties props) {
+		super(props);
+	}
+
+	@Override
+	public Multimap<Holder<Attribute>, AttributeModifier> getEquippedAttributeModifiers(ItemStack stack, ResourceLocation slotId) {
+		Multimap<Holder<Attribute>, AttributeModifier> ret = super.getEquippedAttributeModifiers(stack, slotId);
+		ret.put(PixieHandler.PIXIE_SPAWN_CHANCE, PixieHandler.makeModifier(slotId, 0.25));
+		return ret;
+	}
+}

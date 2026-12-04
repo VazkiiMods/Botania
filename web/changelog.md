@@ -21,6 +21,27 @@ We cannot provide any ETA (even a rough one) due to the complexity of the work i
 of time the maintainers are able to spend on this effort.
 Here's a general overview of what you can expect to change in terms of gameplay:
 
+* World upgrades:
+  * We have added datafixers, which allow you to upgrade worlds from 1.20.1 (or earlier!) up to 1.21.1.
+  This should be able to migrate most vanilla+botania worlds, potentially worlds including other mods as well,
+  provided those mods also have datafixers.
+  * If you're attempting to upgrade a world, please let us know how it goes on the forums or on discord!
+  This has been in development for a couple months, because we care about people being able to keep their botania worlds
+  across versions. If you encounter any issues, let us know, and we can try to resolve them.
+  **Make sure to take backups before doing a world upgrade.**
+  * Known limitations:
+    * Items in botania-specific entity data do not get renamed. This affects loonium loot drops
+    for mobs that were spawned before the world upgrade, and resolute ivy items for players who are dead
+    *during* the world upgrade.
+    * Renamed entities will not persist in life aggregators
+    * Some redstone-sensitive block entities will forget they were powered. Mana spreaders and flowers work correctly,
+    but others, like mana prisms and livingwood avatars (for example) don't. Everything could in theory be supported,
+    but it requires code that is somewhat annoying and spread out, so we'd like to limit it in scope. If you're having
+    trouble with a block not remembering it was powered, let us know and we can implement the fix for that block as well.
+    * Trinkets has built-in datafixers, but curios does not. Therefore, if you are on forge, you should take off
+    all your trinkets before upgrading your world.
+    * There will be logspam about missing attributes and unregistered cardinal components, these should be harmless.
+
 * Compatibility: Fully migrated existing Forge support to NeoForge (Forge is no longer supported at all)
 * Compatibility: Roughly Enough Items (REI) is now also supported on NeoForge (joining JEI and EMI)
 * Compatibility: "Fast Item Frames" and "Open Parties and Claims" are now considered "discouraged", due to their strictly negative impact on Botania features
@@ -78,20 +99,35 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * Change: Recipes for most Corporea-related blocks and items have changed to no longer use sparks directly; some of them are now available before going to the End
 * Change: Agricarnation can also grow sugarcane and cactus (with some risk of wasted mana) and speed up the spread of small mushrooms;
   also, using its regular size is now about as powerful as covering the same area with multiple of the petite version
+* Change: Brew of feather feet now gives a slow falling effect, the feather feet effect is removed
 * Remove: Overgrowth Seed and Enchanted Soil
 * Remove: Crafting recipes for recombining slabs into full blocks
 * API: Runic Altar recipes define catalyst items separately (these are returned unchanged when crafting is complete)
 * API: Petal Apothecary, Runic Altar, and Botanical Brewery return craft remainder items
 * API: Many block attributes that were block entity NBT data before have moved to block state properties
 * API: Pure Daisy and Orechid recipes support a pre-update function
+* Internal: moved the code from `vazkii.botania` to `org.violetmoon.botania`
 
 ---
 
 {% include changelog_header.html version="Upcoming" %}
 The following changes will be released in an upcoming version of Botania for 1.20.1:
 
+* Fix: Alfheim portal storing or outputting items did not cause the chunk to be marked as unsaved
+* Fix: Heisei Dream attempted to brainwash mobs during their death animation
+* Fix: Guardian of Gaia wouldn't drop its head anymore
+* Fix: Looking at a charging Runic Altar no longer bugs out Immersive Portal rendering
+  (Implemented along with a backport of a minor 1.21.1 visual change –
+  the altar's small progress pie renders behind the item to craft instead of in front of it)
+
+---
+
+{% include changelog_header.html version="1.20.1-456" %}
+
 * Fix: Transfers to dispersive spark are resumed the same way as for unaugmented sparks (wang-cz-1997)
 * Fix: Z-fighting in the Lexica Botania 1st-person model's spine (Literally Unplayable™ for lefties!)
+* Fix: Shimmering mushrooms no longer accept bone meal, because it doesn't do anything
+* Internal: Updated release script to display this list of changes directly wherever you choose to download Botania from
 * Language updates:
   * ko_kr overhauled (Eisus)
 

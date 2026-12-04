@@ -22,12 +22,6 @@
     },
     {
       "type": "botania:brew",
-      "text": "botania.page.complexBrews3a",
-      "flavor": "botania.page.complexBrews3b",
-      "recipe": "botania:brew/feather_feet"
-    },
-    {
-      "type": "botania:brew",
       "text": "botania.page.complexBrews4a",
       "flavor": "botania.page.complexBrews4b",
       "recipe": "botania:brew/vanitys_emptiness"

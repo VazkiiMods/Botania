@@ -83,7 +83,7 @@ repositories {
     }
     maven {
         name = "Modrinth"
-        url = "https://api.modrinth.com/maven" // for "here be no dragons", and Sodium/Embeddium
+        url = "https://api.modrinth.com/maven" // for Sodium/Embeddium
         content {
             includeGroup "maven.modrinth"
         }
@@ -119,7 +119,7 @@ jar {
     exclude("**/unused")
 
     exclude(".cache")
-    exclude("assets/botania/patchouli_books/lexicon/en_us/README")
+    exclude("assets/botania/patchouli_books/lexica_botania/en_us/README")
 
     manifest {
         attributes([
@@ -147,14 +147,14 @@ processResources {
     from("../contributors.properties")
     // Exclude datagenerator .cache directory
     exclude(".cache")
+    exclude("assets/botania/patchouli_books/lexica_botania/en_us/README")
 
     var expandProps = [
             "version"                      : version,
             "build_number"                 : build_number,
             "group"                        : project.group, //Else we target the task's group.
             "minecraft_version"            : minecraft_version,
-            "fabric_version"               : fabric_version,
-            "fabric_loader_version"        : fabric_loader_version,
+            "fabric_loader_version"        : project.rootProject.extensions.getByType(VersionCatalogsExtension).named("libs").findVersion("fabric-loader").get().displayName,
             "mod_name"                     : mod_name,
             "mod_author"                   : mod_author,
             "mod_id"                       : mod_id,
@@ -165,14 +165,13 @@ processResources {
             "issues_url"                   : issue_url,
             "neoforge_version"             : neoforge_version,
             "neoforge_loader_version_range": neoforge_loader_version_range,
-            "java_version"                 : java_version,
             "gog_version"                  : gog_version
     ]
 
     filesMatching(["pack.mcmeta", "fabric.mod.json", "META-INF/neoforge.mods.toml", "*.mixins.json"]) {
         expand(expandProps)
     }
-    filesMatching("data/botania/patchouli_books/lexicon/book.json") {
+    filesMatching("data/botania/patchouli_books/lexica_botania/book.json") {
         filter {
             it.replace("${build_number}", build_number)
         }
@@ -203,16 +202,17 @@ idea {
 }
 
 pmd {
-    toolVersion = "6.55.0"
-    incrementalAnalysis.set(true)
+    toolVersion = "7.27.0"
+    incrementalAnalysis = true
     ruleSetFiles = rootProject.files("spotless/pmd-ruleset.xml")
+    consoleOutput = true
 }
 
 spotless {
     enforceCheck = false // workaround around jenkins having wrong line endings in some files
     // we explicitly check in github actions builds
     java {
-        indentWithTabs()
+        leadingSpacesToTabs()
         eclipse().configFile rootProject.file("spotless/eclipseformat.xml")
         removeUnusedImports()
         importOrderFile rootProject.file("spotless/eclipse.importorder")

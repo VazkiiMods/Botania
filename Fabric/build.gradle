@@ -5,7 +5,6 @@ plugins {
 
 loom {
     accessWidenerPath = file("src/main/resources/botania.accesswidener")
-    mixin.defaultRefmapName = "botania.refmap.json"
 
     runs {
         gameTest {
@@ -91,8 +90,6 @@ dependencies {
     modCompileOnly(libs.sodium.fabric) { transitive = false }
     modCompileOnly(libs.teamreborn.energy)
     modCompileOnly(libs.speedrunigt)
-
-    modLocalRuntime(libs.here.be.no.dragons)
 
     if (rootProject.hasProperty("load_override_jei")) {
         modLocalRuntime(libs.jei.fabric.full)

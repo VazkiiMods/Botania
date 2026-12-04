@@ -184,16 +184,20 @@ Features in older versions are mentioned if there are issues or no real interact
   * new textures may be necessary for livingwood/dreamwood signs
 * Vulkan rendering API (as option for now)
 
-### 26.3 (as far as is known at this point)
+### 26.3 ("Wilderness Bound")
 * Dappled Forest biome
   * poplar trees and wood set (three different, but random leaves variants, from a single sapling type)
 * shelf mushroom
   * vanilla mushrooms got a vanilla tag and tagged recipe usage
 * straw bed
 * cushions
+* stairs and slabs for wool and concrete
 * Abandoned Camp (in all kinds of biomes)
   * provide explorer maps to other camps, ancient cities, mineshafts, desert pyramids, warm ocean ruins, and some structures you could also locate via maps sold by cartographer villagers
-    (none of these are relevant to the Loonium, as we excluded structure maps for performance reasons)
+    * none of these are relevant to the Loonium, as we excluded structure maps for performance reasons
+    * they are actually different item types now (update Loonium exclusion to include the tag that contains them all)
+  * apparently a significant performance improvement related to generating structure maps as part of loot
+* Potion brewing operations are defined via recipes (input, reagent, and output)
 * Notable data component changes:
   * `minecraft:block_transformer` – for the various right-click actions of axes, shovels, and hoes that transform blocks, potentially with a loot item drop
     * not for e.g. water bottles, shears, or honey comb waxing
@@ -202,6 +206,48 @@ Features in older versions are mentioned if there are issues or no real interact
   * `minecraft:mob_visibility` generalizes the visibility reduction previously hard-coded for mob heads
 * Rendering changes (as in almost every version nowadays)
   * order-independent transparency (yay?)
+
+### 26.4 ("Deep Freeze")
+* Ice Caves biome
+  * icicles and ice crystals
+  * brittle ice (created from water touching the side of blue ice)
+* Frostbite (new zombie variant)
+  * introduces new mob conversion: drowned/husks convert to zombies in powder snow, which further convert to frostbite
+  * maybe relevant to Loonium spawning
+* Freezing status effect and particle (similar to being inside of powder snow)
+* Powder snow mob conversion (zombies or skeletons) is now prevented by leather armor
+  * check to see if we need to do anything about manaweave in this regard
+* ice ball item and projectile
+* various new calcite, snow, and ice block sets
+* brown/red mushroom placement changes (may affect our shimmering mushrooms)
+* Jukebox playlists (single chest on jukebox block, replaces menu type to add tooltip information)
+* fluid rework; "flowing" water and lava fluid variants are gone (level and source properties are available for all fluids now)
+* Sulfur Cube archetypes can now define location-based effects, reusing the same functionality as enchantments
+* there is now a distinction between "heal" and "heal naturally"
+* various "can be affected by (mob effect)" implementations have been generalized into special entity type tags
+* Chiseled Soulshale (Sift teaser, found in ancient city chests; probably no need to interact with this block just yet)
+* `minecraft:visual/has_sky_occluder` environment attribute – occludes lower part of the skybox (we need to disable it for GoG worlds)
+* Keyboard navigation in all kinds of screens, including optional narration of slots etc.
+* Debug screen uses categories now
+* Notable data component changes:
+  * `minecraft:consumable` – `sound` is fully optional instead of defaulting to "eat"
+  * `minecraft:equippable` – `equip_sound` and `shearing_sound` are fully optional instead of defaulting to generic and shears snip sounds, respectively
+  * `minecraft:dispense_behavior` - data-driven dispenser behaviors (it's a whole thing with multiple registries)
+* generic vanilla code refactorings of note:
+  * `Mth.clamp()` is gone (uses `Math.clamp()` now)
+  * Guava collection builder methods are replaced with Java Collection Framework constructors for standard collection types (Guava is still used for things like immutable sets, though)
+* Rendering changes (yet again)
+  * `DeltaTracker` moved into `GraphicsExtractor` instead of being passed into methods as a separate parameter, which means more places have access to it, if necessary
+  * GUI mouse cursor can be "suppressed", e.g. when it's off-screen
+  * "Improved Transparency" option now blends sky background and clouds into the fog, if behind terrain
+
+### 27.1
+* New weapon: "Throwing Disc"
+  * Comes in copper, iron, gold, diamond, and netherite variants, so might make sense to provide manasteel and elementium versions of it
+  * Rebrand Thorn/Flare Chakram as terrasteel variants?
+
+### 27.? (The sift update)
+* If there is a "pure" form of sculk, pure daisy should be able to purify normal sculk into it
 
 ----
 

@@ -1,0 +1,49 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.common.item.equipment.tool;
+
+import java.util.Optional;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+
+import org.violetmoon.botania.common.annotations.SoftImplement;
+
+public class ElementiumAxeItem extends ManasteelAxeItem {
+
+	public ElementiumAxeItem(Tier tier, Properties properties) {
+		super(tier, properties);
+	}
+
+	@SoftImplement("IItemExtension")
+	public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+		Optional<HolderSet<Item>> primaryItems = enchantment.value().definition().primaryItems();
+		return this.supportsEnchantment(stack, enchantment) && (enchantment.is(Enchantments.LOOTING) || primaryItems.isEmpty() || stack.is(primaryItems.get()));
+	}
+
+	@SoftImplement("IItemExtension")
+	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+		return enchantment.is(Enchantments.LOOTING) || enchantment.value().isSupportedItem(stack);
+	}
+
+	// [VanillaCopy] modified from DiggerItem::hurtEnemy, actually same as SwordItem::hurtEnemy
+	@Override
+	public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		// only do 1 durability damage, since this is primarily a weapon
+		stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
+	}
+
+}

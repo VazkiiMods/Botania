@@ -1,0 +1,81 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.client.lib;
+
+import org.violetmoon.botania.api.BotaniaAPI;
+
+public final class ResourcesLib {
+
+	public static final String PREFIX_MOD = BotaniaAPI.MODID + ":";
+	public static final String ENDING_JSON = ".json";
+
+	public static final String PREFIX_SHADER = "shader/";
+	public static final String PREFIX_MODELS = "models/";
+
+	public static final String PREFIX_GUI = PREFIX_MOD + "textures/gui/";
+	public static final String PREFIX_MODEL = PREFIX_MOD + "textures/model/";
+	public static final String PREFIX_MISC = PREFIX_MOD + "textures/misc/";
+
+	public static final String PREFIX_TINY_POTATO = "tiny_potato";
+
+	public static final String GUI_MANA_HUD = PREFIX_GUI + "mana_hud.png";
+	public static final String GUI_CREATIVE = "botania.png";
+	public static final String GUI_TOFF = PREFIX_GUI + "toff.png";
+	public static final String GUI_BOSS_BAR = PREFIX_GUI + "boss_bar.png";
+	public static final String GUI_FLOWER_BAG = PREFIX_GUI + "flower_pouch.png";
+	public static final String GUI_BAUBLE_BOX = PREFIX_GUI + "trinket_case.png";
+	public static final String GUI_HUD_ICONS = PREFIX_GUI + "hud_icons.png";
+	public static final String GUI_DOG = PREFIX_GUI + "dog.png";
+
+	public static final String MODEL_PYLON_MANA = PREFIX_MODEL + "pylon_mana.png";
+	public static final String MODEL_PYLON_NATURA = PREFIX_MODEL + "pylon_natura.png";
+	public static final String MODEL_PYLON_GAIA = PREFIX_MODEL + "pylon_gaia.png";
+	public static final String MODEL_MANASTEEL_NEW = PREFIX_MODEL + "armor_manasteel.png";
+	public static final String MODEL_TERRASTEEL_NEW = PREFIX_MODEL + "armor_terrasteel.png";
+	public static final String MODEL_ELEMENTIUM_NEW = PREFIX_MODEL + "armor_elementium.png";
+	public static final String MODEL_MANAWEAVE_NEW = PREFIX_MODEL + "armor_manaweave.png";
+	public static final String MODEL_MANAWEAVE_NEW_HOLIDAY = PREFIX_MODEL + "armor_manaweave_holiday.png";
+	public static final String MODEL_PIXIE = PREFIX_MODEL + "pixie.png";
+	public static final String MODEL_PIXIE_HALLOWEEN = PREFIX_MODEL + "pixie_halloween.png";
+	public static final String MODEL_TRAVEL_BELT = PREFIX_MODEL + "belt_travel.png";
+	public static final String MODEL_SUPER_TRAVEL_BELT = PREFIX_MODEL + "belt_travel_super.png";
+	public static final String MODEL_SPEED_UP_BELT = PREFIX_MODEL + "belt_speed.png";
+	public static final String MODEL_KNOCKBACK_BELT = PREFIX_MODEL + "belt_knockback.png";
+	public static final String MODEL_HOLY_CLOAK = PREFIX_MODEL + "cloak_holy.png";
+	public static final String MODEL_UNHOLY_CLOAK = PREFIX_MODEL + "cloak_unholy.png";
+	public static final String MODEL_BALANCE_CLOAK = PREFIX_MODEL + "cloak_balance.png";
+	public static final String MODEL_HOLY_CLOAK_GLOW = PREFIX_MODEL + "cloak_holy_glow.png";
+	public static final String MODEL_UNHOLY_CLOAK_GLOW = PREFIX_MODEL + "cloak_unholy_glow.png";
+	public static final String MODEL_BALANCE_CLOAK_GLOW = PREFIX_MODEL + "cloak_balance_glow.png";
+	public static final String MODEL_CORPOREA_INDEX = PREFIX_MODEL + "corporea_index.png";
+	public static final String MODEL_INVISIBLE_ARMOR = PREFIX_MODEL + "armor_invisible.png";
+	public static final String MODEL_PINK_WITHER = PREFIX_MODEL + "wither_pink.png";
+	public static final String MODEL_BOTANICAL_BREWERY = PREFIX_MODEL + "botanical_brewery.png";
+	public static final String MODEL_HOVERING_HOURGLASS = PREFIX_MODEL + "hovering_hourglass.png";
+	public static final String MODEL_BELLOWS = PREFIX_MODEL + "manatide_bellows.png";
+	public static final String MODEL_TERU_TERU_BOZU = PREFIX_MODEL + "teru_teru_bozu.png";
+	public static final String MODEL_TERU_TERU_BOZU_HALLOWEEN = PREFIX_MODEL + "teru_teru_bozu_halloween.png";
+	public static final String MODEL_AVATAR = PREFIX_MODEL + "livingwood_avatar.png";
+	public static final String MODEL_AVATAR_DIVINING = PREFIX_MODEL + "avatar_divining.png";
+	public static final String MODEL_AVATAR_FIRE = PREFIX_MODEL + "avatar_fire.png";
+	public static final String MODEL_AVATAR_MISSILE = PREFIX_MODEL + "avatar_missile.png";
+	public static final String MODEL_AVATAR_RAINBOW = PREFIX_MODEL + "avatar_rainbow.png";
+	public static final String MODEL_AVATAR_TORNADO = PREFIX_MODEL + "avatar_tornado.png";
+	public static final String MODEL_AVATAR_DIRT = PREFIX_MODEL + "avatar_dirt.png";
+
+	public static final String MISC_WISP_LARGE = PREFIX_MISC + "wisp_large.png";
+	public static final String MISC_WISP_SMALL = PREFIX_MISC + "wisp_small.png";
+	public static final String MISC_HALO = PREFIX_MISC + "halo.png";
+	public static final String MISC_GLOW_GREEN = PREFIX_MISC + "glow0.png";
+	public static final String MISC_GLOW_CYAN = PREFIX_MISC + "glow1.png";
+	public static final String MISC_BABYLON = PREFIX_MISC + "babylon.png";
+	public static final String MISC_SKYBOX = PREFIX_MISC + "skybox.png";
+	public static final String MISC_RAINBOW = PREFIX_MISC + "rainbow.png";
+	public static final String MISC_PLANET = PREFIX_MISC + "planet";
+}

@@ -1,8 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "vazkii.botania.fabric.mixin",
-  "refmap": "${mod_id}.refmap.json",
+  "package": "org.violetmoon.botania.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractFurnaceBlockEntityFabricAccessor",

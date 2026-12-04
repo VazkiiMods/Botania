@@ -182,8 +182,6 @@
 
 
 
-
-
   "botania.tater.my_son": "No me vuelvas a hablar ni a mí ni a mi hijo nunca más.",
   "botania.tater.my_daughter": "No me vuelvas a hablar ni a mí ni a mi hija nunca más.",
   "botania.tater.my_child": "No me vuelvas a hablar ni a mí ni a mi crío nunca más.",
@@ -206,6 +204,7 @@
   "botania.tater.you_came_to_the_wrong_neighborhood.14": "Ese no es mi nombre",
   "botania.tater.you_came_to_the_wrong_neighborhood.15": "Ese no es mi nombre",
   "botania.tater.you_came_to_the_wrong_neighborhood.16": "Ese no es mi nombre",
+
 
 
 
@@ -895,7 +894,6 @@
 
 
 
-
   "block.botania.white_mystical_flower": "Flor Mística Blanca",
   "block.botania.orange_mystical_flower": "Flor Mística Naranja",
   "block.botania.magenta_mystical_flower": "Flor Mística Magenta",
@@ -1103,6 +1101,9 @@
   "block.botania.manasteel_block": "Bloque de Acero de Maná",
   "block.botania.terrasteel_block": "Bloque de Acero de la Tierra",
   "block.botania.elementium_block": "Bloque de Elementium"
+
+
+
 
 
 

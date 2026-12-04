@@ -1,0 +1,73 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+
+package org.violetmoon.botania.common.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import org.violetmoon.botania.common.annotations.SoftImplement;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.PylonBlockEntity;
+
+import org.jetbrains.annotations.Nullable;
+
+public abstract class PylonBlock extends BotaniaWaterloggedEntityBlock {
+	private static final VoxelShape SHAPE = box(2, 0, 2, 14, 21, 14);
+
+	public PylonBlock(Properties properties) {
+		super(properties);
+	}
+
+	protected void clientTick(Level level, BlockPos worldPosition, BlockState state, PylonBlockEntity self) {
+		if (level.getRandom().nextBoolean()) {
+			PylonBlock variant = ((PylonBlock) state.getBlock());
+			variant.addRandomParticle(level, worldPosition);
+		}
+	}
+
+	@Override
+	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+		return SHAPE;
+	}
+
+	@Override
+	public RenderShape getRenderShape(BlockState state) {
+		return RenderShape.ENTITYBLOCK_ANIMATED;
+	}
+
+	@Override
+	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+		return new PylonBlockEntity(pos, state);
+	}
+
+	public abstract void addRandomParticle(Level level, BlockPos pos);
+
+	@Nullable
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+		return level.isClientSide()
+				? createTickerHelper(type, BotaniaBlockEntities.MANA_PYLON, this::clientTick)
+				: null;
+	}
+
+	// Note: The enchantment power values are duplicated in the following file. Make sure to keep them in sync:
+	// Fabric/src/main/resources/data/quilt/attachments/minecraft/block/enchanting_boosters.json
+	@SoftImplement("IBlockExtension")
+	public abstract float getEnchantPowerBonus(BlockState state, LevelReader world, BlockPos pos);
+}

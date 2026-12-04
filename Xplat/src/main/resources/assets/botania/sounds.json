@@ -104,9 +104,25 @@
 		],
 		"subtitle": "botania.subtitle.diceOfFate"
 	},
-	"ding": {
+	"wand_ding": {
 		"sounds": ["botania:ding"],
-		"subtitle": "botania.subtitle.ding"
+		"subtitle": "botania.subtitle.wand_ding"
+	},
+	"mirror_ding": {
+		"sounds": ["botania:ding"],
+		"subtitle": "botania.subtitle.mirror_ding"
+	},
+	"sextant_ding": {
+		"sounds": ["botania:ding"],
+		"subtitle": "botania.subtitle.sextant_ding"
+	},
+	"sextant_start": {
+		"sounds": ["minecraft:item/spyglass/use"],
+		"subtitle": "botania.subtitle.sextant_start"
+	},
+	"sextant_stop": {
+		"sounds": ["minecraft:item/spyglass/stop"],
+		"subtitle": "botania.subtitle.sextant_stop"
 	},
 	"charm_of_the_diva": {
 		"sounds": ["botania:divacharm"],

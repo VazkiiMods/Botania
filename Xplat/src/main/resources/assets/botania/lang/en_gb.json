@@ -70,9 +70,8 @@
 
 
 
-
-
   "botaniamisc.armorset": "\u00a7bArmour Set\u00a7r: %s",
+
 
 
 
@@ -689,7 +688,6 @@
 
 
   "armorModels.enable": "Custom Armour Models",
-
 
 
 
@@ -2149,7 +2147,6 @@
 
 
   "botania.brew.revitalization": "Revitalisation",
-
 
 
 
@@ -4197,6 +4194,10 @@
 
 
   "botania.subtitle.luminizer": "Luminiser whooshes"
+
+
+
+
 
 
 

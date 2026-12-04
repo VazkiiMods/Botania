@@ -56,9 +56,7 @@
   "botaniamisc.wandMode.bind": "Modo de associação",
 
   "botaniamisc.wandMode.function": "Modo funcional",
-  "botaniamisc.sextantMode.circle": "Círculo Horizontal",
-  "botaniamisc.sextantMode.circle_x": "Círculo Vertical Leste/Oeste",
-  "botaniamisc.sextantMode.circle_z": "Círculo Vertical Norte/Sul",
+  "botaniamisc.sextantMode.circle": "Círculo",
   "botaniamisc.sextantMode.sphere": "Esfera",
   "botaniamisc.brewOf": "Elixir de %s",
   "botaniamisc.needsCatalysts": "Não importa o quanto você force a barra de Aço-Terra no Sinalizador, nada acontece, talvez a disposição dos pilões catalizadores esteja errada.",
@@ -254,6 +252,7 @@
 
 
   "tag.block.botania.floating_flowers": "Flores Flutuantes",
+
   "tag.block.botania.functional_special_flowers": "Flores Funcionais Especiais",
 
 
@@ -272,7 +271,7 @@
 
 
 
-  "tag.block.botania.mini_flowers": "Flores Pequeninas",
+  "tag.block.botania.petite_flowers": "Flores Pequeninas",
   "tag.block.botania.misc_special_flowers": "Flores Variadas Especiais",
 
 
@@ -389,7 +388,7 @@
 
 
   "tag.item.botania.mana_using_items": "Itens que usam Mana",
-  "tag.item.botania.mini_flowers": "Flores Pequeninas",
+  "tag.item.botania.petite_flowers": "Flores Pequeninas",
   "tag.item.botania.misc_special_flowers": "Flores Variadas Especiais",
 
   "tag.item.botania.mundane_floating_flowers": "Flores Mundanas Flutuantes",
@@ -715,7 +714,6 @@
   "effect.botania.bloodthirst.description": "Permite que criaturas hostis apareçam em um raio de 64 blocos, independentemente das condições normais de spawn. Não funciona se estiver sob o efeito de Vazio.",
   "effect.botania.clear.description": "Remove todos os efeitos de status, positivos ou negativos.",
   "effect.botania.emptiness.description": "Impede o spawn natural de criaturas em um raio de 128 blocos.",
-  "effect.botania.feather_feet.description": "Concede imunidade a dano de queda.",
   "effect.botania.soul_cross.description": "Restaura vida ao matar criaturas.",
 
   "entity.botania.mana_burst": "Pulso de Mana",
@@ -2165,7 +2163,6 @@
   "botania.brew.absolution": "Absolução",
 
   "effect.botania.soul_cross": "Almas Cruzadas",
-  "effect.botania.feather_feet": "Pés de Penas",
   "effect.botania.emptiness": "Vazio",
   "effect.botania.bloodthirst": "Sede de Sangue",
   "effect.botania.allure": "Sedução",
@@ -3142,6 +3139,8 @@
   "botania.page.brewery16a": "Um elixir simples, que imita o efeito primário da $(item)Maçã Dourada$(0). Quando consumido, concede a quem o bebe um efeito de $(thing)Absorção IV$(0).",
   "botania.page.brewery16b": "Aguente Firme",
 
+
+
   "botania.entry.flasks": "Cantis de Elixires",
   "botania.tagline.flasks": "Recipientes maiores para elixires",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)Vidro Élfico$(0)$(/l) parece ser um material mais maleável que o tradicional $(l:mana/pool)$(item)Vidro de Mana$(0)$(/l) usado para $(item)Garrafas$(0). Um $(item)Cantil$(0) moldado a partir de $(l:alfhomancy/elf_resources)$(item)Vidro Élfico$(0)$(/l) parece ser o recipiente típico dos Élfos para $(thing)Elixires$(0), carregando seis doses ao invés das quatro que uma $(item)Garrafa$(0) pode carregar.",
@@ -3156,8 +3155,6 @@
   "botania.page.complexBrews1b": "96 Herbalismo",
   "botania.page.complexBrews2a": "Qualquer um sob o efeito deste elixir vai regenerar HP ao matar qualquer outra criatura.",
   "botania.page.complexBrews2b": "Não cruze as almas",
-  "botania.page.complexBrews3a": "Qualquer um sob o efeito deste elixir ficará completamente imune a qualquer dano de queda.",
-  "botania.page.complexBrews3b": "Eu chamo isso de mágica",
   "botania.page.complexBrews4a": "Este elixir invoca uma aura de vazio ao redor de quem o bebe. Em um raio de 128 blocos, nenhum monstro surgirá naturalmente.",
   "botania.page.complexBrews4b": "Feche as comportas",
   "botania.page.complexBrews5a": "Esse elixir invoca uma aura de sede de sangue ao redor de quem o bebe. Em um raio de 64 blocos, monstros surgirão, mesmo que haja luz ou outras condições que impediriam normalmente. Ele não irá funcionar se seu usuário estiver sob efeito de $(item)Vazio$(0).",
@@ -4163,7 +4160,7 @@
   "botania.subtitle.blackLotus": "Lótus Negra dissolve-se",
   "botania.subtitle.dash": "Jogador dá investida",
   "botania.subtitle.diceOfFate": "Dado do Destino chocalha",
-  "botania.subtitle.ding": "Varinha da Floresta tintila",
+  "botania.subtitle.wand_ding": "Varinha da Floresta tintila",
   "botania.subtitle.divaCharm": "Amuleto da Diva ecoa",
   "botania.subtitle.rodOfThePlentifulMantle": "Cajado do Manto Rico dá estrondo",
   "botania.subtitle.doit": "FAÇA ISSO!!",
@@ -4200,6 +4197,7 @@
   "botania.subtitle.manaBlaster": "Blaster de Mana dispara",
   "botania.subtitle.manaBlasterCycle": "Pente de Lentes zune",
   "botania.subtitle.manaBlasterMisfire": "Blaster de Mana falha",
+
   "botania.subtitle.manaPoolCraft": "Poço de Mana infunde",
   "botania.subtitle.manufactoryHaloConfigure": "Halo de Fabricação tintila",
   "botania.subtitle.missile": "Misseis mágicos são atirados",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Shulk Me Not estala",
   "botania.subtitle.rodOfTheMoltenCore": "Cajado da Fusão Ígnea funde",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Cajado da Fusão Ígnea fervilha",
+
+
+
   "botania.subtitle.spreaderAddLens": "Lentes de Mana é colocado no dispersor",
   "botania.subtitle.spreaderCover": "Dispersor é coberto",
   "botania.subtitle.spreaderFire": "Dispersor dispara",
@@ -4241,6 +4242,10 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "Concede imunidade a dano de queda.",
+  "effect.botania.feather_feet": "Pés de Penas",
+  "botania.page.complexBrews3a": "Qualquer um sob o efeito deste elixir ficará completamente imune a qualquer dano de queda.",
+  "botania.page.complexBrews3b": "Eu chamo isso de mágica",
   "botania.entry.enderAir": "Extraindo ar do End",
   "botania.tagline.enderAir": "Garrafas arremessáveis que criam Pedra do End",
   "botania.page.enderAir0": "O ar do vazio do $(thing)End$(0) parece possuir propriedades mutativas. Clicar com o botão direito com um $(item)Frasco de Vidro$(0) vazio estando no $(thing)End$(0) irá capturar um pouco do ar de lá, que pode ser depois jogado como uma poção arremessável, transformando $(item)Pedras$(0) próximas do lugar atingido em $(item)Pedras do End$(0).$(br)$(item)Ejetores$(0) também podem capturar esse ar, se nada estiver bloqueando sua saída.",

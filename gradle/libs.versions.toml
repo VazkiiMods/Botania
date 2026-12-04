@@ -1,11 +1,11 @@
 [versions]
 # see https://fabricmc.net/develop/ for new versions
-fabric-loom = "1.14.7"
+fabric-loom = "1.15.5"
 fabric-loader = "0.17.3"
-fabric-api = "0.116.12+1.21.1"
+fabric-api = "0.116.17+1.21.1"
 
 # see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-mdg = "2.0.142"
+mdg = "2.0.148"
 
 # we need to manually depend on mixin (+extras) in common
 mixin = "0.15.2+mixin.0.8.7"
@@ -32,7 +32,6 @@ sodium-neoforge = "mc1.21.1-0.6.13-neoforge"
 embeddium = "1.0.15+mc1.21.1"
 
 fiber = "0.23.0-2"
-here-be-no-dragons = "1.0.0"
 carpet = "1.21-1.4.147+v240613"
 speedrunigt = "14.2+1.21.1"
 
@@ -78,7 +77,6 @@ trinkets = { module = "dev.emi:trinkets", version.ref = "trinkets" }
 ears = { module = "com.unascribed:ears-api", version.ref = "ears" }
 teamreborn-energy = { module = "teamreborn:energy", version.ref = "teamreborn-energy" }
 fiber = { module = "me.zeroeightsix:fiber", version.ref = "fiber" }
-here-be-no-dragons = { module = "maven.modrinth:here-be-no-dragons", version.ref = "here-be-no-dragons" }
 sodium-fabric = { module = "maven.modrinth:sodium", version.ref = "sodium-fabric" }
 sodium-neoforge = { module = "maven.modrinth:sodium", version.ref = "sodium-neoforge" }
 embeddium = { module = "maven.modrinth:embeddium", version.ref = "embeddium" }

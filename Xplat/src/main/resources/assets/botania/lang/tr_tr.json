@@ -56,9 +56,7 @@
   "botaniamisc.wandMode.bind": "Bağlama Modu",
 
   "botaniamisc.wandMode.function": "Fonksiyon Modu",
-  "botaniamisc.sextantMode.circle": "Yatay Daire",
-  "botaniamisc.sextantMode.circle_x": "Dikey Daire Doğu/Batı",
-  "botaniamisc.sextantMode.circle_z": "Dikey Daire Kuzey/Güney",
+  "botaniamisc.sextantMode.circle": "Daire",
   "botaniamisc.sextantMode.sphere": "Küre",
   "botaniamisc.brewOf": "%s İksiri",
   "botaniamisc.needsCatalysts": "Külçeyi Beacona ne kadar zorlasanız da hiçbir şey olmuyor gibi. Belki de katalizör pilonlarınızın yapılandırması yanlıştır.",
@@ -254,6 +252,7 @@
 
 
   "tag.block.botania.floating_flowers": "Yüzen Çiçekler",
+
   "tag.block.botania.functional_special_flowers": "Fonksiyonel Özel Çiçekler",
 
 
@@ -272,7 +271,7 @@
 
 
 
-  "tag.block.botania.mini_flowers": "Minik Çiçekler",
+  "tag.block.botania.petite_flowers": "Minik Çiçekler",
   "tag.block.botania.misc_special_flowers": "Çeşitli Özel Çiçekler",
 
 
@@ -389,7 +388,7 @@
 
 
   "tag.item.botania.mana_using_items": "Mana Kullanan Eşyalar",
-  "tag.item.botania.mini_flowers": "Minik Çiçekler",
+  "tag.item.botania.petite_flowers": "Minik Çiçekler",
   "tag.item.botania.misc_special_flowers": "Çeşitli Özel Çiçekler",
 
   "tag.item.botania.mundane_floating_flowers": "Sıradan Yüzen Çiçekler",
@@ -715,7 +714,6 @@
   "effect.botania.bloodthirst.description": "Doğma koşulları ne olursa olsun, düşman yaratıkların 64 blok yarıçapında doğmasına izin verir. Boşluk etkisi altındayken çalışmaz.",
   "effect.botania.clear.description": "Pozitif veya negatif tüm durum etkilerini temizler.",
   "effect.botania.emptiness.description": "128 blok yarıçapında doğal yaratık doğmasını engeller.",
-  "effect.botania.feather_feet.description": "Düşme hasarına karşı bağışıklık sağlar.",
   "effect.botania.soul_cross.description": "Yaratıkları öldürünce canı yeniler.",
 
   "entity.botania.mana_burst": "Mana Patlaması",
@@ -2165,7 +2163,6 @@
   "botania.brew.absolution": "Aklanma",
 
   "effect.botania.soul_cross": "Ruh Çaprazı",
-  "effect.botania.feather_feet": "Tüy Ayaklar",
   "effect.botania.emptiness": "Boşluk",
   "effect.botania.bloodthirst": "Kan Arzusu",
   "effect.botania.allure": "Cazibe",
@@ -4240,7 +4237,13 @@
 
 
 
+
+
+
+
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "Düşme hasarına karşı bağışıklık sağlar.",
+  "effect.botania.feather_feet": "Tüy Ayaklar",
   "entity.botania.ender_essence_bottle": "Ender Havası Şişesi",
   "entity.botania.ender_essence_cloud": "Ender Havası Bulutu",
   "advancement.botania:enderAirMake": "Taklit Hava",

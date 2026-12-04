@@ -1,13 +1,13 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "vazkii.botania.neoforge.mixin",
-  "refmap": "${mod_id}.refmap.json",
+  "package": "org.violetmoon.botania.neoforge.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractFurnaceBlockEntityNeoForgeAccessor",
     "BotaniaGrassBlockNeoForgeMixin",
     "IDeathMessageProviderNeoForgeMixin",
+    "ItemStackNeoForgeMixin",
     "WorldPresetNeoForgeAccessor"
   ],
   "client": [

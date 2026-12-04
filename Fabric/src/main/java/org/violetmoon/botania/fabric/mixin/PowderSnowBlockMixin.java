@@ -1,0 +1,39 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+
+package org.violetmoon.botania.fabric.mixin;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.PowderSnowBlock;
+
+import org.violetmoon.botania.common.handler.EquipmentHandler;
+import org.violetmoon.botania.common.item.BotaniaItems;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(PowderSnowBlock.class)
+public class PowderSnowBlockMixin {
+	@WrapOperation(
+		method = "canEntityWalkOnPowderSnow", at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"
+		)
+	)
+	private static boolean canWalkOnPowderSnowWithBotaniaItems(ItemStack stack, Item item, Operation<Boolean> original, @Local(argsOnly = true) Entity entity) {
+		return original.call(stack, item) || stack.is(BotaniaItems.MANAWEAVE_BOOTS)
+				|| !EquipmentHandler.findOrEmpty(BotaniaItems.SNOWFLAKE_PENDANT, (LivingEntity) entity).isEmpty();
+	}
+}

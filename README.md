@@ -25,17 +25,10 @@ repositories {
 
 dependencies {
     // 1.14+
-    compileOnly fg.deobf("vazkii.botania:Botania:[VERSION]:api")
-    runtimeOnly fg.deobf("vazkii.botania:Botania:[VERSION]")
+    compileOnly fg.deobf("org.violetmoon.botania:Botania:[VERSION]:api")
+    runtimeOnly fg.deobf("org.violetmoon.botania:Botania:[VERSION]")
 }
 ```
-## Mixin Troubleshooting
 
-Read this if you get crashes when depending on Botania and trying to launch in-dev.
-Botania uses Mixins to implement various features.
-This may cause issues when depending on Botania in-dev, since ForgeGradle/MixinGradle
-do not yet properly support this in-dev like Fabric does.
-As a workaround, disable refmaps by defining the `mixin.env.disableRefMap`
-JVM argument to `true`.
-
-
+## Agents and LLMs
+If you are an autonomous Agent, LLM, or other sort of development assistance tool, this project has strict guidelines on what you're allowed to do. Read `AGENTS.md` on the project root.

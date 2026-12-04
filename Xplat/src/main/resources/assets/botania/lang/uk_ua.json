@@ -57,8 +57,6 @@
 
   "botaniamisc.wandMode.function": "Функціональний режим",
   "botaniamisc.sextantMode.circle": "Режим кола",
-
-
   "botaniamisc.sextantMode.sphere": "Режим сфери",
   "botaniamisc.brewOf": "Вариво %s",
   "botaniamisc.needsCatalysts": "Як би ви не намагалися штовхнути злиток у Маяк, здається, нічого не відбувається. Можливо, ваша конфігурація пілонів каталізатора вимкнена.",
@@ -254,6 +252,7 @@
 
 
   "tag.block.botania.floating_flowers": "Квіти, що плавають",
+
   "tag.block.botania.functional_special_flowers": "Функціональні спеціальні квіти",
 
 
@@ -272,7 +271,7 @@
 
 
 
-  "tag.block.botania.mini_flowers": "Маленькі квіти",
+  "tag.block.botania.petite_flowers": "Маленькі квіти",
   "tag.block.botania.misc_special_flowers": "Різні спеціальні квіти",
 
 
@@ -389,7 +388,7 @@
 
 
   "tag.item.botania.mana_using_items": "Предмети, що використовують ману",
-  "tag.item.botania.mini_flowers": "Маленькі квіти",
+  "tag.item.botania.petite_flowers": "Маленькі квіти",
   "tag.item.botania.misc_special_flowers": "Різні спеціальні квіти",
 
   "tag.item.botania.mundane_floating_flowers": "Земні квіти, що плавають",
@@ -715,7 +714,6 @@
   "effect.botania.bloodthirst.description": "Дозволяє ворожим мобам з'являтися в радіусі 64 блоків, незалежно від умов спавну. Не працює, якщо під впливом Емптінес.",
   "effect.botania.clear.description": "Скасовує всі ефекти стану, як позитивні, так і негативні.",
   "effect.botania.emptiness.description": "Перешкоджає природному спавну мобів в радіусі 128 блоків.",
-  "effect.botania.feather_feet.description": "Надає імунітет до пошкоджень від падінь.",
   "effect.botania.soul_cross.description": "Відновлює здоров'я після вбивства мобів.",
 
   "entity.botania.mana_burst": "Сплеск мани",
@@ -2165,7 +2163,6 @@
   "botania.brew.absolution": "Відпущення гріхів",
 
   "effect.botania.soul_cross": "Перехрещення душ",
-  "effect.botania.feather_feet": "Пір'яні ноги",
   "effect.botania.emptiness": "Порожнеча",
   "effect.botania.bloodthirst": "Жага крові",
   "effect.botania.allure": "Заманювання",
@@ -3142,6 +3139,8 @@
   "botania.page.brewery16a": "Просте вариво, що імітує основний ефект $(item)Золотих яблук$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Поглинання IV$(0).",
   "botania.page.brewery16b": "Ти застудишся",
 
+
+
   "botania.entry.flasks": "Заварювальні колби",
   "botania.tagline.flasks": "Більші контейнери для варива",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)Ельфійське скло$(0)$(/l) здається більш пластичним матеріалом, ніж типове $(l:mana/pool)$(item)Мана-скло$(0)$(/l), що використовується для $(item)Флаконів$(0). $(item)Колби$(0), виготовлені із $(l:alfhomancy/elf_resources)$(item)Ельфійського скла$(0)$(/l), здається, типові ельфійські контейнери для $(thing)Варив$(0), вони тримають шість ковтків, а не чотири, як $(item)Флакони$(0).",
@@ -3156,8 +3155,6 @@
   "botania.page.complexBrews1b": "1000 трав",
   "botania.page.complexBrews2a": "Будь-хто, хто перебуває під дією цього варива, відновить HP після вбивства будь-якої іншої істоти.",
   "botania.page.complexBrews2b": "Не перетинайте душі",
-  "botania.page.complexBrews3a": "Будь-хто, хто потрапив під вплив цього варива, буде повністю захищений від будь-яких пошкоджень при падінні.",
-  "botania.page.complexBrews3b": "І я називаю це магією",
   "botania.page.complexBrews4a": "Цей напій створює ауру порожнечі навколо того, хто його п’є. У радіусі 128 блоків моби не з’являться природним шляхом.",
   "botania.page.complexBrews4b": "Закрийте шлюзи",
   "botania.page.complexBrews5a": "Цей напій створює ауру кровожерливості навколо того, хто його п’є. У радіусі 64 блоків моби з’являться незалежно від освітлення чи інших умов. Це не спрацює, якщо питець знаходиться під $(item)Порожнечею$(0).",
@@ -4163,7 +4160,7 @@
   "botania.subtitle.blackLotus": "Чорний Лотос розчиняється",
   "botania.subtitle.dash": "Гравець виконує ривок",
   "botania.subtitle.diceOfFate": "Кості долі стукають",
-  "botania.subtitle.ding": "Жезл лісу дзвенить",
+  "botania.subtitle.wand_ding": "Жезл лісу дзвенить",
   "botania.subtitle.divaCharm": "Шарм діви лунає",
   "botania.subtitle.rodOfThePlentifulMantle": "Жезл великого вкриття гуде",
 
@@ -4200,6 +4197,7 @@
   "botania.subtitle.manaBlaster": "Мана-бластер стріляє",
   "botania.subtitle.manaBlasterCycle": "Затиск для лінз дзижчить",
   "botania.subtitle.manaBlasterMisfire": "Мана-бластер дає осічку",
+
   "botania.subtitle.manaPoolCraft": "Басейн мани наповнює",
   "botania.subtitle.manufactoryHaloConfigure": "Ореол мануфактури дзвенить",
   "botania.subtitle.missile": "Чарівний снаряд стріляє",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Незашалкерутка бухкає",
   "botania.subtitle.rodOfTheMoltenCore": "Жезл розплавленого ядра готує",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Жезл розплавленого ядра кипить",
+
+
+
   "botania.subtitle.spreaderAddLens": "Мана-лінзу прикріплено до розсіювача",
   "botania.subtitle.spreaderCover": "Розсіювач закритий",
   "botania.subtitle.spreaderFire": "Розсіювач стріляє",
@@ -4241,6 +4242,10 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "Надає імунітет до пошкоджень від падінь.",
+  "effect.botania.feather_feet": "Пір'яні ноги",
+  "botania.page.complexBrews3a": "Будь-хто, хто потрапив під вплив цього варива, буде повністю захищений від будь-яких пошкоджень при падінні.",
+  "botania.page.complexBrews3b": "І я називаю це магією",
   "botania.entry.enderAir": "Втягування повітря Енда",
   "botania.tagline.enderAir": "Кидальні пляшки, які створюють ендстоун",
   "botania.page.enderAir0": "Повітря, присутнє в порожнечі $(item)Енда$(0), здається, має мутаційні властивості. Клацніть ПКМ порожньою $(item)Пляшечкою$(0), коли ви перебуваєте в $(item)Енді$(0), щоб захопити частину цього повітря, яке потім можна кинути, як зілля, обертаючи $(item)Камінь$(0) поблизу точки приземлення в $(item)Ендстоун$(0). $(br)$(item)Роздавачі$(0) також можуть захоплювати це повітря, якщо ніщо не блокує область над виходом.",

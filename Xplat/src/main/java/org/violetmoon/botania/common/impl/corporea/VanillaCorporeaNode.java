@@ -1,0 +1,75 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.common.impl.corporea;
+
+import java.util.List;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+import org.violetmoon.botania.api.corporea.CorporeaRequest;
+import org.violetmoon.botania.api.corporea.CorporeaSpark;
+
+import com.google.common.collect.ImmutableList;
+
+public class VanillaCorporeaNode extends AbstractCorporeaNode {
+
+	protected final Container inv;
+
+	public VanillaCorporeaNode(Level world, BlockPos pos, Container inv, CorporeaSpark spark) {
+		super(world, pos, spark);
+		this.inv = inv;
+	}
+
+	@Override
+	public List<ItemStack> countItems(CorporeaRequest request) {
+		return iterateOverSlots(request, false);
+	}
+
+	@Override
+	public List<ItemStack> extractItems(CorporeaRequest request) {
+		return iterateOverSlots(request, true);
+	}
+
+	protected List<ItemStack> iterateOverSlots(CorporeaRequest request, boolean doit) {
+		ImmutableList.Builder<ItemStack> builder = ImmutableList.builder();
+
+		for (int i = inv.getContainerSize() - 1; i >= 0; i--) {
+			ItemStack stackAt = inv.getItem(i);
+			if (request.getMatcher().test(stackAt)) {
+				request.trackFound(stackAt.getCount());
+
+				int rem = Math.min(stackAt.getCount(), request.getStillNeeded() == -1 ? stackAt.getCount() : request.getStillNeeded());
+				if (rem > 0) {
+					request.trackSatisfied(rem);
+
+					if (doit) {
+						ItemStack copy = stackAt.copyWithCount(rem);
+						if (getSpark().isCreative()) {
+							builder.add(copy);
+						} else {
+							builder.addAll(breakDownBigStack(inv.removeItem(i, rem)));
+							inv.setChanged();
+						}
+						getSpark().onItemExtracted(copy);
+						request.trackExtracted(rem);
+					} else {
+						ItemStack copy = stackAt.copyWithCount(rem);
+						builder.add(copy);
+					}
+				}
+			}
+		}
+
+		return builder.build();
+	}
+
+}

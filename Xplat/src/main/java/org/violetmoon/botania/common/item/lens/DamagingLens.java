@@ -1,0 +1,53 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.common.item.lens;
+
+import java.util.List;
+
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+
+import org.violetmoon.botania.api.internal.ManaBurst;
+
+public class DamagingLens extends Lens {
+
+	@Override
+	public void updateBurst(ManaBurst burst, ItemStack stack) {
+		Projectile entity = burst.entity();
+		if (entity.level().isClientSide()) {
+			return;
+		}
+		AABB axis = new AABB(entity.getX(), entity.getY(), entity.getZ(), entity.xOld, entity.yOld, entity.zOld).inflate(1);
+		List<LivingEntity> entities = entity.level().getEntitiesOfClass(LivingEntity.class, axis);
+		for (LivingEntity living : entities) {
+			if (living instanceof Player) {
+				continue;
+			}
+
+			if (living.hurtTime == 0) {
+				int mana = burst.getMana();
+				if (mana >= 16) {
+					burst.setMana(mana - 16);
+					if (!burst.isFake()) {
+						DamageSource src = entity.getOwner() != null
+								? entity.damageSources().indirectMagic(entity, entity.getOwner())
+								: entity.damageSources().magic();
+						living.hurt(src, 8);
+					}
+					break;
+				}
+			}
+		}
+	}
+
+}

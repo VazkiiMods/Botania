@@ -1,0 +1,40 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.client.model;
+
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+
+import org.violetmoon.botania.client.core.proxy.ClientProxy;
+import org.violetmoon.botania.client.render.blockentity.TinyPotatoBlockEntityRenderer;
+
+import org.jetbrains.annotations.Nullable;
+
+public class TinyPotatoModel extends DelegatedModel {
+	public TinyPotatoModel(BakedModel originalModel) {
+		super(originalModel);
+	}
+
+	@Override
+	public ItemOverrides getOverrides() {
+		return new ItemOverrides() {
+			@Override
+			public BakedModel resolve(BakedModel model, ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity livingEntity, int seed) {
+				if (stack.has(DataComponents.CUSTOM_NAME) || ClientProxy.dootDoot) {
+					return TinyPotatoBlockEntityRenderer.getModelFromDisplayName(stack.getHoverName());
+				}
+				return originalModel;
+			}
+		};
+	}
+}

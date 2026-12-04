@@ -1,0 +1,122 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
+package org.violetmoon.botania.api.internal;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+import org.jetbrains.annotations.Nullable;
+
+public interface ManaBurst {
+
+	boolean isFake();
+
+	int getColor();
+
+	void setColor(int color);
+
+	int getMana();
+
+	void setMana(int mana);
+
+	int getStartingMana();
+
+	void setStartingMana(int mana);
+
+	int getMinManaLoss();
+
+	void setMinManaLoss(int minManaLoss);
+
+	float getManaLossPerTick();
+
+	void setManaLossPerTick(float mana);
+
+	float getBurstGravity();
+
+	void setGravity(float gravity);
+
+	/**
+	 * The block position of the block entity that spawned this burst.
+	 */
+	Optional<GlobalPos> getBurstSourcePosition();
+
+	void setBurstSourcePosition(@Nullable GlobalPos pos);
+
+	default boolean isBurstSourcePosition(GlobalPos collidePos) {
+		return getBurstSourcePosition().filter(collidePos::equals).isPresent();
+	}
+
+	default boolean isBurstSourcePosition(BlockPos collidePos) {
+		return getBurstSourcePosition().map(GlobalPos::pos).filter(collidePos::equals).isPresent();
+	}
+
+	default boolean isBurstSourceDimension(Level testLevel) {
+		return getBurstSourcePosition().map(GlobalPos::dimension).filter(testLevel.dimension()::equals).isPresent();
+	}
+
+	ItemStack getSourceLens();
+
+	void setSourceLens(ItemStack lens);
+
+	boolean hasAlreadyCollidedAt(BlockPos pos);
+
+	void setCollidedAt(BlockPos pos);
+
+	int getTicksExisted();
+
+	void setFake(boolean fake);
+
+	void setShooterUUID(UUID uuid);
+
+	@Nullable
+	UUID getShooterUUID();
+
+	void ping();
+
+	/**
+	 * @return True if a warp lens has already warped this burst once
+	 */
+	boolean hasWarped();
+
+	void setWarped(boolean warped);
+
+	int getOrbitTime();
+
+	void setOrbitTime(int time);
+
+	/**
+	 * @return Whether an entity has tripped this burst for the tripwire lens
+	 */
+	boolean hasTripped();
+
+	void setTripped(boolean tripped);
+
+	/**
+	 * @return The position this burst is magnetized towards
+	 */
+	@Nullable
+	BlockPos getMagnetizedPos();
+
+	void setMagnetizePos(@Nullable BlockPos pos);
+
+	/**
+	 * @return True if the burst has ticked at least once outside of {@link #getBurstSourcePosition()}.
+	 */
+	boolean hasLeftSource();
+
+	default Projectile entity() {
+		return (Projectile) this;
+	}
+}

@@ -57,8 +57,6 @@
 
   "botaniamisc.wandMode.function": "fonction",
   "botaniamisc.sextantMode.circle": "Mode cercle",
-
-
   "botaniamisc.sextantMode.sphere": "Mode sphère",
   "botaniamisc.brewOf": "Potion %s",
   "botaniamisc.needsCatalysts": "Même en forçant vous n'arrivez pas à insérer le lingot dans la balise; peut-être que vos pylônes sont mal placés",
@@ -254,6 +252,7 @@
 
 
   "tag.block.botania.floating_flowers": "Fleurs flottantes",
+
   "tag.block.botania.functional_special_flowers": "Flore fonctionnelle",
 
 
@@ -272,7 +271,7 @@
 
 
 
-  "tag.block.botania.mini_flowers": "Petites fleurs",
+  "tag.block.botania.petite_flowers": "Petites fleurs",
   "tag.block.botania.misc_special_flowers": "Flore diverse",
 
 
@@ -389,7 +388,7 @@
 
 
   "tag.item.botania.mana_using_items": "Consommateur de mana",
-  "tag.item.botania.mini_flowers": "Petites fleurs",
+  "tag.item.botania.petite_flowers": "Petites fleurs",
   "tag.item.botania.misc_special_flowers": "Flore diverse",
 
   "tag.item.botania.mundane_floating_flowers": "Fleurs flottantes basiques",
@@ -707,7 +706,6 @@
 
   "death.attack.botania.relic": "%s a été puni en utilisant une relique qui n'était pas la sienne",
   "death.attack.botania.key_explosion": "%2$s a noyé %1$s de trésors",
-
 
 
 
@@ -2165,7 +2163,6 @@
   "botania.brew.absolution": "de redemption",
 
   "effect.botania.soul_cross": "Dévoreur d'âmes",
-  "effect.botania.feather_feet": "Chute amortie",
   "effect.botania.emptiness": "Apaisement",
   "effect.botania.bloodthirst": "Agressivité",
   "effect.botania.allure": "Charme marin",
@@ -3142,6 +3139,8 @@
   "botania.page.brewery16a": "Similaire à une $(item)pomme dorée$(0).$(p)Donne l'effet $(thing)Absorption IV$(0).",
   "botania.page.brewery16b": "$(o)il est l'or de se réveiller$()",
 
+
+
   "botania.entry.flasks": "Fioles améliorées",
   "botania.tagline.flasks": "TAGLINE",
   "botania.page.flasks0": "Il semblerait que le $(l:alfhomancy/elf_resources)verre elfique$(/l) soit plus malléable que le $(l:mana/pool)verre de mana$(/l).$(p)Une $(item)flasque$(0) en $(l:alfhomancy/elf_resources)verre elfique$(/l) sera capable de contenir $(thing)6$(0) doses, à la différence d'un $(l:devices/brewery)philtre$(/l) en $(l:mana/pool)verre de mana$(/l) qui sera limité à $(thing)4$(0) doses.",
@@ -3156,8 +3155,6 @@
   "botania.page.complexBrews1b": "$(o)c'est une douce souffrance$()",
   "botania.page.complexBrews2a": "Ce breuvage permet d'obtenir le pouvoir de se soigner en tuant des créatures.",
   "botania.page.complexBrews2b": "$(o)comme le vampirisme,$(br)en pas pareil$()",
-  "botania.page.complexBrews3a": "Ce breuvage immunise aux dégâts de chute, mais pas ceux causés par les perles de l'Ender.",
-  "botania.page.complexBrews3b": "$(o)libère toi de tes attachements terrestres$()",
   "botania.page.complexBrews4a": "Ce breuvage produit une aura apaisante, et empêche les monstres d'apparaître dans un rayon de 128 blocs. Incompatible avec l'effet $(thing)agressivité$(0).",
   "botania.page.complexBrews4b": "$(o)je ne suis qu'amour$()",
   "botania.page.complexBrews5a": "Ce breuvage produit une aura d'agressivité, et permet aux monstres d'apparaître dans un rayon de 64 blocs. Incompatible avec l'effet $(thing)apaisement$(0).",
@@ -4163,7 +4160,7 @@
   "botania.subtitle.blackLotus": "Lotus noir qui se dissout",
   "botania.subtitle.dash": "Joueur qui dash",
   "botania.subtitle.diceOfFate": "Dé du destin qui claque",
-  "botania.subtitle.ding": "Baguette sylvestre qui résonne",
+  "botania.subtitle.wand_ding": "Baguette sylvestre qui résonne",
   "botania.subtitle.divaCharm": "Broche séductrice qui résonne",
   "botania.subtitle.rodOfThePlentifulMantle": "Bâton des visions qui résonne",
   "botania.subtitle.doit": "VAS-Y !!",
@@ -4200,6 +4197,7 @@
   "botania.subtitle.manaBlaster": "Pistolet à mana qui tire",
   "botania.subtitle.manaBlasterCycle": "Pistolet à mana qui vibre",
   "botania.subtitle.manaBlasterMisfire": "Pistolet à mana qui échoue",
+
   "botania.subtitle.manaPoolCraft": "Bassin de mana qui infuse",
   "botania.subtitle.manufactoryHaloConfigure": "Halo industriel activé",
   "botania.subtitle.missile": "Missile magique tiré",
@@ -4217,6 +4215,9 @@
   "botania.subtitle.shulkMeNot": "Myosato qui explose",
   "botania.subtitle.rodOfTheMoltenCore": "Bâton des fontes qui crépite",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Bâton des fontes qui crépite",
+
+
+
   "botania.subtitle.spreaderAddLens": "Lentille équipée à un diffuseur",
   "botania.subtitle.spreaderCover": "Diffuseur est couvert",
   "botania.subtitle.spreaderFire": "Diffuseur qui diffuse",
@@ -4241,6 +4242,9 @@
 
 
   "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet": "Chute amortie",
+  "botania.page.complexBrews3a": "Ce breuvage immunise aux dégâts de chute, mais pas ceux causés par les perles de l'Ender.",
+  "botania.page.complexBrews3b": "$(o)libère toi de tes attachements terrestres$()",
   "botania.entry.enderAir": "Récolter l'air du néant",
   "botania.tagline.enderAir": "TAGLINE",
   "botania.page.enderAir0": "L'air qui est présent dans l'$(thing)End$(0) semble avoir des propriétés mutagènes.$(p)Clic-droit dans l'$(thing)End$(0) avec une $(item)fiole$(0) vide vous donnera une $(item)fiole d'air du néant$(0). Un objet que l'on peut lancer, et qui transforme la $(item)roche$(0) en $(item)pierre de l'End$(0). Même un $(item)distributeur$(0) peut capturer cet air, tant qu'il n'est pas obstrué.",

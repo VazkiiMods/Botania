@@ -1,8 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "vazkii.botania.mixin",
-  "refmap": "${mod_id}.refmap.json",
+  "package": "org.violetmoon.botania.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractCauldronBlockAccessor",
@@ -12,6 +11,7 @@
     "AbstractMinecartMixin",
     "AnimalAccessor",
     "ArmadilloAccessor",
+    "BaseEntityBlockAccessor",
     "BaseRailBlockAccessor",
     "BaseSpawnerAccessor",
     "BaseSpawnerMixin",
@@ -47,6 +47,7 @@
     "ItemEntityMixin_UpdateLifetimeData",
     "ItemFrameMixin",
     "ItemMixin",
+    "ItemStackMixin",
     "LevelAccessor",
     "LiquidBlockAccessor",
     "LivingEntityAccessor",
@@ -77,7 +78,12 @@
     "TextureSlotAccessor",
     "ThrowableProjectileMixin",
     "VibrationSystemListenerMixin",
-    "WitherEntityAccessor"
+    "WitherEntityAccessor",
+    "datafixers.ChunkStorageMixin",
+    "datafixers.DataFixersMixin",
+    "datafixers.ItemStackComponentizationFixMixin",
+    "datafixers.V1460Mixin",
+    "datafixers.V3818_3Mixin"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
