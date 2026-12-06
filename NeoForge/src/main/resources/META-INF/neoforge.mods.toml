@@ -69,3 +69,9 @@ modId = "productivebees"
 type = "incompatible"
 versionRange = "[1.21.1-13.8.0,1.21.1-13.13.4)"
 reason = "These versions cause a crash in Botania due to a ClassCastException. This is fixed in later versions of Productive Bees."
+
+[[dependencies.botania]]
+modId = "kubejs"
+type = "incompatible"
+versionRange = "[,2101.7.2-build.381]"
+reason = "Versions up to this one cause a crash when Botania is present by accessing a registry before initialization. This is fixed in later versions of KubeJS."
