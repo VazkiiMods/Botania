@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.impl.corporea;
 
-import java.util.List;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,64 +17,57 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.api.corporea.CorporeaRequest;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 
-import com.google.common.collect.ImmutableList;
+import it.unimi.dsi.fastutil.ints.IntReferencePair;
 
-public class SidedVanillaCorporeaNode extends AbstractCorporeaNode {
-	private final WorldlyContainer inv;
+public class SidedVanillaCorporeaNode extends VanillaCorporeaNode {
 	private final Direction side;
 
 	public SidedVanillaCorporeaNode(Level world, BlockPos pos, CorporeaSpark spark, WorldlyContainer inv, Direction side) {
-		super(world, pos, spark);
-		this.inv = inv;
+		super(world, pos, spark, inv);
 		this.side = side;
 	}
 
 	@Override
-	public List<ItemStack> countItems(CorporeaRequest request) {
-		return examineInventory(request, false);
-	}
+	protected Iterable<IntReferencePair<ItemStack>> getContainerIterable() {
+		WorldlyContainer worldlyContainer = (WorldlyContainer) inv;
 
-	@Override
-	public List<ItemStack> extractItems(CorporeaRequest request) {
-		return examineInventory(request, true);
-	}
+		return () -> new Iterator<>() {
+			final int[] slots = worldlyContainer.getSlotsForFace(side);
+			int index = 0;
 
-	protected List<ItemStack> examineInventory(CorporeaRequest request, boolean doit) {
-		ImmutableList.Builder<ItemStack> builder = ImmutableList.builder();
+			{
+				// find initial valid slot
+				skipInvalidSlots();
+			}
 
-		int[] slots = inv.getSlotsForFace(side);
-		for (int i = slots.length - 1; i >= 0; i--) {
-			int slot = slots[i];
-			ItemStack stack = inv.getItem(slot);
-			boolean canTake = inv.canTakeItemThroughFace(slot, stack, side);
-
-			if (canTake && request.getMatcher().test(stack)) {
-				request.trackFound(stack.getCount());
-
-				int rem = Math.min(stack.getCount(), request.getStillNeeded() == -1 ? stack.getCount() : request.getStillNeeded());
-				if (rem > 0) {
-					request.trackSatisfied(rem);
-
-					ItemStack copy = stack.copyWithCount(rem);
-					if (doit) {
-						if (getSpark().isCreative()) {
-							builder.add(copy);
-						} else {
-							builder.addAll(breakDownBigStack(inv.removeItem(i, rem)));
-							inv.setChanged();
-						}
-						getSpark().onItemExtracted(copy);
-						request.trackExtracted(rem);
-					} else {
-						builder.add(copy);
+			private void skipInvalidSlots() {
+				while (index < slots.length) {
+					ItemStack stack = inv.getItem(slots[index]);
+					if (worldlyContainer.canTakeItemThroughFace(index, stack, side)) {
+						break;
 					}
+
+					index++;
 				}
 			}
-		}
 
-		return builder.build();
+			@Override
+			public boolean hasNext() {
+				return index < slots.length;
+			}
+
+			@Override
+			public IntReferencePair<ItemStack> next() {
+				if (index >= slots.length) {
+					throw new NoSuchElementException();
+				}
+
+				int slot = slots[index++];
+				skipInvalidSlots();
+				return IntReferencePair.of(slot, inv.getItem(slot));
+			}
+		};
 	}
 }

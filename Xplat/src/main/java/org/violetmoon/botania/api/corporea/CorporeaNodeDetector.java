@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * This interface is responsible for taking a location and exposing it, if possible, to the corporea network.
  * Mods with custom storage solutions can implement this and register it using the API so that corporea supports
- * their storaage.
+ * their storage.
  * Implementations are already provided in Botania for Vanilla's interfaces.
  */
 public interface CorporeaNodeDetector {
@@ -23,5 +23,5 @@ public interface CorporeaNodeDetector {
 	 * @return A corporea node that this detector found at the given location, else null
 	 */
 	@Nullable
-	CorporeaNode getNode(Level world, CorporeaSpark spark);
+	CorporeaNode getNode(Level level, CorporeaSpark spark);
 }

@@ -81,4 +81,22 @@ public interface CorporeaSpark extends SparkEntity {
 	 */
 	boolean isCreative();
 
+	default boolean canCacheNodeLookups() {
+		return false;
+	}
+
+	/**
+	 * Helper method for Corporea node detection.
+	 * Returns a previously stored cache object for a specific {@link CorporeaNodeDetector}.
+	 */
+	default @Nullable Object getNodeLookupCache(CorporeaNodeDetector detector) {
+		return null;
+	}
+
+	/**
+	 * Helper method for Corporea node detection.
+	 * Stores a cache object for a specific {@link CorporeaNodeDetector}.
+	 * <code>null</code> removes a previously stored cache object.
+	 */
+	default void setNodeLookupCache(CorporeaNodeDetector detector, @Nullable Object cache) {}
 }

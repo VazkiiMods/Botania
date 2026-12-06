@@ -28,27 +28,31 @@ import org.violetmoon.botania.common.impl.corporea.VanillaCorporeaNode;
 import org.jetbrains.annotations.Nullable;
 
 public class VanillaNodeDetector implements CorporeaNodeDetector {
-	@Nullable
 	@Override
-	public CorporeaNode getNode(Level level, CorporeaSpark spark) {
-		// [VanillaCopy] HopperBlockEntity
-		Container container = null;
+	public @Nullable CorporeaNode getNode(Level level, CorporeaSpark spark) {
 		BlockPos blockPos = spark.getAttachPos();
 		BlockState blockState = level.getBlockState(blockPos);
-		Block block = blockState.getBlock();
-		if (block instanceof WorldlyContainerHolder worldlyContainer) {
-			container = worldlyContainer.getContainer(blockState, level, blockPos);
-		} else if (blockState.hasBlockEntity() && level.getBlockEntity(blockPos) instanceof Container beContainer) {
-			container = beContainer;
-			if (container instanceof ChestBlockEntity && block instanceof ChestBlock chest) {
-				container = ChestBlock.getContainer(chest, blockState, level, blockPos, true);
-			}
-		}
+		Container container = getBlockContainer(level, blockPos, blockState);
 
 		if (container instanceof WorldlyContainer worldlyContainer) {
 			return new SidedVanillaCorporeaNode(level, spark.getAttachPos(), spark, worldlyContainer, Direction.UP);
 		} else if (container != null) {
-			return new VanillaCorporeaNode(level, spark.getAttachPos(), container, spark);
+			return new VanillaCorporeaNode(level, spark.getAttachPos(), spark, container);
+		}
+		return null;
+	}
+
+	// [VanillaCopy] HopperBlockEntity::getBlockContainer
+	private static @Nullable Container getBlockContainer(Level level, BlockPos pos, BlockState state) {
+		Block block = state.getBlock();
+		if (block instanceof WorldlyContainerHolder containerBlock) {
+			return containerBlock.getContainer(state, level, pos);
+		}
+		if (state.hasBlockEntity() && level.getBlockEntity(pos) instanceof Container container) {
+			if (container instanceof ChestBlockEntity && block instanceof ChestBlock chestBlock) {
+				return ChestBlock.getContainer(chestBlock, state, level, pos, true);
+			}
+			return container;
 		}
 		return null;
 	}

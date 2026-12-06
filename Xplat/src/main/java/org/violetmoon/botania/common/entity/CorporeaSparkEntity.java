@@ -11,6 +11,7 @@ package org.violetmoon.botania.common.entity;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.mojang.blaze3d.platform.Window;
@@ -40,6 +41,7 @@ import net.minecraft.world.phys.AABB;
 
 import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.api.corporea.CorporeaNode;
+import org.violetmoon.botania.api.corporea.CorporeaNodeDetector;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.helper.ColorHelper;
@@ -51,6 +53,7 @@ import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
 import com.google.common.base.Predicates;
+import it.unimi.dsi.fastutil.objects.Reference2ReferenceArrayMap;
 import org.jetbrains.annotations.Nullable;
 
 public class CorporeaSparkEntity extends SparkBaseEntity implements CorporeaSpark {
@@ -67,6 +70,8 @@ public class CorporeaSparkEntity extends SparkBaseEntity implements CorporeaSpar
 	private Set<CorporeaSpark> connections = new LinkedHashSet<>();
 	private List<CorporeaSpark> relatives = new ArrayList<>();
 	private boolean firstTick = true;
+
+	private final Map<CorporeaNodeDetector, Object> nodeCache = new Reference2ReferenceArrayMap<>(1);
 
 	public CorporeaSparkEntity(EntityType<CorporeaSparkEntity> type, Level world) {
 		super(type, world);
@@ -254,6 +259,25 @@ public class CorporeaSparkEntity extends SparkBaseEntity implements CorporeaSpar
 	@Override
 	public boolean isCreative() {
 		return entityData.get(CREATIVE);
+	}
+
+	@Override
+	public boolean canCacheNodeLookups() {
+		return true;
+	}
+
+	@Override
+	public @Nullable Object getNodeLookupCache(CorporeaNodeDetector detector) {
+		return nodeCache.get(detector);
+	}
+
+	@Override
+	public void setNodeLookupCache(CorporeaNodeDetector detector, @Nullable Object cache) {
+		if (cache == null) {
+			nodeCache.remove(detector);
+		} else {
+			nodeCache.put(detector, cache);
+		}
 	}
 
 	@Override
