@@ -27,6 +27,7 @@ In the meantime, Botania for Minecraft 1.20.1 may still receive updates for bug 
 * Fix: Looking at a charging Runic Altar no longer bugs out Immersive Portal rendering
   (Implemented along with a backport of a minor 1.21.1 visual change –
   the altar's small progress pie renders behind the item to craft instead of in front of it)
+* Fix: Reduce potential memory consumption of Orechid recipe cache
 
 ---
 

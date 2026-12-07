@@ -8,9 +8,12 @@
  */
 package vazkii.botania.common.handler;
 
-import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.MultimapBuilder;
+import com.google.common.collect.SetMultimap;
 
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ReferenceOpenHashMap;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.packs.PackType;
@@ -25,6 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.recipe.OrechidRecipe;
+import vazkii.botania.api.recipe.StateIngredient;
 import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.*;
@@ -46,23 +50,46 @@ public class OrechidManager implements ResourceManagerReloadListener {
 		TOTAL_WEIGHTS_WITHOUT_POSITION.clear();
 	}
 
+	private static <T extends OrechidRecipe> ImmutableMap<BlockState, List<? extends OrechidRecipe>> parseRecipes(
+			RecipeManager manager, RecipeType<T> type) {
+
+		// Step 1: Parse all recipe input block states and remember the sets of associated recipe holders per state.
+		SetMultimap<BlockState, T> byState = MultimapBuilder.hashKeys().hashSetValues().build();
+		List<T> recipes = manager.getAllRecipesFor(type);
+		for (T recipe : recipes) {
+			StateIngredient input = recipe.getInput();
+			// StateIngredients are optimized for recipe viewers, they don't necessarily list all matching states
+			for (BlockState inputState : input.getDisplayed()) {
+				inputState.getBlock().getStateDefinition().getPossibleStates().stream()
+						.filter(input)
+						.forEach(state -> byState.put(state, recipe));
+			}
+		}
+
+		// Step 2: Collapse all identical sets of recipes into immutable list instances and build the immutable map.
+		var canonicalRecipeLists = new Object2ReferenceOpenHashMap<Set<T>, List<T>>();
+		@SuppressWarnings("UnstableApiUsage")
+		ImmutableMap.Builder<BlockState, List<? extends OrechidRecipe>> mapBuilder = ImmutableMap.builderWithExpectedSize(byState.size());
+		for (BlockState state : byState.keySet()) {
+			Set<T> holders = byState.get(state);
+			List<? extends OrechidRecipe> canonicalRecipeList = canonicalRecipeLists.computeIfAbsent(
+					holders,
+					(Set<T> set) -> List.copyOf(set)
+			);
+			mapBuilder.put(state, canonicalRecipeList);
+		}
+
+		return mapBuilder.build();
+	}
+
 	public static <T extends OrechidRecipe> Collection<T> getMatchingRecipes(
 			RecipeManager manager,
 			RecipeType<T> type,
 			BlockState state) {
-		final var byState = BY_TYPE.computeIfAbsent(type, t -> new IdentityHashMap<>());
-		final var list = byState.computeIfAbsent(state, s -> {
-			var builder = ImmutableList.<T>builder();
-			for (var recipe : manager.getAllRecipesFor(type)) {
-				if (recipe.getInput().test(state)) {
-					builder.add(recipe);
-				}
-			}
-			return builder.build();
-		});
+		var byState = BY_TYPE.computeIfAbsent(type, t -> parseRecipes(manager, t));
 
-		@SuppressWarnings("unchecked") // we only add T's to this list in the above loop
-		List<T> result = (List<T>) list;
+		@SuppressWarnings("unchecked") // we only add T's to this list in parseRecipes
+		List<T> result = (List<T>) byState.getOrDefault(state, List.of());
 		return result;
 	}
 
