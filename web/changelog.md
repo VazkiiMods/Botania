@@ -119,6 +119,7 @@ The following changes will be released in an upcoming version of Botania for 1.2
 * Fix: Looking at a charging Runic Altar no longer bugs out Immersive Portal rendering
   (Implemented along with a backport of a minor 1.21.1 visual change –
   the altar's small progress pie renders behind the item to craft instead of in front of it)
+* Fix: Reduce potential memory consumption of Orechid recipe cache
 
 ---
 
