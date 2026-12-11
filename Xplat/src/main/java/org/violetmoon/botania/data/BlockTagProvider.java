@@ -474,6 +474,8 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				.add(Blocks.SUGAR_CANE, Blocks.CACTUS);
 		tag(BotaniaTags.Blocks.AGRICARNATION_GROWTH_EXCLUDED)
 				.add(Blocks.MANGROVE_LEAVES);
+		tag(BotaniaTags.Blocks.AGRICARNATION_ALWAYS_MODIFIES)
+				.add(Blocks.SUGAR_CANE, Blocks.CACTUS);
 
 		tag(BotaniaTags.Blocks.MUNCHDEW_CONSUMABLE).addTag(BlockTags.LEAVES);
 

@@ -229,6 +229,7 @@
   "emi.category.botania.orechid_ignem": "Flammende Erchidee",
   "emi.category.botania.marimorphosis": "Tagemorphes",
 
+  "tag.block.botania.agricarnation.always_modifies": "Agrarnelke verändert Block bei Erfolg",
   "tag.block.botania.agricarnation.apply_bonemeal": "Agrarnelke wendet Knochenmehl an",
   "tag.block.botania.agricarnation.growth_candidate": "Agrarnelke Wachstumkandidat",
   "tag.block.botania.agricarnation.growth_excluded": "Von Agrarnelkenwachstum ausgeschlossen",

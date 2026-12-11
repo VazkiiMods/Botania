@@ -83,23 +83,27 @@ public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 		}
 	}
 
-	private void boostGrowth(ServerLevel serverLevel, BlockState state, Block block, BlockPos pos) {
-		addMana(-MANA_COST);
-		RandomSource random = serverLevel.getRandom();
+	private void boostGrowth(ServerLevel level, BlockState state, Block block, BlockPos pos) {
+		RandomSource random = level.getRandom();
 		if (state.is(BotaniaTags.Blocks.AGRICARNATION_APPLY_BONEMEAL)
 				&& block instanceof BonemealableBlock bonemealableBlock
-				&& bonemealableBlock.isValidBonemealTarget(serverLevel, pos, state)) {
+				&& bonemealableBlock.isValidBonemealTarget(level, pos, state)) {
 			if (random.nextFloat() < BONEMEAL_SUCCESS_CHANCE
-					&& bonemealableBlock.isBonemealSuccess(serverLevel, random, pos, state)) {
-				bonemealableBlock.performBonemeal(serverLevel, random, pos, state);
+					&& bonemealableBlock.isBonemealSuccess(level, random, pos, state)) {
+				bonemealableBlock.performBonemeal(level, random, pos, state);
 			}
 		} else {
-			state.randomTick(serverLevel, pos, random);
+			state.randomTick(level, pos, random);
+			if (state.is(BotaniaTags.Blocks.AGRICARNATION_ALWAYS_MODIFIES) && level.getBlockState(pos) == state) {
+				// random tick had no observable effect, so probably currently ignoring random ticks
+				return;
+			}
 		}
+		addMana(-MANA_COST);
 		if (BotaniaConfig.common().blockBreakParticles()) {
-			serverLevel.levelEvent(LevelEvent.PARTICLES_BEE_GROWTH, pos, 6 + random.nextInt(4));
+			level.levelEvent(LevelEvent.PARTICLES_BEE_GROWTH, pos, 6 + random.nextInt(4));
 		}
-		serverLevel.playSound(null, pos.getX(), pos.getY(), pos.getZ(), BotaniaSounds.AGRICARNATION,
+		level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), BotaniaSounds.AGRICARNATION,
 				SoundSource.BLOCKS, 1, 0.5f + random.nextFloat() * 0.5f);
 	}
 

@@ -229,6 +229,7 @@
   "emi.category.botania.orechid_ignem": "Orechid Ignem",
   "emi.category.botania.marimorphosis": "Marimorphosis",
 
+  "tag.block.botania.agricarnation.always_modifies": "Agricarnation Boost Always Modifies Block on Success",
   "tag.block.botania.agricarnation.apply_bonemeal": "Agricarnation Applies Boost as Bone Meal",
   "tag.block.botania.agricarnation.growth_candidate": "Agricarnation Growth Candidate",
   "tag.block.botania.agricarnation.growth_excluded": "Excluded from Agricarnation Growth Boost",
