@@ -111,14 +111,17 @@ public class PetalApothecaryBlock extends BotaniaEntityBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-		PetalApothecaryBlockEntity apothecary = level.getBlockEntity(pos, BotaniaBlockEntities.PETAL_APOTHECARY).orElseThrow();
+		if (player.getMainHandItem().isEmpty()) {
+			PetalApothecaryBlockEntity apothecary =
+					level.getBlockEntity(pos, BotaniaBlockEntities.PETAL_APOTHECARY).orElseThrow();
 
-		if (apothecary.canAddLastRecipe()) {
-			return apothecary.trySetLastRecipe(player);
-		} else if (!apothecary.isEmpty()) {
-			InventoryHelper.withdrawFromInventory(apothecary, player);
-			level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			if (apothecary.canAddLastRecipe()) {
+				return apothecary.trySetLastRecipe(player);
+			} else if (!apothecary.isEmpty()) {
+				InventoryHelper.withdrawFromInventory(apothecary, player);
+				level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+				return InteractionResult.sidedSuccess(level.isClientSide());
+			}
 		}
 		return InteractionResult.PASS;
 	}

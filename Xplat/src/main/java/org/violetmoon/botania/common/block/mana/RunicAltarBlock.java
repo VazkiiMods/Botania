@@ -53,7 +53,7 @@ public class RunicAltarBlock extends BotaniaWaterloggedEntityBlock {
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
 		RunicAltarBlockEntity altar = level.getBlockEntity(pos, BotaniaBlockEntities.RUNIC_ALTAR).orElseThrow();
-		if (stack.isEmpty()) {
+		if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {
 			if (altar.canAddLastRecipe()) {
 				return altar.trySetLastRecipe(player);
 			} else if (!altar.isEmpty() && altar.manaToGet == 0) {
