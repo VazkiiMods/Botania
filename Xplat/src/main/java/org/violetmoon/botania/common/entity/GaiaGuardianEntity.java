@@ -401,7 +401,7 @@ public class GaiaGuardianEntity extends Mob {
 			return false;
 		}
 
-		// Ignore blocks under the level of the floor or blocks above the ceiling.
+		// Ignore blocks that are part of the floor, or above the maximum upper range.
 		if (relY < 0 || relY > ARENA_RANGE_UP) {
 			return false;
 		}
