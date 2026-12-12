@@ -813,7 +813,7 @@ public class GaiaGuardianEntity extends Mob {
 		}
 
 		if (getInvulTime() > 10) {
-			Vec3 pos = VecHelper.fromEntityCenter(this).subtract(0, 0.2, 0);
+			Vec3 bossPos = VecHelper.fromEntityCenter(this).subtract(0, 0.2, 0);
 			for (BlockPos pylonOffset : PYLON_OFFSETS) {
 				Vec3 pylonPos = centerPos.add(pylonOffset.getX(), pylonOffset.getY(), pylonOffset.getZ());
 				double worldTime = tickCount;
@@ -823,8 +823,8 @@ public class GaiaGuardianEntity extends Mob {
 				double xp = Math.cos(worldTime) * rad;
 				double zp = Math.sin(worldTime) * rad;
 
-				Vec3 partPos = new Vec3(xp, pylonPos.y, zp);
-				Vec3 mot = pos.subtract(partPos).scale(0.04);
+				Vec3 partPos = new Vec3(pylonPos.x + xp, pylonPos.y, pylonPos.z + zp);
+				Vec3 mot = bossPos.subtract(partPos).scale(0.04);
 
 				float r = 0.7F + random.nextFloat() * 0.3F;
 				float g = random.nextFloat() * 0.3F;
