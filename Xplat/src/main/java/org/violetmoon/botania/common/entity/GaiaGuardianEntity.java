@@ -26,7 +26,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
@@ -66,7 +65,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -196,11 +194,6 @@ public class GaiaGuardianEntity extends Mob {
 			new BlockPos(PYLON_OFFSET, 1, -PYLON_OFFSET),
 			new BlockPos(-PYLON_OFFSET, 1, PYLON_OFFSET),
 			new BlockPos(-PYLON_OFFSET, 1, -PYLON_OFFSET)
-	);
-
-	private static final List<ResourceLocation> CHEATY_BLOCKS = Arrays.asList(
-			ResourceLocation.fromNamespaceAndPath("openblocks", "beartrap"),
-			ResourceLocation.fromNamespaceAndPath("thaumictinkerer", "magnet")
 	);
 
 	private static final WeakHashMap<GaiaGuardianEntity, GaiaFightData> SERVER_GAIA_FIGHTS = new WeakHashMap<>();
@@ -856,13 +849,12 @@ public class GaiaGuardianEntity extends Mob {
 
 					BlockPos pos = new BlockPos(x, y, z);
 					BlockState state = level.getBlockState(pos);
-					Block block = state.getBlock();
 
 					if (state.getDestroySpeed(level(), pos) == -1) {
 						continue;
 					}
 
-					if (CHEATY_BLOCKS.contains(BuiltInRegistries.BLOCK.getKey(block))) {
+					if (state.is(BotaniaTags.Blocks.GAIA_GUARDIAN_FORBIDDEN)) {
 						// "cheaty" blocks are destroyed regardless any other checks
 						level.destroyBlock(pos, true);
 					} else {
