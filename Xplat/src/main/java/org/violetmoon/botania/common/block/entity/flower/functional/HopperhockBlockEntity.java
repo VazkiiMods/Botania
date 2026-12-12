@@ -10,6 +10,7 @@ package org.violetmoon.botania.common.block.entity.flower.functional;
 
 import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -45,6 +46,8 @@ import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
+import it.unimi.dsi.fastutil.Hash;
+import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
@@ -54,6 +57,18 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 
 	private static final int RANGE_MANA_MINI = 2;
 	private static final int RANGE_MINI = 1;
+
+	// similar to ItemStackLinkedSet, but we don't care about null, empty stacks, or maintaining insert order
+	private static final Hash.Strategy<ItemStack> TYPE_AND_TAG = new Hash.Strategy<>() {
+		public int hashCode(ItemStack stack) {
+			return ItemStack.hashItemAndComponents(stack);
+		}
+
+		public boolean equals(ItemStack first, ItemStack second) {
+			return first == second || ItemStack.isSameItemSameComponents(first, second);
+		}
+	};
+	public static final Direction[] DIRECTIONS = Direction.values();
 
 	// will be non-null and fully populated on server side whenever it matters; always null on client side
 	private @UnknownNullability EnumMap<Direction, BlockInventoryAccess> adjacentInventories;
@@ -71,7 +86,7 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 		EnumMap<Direction, BlockInventoryAccess> inventories = new EnumMap<>(Direction.class);
 		XplatAbstractions xplatAbstractions = XplatAbstractions.instance();
 		BlockPos effectivePos = getEffectivePos();
-		for (Direction dir : Direction.values()) {
+		for (Direction dir : DIRECTIONS) {
 			BlockInventoryAccess inventoryAccess =
 					xplatAbstractions.getInventoryAccess(level, effectivePos.relative(dir), dir.getOpposite(), true);
 			inventories.put(dir, inventoryAccess);
@@ -123,7 +138,7 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 
 	private void findFilterDirections(BlockPos outPos, Set<Direction> unfilteredDirections,
 			Map<Direction, List<ItemStack>> directionFilters) {
-		for (Direction dir : Direction.values()) {
+		for (Direction dir : DIRECTIONS) {
 			BlockPos inventoryPos = outPos.relative(dir);
 
 			if (adjacentInventories.get(dir).hasInventory()) {
@@ -142,9 +157,14 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 
 	private boolean moveItems(List<ItemEntity> items, Map<Direction, List<ItemStack>> directionFilters,
 			Set<Direction> unfilteredDirections) {
+		Set<ItemStack> failedInserts = null;
 		boolean pulledAny = false;
-		for (ItemEntity item : items) {
+		for (Iterator<ItemEntity> iterator = items.iterator(); iterator.hasNext();) {
+			ItemEntity item = iterator.next();
 			ItemStack stack = item.getItem();
+			if (stack.isEmpty() || failedInserts != null && failedInserts.contains(stack)) {
+				continue;
+			}
 			ItemStack originalStack = stack;
 			int originalCount = stack.getCount();
 
@@ -156,15 +176,31 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 				stack = insertStack(dir, stack, List.of());
 			}
 
+			if (stack.getCount() == originalCount) {
+				if (iterator.hasNext()) {
+					// remember item type and components so we can skip insert attempts for identical stacks entirely
+					if (failedInserts == null) {
+						failedInserts = new ObjectOpenCustomHashSet<>(TYPE_AND_TAG);
+					}
+					failedInserts.add(stack);
+				}
+				continue;
+			}
+			if (failedInserts != null) {
+				// something inserting successfully might unlock other insert options
+				failedInserts.clear();
+			}
+
 			if (stack.getCount() < originalCount && item.isAlive()) {
 				if (BotaniaConfig.common().flowerItemPickupAnimations()) {
 					XplatAbstractions.instance().sendToTracking(item,
 							FlowerTakeItemEffectPacket.create(item.getId(),
 									getEffectivePos(), originalCount - stack.getCount()));
 				}
-				item.setItem(stack);
 				if (stack == originalStack) {
 					EntityHelper.syncItem(item);
+				} else {
+					item.setItem(stack);
 				}
 				pulledAny = true;
 			}
@@ -174,10 +210,7 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 
 	private ItemStack insertStack(Direction dir, ItemStack stack, List<ItemStack> filter) {
 		BlockInventoryAccess inventoryAccess = adjacentInventories.get(dir);
-		return inventoryAccess.hasInventory()
-				&& canAcceptItem(stack, filter, getFilterType())
-						? inventoryAccess.insert(stack)
-						: stack;
+		return canAcceptItem(stack, filter, getFilterType()) ? inventoryAccess.insert(stack) : stack;
 	}
 
 	public static boolean canAcceptItem(ItemStack stack, List<ItemStack> filter, HopperhockFilterType filterType) {
