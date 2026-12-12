@@ -286,7 +286,7 @@ public class ManaSpreaderBlock extends BotaniaWaterloggedEntityBlock
 						BotaniaBlocks.findOptionallyDyedBlock(this, playerWoolColor, "_covered_")
 								.withPropertiesOf(state));
 				// need to do this as the client unfortunately deletes its copy of the block entity on block type change
-				spreader.setChanged();
+				level.blockEntityChanged(pos);
 				level.playSound(player, pos, BotaniaSounds.SPREADER_COVER, SoundSource.BLOCKS, 1F, 1F);
 			} else { // playerHasScaffolding
 				level.setBlockAndUpdate(pos, state.setValue(HAS_SCAFFOLDING, true));
@@ -329,7 +329,7 @@ public class ManaSpreaderBlock extends BotaniaWaterloggedEntityBlock
 			level.setBlockAndUpdate(pos,
 					BotaniaBlocks.findOptionallyDyedBlock(this, null, "_covered_")
 							.withPropertiesOf(state));
-			spreader.setChanged();
+			level.blockEntityChanged(pos);
 			level.playSound(player, pos, BotaniaSounds.SPREADER_UNCOVER, SoundSource.BLOCKS, 1F, 1F);
 
 			return ItemInteractionResult.sidedSuccess(level.isClientSide());

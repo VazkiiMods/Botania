@@ -141,9 +141,9 @@ public abstract class BindableSpecialFlowerBlockEntity<T> extends SpecialFlowerB
 
 		//First time the flower has been placed. This is the best time to check it; /setblock and friends don't call
 		//the typical setPlacedBy method that player-placements do.
-		if (autoBinding && !level.isClientSide()) {
+		if (autoBinding && level != null && !level.isClientSide()) {
 			autoBinding = false;
-			setChanged();
+			level.blockEntityChanged(worldPosition);
 			//Situations to consider:
 			// the flower has been placed in the void, and there is nothing for it to bind to;
 			// the flower has been placed next to a bind target, and I want to automatically bind to it;
@@ -197,8 +197,8 @@ public abstract class BindableSpecialFlowerBlockEntity<T> extends SpecialFlowerB
 
 		this.bindingPos = bindingPos;
 
-		if (changed) {
-			setChanged();
+		if (changed && level != null) {
+			level.blockEntityChanged(worldPosition);
 			markForImmediateSync();
 		}
 	}

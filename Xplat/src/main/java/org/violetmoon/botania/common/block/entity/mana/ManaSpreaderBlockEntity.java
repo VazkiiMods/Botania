@@ -432,7 +432,7 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 				double angle = y * 180;
 				xRot = -(float) angle;
 
-				setChanged();
+				level.blockEntityChanged(worldPosition);
 				requestsClientUpdate = true;
 			}
 		}
@@ -763,8 +763,10 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 
 	@Override
 	public void commitRedirection() {
-		setChanged();
-		markForImmediateSync();
+		if (level != null && !level.isClientSide()) {
+			level.blockEntityChanged(worldPosition);
+			markForImmediateSync();
+		}
 	}
 
 	@Override

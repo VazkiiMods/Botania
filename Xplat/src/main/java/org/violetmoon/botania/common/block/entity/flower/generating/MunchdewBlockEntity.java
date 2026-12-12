@@ -96,7 +96,7 @@ public class MunchdewBlockEntity extends GeneratingFlowerBlockEntity {
 								.setValue(BotaniaStateProperties.ON_COOLDOWN, true),
 						Block.UPDATE_CLIENTS);
 				cooldown = COOLDOWN_TICKS;
-				setChanged();
+				level.blockEntityChanged(worldPosition);
 				return;
 			}
 		}

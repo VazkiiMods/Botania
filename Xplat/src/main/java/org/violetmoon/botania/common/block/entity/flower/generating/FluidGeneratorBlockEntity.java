@@ -114,7 +114,7 @@ public abstract class FluidGeneratorBlockEntity extends GeneratingFlowerBlockEnt
 				// reset cooldown here, as it should be set anyway when the flower is broken while generating mana
 				cooldown = cooldownTime;
 
-				setChanged();
+				level.blockEntityChanged(worldPosition);
 				playSound();
 				return;
 			}

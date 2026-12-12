@@ -173,7 +173,9 @@ public class LuminizerBlockEntity extends BlockEntity implements WandBindable, B
 
 	public void setNoParticle() {
 		noParticle = true;
-		setChanged();
+		if (level != null) {
+			level.blockEntityChanged(worldPosition);
+		}
 	}
 
 	public boolean isNoParticle() {
@@ -210,8 +212,10 @@ public class LuminizerBlockEntity extends BlockEntity implements WandBindable, B
 		}
 
 		bindPos = pos;
-		setChanged();
-		level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+		if (level != null) {
+			level.blockEntityChanged(worldPosition);
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+		}
 		return true;
 	}
 

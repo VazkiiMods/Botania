@@ -179,7 +179,7 @@ public class GourmaryllisBlockEntity extends GeneratingFlowerBlockEntity {
 				//Usage of vanilla sound event: Subtitle is "Eating", generic sounds are meant to be reused.
 				item.playSound(SoundEvents.GENERIC_EAT, 0.2f, 0.6f);
 				level.gameEvent(null, GameEvent.BLOCK_ACTIVATE, getEffectivePos());
-				setChanged();
+				level.blockEntityChanged(worldPosition);
 			}
 
 			if (BotaniaConfig.common().flowerItemPickupAnimations()) {

@@ -31,7 +31,9 @@ public class FakeAirBlockEntity extends BlockEntity {
 
 	public void setFlower(BlockEntity tile) {
 		flowerPos = tile.getBlockPos();
-		setChanged();
+		if (level != null && !level.isClientSide()) {
+			level.blockEntityChanged(worldPosition);
+		}
 	}
 
 	public boolean canStay() {

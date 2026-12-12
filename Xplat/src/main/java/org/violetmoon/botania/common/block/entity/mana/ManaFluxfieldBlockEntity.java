@@ -45,7 +45,7 @@ public class ManaFluxfieldBlockEntity extends BlockEntity implements ManaReceive
 		int unconsumed = XplatAbstractions.INSTANCE.transferEnergyToNeighbors(level, pos, toTransfer);
 		if (unconsumed != toTransfer) {
 			self.energy -= (toTransfer - unconsumed);
-			self.setChanged();
+			level.blockEntityChanged(pos);
 		}
 	}
 

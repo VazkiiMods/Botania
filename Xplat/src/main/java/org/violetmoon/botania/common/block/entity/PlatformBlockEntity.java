@@ -93,7 +93,7 @@ public class PlatformBlockEntity extends BlockEntity implements Wandable, Phanto
 			level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 			if (!level.isClientSide()) {
 				level.blockUpdated(worldPosition, getBlockState().getBlock());
-				setChanged();
+				level.blockEntityChanged(worldPosition);
 			}
 		}
 	}

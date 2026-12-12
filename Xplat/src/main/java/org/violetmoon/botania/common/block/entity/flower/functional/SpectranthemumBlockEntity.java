@@ -128,8 +128,10 @@ public class SpectranthemumBlockEntity extends FunctionalFlowerBlockEntity {
 
 		if (!bound && !pos.equals(bindPos) && !pos.equals(getEffectivePos())) {
 			bindPos = pos;
-			markForImmediateSync();
-			setChanged();
+			if (level != null) {
+				level.blockEntityChanged(worldPosition);
+				markForImmediateSync();
+			}
 
 			return true;
 		}

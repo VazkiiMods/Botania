@@ -157,7 +157,7 @@ public class HoveringHourglassBlockEntity extends ExposedSimpleInventoryBlockEnt
 			level.blockEvent(getBlockPos(), getBlockState().getBlock(), EVENT_COUNT_BURST, 0);
 		} else {
 			level.setBlockAndUpdate(getBlockPos(), getBlockState().cycle(HoveringHourglassBlock.ENABLED));
-			setChanged();
+			level.blockEntityChanged(worldPosition);
 		}
 	}
 
