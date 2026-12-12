@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-11T22:00:56.569266431	Botania/Tags for minecraft:block
+// 1.21.1	2026-12-12T07:52:51.532986707	Botania/Tags for minecraft:block
 423cafbe768880ca44cd1d9aa467721794a803a2 data/botania/tags/block/agricarnation/always_modifies.json
 7a68ff158ad853180a69e6a2276ae92648e36622 data/botania/tags/block/agricarnation/apply_bonemeal.json
 4e644771038ec0475ee832ba6109d8c859afb562 data/botania/tags/block/agricarnation/growth_candidate.json
@@ -25,7 +25,7 @@ c3cb51c6ce1dbe8639e8d7a826faeb5c6f4a6c54 data/botania/tags/block/floating_flower
 96b57b73ccd6582e094f5bf329826b81963b9f0e data/botania/tags/block/flower_position_spoofers.json
 b73f8f1fa6131f06c905496177ee253d90d2173a data/botania/tags/block/functional_floating_flowers.json
 95789a39434348f8ba9389e273fa612d2dcbf389 data/botania/tags/block/functional_special_flowers.json
-632c12f4eb85e9293a2c7472465ffb5e8b998631 data/botania/tags/block/gaia_guardian_immune.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/botania/tags/block/gaia_guardian_immune.json
 c3f74e49e952b57124279732d6b99d35446cd050 data/botania/tags/block/generating_floating_flowers.json
 d8c0b82b62c4f8e76f7d0be581205211b90a8f0f data/botania/tags/block/generating_special_flowers.json
 44dbaa657d1cdd33c235a2b4fd292986765aa097 data/botania/tags/block/glimmering_dreamwood_logs.json
