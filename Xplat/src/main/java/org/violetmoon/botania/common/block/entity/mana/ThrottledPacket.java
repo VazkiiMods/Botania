@@ -70,7 +70,7 @@ public interface ThrottledPacket<T extends BlockEntity & ThrottledPacket<T>> ext
 		Vec3 posCenter = pos.getCenter();
 		for (Player player : level.players()) {
 			if (player.isAlive()
-					&& PlayerHelper.hasHeldItemClass(player, WandOfTheForestItem.class)
+					&& (isRelevantWithoutWand() || PlayerHelper.hasHeldItemClass(player, WandOfTheForestItem.class))
 					// could player have the wand hud up?
 					&& EntityHelper.isLookingTowards(player, posCenter)
 					// is player close enough to potentially interact? (with some leeway)
@@ -78,6 +78,13 @@ public interface ThrottledPacket<T extends BlockEntity & ThrottledPacket<T>> ext
 				return true;
 			}
 		}
+		return false;
+	}
+
+	/**
+	 * Override if the block entity shows relevant information even if the player doesn't hold a Wand of the Forest.
+	 */
+	default boolean isRelevantWithoutWand() {
 		return false;
 	}
 

@@ -34,7 +34,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
@@ -50,6 +49,7 @@ import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.client.gui.HUDHandler;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.entity.mana.ThrottledPacket;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -64,7 +64,8 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 import org.lwjgl.opengl.GL11;
 
-public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements ManaReceiver, Wandable {
+public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements ManaReceiver, Wandable,
+		ThrottledPacket<RunicAltarBlockEntity> {
 	private static final String TAG_MANA = "mana";
 	private static final String TAG_MANA_TO_GET = "mana_to_get";
 	private static final int SET_KEEP_TICKS_EVENT = 0;
@@ -78,6 +79,7 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 	private int mana = 0;
 	private int cooldown = 0;
 	public int signal = 0;
+	private boolean markedForSync = false;
 
 	@Nullable
 	private List<ItemStack> lastRecipe = null;
@@ -126,7 +128,7 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 
 		if (did) {
 			level.gameEvent(null, GameEvent.BLOCK_CHANGE, getBlockPos());
-			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+			markForImmediateSync();
 		}
 
 		return true;
@@ -200,6 +202,7 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 
 		self.updateRecipe();
 		self.tickCooldown();
+		self.maybeSyncNow();
 	}
 
 	public static void clientTick(Level level, BlockPos worldPosition, BlockState state, RunicAltarBlockEntity self) {
@@ -237,7 +240,7 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 
 		if (oldManaToGet != this.manaToGet && level instanceof ServerLevel) {
 			level.playSound(null, worldPosition, BotaniaSounds.RUNIC_ALTAR_START, SoundSource.BLOCKS, 1F, 1F);
-			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+			markForImmediateSync();
 		}
 	}
 
@@ -264,7 +267,7 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 		boolean success = InventoryHelper.tryToSetLastRecipe(player, getItemHandler(), lastRecipe, null);
 		if (success) {
 			level.gameEvent(null, GameEvent.BLOCK_CHANGE, getBlockPos());
-			level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_ALL);
+			markForImmediateSync();
 		}
 		return success
 				? ItemInteractionResult.sidedSuccess(false)
@@ -392,7 +395,7 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 	@Override
 	public void receiveMana(int mana) {
 		this.mana = Math.min(this.mana + mana, manaToGet);
-		level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+		markForPotentialSync();
 	}
 
 	@Override
@@ -402,6 +405,31 @@ public class RunicAltarBlockEntity extends SimpleInventoryBlockEntity implements
 
 	public boolean canAddLastRecipe() {
 		return this.isEmpty();
+	}
+
+	@Override
+	public boolean isRelevantWithoutWand() {
+		return true;
+	}
+
+	@Override
+	public boolean isMarkedForSync() {
+		return markedForSync;
+	}
+
+	@Override
+	public void setMarkedForSync(boolean markedForSync) {
+		this.markedForSync = markedForSync;
+	}
+
+	@Override
+	public int getSyncInterval() {
+		return 17;
+	}
+
+	@Override
+	public RunicAltarBlockEntity getSelf() {
+		return this;
 	}
 
 	public static class Hud {

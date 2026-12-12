@@ -58,14 +58,14 @@ public class RunicAltarBlock extends BotaniaWaterloggedEntityBlock {
 				return altar.trySetLastRecipe(player);
 			} else if (!altar.isEmpty() && altar.manaToGet == 0) {
 				InventoryHelper.withdrawFromInventory(altar, player);
-				level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+				altar.markForImmediateSync();
 				return ItemInteractionResult.sidedSuccess(level.isClientSide());
 			}
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		}
 
 		boolean result = altar.addItem(player, stack, hand);
-		level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+		altar.markForImmediateSync();
 		if (result) {
 			return ItemInteractionResult.sidedSuccess(level.isClientSide());
 		}
