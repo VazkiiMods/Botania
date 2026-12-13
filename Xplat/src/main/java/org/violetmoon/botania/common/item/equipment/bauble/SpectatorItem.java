@@ -29,12 +29,10 @@ import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.AbstractMinecartContainer;
+import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.phys.AABB;
 
@@ -44,6 +42,7 @@ import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.client.render.AccessoryRenderRegistry;
 import org.violetmoon.botania.client.render.AccessoryRenderer;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
+import org.violetmoon.botania.common.helper.BlockEntityHelper;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.proxy.Proxy;
 import org.violetmoon.botania.mixin.AbstractHorseAccessor;
@@ -175,9 +174,9 @@ public class SpectatorItem extends BaubleItem {
 						entityIds.add(e.getId());
 					}
 				}
-			} else if (e instanceof Container inv && (!(inv instanceof AbstractMinecartContainer minecart)
-					|| minecart.getLootTable() == null)) {
-				if (scanInventory(inv, mainHandStack, offHandStack)) {
+			} else if (e instanceof Container container && (!(container instanceof ContainerEntity containerEntity)
+					|| containerEntity.getLootTable() == null)) {
+				if (scanInventory(container, mainHandStack, offHandStack)) {
 					entityIds.add(e.getId());
 				}
 			}
@@ -190,21 +189,16 @@ public class SpectatorItem extends BaubleItem {
 		if (mainHandStack.isEmpty() && offHandStack.isEmpty()) {
 			return List.of();
 		}
-		return BlockPos.betweenClosedStream(new AABB(player.blockPosition()).inflate(RANGE_BLOCKS))
-				.filter(pos -> scanBlock(player, pos, mainHandStack, offHandStack))
-				.map(BlockPos::immutable)
-				.toList();
-	}
-
-	private boolean scanBlock(Player player, BlockPos pos, ItemStack mainHandStack, ItemStack offHandStack) {
-		Level level = player.level();
-		if (!level.isLoaded(pos) || !level.getBlockState(pos).hasBlockEntity()) {
-			return false;
-		}
-		BlockEntity blockEntity = level.getBlockEntity(pos);
-		return blockEntity instanceof Container inv && (!(blockEntity instanceof RandomizableContainerBlockEntity lootInv)
-				|| lootInv.getLootTable() == null)
-				&& scanInventory(inv, mainHandStack, offHandStack);
+		return BlockEntityHelper.scanChunkBlockEntities(player.level(),
+				BlockEntityHelper.chunksAroundBlock(player.blockPosition(), RANGE_BLOCKS),
+				BlockEntityHelper.rangeCube(player.blockPosition(), RANGE_BLOCKS),
+				blockEntity -> blockEntity instanceof Container inv
+						&& (!(blockEntity instanceof RandomizableContainerBlockEntity lootInv)
+								|| lootInv.getLootTable() == null)
+						&& scanInventory(inv, mainHandStack, offHandStack)
+								? blockEntity.getBlockPos()
+								: null
+		).toList();
 	}
 
 	private boolean equalStacks(ItemStack testStack, ItemStack referenceStack1, ItemStack referenceStack2) {

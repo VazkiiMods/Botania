@@ -72,6 +72,7 @@ import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.crafting.recipe.RecipeUtils;
 import org.violetmoon.botania.common.handler.BotaniaRecipeIngredientsCache;
+import org.violetmoon.botania.common.helper.BlockEntityHelper;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.helper.NbtHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
@@ -501,11 +502,17 @@ public class AlfheimPortalBlockEntity extends BlockEntity implements Wandable {
 
 		List<BlockPos> result = new ArrayList<>();
 
-		for (BlockPos pos : MathHelper.aroundPosClosed(getBlockPos(), PYLON_SEARCH_RANGE)) {
-			if (isValidPylonPosition(pos)) {
-				result.add(pos.immutable());
-			}
-		}
+		BlockEntityHelper.scanChunkBlockEntities(getLevel(),
+				BlockEntityHelper.chunksAroundBlock(getBlockPos(), PYLON_SEARCH_RANGE),
+				BlockEntityHelper.rangeCube(getBlockPos(), PYLON_SEARCH_RANGE),
+				blockEntity -> {
+					BlockPos blockEntityPos = blockEntity.getBlockPos();
+					return blockEntity.getBlockState().is(BotaniaBlocks.NATURA_PYLON)
+							&& getLevel().getBlockState(blockEntityPos.below()).getBlock() instanceof ManaPoolBlock
+									? blockEntityPos
+									: null;
+				}
+		).forEach(result::add);
 
 		cachedPylonPositions.clear();
 		cachedPylonPositions.addAll(result);

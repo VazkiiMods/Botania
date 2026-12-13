@@ -9,19 +9,20 @@
 package org.violetmoon.botania.common.block.entity.flower.functional;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.helper.MathHelper;
+import org.violetmoon.botania.common.helper.BlockEntityHelper;
 
 public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 	private static final int RANGE = 5;
 	private static final int RANGE_Y = 2;
 	private static final int COST = 300;
+	private static final int REQUIRED_MANA = 2;
+	private static final int UPDATE_INTERVAL = 2;
 
 	public ExoflameBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.EXOFLAME, pos, state);
@@ -31,40 +32,36 @@ public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 	public void tickFlower() {
 		super.tickFlower();
 
-		if (getLevel().isClientSide() || getMana() <= 2) {
+		if (getLevel().isClientSide() || getMana() <= REQUIRED_MANA) {
 			return;
 		}
 
 		boolean updateThisTick = shouldUpdateThisTick();
 		BlockPos effectivePos = getEffectivePos();
 
-		for (BlockPos pos : MathHelper.aroundPosClosed(effectivePos, RANGE, RANGE_Y)) {
-			BlockEntity tile = getLevel().getBlockEntity(pos);
-			if (tile != null) {
-				ExoflameHeatable heatable = ExoflameHeatable.LOOKUP.find(getLevel(), pos, getLevel().getBlockState(pos), tile);
-				if (heatable != null) {
-					if (heatable.canSmelt() && getMana() >= COST) {
-						if (heatable.getBurnTime() < 2) {
-							heatable.boostBurnTime();
-							addMana(-COST);
-						}
-
-						if (updateThisTick) {
-							heatable.boostCookTime();
-						}
-
-						if (getMana() <= 0) {
-							break;
-						}
-					}
-				}
+		BlockEntityHelper.scanChunkBlockEntities(getLevel(),
+				BlockEntityHelper.chunksAroundBlock(effectivePos, RANGE),
+				BlockEntityHelper.rangeCuboid(effectivePos, RANGE, RANGE_Y),
+				ExoflameHeatable.LOOKUP::find
+		).forEach(heatable -> {
+			if (getMana() < COST || !heatable.canSmelt()) {
+				return;
 			}
-		}
+
+			if (heatable.getBurnTime() < UPDATE_INTERVAL) {
+				heatable.boostBurnTime();
+				addMana(-COST);
+			}
+
+			if (updateThisTick) {
+				heatable.boostCookTime();
+			}
+		});
 	}
 
 	@Override
 	protected int getUpdateInterval() {
-		return 2;
+		return UPDATE_INTERVAL;
 	}
 
 	@Override
@@ -74,7 +71,7 @@ public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 
 	@Override
 	public int getMaxMana() {
-		return 300;
+		return COST;
 	}
 
 	@Override

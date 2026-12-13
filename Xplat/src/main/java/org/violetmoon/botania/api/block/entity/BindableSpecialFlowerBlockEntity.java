@@ -9,9 +9,7 @@
 package org.violetmoon.botania.api.block.entity;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.function.Predicate;
 
 import com.mojang.blaze3d.platform.Window;
 
@@ -31,12 +29,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.BotaniaAPI;
@@ -45,6 +41,7 @@ import org.violetmoon.botania.api.block.capabilities.WandBindable;
 import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
+import org.violetmoon.botania.common.helper.BlockEntityHelper;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
@@ -95,44 +92,10 @@ public abstract class BindableSpecialFlowerBlockEntity<T> extends SpecialFlowerB
 
 	@Nullable
 	protected BlockPos getClosestManaReceiver(Class<T> receiverType, Level level, BlockPos center, int rangeLimit) {
-		return getClosestMatchingBlockEntity(
+		return BlockEntityHelper.getClosestMatchingBlockEntity(
 				level, center, rangeLimit, blockEntity -> receiverType.isInstance(
 						ManaReceiver.LOOKUP.find(blockEntity, null))
 		);
-	}
-
-	// TODO: maybe find a better home for this very generic helper method
-	@Nullable
-	public static BlockPos getClosestMatchingBlockEntity(Level level, BlockPos center,
-			int rangeLimit, Predicate<BlockEntity> blockEntityPredicate) {
-		long minDist = Long.MAX_VALUE;
-		long limitSquared = (long) rangeLimit * rangeLimit;
-		BlockPos closestPos = null;
-
-		// POIs might be an even more efficient option for this, but there can only be one POI type per block state
-		List<ChunkPos> chunkPosList = ChunkPos.rangeClosed(
-				new ChunkPos(center.offset(-rangeLimit, 0, -rangeLimit)),
-				new ChunkPos(center.offset(rangeLimit, 0, rangeLimit))
-		).toList();
-
-		for (ChunkPos chunkPos : chunkPosList) {
-			LevelChunk chunk = level.getChunkSource().getChunkNow(chunkPos.x, chunkPos.z);
-			if (chunk != null) {
-				for (Map.Entry<BlockPos, BlockEntity> entry : chunk.getBlockEntities().entrySet()) {
-					BlockPos pos = entry.getKey();
-					long dist = MathHelper.distSqr(center, pos);
-					if (dist > minDist || dist > limitSquared) {
-						continue;
-					}
-					if (blockEntityPredicate.test(entry.getValue())) {
-						minDist = dist;
-						closestPos = pos;
-					}
-				}
-			}
-		}
-
-		return closestPos;
 	}
 
 	@Override

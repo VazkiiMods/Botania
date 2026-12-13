@@ -20,7 +20,7 @@ import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.mana.ManaCollector;
 import org.violetmoon.botania.api.mana.ManaPool;
 import org.violetmoon.botania.api.mana.ManaReceiver;
-import org.violetmoon.botania.common.helper.MathHelper;
+import org.violetmoon.botania.common.helper.BlockEntityHelper;
 
 public class FloralObedienceStickItem extends Item {
 
@@ -40,20 +40,19 @@ public class FloralObedienceStickItem extends Item {
 	public static boolean applyStick(Level world, BlockPos pos) {
 		var receiver = ManaReceiver.LOOKUP.find(world, pos, null);
 		if (receiver instanceof ManaPool || receiver instanceof ManaCollector) {
-			int range = receiver instanceof ManaPool ? FunctionalFlowerBlockEntity.LINK_RANGE : GeneratingFlowerBlockEntity.LINK_RANGE;
+			int range = receiver instanceof ManaPool
+					? FunctionalFlowerBlockEntity.LINK_RANGE
+					: GeneratingFlowerBlockEntity.LINK_RANGE;
 
-			int rangeSqr = range * range;
-			for (BlockPos iterPos : MathHelper.aroundPosClosed(pos, range)) {
-				if (MathHelper.distSqr(iterPos, pos) > rangeSqr) {
-					continue;
-				}
-
-				if (world.getBlockEntity(iterPos) instanceof BindableSpecialFlowerBlockEntity<?> bindable
-						&& bindable.wouldBeValidBinding(pos)) {
-					bindable.setBindingPos(pos);
-					WandOfTheForestItem.doParticleBeamWithOffset(world, iterPos, pos);
-				}
-			}
+			BlockEntityHelper.scanChunkBlockEntities(world,
+					BlockEntityHelper.chunksAroundBlock(pos, range),
+					BlockEntityHelper.radiusSphere(pos, range),
+					blockEntity -> blockEntity instanceof BindableSpecialFlowerBlockEntity<?> bindable
+							&& bindable.wouldBeValidBinding(pos) ? bindable : null
+			).forEach(bindable -> {
+				bindable.setBindingPos(pos);
+				WandOfTheForestItem.doParticleBeamWithOffset(world, bindable.getBlockPos(), pos);
+			});
 
 			return true;
 		}

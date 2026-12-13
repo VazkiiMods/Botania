@@ -18,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.common.block.entity.flower.generating.RosaArcanaBlockEntity;
+import org.violetmoon.botania.common.helper.BlockEntityHelper;
 import org.violetmoon.botania.common.helper.MathHelper;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -43,7 +44,7 @@ public abstract class ExperienceOrbMixin extends Entity {
 	private void scanForFlower(CallbackInfo ci) {
 		if (this.botania_followingFlower == null
 				|| MathHelper.distSqr(this.botania_followingFlower, this.blockPosition()) > 64.0) {
-			this.botania_followingFlower = RosaArcanaBlockEntity.getClosestMatchingBlockEntity(
+			this.botania_followingFlower = BlockEntityHelper.getClosestMatchingBlockEntity(
 					this.level(), this.blockPosition(), 8, RosaArcanaBlockEntity.class::isInstance);
 		}
 	}
