@@ -100,6 +100,7 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * Change: Agricarnation can also grow sugarcane and cactus (with some risk of wasted mana) and speed up the spread of small mushrooms;
   also, using its regular size is now about as powerful as covering the same area with multiple of the petite version
 * Change: Brew of feather feet now gives a slow falling effect, the feather feet effect is removed
+* Change: Exoflame processing speed boost is no longer free, but the base cost for extending furnace burn time was reduced significantly
 * Remove: Overgrowth Seed and Enchanted Soil
 * Remove: Crafting recipes for recombining slabs into full blocks
 * API: Runic Altar recipes define catalyst items separately (these are returned unchanged when crafting is complete)

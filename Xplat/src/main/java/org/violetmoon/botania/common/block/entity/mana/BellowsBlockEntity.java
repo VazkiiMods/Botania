@@ -29,7 +29,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
-import org.violetmoon.botania.common.handler.ExoflameFurnaceHandler;
+import org.violetmoon.botania.common.handler.FurnaceHandler;
 import org.violetmoon.botania.mixin.AbstractFurnaceBlockEntityAccessor;
 
 import org.jetbrains.annotations.Nullable;
@@ -78,7 +78,7 @@ public class BellowsBlockEntity extends BlockEntity {
 			}
 
 			if (tile instanceof AbstractFurnaceBlockEntity furnace) {
-				if (ExoflameFurnaceHandler.canSmelt(furnace)) {
+				if (FurnaceHandler.canSmelt(furnace)) {
 					AbstractFurnaceBlockEntityAccessor mFurnace = (AbstractFurnaceBlockEntityAccessor) furnace;
 					mFurnace.botania_setCookingProgress(Math.min(mFurnace.botania_getCookingTotalTime() - 1, mFurnace.botania_getCookingProgress() + 20));
 					mFurnace.botania_setLitTime(Math.max(0, mFurnace.botania_getLitTime() - 10));

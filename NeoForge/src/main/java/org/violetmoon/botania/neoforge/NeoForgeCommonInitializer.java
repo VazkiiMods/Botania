@@ -103,7 +103,9 @@ import org.violetmoon.botania.common.PlayerAccess;
 import org.violetmoon.botania.common.advancements.BotaniaCriteriaTriggers;
 import org.violetmoon.botania.common.block.BotaniaBlockFlammability;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.capabilities.FurnaceExoflameHeatable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.CraftyCrateBlockEntity;
 import org.violetmoon.botania.common.block.entity.EnderOverseerBlockEntity;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
 import org.violetmoon.botania.common.block.entity.flower.BotaniaIslandTypes;
@@ -213,7 +215,8 @@ public class NeoForgeCommonInitializer {
 		OrechidManager.registerListener();
 		BotaniaRecipeIngredientsCache.registerListener();
 		ConfigDataManagerImpl.registerListener();
-		org.violetmoon.botania.common.block.entity.CraftyCrateBlockEntity.registerListener();
+		CraftyCrateBlockEntity.registerListener();
+		FurnaceExoflameHeatable.registerListener();
 		CorporeaNodeDetectors.register(new NeoForgeCapCorporeaNodeDetector());
 	}
 

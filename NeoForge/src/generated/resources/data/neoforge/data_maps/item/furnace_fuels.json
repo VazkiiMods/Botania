@@ -14,6 +14,9 @@
         }
       ],
       "burn_time": 24000
+    },
+    "botania:exoflame": {
+      "burn_time": 200
     }
   }
 }

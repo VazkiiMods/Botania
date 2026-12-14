@@ -44,12 +44,12 @@ import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.ForceRelayBlock;
 import org.violetmoon.botania.common.block.ManastormChargeTrigger;
+import org.violetmoon.botania.common.block.capabilities.FurnaceExoflameHeatable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.ManaEnchanterBlockEntity;
 import org.violetmoon.botania.common.block.mana.DrumBlock;
 import org.violetmoon.botania.common.block.mana.ManaDetectorBlock;
 import org.violetmoon.botania.common.block.mana.ManaVoidBlock;
-import org.violetmoon.botania.common.handler.ExoflameFurnaceHandler;
 import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
 
 public final class BlockCapabilities {
@@ -117,7 +117,7 @@ public final class BlockCapabilities {
 
 		// for performance reasons we register the types we know, even though they would be covered by the fallback
 		registration.register(ExoflameHeatable.LOOKUP, List.of(
-				blockEntityApi(ExoflameFurnaceHandler.FurnaceExoflameHeatable::new,
+				blockEntityApi(FurnaceExoflameHeatable::new,
 						BlockEntityType.FURNACE, BlockEntityType.BLAST_FURNACE, BlockEntityType.SMOKER
 				)
 		));
@@ -203,7 +203,7 @@ public final class BlockCapabilities {
 
 	public static void registerFallbackProviders(ApiProviderRegistration registration) {
 		registration.register(ExoflameHeatable.LOOKUP, List.of(
-				blockEntityApi(ExoflameFurnaceHandler.FurnaceExoflameHeatable::new,
+				blockEntityApi(FurnaceExoflameHeatable::new,
 						AbstractFurnaceBlockEntity.class::isInstance)
 		));
 	}

@@ -303,8 +303,10 @@ public class ItemTagProvider extends ItemTagsProvider {
 		tag(BotaniaTags.Items.DIMS_FLOATING_FLOWERS).add(Items.INK_SAC);
 		tag(BotaniaTags.Items.UNDIMS_FLOATING_FLOWERS).add(Items.GLOW_INK_SAC);
 
-		tag(BotaniaTags.Items.IGNORED_BY_ENDOFLAME).add(getItems(
-				item -> item instanceof BlockItem blockItem && blockItem.getBlock() instanceof ManaSpreaderBlock));
+		tag(BotaniaTags.Items.IGNORED_BY_ENDOFLAME)
+				.add(getItems(item -> item instanceof BlockItem blockItem
+						&& blockItem.getBlock() instanceof ManaSpreaderBlock))
+				.add(BotaniaBlocks.EXOFLAME.asItem());
 
 		tag(BotaniaTags.Items.TOOL_PLACEABLE_AXE).addTag(ItemTags.SAPLINGS);
 		tag(BotaniaTags.Items.TOOL_PLACEABLE_PICKAXE)

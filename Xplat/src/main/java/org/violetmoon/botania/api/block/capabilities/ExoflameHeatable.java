@@ -8,42 +8,34 @@
  */
 package org.violetmoon.botania.api.block.capabilities;
 
+import java.util.function.IntPredicate;
+
 import net.minecraft.resources.ResourceLocation;
 
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 /**
- * A Block Entity that has this component can be heated by an Exoflame flower.
- * NOTE: Do not attach this component to subclasses of AbstractFurnaceBlockEntity, as Botania already does so.
+ * A Block Entity that has this capability can be heated by an Exoflame flower.
+ * 
+ * @implNote Botania already provides a default implementation for subclasses of
+ *           {@link net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity}.
  */
 public interface ExoflameHeatable {
 	ResourceLocation ID = botaniaRL("exoflame_heatable");
 	BlockApiNoContext<ExoflameHeatable> LOOKUP = new BlockApiNoContext<>(ID, ExoflameHeatable.class);
 
 	/**
-	 * Can this BlockEntity smelt its contents. If true, the Exoflame is allowed
-	 * to fuel it.
+	 * Called every tick to potentially apply a boost to the underlying furnace.
+	 * How exactly the boost is applied, is up to the individual implementation.
+	 *
+	 * @param flower          The Exoflame's block entity.
+	 * @param updatePredicate A predicate that determines whether this is an update tick, given an update interval.
+	 * @param manaBudget      The total mana currently available to work with.
+	 * @return The amount of mana this boost consumed. Should be between 0 (e.g. because nothing happened) and
+	 *         manaBudget (inclusive).
 	 */
-	boolean canSmelt();
-
-	/**
-	 * Gets the amount of ticks left for the fuel. If below 2, the exoflame
-	 * will call boostBurnTime.
-	 */
-	int getBurnTime();
-
-	/**
-	 * Called to increase the amount of time this furnace should be burning
-	 * the fuel for. Even if it doesn't have any fuel.
-	 */
-	void boostBurnTime();
-
-	/**
-	 * Called once every two ticks to increase the speed of the furnace. Feel
-	 * free to not do anything if all you want is to allow the exoflame to feed
-	 * it, not make it faster.
-	 */
-	void boostCookTime();
+	int applyBoost(SpecialFlowerBlockEntity flower, IntPredicate updatePredicate, int manaBudget);
 }

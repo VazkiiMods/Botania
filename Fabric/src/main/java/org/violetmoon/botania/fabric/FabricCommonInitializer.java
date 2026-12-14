@@ -38,6 +38,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -96,6 +97,7 @@ import org.violetmoon.botania.common.BotaniaStats;
 import org.violetmoon.botania.common.advancements.BotaniaCriteriaTriggers;
 import org.violetmoon.botania.common.block.BotaniaBlockFlammability;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.capabilities.FurnaceExoflameHeatable;
 import org.violetmoon.botania.common.block.entity.AlfheimPortalBlockEntity;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.CraftyCrateBlockEntity;
@@ -200,6 +202,7 @@ public class FabricCommonInitializer implements ModInitializer {
 		BotaniaRecipeIngredientsCache.registerListener();
 		ConfigDataManagerImpl.registerListener();
 		CraftyCrateBlockEntity.registerListener();
+		FurnaceExoflameHeatable.registerListener();
 		CorporeaNodeDetectors.register(new FabricTransferCorporeaNodeDetector());
 
 		registerCapabilities();
@@ -245,6 +248,8 @@ public class FabricCommonInitializer implements ModInitializer {
 		FuelRegistry.INSTANCE.add(BotaniaBlocks.BLAZE_MESH.asItem(), blazeTime * (XplatAbstractions.INSTANCE.gogLoaded() ? 5 : 10));
 		int wallTime = 300;
 		FuelRegistry.INSTANCE.add(BotaniaTags.Items.WOODEN_WALLS, wallTime);
+		int exoflameTime = AbstractFurnaceBlockEntity.BURN_TIME_STANDARD;
+		FuelRegistry.INSTANCE.add(BotaniaBlocks.EXOFLAME.asItem(), exoflameTime);
 
 		// GUI and Recipe
 		BotaniaItems.registerMenuTypes(bind(BuiltInRegistries.MENU));

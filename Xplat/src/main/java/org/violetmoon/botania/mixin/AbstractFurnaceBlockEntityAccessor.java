@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
 public interface AbstractFurnaceBlockEntityAccessor {
@@ -26,11 +27,14 @@ public interface AbstractFurnaceBlockEntityAccessor {
 	@Accessor("quickCheck")
 	RecipeManager.CachedCheck<SingleRecipeInput, ? extends AbstractCookingRecipe> botania_getQuickCheck();
 
+	@Accessor("litDuration")
+	void botania_setLitDuration(int litDuration);
+
 	@Accessor("litTime")
 	int botania_getLitTime();
 
 	@Accessor("litTime")
-	void botania_setLitTime(int burnTime);
+	void botania_setLitTime(int litTime);
 
 	@Accessor("cookingProgress")
 	int botania_getCookingProgress();
@@ -39,5 +43,8 @@ public interface AbstractFurnaceBlockEntityAccessor {
 	int botania_getCookingTotalTime();
 
 	@Accessor("cookingProgress")
-	void botania_setCookingProgress(int cookTime);
+	void botania_setCookingProgress(int cookingProgress);
+
+	@Invoker("getBurnDuration")
+	int botania_getBurnDuration(ItemStack stack);
 }

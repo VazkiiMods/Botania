@@ -12,7 +12,12 @@ package org.violetmoon.botania.neoforge.data;
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
@@ -37,18 +42,29 @@ public class BotaniaDataMapsProvider extends DataMapProvider {
 	protected void gather(HolderLookup.Provider provider) {
 		final var compostables = builder(NeoForgeDataMaps.COMPOSTABLES);
 		CompostingData.init((item, chance) -> compostables.add(
-				item.asItem().builtInRegistryHolder(), new Compostable(chance, true), false));
+				getItemKey(item), new Compostable(chance, true), false));
 
 		final var strippables = builder(NeoForgeDataMaps.STRIPPABLES);
 		BotaniaBlocks.addAxeStripping((input, output) -> strippables.add(
-				input.builtInRegistryHolder(), new Strippable(output), false));
+				getBlockKey(input), new Strippable(output), false));
 
 		final var furnaceFuels = builder(NeoForgeDataMaps.FURNACE_FUELS);
 		int blazeRodTime = 2400;
-		furnaceFuels.add(BotaniaBlocks.BLAZE_MESH.asItem().builtInRegistryHolder(),
+		furnaceFuels.add(
+				getItemKey(BotaniaBlocks.BLAZE_MESH),
 				new FurnaceFuel(10 * blazeRodTime), false,
 				new NotCondition(new ModLoadedCondition(BotaniaAPI.GOG_MODID)));
 		int wallTime = 300;
 		furnaceFuels.add(BotaniaTags.Items.WOODEN_WALLS, new FurnaceFuel(wallTime), false);
+		int exoflameTime = AbstractFurnaceBlockEntity.BURN_TIME_STANDARD;
+		furnaceFuels.add(getItemKey(BotaniaBlocks.EXOFLAME), new FurnaceFuel(exoflameTime), false);
+	}
+
+	private static ResourceLocation getItemKey(ItemLike item) {
+		return BuiltInRegistries.ITEM.getKey(item.asItem());
+	}
+
+	private static ResourceLocation getBlockKey(Block block) {
+		return BuiltInRegistries.BLOCK.getKey(block);
 	}
 }
