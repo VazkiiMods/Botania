@@ -45,7 +45,7 @@ public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 
 		List<ExoflameHeatable> heatables = BlockEntityHelper.scanChunkBlockEntities(
 				getLevel(),
-				BlockEntityHelper.chunksAroundBlock(effectivePos, RANGE),
+				BlockEntityHelper.chunksOverlappingSquare(effectivePos, RANGE),
 				BlockEntityHelper.rangeCuboid(effectivePos, RANGE, RANGE_Y),
 				ExoflameHeatable.LOOKUP::find
 		).collect(ReferenceArrayList.toListWithExpectedSize(expectedFurnaceCount));

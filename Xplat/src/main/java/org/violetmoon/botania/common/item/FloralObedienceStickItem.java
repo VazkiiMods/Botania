@@ -45,7 +45,7 @@ public class FloralObedienceStickItem extends Item {
 					: GeneratingFlowerBlockEntity.LINK_RANGE;
 
 			BlockEntityHelper.scanChunkBlockEntities(world,
-					BlockEntityHelper.chunksAroundBlock(pos, range),
+					BlockEntityHelper.chunksOverlappingCircle(pos, range),
 					BlockEntityHelper.radiusSphere(pos, range),
 					blockEntity -> blockEntity instanceof BindableSpecialFlowerBlockEntity<?> bindable
 							&& bindable.wouldBeValidBinding(pos) ? bindable : null

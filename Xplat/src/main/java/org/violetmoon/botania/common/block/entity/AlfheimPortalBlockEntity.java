@@ -503,7 +503,7 @@ public class AlfheimPortalBlockEntity extends BlockEntity implements Wandable {
 		List<BlockPos> result = new ArrayList<>();
 
 		BlockEntityHelper.scanChunkBlockEntities(getLevel(),
-				BlockEntityHelper.chunksAroundBlock(getBlockPos(), PYLON_SEARCH_RANGE),
+				BlockEntityHelper.chunksOverlappingSquare(getBlockPos(), PYLON_SEARCH_RANGE),
 				BlockEntityHelper.rangeCube(getBlockPos(), PYLON_SEARCH_RANGE),
 				blockEntity -> {
 					BlockPos blockEntityPos = blockEntity.getBlockPos();

@@ -190,7 +190,7 @@ public class SpectatorItem extends BaubleItem {
 			return List.of();
 		}
 		return BlockEntityHelper.scanChunkBlockEntities(player.level(),
-				BlockEntityHelper.chunksAroundBlock(player.blockPosition(), RANGE_BLOCKS),
+				BlockEntityHelper.chunksOverlappingSquare(player.blockPosition(), RANGE_BLOCKS),
 				BlockEntityHelper.rangeCube(player.blockPosition(), RANGE_BLOCKS),
 				blockEntity -> blockEntity instanceof Container inv
 						&& (!(blockEntity instanceof RandomizableContainerBlockEntity lootInv)
