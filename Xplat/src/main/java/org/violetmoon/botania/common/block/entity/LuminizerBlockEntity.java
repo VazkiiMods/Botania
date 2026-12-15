@@ -8,12 +8,13 @@
  */
 package org.violetmoon.botania.common.block.entity;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.protocol.Packet;
@@ -40,9 +41,11 @@ import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.LuminizerBlock;
 import org.violetmoon.botania.common.entity.LuminizerMoverEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
+import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.helper.VecHelper;
 
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
@@ -63,13 +66,18 @@ public class LuminizerBlockEntity extends BlockEntity implements WandBindable, B
 	}
 
 	public void mountEntity(Entity e) {
-		BlockPos nextDest = getNextDestination();
-		if (e.isPassenger() || level.isClientSide() || nextDest == null || !isValidBinding()) {
+		if (e.isPassenger() || level.isClientSide()) {
+			return;
+		}
+		BlockPos nextDest = getValidatedDestination();
+		if (nextDest == null) {
 			return;
 		}
 
 		LuminizerMoverEntity mover = new LuminizerMoverEntity(level, worldPosition, nextDest);
-		level.addFreshEntity(mover);
+		if (!level.addFreshEntity(mover)) {
+			return;
+		}
 		e.startRiding(mover);
 		if (!(e instanceof ItemEntity)) {
 			mover.playSound(BotaniaSounds.LUMINIZER, 1F, (float) Math.random() * 0.3F + 0.7F);
@@ -82,80 +90,88 @@ public class LuminizerBlockEntity extends BlockEntity implements WandBindable, B
 	public static void clientTick(Level level, BlockPos worldPosition, BlockState state, LuminizerBlockEntity self) {
 		self.ticksElapsed++;
 
+		if (self.isNoParticle()) {
+			return;
+		}
 		BlockPos nextDest = self.getNextDestination();
-		if (!self.isNoParticle() && nextDest != null && nextDest.getY() != Integer.MIN_VALUE && self.isValidBinding()) {
-			Vec3 vec = self.getMovementVector();
-			if (vec != null) {
-				double dist = 0.1;
-				int size = (int) (vec.length() / dist);
-				int count = 10;
-				int start = self.ticksElapsed % size;
+		if (nextDest == null || !self.isValidDestination(nextDest)) {
+			return;
+		}
+		Vec3 vec = self.getMovementVector(nextDest);
+		double dist = 0.1;
+		int size = (int) (vec.length() / dist);
+		int count = 10;
+		int start = self.ticksElapsed % size;
 
-				Vec3 vecMag = vec.normalize().scale(dist);
-				Vec3 vecTip = vecMag.scale(start).add(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5);
+		Vec3 vecMag = vec.normalize().scale(dist);
+		Vec3 vecTip = vecMag.scale(start)
+				.add(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5);
 
-				double radPer = Math.PI / 16.0;
-				float mul = 0.5F;
-				float mulPer = 0.4F;
-				float maxMul = 2;
-				WispParticleData data = WispParticleData.wisp(0.1F, 0.4F, 0.4F, 1F, 1);
-				for (int i = start; i < start + count; i++) {
-					mul = Math.min(maxMul, mul + mulPer);
-					double rad = radPer * (i + self.ticksElapsed * 0.4);
-					Vec3 intermediate = vecMag.cross(VecHelper.ONE).scale(mul);
-					Vec3 vecRot = VecHelper.rotate(intermediate, rad, vecMag).add(vecTip);
-					level.addParticle(data, vecRot.x, vecRot.y, vecRot.z, (float) -vecMag.x, (float) -vecMag.y, (float) -vecMag.z);
-					vecTip = vecTip.add(vecMag);
-				}
-			}
+		double radPer = Math.PI / 16.0;
+		float mul = 0.5F;
+		float mulPer = 0.4F;
+		float maxMul = 2;
+		WispParticleData data = WispParticleData.wisp(0.1F, 0.4F, 0.4F, 1F, 1);
+		for (int i = start; i < start + count; i++) {
+			mul = Math.min(maxMul, mul + mulPer);
+			double rad = radPer * (i + self.ticksElapsed * 0.4);
+			Vec3 intermediate = vecMag.cross(VecHelper.ONE).scale(mul);
+			Vec3 vecRot = VecHelper.rotate(intermediate, rad, vecMag).add(vecTip);
+			level.addParticle(
+					data, vecRot.x, vecRot.y, vecRot.z, (float) -vecMag.x, (float) -vecMag.y,
+					(float) -vecMag.z
+			);
+			vecTip = vecTip.add(vecMag);
 		}
 	}
 
 	public static void serverTick(Level level, BlockPos worldPosition, BlockState state, LuminizerBlockEntity self) {
-		self.ticksElapsed++;
-
-		BlockPos nextDest = self.getNextDestination();
-		if (nextDest != null && nextDest.getY() != Integer.MIN_VALUE && self.isValidBinding()) {
-			BlockPos endpoint = self.getEndpoint();
-
-			if (endpoint != null) {
-				AABB aabb = state.getShape(level, worldPosition).bounds().move(worldPosition);
-				float range = 0.6F;
-				List<ThrownEnderpearl> enderPearls = level.getEntitiesOfClass(ThrownEnderpearl.class, aabb.inflate(range));
-				for (ThrownEnderpearl pearl : enderPearls) {
-					pearl.teleportTo(
-							endpoint.getX() + pearl.getX() - worldPosition.getX(),
-							endpoint.getY() + pearl.getY() - worldPosition.getY(),
-							endpoint.getZ() + pearl.getZ() - worldPosition.getZ()
-					);
-				}
-			}
+		if (!self.hasValidDestination()) {
+			return;
+		}
+		AABB aabb = MathHelper.inflateBoxAround(worldPosition, 0.3);
+		List<ThrownEnderpearl> enderPearls = level.getEntitiesOfClass(ThrownEnderpearl.class, aabb);
+		if (enderPearls.isEmpty()) {
+			return;
+		}
+		BlockPos endpoint = self.getEndpoint();
+		if (endpoint == null) {
+			return;
+		}
+		Vec3i offset = endpoint.subtract(worldPosition);
+		for (ThrownEnderpearl pearl : enderPearls) {
+			pearl.teleportRelative(offset.getX(), offset.getY(), offset.getZ());
 		}
 	}
 
-	public boolean isValidBinding() {
+	public boolean hasValidDestination() {
 		BlockPos nextDest = getNextDestination();
-		if (nextDest == null) {
-			return false;
-		}
+		return nextDest != null && isValidDestination(nextDest);
+	}
 
+	private boolean isValidDestination(BlockPos nextDest) {
 		Block block = level.getBlockState(nextDest).getBlock();
 		return block instanceof LuminizerBlock;
 	}
 
 	@Nullable
+	public BlockPos getValidatedDestination() {
+		BlockPos nextDest = getNextDestination();
+		return nextDest != null && isValidDestination(nextDest) ? nextDest : null;
+	}
+
+	@Nullable
 	private BlockPos getEndpoint() {
-		List<LuminizerBlockEntity> pointsPassed = new ArrayList<>();
+		Set<LuminizerBlockEntity> pointsPassed = new ReferenceOpenHashSet<>();
 		LuminizerBlockEntity relay = this;
 		BlockPos lastCoords = null;
 
 		while (true) {
-			if (pointsPassed.contains(relay)) {
+			if (!pointsPassed.add(relay)) {
 				return null; // Circular path
 			}
-			pointsPassed.add(relay);
 
-			BlockPos coords = relay.getNextDestination();
+			BlockPos coords = relay.getValidatedDestination();
 			if (coords == null) {
 				return lastCoords;
 			}
@@ -185,11 +201,15 @@ public class LuminizerBlockEntity extends BlockEntity implements WandBindable, B
 	@Nullable
 	public Vec3 getMovementVector() {
 		BlockPos dest = getNextDestination();
-		if (dest == null) {
-			return null;
-		}
+		return dest == null ? null : getMovementVector(dest);
+	}
 
-		return new Vec3(dest.getX() - worldPosition.getX(), dest.getY() - worldPosition.getY(), dest.getZ() - worldPosition.getZ());
+	private Vec3 getMovementVector(BlockPos dest) {
+		return new Vec3(
+				dest.getX() - worldPosition.getX(),
+				dest.getY() - worldPosition.getY(),
+				dest.getZ() - worldPosition.getZ()
+		);
 	}
 
 	@Nullable
@@ -237,7 +257,9 @@ public class LuminizerBlockEntity extends BlockEntity implements WandBindable, B
 
 	@Override
 	protected void loadAdditional(CompoundTag cmp, HolderLookup.Provider registries) {
-		bindPos = NbtUtils.readBlockPos(cmp, TAG_BIND_POS).orElse(null);
+		bindPos = NbtUtils.readBlockPos(cmp, TAG_BIND_POS)
+				.filter(pos -> pos.getY() != Integer.MIN_VALUE)
+				.orElse(null);
 		noParticle = cmp.getBoolean(TAG_NO_PARTICLE);
 	}
 

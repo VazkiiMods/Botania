@@ -85,8 +85,8 @@ public class LuminizerMoverEntity extends Entity {
 					luminizer.onMoverPassing(level(), state, pos, this);
 				}
 
-				BlockPos bind = relay.getNextDestination();
-				if (bind != null && relay.isValidBinding()) {
+				BlockPos bind = relay.getValidatedDestination();
+				if (bind != null) {
 					setExit(bind);
 					done = false;
 				}

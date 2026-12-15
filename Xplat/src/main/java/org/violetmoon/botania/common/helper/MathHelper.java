@@ -57,18 +57,18 @@ public final class MathHelper {
 		return xDiff * xDiff + zDiff * zDiff;
 	}
 
-	public static AABB inflateBoxAround(Vec3i pos, int amount) {
+	public static AABB inflateBoxAround(Vec3i pos, double amount) {
 		return inflateBoxAround(pos, amount, amount, amount, amount);
 	}
 
-	public static AABB inflateBoxAround(Vec3i pos, int amountH, int amountV) {
+	public static AABB inflateBoxAround(Vec3i pos, double amountH, double amountV) {
 		return inflateBoxAround(pos, amountH, amountH, amountV, amountV);
 	}
 
-	public static AABB inflateBoxAround(Vec3i pos, int amountX, int amountZ, int amountDown, int amountUp) {
+	public static AABB inflateBoxAround(Vec3i pos, double amountX, double amountZ, double amountDown, double amountUp) {
 		return new AABB(
 				pos.getX() - amountX, pos.getY() - amountDown, pos.getZ() - amountZ,
-				pos.getX() + amountX + 1, pos.getY() + amountUp + 1, pos.getZ() + amountZ + 1
+				pos.getX() + 1 + amountX, pos.getY() + 1 + amountUp, pos.getZ() + 1 + amountZ
 		);
 	}
 
