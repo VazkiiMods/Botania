@@ -35,9 +35,9 @@ public final class BlockApiWithContext<A, C> extends ApiIdBlock<A> {
 	}
 
 	@Nullable
-	public A find(BlockEntity blockEntity, @Nullable C context) {
+	public A find(BlockEntity entity, @Nullable C context) {
 		//noinspection DataFlowIssue
-		return find(blockEntity.getLevel(), blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity, context);
+		return find(entity.getLevel(), entity.getBlockPos(), entity.getBlockState(), entity, context);
 	}
 
 	@Nullable
@@ -51,17 +51,25 @@ public final class BlockApiWithContext<A, C> extends ApiIdBlock<A> {
 	}
 
 	/**
-	 * Creates a lookup cache that attempts a lookup with the exact supplied context.
+	 * Creates a cached lookup for the specified position that attempts a lookup with the exact supplied context.
 	 */
 	public CachedBlockApi<A> createCache(ServerLevel level, BlockPos pos, @Nullable C context) {
 		return BotaniaAPI.instance().createBlockApiCache(this, level, pos, context);
 	}
 
 	/**
-	 * Creates a lookup cache that is supplied a context, but will attempt a lookup with a null context as fallback.
+	 * Creates a cached lookup for the specified position that is supplied a context,
+	 * but will attempt a lookup with an empty context as fallback.
 	 */
 	public CachedBlockApi<A> createCacheOptionalContext(ServerLevel level, BlockPos pos, C context) {
 		return BotaniaAPI.instance().createBlockApiCacheOptionalContext(this, level, pos, context);
+	}
+
+	/**
+	 * Wraps an uncached lookup operation for the specified parameters into the block access API.
+	 */
+	public BlockApiAccess<A> wrapUncached(Level level, BlockPos pos, @Nullable C context) {
+		return state -> BlockApiWithContext.this.find(level, pos, state, null, context);
 	}
 
 	public Class<C> getContextClass() {

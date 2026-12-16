@@ -31,9 +31,9 @@ public final class BlockApiNoContext<A> extends ApiIdBlock<A> {
 	}
 
 	@Nullable
-	public A find(BlockEntity blockEntity) {
+	public A find(BlockEntity entity) {
 		//noinspection DataFlowIssue
-		return find(blockEntity.getLevel(), blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity);
+		return find(entity.getLevel(), entity.getBlockPos(), entity.getBlockState(), entity);
 	}
 
 	@Nullable
@@ -46,11 +46,17 @@ public final class BlockApiNoContext<A> extends ApiIdBlock<A> {
 		return BotaniaAPI.instance().findBlockApi(this, level, pos, state, entity);
 	}
 
+	/**
+	 * Creates a cached lookup for the specified position.
+	 */
 	public CachedBlockApi<A> createCache(ServerLevel level, BlockPos pos) {
 		return BotaniaAPI.instance().createBlockApiCache(this, level, pos);
 	}
 
-	public CachedBlockApi<A> wrapUncached(Level level, BlockPos pos) {
-		return state -> find(level, pos, state, null);
+	/**
+	 * Wraps an uncached lookup operation for the specified position into the block access API.
+	 */
+	public BlockApiAccess<A> wrapUncached(Level level, BlockPos pos) {
+		return state -> BlockApiNoContext.this.find(level, pos, state, null);
 	}
 }

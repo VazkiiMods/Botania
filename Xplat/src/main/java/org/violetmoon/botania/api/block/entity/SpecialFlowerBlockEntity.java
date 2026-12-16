@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.api.capability.CachedBlockApi;
+import org.violetmoon.botania.api.capability.BlockApiAccess;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.block.entity.mana.ThrottledPacket;
 import org.violetmoon.botania.common.block.flower.FloatingSpecialFlowerBlock;
@@ -49,7 +49,7 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 
 	private final FloatingFlower floatingData = new FloatingFlowerImpl();
 
-	private @Nullable CachedBlockApi<Bound> spooferCache;
+	private @Nullable BlockApiAccess<Bound> spooferCache;
 	private @Nullable BlockPos positionOverride;
 	private boolean isFloating;
 	private long cachedSeed;

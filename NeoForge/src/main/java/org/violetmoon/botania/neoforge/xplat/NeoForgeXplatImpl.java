@@ -174,7 +174,7 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 		@SuppressWarnings("DataFlowIssue")
 		BlockCapabilityCache<A, Void> capabilityCache = BlockCapabilityCache.create(
 				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, null);
-		return state -> capabilityCache.getCapability();
+		return new NeoForgeCachedBlockApi<>(capabilityCache);
 	}
 
 	@Override
@@ -182,7 +182,7 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 			@UnknownNullability C context) {
 		BlockCapabilityCache<A, C> capabilityCache = BlockCapabilityCache.create(
 				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, context);
-		return state -> capabilityCache.getCapability();
+		return new NeoForgeCachedBlockApi<>(capabilityCache);
 	}
 
 	@Override
@@ -193,10 +193,36 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 		@SuppressWarnings("DataFlowIssue")
 		BlockCapabilityCache<A, C> cacheWithoutContext = BlockCapabilityCache.create(
 				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, null);
-		return state -> {
-			A api = cacheWithContext.getCapability();
-			return api != null ? api : cacheWithoutContext.getCapability();
+		return new NeoForgeCachedBlockApi<>(cacheWithContext) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				A api = super.find(state);
+				return api != null ? api : cacheWithoutContext.getCapability();
+			}
 		};
+	}
+
+	private static class NeoForgeCachedBlockApi<A> implements CachedBlockApi<A> {
+		private final BlockCapabilityCache<A, ?> blockCapabilityCache;
+
+		private NeoForgeCachedBlockApi(BlockCapabilityCache<A, ?> blockCapabilityCache) {
+			this.blockCapabilityCache = blockCapabilityCache;
+		}
+
+		@Override
+		public BlockPos getPos() {
+			return blockCapabilityCache.pos();
+		}
+
+		@Override
+		public ServerLevel getLevel() {
+			return blockCapabilityCache.level();
+		}
+
+		@Override
+		public @Nullable A find(@Nullable BlockState state) {
+			return blockCapabilityCache.getCapability();
+		}
 	}
 
 	@Override

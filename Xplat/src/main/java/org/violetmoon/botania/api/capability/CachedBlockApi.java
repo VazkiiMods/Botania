@@ -9,28 +9,23 @@
 
 package org.violetmoon.botania.api.capability;
 
-import net.minecraft.world.level.block.state.BlockState;
-
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 
 /**
- * Cache for a block capability.
+ * Cache for a server-side block capability API.
+ *
+ * @param <A> The capability API type.
+ * @apiNote Instances of this can be obtained via any Botania block capability's lookup using the createCache method.
  */
-@ApiStatus.NonExtendable
-public interface CachedBlockApi<A> {
+public interface CachedBlockApi<A> extends BlockApiAccess<A> {
 	/**
-	 * Attempt to find the potentially cached capability.
+	 * Returns the position for this cache.
 	 */
-	@Nullable
-	default A find() {
-		return find(null);
-	}
+	BlockPos getPos();
 
 	/**
-	 * Attempt to find the potentially cached capability.
-	 * An already known block state can be provided for potential lookup optimizations, if available.
+	 * Returns the level for this cache.
 	 */
-	@Nullable
-	A find(@Nullable BlockState state);
+	ServerLevel getLevel();
 }

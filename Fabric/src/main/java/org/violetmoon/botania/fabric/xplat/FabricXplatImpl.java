@@ -188,7 +188,12 @@ public class FabricXplatImpl implements XplatAbstractions {
 	public <A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos) {
 		BlockApiCache<A, Unit> apiCache = BlockApiCache.create(
 				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
-		return state -> apiCache.find(state, Unit.INSTANCE);
+		return new FabricCachedBlockApi<>(apiCache) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				return apiCache.find(state, Unit.INSTANCE);
+			}
+		};
 	}
 
 	@Override
@@ -196,7 +201,12 @@ public class FabricXplatImpl implements XplatAbstractions {
 			@UnknownNullability C context) {
 		BlockApiCache<A, C> apiCache = BlockApiCache.create(
 				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
-		return state -> apiCache.find(state, context);
+		return new FabricCachedBlockApi<>(apiCache) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				return apiCache.find(state, context);
+			}
+		};
 	}
 
 	@Override
@@ -205,10 +215,31 @@ public class FabricXplatImpl implements XplatAbstractions {
 			BlockPos pos, C context) {
 		BlockApiCache<A, C> apiCache = BlockApiCache.create(
 				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
-		return state -> {
-			A api = apiCache.find(state, context);
-			return api != null ? api : apiCache.find(state, null);
+		return new FabricCachedBlockApi<>(apiCache) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				A api = apiCache.find(state, context);
+				return api != null ? api : apiCache.find(state, null);
+			}
 		};
+	}
+
+	private static abstract class FabricCachedBlockApi<A> implements CachedBlockApi<A> {
+		private final BlockApiCache<A, ?> apiCache;
+
+		protected FabricCachedBlockApi(BlockApiCache<A, ?> apiCache) {
+			this.apiCache = apiCache;
+		}
+
+		@Override
+		public BlockPos getPos() {
+			return apiCache.getPos();
+		}
+
+		@Override
+		public ServerLevel getLevel() {
+			return apiCache.getWorld();
+		}
 	}
 
 	@Override
