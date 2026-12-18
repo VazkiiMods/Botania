@@ -233,6 +233,14 @@ public class BotaniaTags {
 		 */
 		public static final TagKey<Block> GAIA_GUARDIAN_IMMUNE = tag("gaia_guardian_immune");
 		/**
+		 * Blocks in this tag are broken by the Gaia Guardian's block smash attack ignoring its usual constraints, and
+		 * disallowed at any location in the arena.
+		 * <p>
+		 * Any block capable of damaging ignoring its usual protections against damage from non-player sources as well
+		 * as any block capable of holding it in place should have this tag.
+		 */
+		public static final TagKey<Block> GAIA_GUARDIAN_FORBIDDEN = tag("gaia_guardian_forbidden");
+		/**
 		 * Items resting on blocks in this tag cannot be pulled by magnet rings
 		 */
 		public static final TagKey<Block> SHIELDS_FROM_MAGNET_RING = tag("shields_from_ring_of_magnetization");
