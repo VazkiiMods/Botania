@@ -86,6 +86,14 @@ dependencies {
         runtimeOnly(libs.jei.neoforge.full)
     }
 
+    if (rootProject.hasProperty("load_sodium")) {
+        runtimeOnly(libs.sodium.neoforge)
+    }
+
+    if (rootProject.hasProperty("load_lithium")) {
+        runtimeOnly(libs.lithium.neoforge)
+    }
+
     if (file("../garden_of_glass/gardenofglass-${gog_version}.jar").exists()) {
         runtimeOnly(files("../garden_of_glass/gardenofglass-${gog_version}.jar"))
     }

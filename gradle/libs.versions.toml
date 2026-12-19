@@ -34,6 +34,8 @@ embeddium = "1.0.15+mc1.21.1"
 fiber = "0.23.0-2"
 carpet = "1.21-1.4.147+v240613"
 speedrunigt = "14.2+1.21.1"
+lithium-fabric = "mc1.21.1-0.15.4-fabric"
+lithium-neoforge = "mc1.21.1-0.15.4-neoforge"
 
 # plugins
 spotless = "7.0.2"
@@ -82,6 +84,8 @@ sodium-neoforge = { module = "maven.modrinth:sodium", version.ref = "sodium-neof
 embeddium = { module = "maven.modrinth:embeddium", version.ref = "embeddium" }
 carpet = { module = "carpet:fabric-carpet", version.ref = "carpet" }
 speedrunigt = { module = "maven.modrinth:speedrunigt", version.ref = "speedrunigt" }
+lithium-fabric = { module = "maven.modrinth:lithium", version.ref = "lithium-fabric" }
+lithium-neoforge = { module = "maven.modrinth:lithium", version.ref = "lithium-neoforge" }
 
 [bundles]
 mixin = [ "mixin", "mixin-extras" ]

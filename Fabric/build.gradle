@@ -108,6 +108,14 @@ dependencies {
         modLocalRuntime(libs.speedrunigt)
     }
 
+    if (rootProject.hasProperty("load_sodium")) {
+        modLocalRuntime(libs.sodium.fabric)
+    }
+
+    if (rootProject.hasProperty("load_lithium")) {
+        modLocalRuntime(libs.lithium.fabric)
+    }
+
     if (file("../garden_of_glass/gardenofglass-${gog_version}.jar").exists()) {
         modLocalRuntime(files("../garden_of_glass/gardenofglass-${gog_version}.jar"))
     }
