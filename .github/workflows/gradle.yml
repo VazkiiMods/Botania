@@ -62,7 +62,7 @@ jobs:
       run: ./gradlew :Fabric:runGameTest
     - name: Stop Gradle
       run: ./gradlew --stop
-    - name: Sign jars
+    - name: Sign jars (legacy)
       env:
         SIGNING_KEY: ${{ secrets.VIOLET_MOON_SIGNING_KEY }}
       if: ${{ env.SIGNING_KEY != '' }}
@@ -74,6 +74,20 @@ jobs:
           --detach-sign ${{ steps.calculate_artifact_names.outputs.fabric }}
         gpg --local-user "Violet Moon Signing Key" --armor \
           --detach-sign ${{ steps.calculate_artifact_names.outputs.gog }}
+    - name: Sign jars (new)
+      continue-on-error: true
+      env:
+        SIGNING_KEY: ${{ secrets.VIOLET_MOON_SIGNING_KEY_20261207 }}
+      if: ${{ env.SIGNING_KEY != '' }}
+      run: |
+        mkdir -p ~/.minisign
+        echo "${SIGNING_KEY}" > ~/.minisign/minisign2.key
+        # TODO: Once minisign 2.0+ is packaged in Ubuntu, replace this with an apt install
+        curl -L https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-linux.tar.gz | tar xzf -
+        minisign-linux/x86_64/minisign -S -t "Botania Forge Commit ${GITHUB_SHA}" -m ${{ steps.calculate_artifact_names.outputs.forge }}
+        minisign-linux/x86_64/minisign -S -t "Botania Fabric Commit ${GITHUB_SHA}" -m ${{ steps.calculate_artifact_names.outputs.fabric }}
+        minisign-linux/x86_64/minisign -S -t "Garden of Glass Commit ${GITHUB_SHA}" -m ${{ steps.calculate_artifact_names.outputs.gog }}
+        rm -r ~/.minisign
     - name: Archive Fabric Artifacts
       uses: actions/upload-artifact@v7
       with:
@@ -81,6 +95,7 @@ jobs:
         path: |
           ${{ steps.calculate_artifact_names.outputs.fabric }}
           ${{ steps.calculate_artifact_names.outputs.fabric }}.asc
+          ${{ steps.calculate_artifact_names.outputs.fabric }}.minisig2
     - name: Archive Forge Artifacts
       uses: actions/upload-artifact@v7
       with:
@@ -88,6 +103,7 @@ jobs:
         path: |
           ${{ steps.calculate_artifact_names.outputs.forge }}
           ${{ steps.calculate_artifact_names.outputs.forge }}.asc
+          ${{ steps.calculate_artifact_names.outputs.forge }}.minisig2
     - name: Archive GoG Artifacts
       uses: actions/upload-artifact@v7
       with:
@@ -95,6 +111,7 @@ jobs:
         path: |
           ${{ steps.calculate_artifact_names.outputs.gog }}
           ${{ steps.calculate_artifact_names.outputs.gog }}.asc
+          ${{ steps.calculate_artifact_names.outputs.gog }}.minisig2
     - name: Upload Releases
       if: startsWith(github.ref, 'refs/tags/release-')
       env:
