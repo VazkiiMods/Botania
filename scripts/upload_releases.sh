@@ -61,8 +61,7 @@ function release_modrinth() {
 	],
 	"primary_file": "jar",
 	"file_types": {
-		"asc": "signature",
-		"minisig": "signature"
+		"asc": "signature"
 	}
 }
 EOF
@@ -77,8 +76,8 @@ EOF
 		 -H "Authorization: ${MODRINTH_TOKEN}" \
 		 -F "data=${MODRINTH_FABRIC_SPEC}" \
 		 -F "jar=@${FABRIC_JAR}" \
-		 -F "asc=@${FABRIC_JAR}.asc" \
-		 -F "minisig=@${FABRIC_JAR}.minisig2"
+		 -F "asc=@${FABRIC_JAR}.asc" #\
+#		 -F "minisig=@${FABRIC_JAR}.minisig2"
 
 	echo >&2 'Uploading NeoForge Jar to Modrinth'
 	local MODRINTH_NEOFORGE_SPEC
@@ -99,12 +98,11 @@ EOF
 	"featured": false,
 	"project_id": "pfjLUfGv",
 	"file_parts": [
-		"jar", "asc", "minisig"
+		"jar", "asc"
 	],
 	"primary_file": "jar",
 	"file_types": {
-	  "asc": "signature",
-	  "minisig": "signature"
+	  "asc": "signature"
 	}
 }
 EOF
@@ -119,8 +117,8 @@ EOF
 		 -H "Authorization: ${MODRINTH_TOKEN}" \
 		 -F "data=${MODRINTH_NEOFORGE_SPEC}" \
 		 -F "jar=@${NEOFORGE_JAR}" \
-		 -F "asc=@${NEOFORGE_JAR}.asc" \
-		 -F "minisig=@${NEOFORGE_JAR}.minisig2"
+		 -F "asc=@${NEOFORGE_JAR}.asc" #\
+#		 -F "minisig=@${NEOFORGE_JAR}.minisig2"
 }
 
 function release_curseforge() {
