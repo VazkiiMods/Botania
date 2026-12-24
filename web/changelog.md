@@ -30,8 +30,8 @@ and start a new "Upcoming" section.
   (Implemented along with a backport of a minor 1.21.1 visual change –
   the altar's small progress pie renders behind the item to craft instead of in front of it)
 * Fix: Reduce potential memory consumption of Orechid recipe cache
-* Internal: Botania JARs are now signed with minisign2
-  (see [Verifying signatures](https://github.com/VazkiiMods/.github/blob/main/security/README.md) for instructions)
+* Internal: Botania JARs are now also signed with minisign2
+  (only on GitHub for now, see [Verifying signatures](https://github.com/VazkiiMods/.github/blob/main/security/README.md) for instructions)
 * Language updates:
   * ko_kr updated (Eisus)
 

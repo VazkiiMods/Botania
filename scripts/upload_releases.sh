@@ -61,8 +61,7 @@ function release_modrinth() {
 	],
 	"primary_file": "jar",
 	"file_types": {
-		"asc": "signature",
-		"minisig": "signature"
+		"asc": "signature"
 	}
 }
 EOF
@@ -77,8 +76,8 @@ EOF
 		 -H "Authorization: ${MODRINTH_TOKEN}" \
 		 -F "data=${MODRINTH_FABRIC_SPEC}" \
 		 -F "jar=@${FABRIC_JAR}" \
-		 -F "asc=@${FABRIC_JAR}.asc" \
-		 -F "minisig=@${FABRIC_JAR}.minisig2"
+		 -F "asc=@${FABRIC_JAR}.asc" #\
+#		 -F "minisig=@${FABRIC_JAR}.minisig2"
 
 	echo >&2 'Uploading Forge Jar to Modrinth'
 	local MODRINTH_FORGE_SPEC
@@ -99,12 +98,11 @@ EOF
 	"featured": false,
 	"project_id": "pfjLUfGv",
 	"file_parts": [
-		"jar", "asc", "minisig"
+		"jar", "asc"
 	],
 	"primary_file": "jar",
 	"file_types": {
-	  "asc": "signature",
-	  "minisig": "signature"
+	  "asc": "signature"
 	}
 }
 EOF
@@ -119,8 +117,8 @@ EOF
 		 -H "Authorization: ${MODRINTH_TOKEN}" \
 		 -F "data=${MODRINTH_FORGE_SPEC}" \
 		 -F "jar=@${FORGE_JAR}" \
-		 -F "asc=@${FORGE_JAR}.asc" \
-		 -F "minisig=@${FORGE_JAR}.minisig2"
+		 -F "asc=@${FORGE_JAR}.asc" #\
+#		 -F "minisig=@${FORGE_JAR}.minisig2"
 }
 
 function release_curseforge() {
@@ -197,6 +195,6 @@ EOF
 	# TODO: Upload the asc/minisig2 as an 'Additional file'
 }
 
-release_github
+#release_github
 release_modrinth
-release_curseforge
+#release_curseforge
