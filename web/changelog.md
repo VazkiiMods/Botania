@@ -29,6 +29,8 @@ In the meantime, Botania for Minecraft 1.20.1 may still receive updates for bug 
   (Implemented along with a backport of a minor 1.21.1 visual change –
   the altar's small progress pie renders behind the item to craft instead of in front of it)
 * Fix: Reduce potential memory consumption of Orechid recipe cache
+* Internal: Botania JARs are now signed with minisign2
+  (see [Verifying signatures](https://github.com/VazkiiMods/.github/blob/main/security/README.md) for instructions)
 
 ---
 
