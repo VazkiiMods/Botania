@@ -195,6 +195,6 @@ EOF
 	# TODO: Upload the asc/minisig2 as an 'Additional file'
 }
 
-#release_github
+release_github
 release_modrinth
-#release_curseforge
+release_curseforge
