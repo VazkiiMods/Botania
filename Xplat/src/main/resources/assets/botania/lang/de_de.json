@@ -182,11 +182,11 @@
   "botania.tater_birthday.speedrun.2": "Trotzdem danke! Ich hoffe du bist mit deinem Speedrun zufrieden.",
   "botania.tater_birthday.speedrun.3": "Denk immer daran: Ich glaube an dich, und du kannst es schaffen! \u2764",
   "botania.tater_birthday.speedrun.4": "Juhu!!!",
-
-
-
-
-
+  "botania.tater.my_son": "Sprich mich oder meinen Sohn nie wieder an.",
+  "botania.tater.my_daughter": "Sprich mich oder meine Tochter nie wieder an.",
+  "botania.tater.my_child": "Sprich mich oder mein Kind nie wieder an.",
+  "botania.tater.my_tomato": "Sprich mich oder meine Tomate nie wieder an.",
+  "botania.tater.my_children": "Sprich mich oder meine Kinder nie wieder an.",
 
 
 
@@ -257,7 +257,7 @@
   "tag.block.botania.functional_special_flowers": "Funktionale spezielle Blumen",
   "tag.block.botania.functional_floating_flowers": "Funktionale schwebende Blumen",
   "tag.block.botania.gaia_guardian_immune": "Immun gegenüber Wächter von Gaia",
-
+  "tag.block.botania.gaia_guardian_forbidden": "Verboten in Arena für Gaia-Ritual",
   "tag.block.botania.generating_special_flowers": "Generierende spezielle Blumen",
   "tag.block.botania.generating_floating_flowers": "Generierende schwebende Blumen",
   "tag.block.botania.spectral_rail_barrier": "Barriere für Geisterschiene",
