@@ -16,10 +16,11 @@ and start a new "Upcoming" section.
 -->
 
 {% include changelog_header.html version="Upcoming" %}
-Note: Porting efforts to bring Botania to 1.21+ versions of Minecraft (supporting both Fabric and NeoForge) are ongoing.
-We cannot provide any ETA (even a rough one) due to the complexity of the work involved and the somewhat limited amount
-of time the maintainers are able to spend on this effort.
-In the meantime, Botania for Minecraft 1.20.1 may still receive updates for bug fixes.
+* The 1.21.1 release. (It's currently in supporter beta testing. Stay tuned for more information!)
+
+---
+
+{% include changelog_header.html version="1.20.1-457" %}
 
 * Change: Improved visibility of Daffomill direction particles
 * Fix: Alfheim portal storing or outputting items did not cause the chunk to be marked as unsaved
@@ -31,6 +32,8 @@ In the meantime, Botania for Minecraft 1.20.1 may still receive updates for bug 
 * Fix: Reduce potential memory consumption of Orechid recipe cache
 * Internal: Botania JARs are now signed with minisign2
   (see [Verifying signatures](https://github.com/VazkiiMods/.github/blob/main/security/README.md) for instructions)
+* Language updates:
+  * ko_kr updated (Eisus)
 
 ---
 
