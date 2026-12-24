@@ -89,6 +89,7 @@ Here's a general overview of what you can expect to change in terms of gameplay:
   * The beacon turns off during the fight, but the fight no longer suppresses any potion effects, regardless of source.
   * The beacon must actually be active (i.e. emit a beam) to start thee fight.
   * Mobs spawned by the Guardian of Gaia no longer in-fight and will focus on things within the arena
+  * More decoration options for the arena (blocks without collision are allowed, as are 3x3 columns around the pylons)
 * Change: Rosa Arcana is now focused on consuming only XP orbs; it extracts them from players and enchanted items, and even attracts them (players near the flower cannot pickup XP orbs anymore)
 * Change: Terra Truncator can cut down huge mushrooms and nether fungi, and properly breaks larger tree crowns (e.g. of large jungle trees)
 * Change: Managlass, Alfglass, and Bifrost blocks/panes are no longer faster to mine with any pickaxe
@@ -106,6 +107,11 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * API: Many block attributes that were block entity NBT data before have moved to block state properties
 * API: Pure Daisy and Orechid recipes support a pre-update function
 * Internal: moved the code from `vazkii.botania` to `org.violetmoon.botania`
+* Language updates:
+  * de_de (Wormbo)
+  * ko_kr (Eisus, UnineVesiKass)
+  * zh_cn (Dawnwalker, MuuuShin)
+  * pt_br (Coffee-0xFF)
 
 ---
 
