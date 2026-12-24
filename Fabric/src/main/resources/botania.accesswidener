@@ -17,4 +17,5 @@ accessible class net/minecraft/util/datafix/fixes/ItemStackComponentizationFix$I
 accessible field net/minecraft/util/datafix/fixes/ItemStackComponentizationFix$ItemStackData tag Lcom/mojang/serialization/Dynamic;
 accessible method net/minecraft/util/datafix/schemas/V100 equipment (Lcom/mojang/datafixers/schemas/Schema;)Lcom/mojang/datafixers/types/templates/TypeTemplate;
 accessible class net/minecraft/world/level/chunk/PalettedContainer$Configuration
+accessible method net/minecraft/world/level/chunk/PalettedContainer$Configuration <init> (Lnet/minecraft/world/level/chunk/Palette$Factory;I)V
 accessible method net/minecraft/world/level/chunk/PalettedContainer$Strategy <init> (I)V
