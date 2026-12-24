@@ -285,9 +285,10 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				BotaniaBlocks.CORPOREA_PRESSURE_PLATE
 		);
 
-		tag(BotaniaTags.Blocks.GAIA_GUARDIAN_IMMUNE).add(
-				Blocks.BEACON, BotaniaBlocks.MANA_PYLON, BotaniaBlocks.NATURA_PYLON, BotaniaBlocks.GAIA_PYLON
-		);
+		tag(BotaniaTags.Blocks.GAIA_GUARDIAN_IMMUNE);
+		tag(BotaniaTags.Blocks.GAIA_GUARDIAN_FORBIDDEN)
+				.addOptional(ResourceLocation.fromNamespaceAndPath("openblocks", "beartrap"))
+				.addOptional(ResourceLocation.fromNamespaceAndPath("thaumictinkerer", "magnet"));
 		tag(BotaniaTags.Blocks.SHIELDS_FROM_MAGNET_RING)
 				.add(BotaniaBlocks.TERRESTRIAL_AGGLOMERATION_PLATE, BotaniaBlocks.RUNIC_ALTAR)
 				.addTag(BotaniaTags.Blocks.ALL_MANA_POOLS);

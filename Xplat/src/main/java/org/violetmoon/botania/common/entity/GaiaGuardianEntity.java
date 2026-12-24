@@ -26,7 +26,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
@@ -66,7 +65,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -196,11 +194,6 @@ public class GaiaGuardianEntity extends Mob {
 			new BlockPos(PYLON_OFFSET, 1, -PYLON_OFFSET),
 			new BlockPos(-PYLON_OFFSET, 1, PYLON_OFFSET),
 			new BlockPos(-PYLON_OFFSET, 1, -PYLON_OFFSET)
-	);
-
-	private static final List<ResourceLocation> CHEATY_BLOCKS = Arrays.asList(
-			ResourceLocation.fromNamespaceAndPath("openblocks", "beartrap"),
-			ResourceLocation.fromNamespaceAndPath("thaumictinkerer", "magnet")
 	);
 
 	private static final WeakHashMap<GaiaGuardianEntity, GaiaFightData> SERVER_GAIA_FIGHTS = new WeakHashMap<>();
@@ -398,6 +391,43 @@ public class GaiaGuardianEntity extends Mob {
 		return invalidPylonBlocks;
 	}
 
+	/**
+	 * Checks if a block position in the arena must be cleared of all blocks. The parameters are relative to the block
+	 * position of the beacon.
+	 */
+	private static boolean locationMustBeClear(int relX, int relY, int relZ) {
+		// Ignore the beacon block itself
+		if (relX == 0 && relY == 0 && relZ == 0) {
+			return false;
+		}
+
+		// Ignore blocks that are part of the floor, or above the maximum upper range.
+		if (relY < 0 || relY > ARENA_RANGE_UP) {
+			return false;
+		}
+
+		// Ignore a 3x3 column around each pylon, to allow for decorations.
+		final int pylonDistanceX = Math.abs(Math.abs(relX) - PYLON_OFFSET);
+		final int pylonDistanceZ = Math.abs(Math.abs(relZ) - PYLON_OFFSET);
+		if (pylonDistanceX <= 1 && pylonDistanceZ <= 1) {
+			return false;
+		}
+
+		// Ignore blocks outside the circle
+		if (MathHelper.distSqr2D(relX, relY) > ARENA_RANGE * ARENA_RANGE) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Checks whether a specific block is allowed to be present in the arena in checked locations.
+	 */
+	private static boolean isBlockAllowed(Level world, BlockState state, BlockPos pos) {
+		return state.is(BotaniaTags.Blocks.GAIA_GUARDIAN_IMMUNE) || state.getCollisionShape(world, pos).isEmpty();
+	}
+
 	private static List<BlockPos> checkArena(Level world, BlockPos beaconPos) {
 		List<BlockPos> trippedPositions = new ArrayList<>();
 		Optional<BeaconBlockEntity> beacon = world.getBlockEntity(beaconPos, BlockEntityType.BEACON);
@@ -413,37 +443,30 @@ public class GaiaGuardianEntity extends Mob {
 
 		for (int x = -ARENA_RANGE; x <= ARENA_RANGE; x++) {
 			for (int z = -ARENA_RANGE; z <= ARENA_RANGE; z++) {
-				if (Math.abs(x) == PYLON_OFFSET && Math.abs(z) == PYLON_OFFSET
-						|| MathHelper.distSqr2D(x, z) > ARENA_RANGE * ARENA_RANGE) {
-					continue; // Ignore pylons and out of circle
+				if (MathHelper.distSqr2D(x, z) > ARENA_RANGE * ARENA_RANGE) {
+					continue; // Ignore blocks outside the circle completely.
 				}
 
 				boolean hasFloor = false;
 
 				for (int y = -ARENA_RANGE_DOWN; y <= ARENA_RANGE_UP; y++) {
-					if (x == 0 && y == 0 && z == 0) {
-						continue; //the beacon
-					}
-
 					pos.setWithOffset(beaconPos, x, y, z);
-
 					BlockState state = world.getBlockState(pos);
 
-					boolean allowBlockHere = y < 0;
-					boolean isBlockHere = !state.getCollisionShape(world, pos).isEmpty();
+					boolean isSolidBlock = !state.getCollisionShape(world, pos).isEmpty();
 
-					if (allowBlockHere && isBlockHere) //floor is here! good
-					{
+					if (y < 0 && isSolidBlock) {
+						//floor is here! good
 						hasFloor = true;
 					}
 
-					if (!allowBlockHere && isBlockHere && !state.is(BotaniaTags.Blocks.GAIA_GUARDIAN_IMMUNE)) //ceiling is obstructed in this column
-					{
+					if (locationMustBeClear(x, y, z) && !isBlockAllowed(world, state, pos)) {
+						// a solid block is present in the arena where it shouldn't be
 						trippedPositions.add(pos.immutable());
 					}
 
-					if (y == 0 && !hasFloor) //column is entirely missing floor
-					{
+					if (y == 0 && !hasFloor) {
+						// column is entirely missing floor
 						trippedPositions.add(pos.move(Direction.DOWN).immutable());
 					}
 				}
@@ -790,7 +813,7 @@ public class GaiaGuardianEntity extends Mob {
 		}
 
 		if (getInvulTime() > 10) {
-			Vec3 pos = VecHelper.fromEntityCenter(this).subtract(0, 0.2, 0);
+			Vec3 bossPos = VecHelper.fromEntityCenter(this).subtract(0, 0.2, 0);
 			for (BlockPos pylonOffset : PYLON_OFFSETS) {
 				Vec3 pylonPos = centerPos.add(pylonOffset.getX(), pylonOffset.getY(), pylonOffset.getZ());
 				double worldTime = tickCount;
@@ -800,8 +823,8 @@ public class GaiaGuardianEntity extends Mob {
 				double xp = Math.cos(worldTime) * rad;
 				double zp = Math.sin(worldTime) * rad;
 
-				Vec3 partPos = new Vec3(xp, pylonPos.y, zp);
-				Vec3 mot = pos.subtract(partPos).scale(0.04);
+				Vec3 partPos = new Vec3(pylonPos.x + xp, pylonPos.y, pylonPos.z + zp);
+				Vec3 mot = bossPos.subtract(partPos).scale(0.04);
 
 				float r = 0.7F + random.nextFloat() * 0.3F;
 				float g = random.nextFloat() * 0.3F;
@@ -816,6 +839,7 @@ public class GaiaGuardianEntity extends Mob {
 	}
 
 	private void smashBlocksAround(int centerX, int centerY, int centerZ, int radius) {
+		final Level level = level();
 		for (int dx = -radius; dx <= radius; dx++) {
 			for (int dy = -radius; dy <= radius + 1; dy++) {
 				for (int dz = -radius; dz <= radius; dz++) {
@@ -824,30 +848,23 @@ public class GaiaGuardianEntity extends Mob {
 					int z = centerZ + dz;
 
 					BlockPos pos = new BlockPos(x, y, z);
-					BlockState state = level().getBlockState(pos);
-					Block block = state.getBlock();
+					BlockState state = level.getBlockState(pos);
 
 					if (state.getDestroySpeed(level(), pos) == -1) {
 						continue;
 					}
 
-					if (CHEATY_BLOCKS.contains(BuiltInRegistries.BLOCK.getKey(block))) {
-						level().destroyBlock(pos, true);
+					if (state.is(BotaniaTags.Blocks.GAIA_GUARDIAN_FORBIDDEN)) {
+						// "cheaty" blocks are destroyed regardless any other checks
+						level.destroyBlock(pos, true);
 					} else {
-						//don't break immune blocks
-						if (state.is(BotaniaTags.Blocks.GAIA_GUARDIAN_IMMUNE)) {
-							continue;
-						}
-						//don't break the floor
-						if (y < source.getY()) {
-							continue;
-						}
-						//don't break blocks in pylon columns
-						if (Math.abs(source.getX() - x) == 4 && Math.abs(source.getZ() - z) == 4) {
-							continue;
-						}
+						final int relX = x - source.getX();
+						final int relY = y - source.getY();
+						final int relZ = z - source.getZ();
 
-						level().destroyBlock(pos, true);
+						if (locationMustBeClear(relX, relY, relZ) && !isBlockAllowed(level, state, pos)) {
+							level.destroyBlock(pos, true);
+						}
 					}
 				}
 			}
