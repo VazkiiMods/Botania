@@ -87,7 +87,7 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * Change: Various updates to the gaia fight
   * The beacon block is no longer a shiny jukebox, the music actually plays as (and replaces) ambient music during the fight.
   * The beacon turns off during the fight, but the fight no longer suppresses any potion effects, regardless of source.
-  * The beacon must actually be active (i.e. emit a beam) to start thee fight.
+  * The beacon must actually be active (i.e. emit a beam) to start the fight.
   * Mobs spawned by the Guardian of Gaia no longer in-fight and will focus on things within the arena
 * Change: Rosa Arcana is now focused on consuming only XP orbs; it extracts them from players and enchanted items, and even attracts them (players near the flower cannot pickup XP orbs anymore)
 * Change: Terra Truncator can cut down huge mushrooms and nether fungi, and properly breaks larger tree crowns (e.g. of large jungle trees)
