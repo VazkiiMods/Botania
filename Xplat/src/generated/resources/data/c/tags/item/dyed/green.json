@@ -7,6 +7,9 @@
     "botania:green_covered_mana_spreader",
     "botania:green_covered_pulse_mana_spreader",
     "botania:green_covered_elven_mana_spreader",
-    "botania:green_covered_gaia_mana_spreader"
+    "botania:green_covered_gaia_mana_spreader",
+    "botania:green_pavement",
+    "botania:green_pavement_slab",
+    "botania:green_pavement_stairs"
   ]
 }
