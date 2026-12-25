@@ -128,7 +128,6 @@ import org.violetmoon.botania.common.handler.ContributorList;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.handler.ManaNetworkHandler;
 import org.violetmoon.botania.common.handler.OrechidManager;
-import org.violetmoon.botania.common.handler.PaintableData;
 import org.violetmoon.botania.common.handler.PixieHandler;
 import org.violetmoon.botania.common.handler.SleepingHandler;
 import org.violetmoon.botania.common.helper.PlayerHelper;
@@ -188,7 +187,6 @@ public class FabricCommonInitializer implements ModInitializer {
 		coreInit();
 		registryInit();
 
-		PaintableData.init();
 		CompostingData.init(CompostingChanceRegistry.INSTANCE::add);
 		DefaultCorporeaMatchers.init();
 		PlayerHelper.setFakePlayerClass(FakePlayer.class);

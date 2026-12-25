@@ -29,6 +29,7 @@ import org.violetmoon.botania.api.block.capabilities.EdibleBlockWithEffects;
 import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
 import org.violetmoon.botania.api.block.capabilities.HourglassTrigger;
 import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
+import org.violetmoon.botania.api.block.capabilities.Paintable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 import org.violetmoon.botania.api.block.capabilities.RedStringDispenserTarget;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
@@ -45,6 +46,7 @@ import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.ForceRelayBlock;
 import org.violetmoon.botania.common.block.ManastormChargeTrigger;
+import org.violetmoon.botania.common.block.capabilities.ConventionBasedPaintableBlock;
 import org.violetmoon.botania.common.block.capabilities.FurnaceExoflameHeatable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.ManaEnchanterBlockEntity;
@@ -53,6 +55,8 @@ import org.violetmoon.botania.common.block.mana.ManaDetectorBlock;
 import org.violetmoon.botania.common.block.mana.ManaVoidBlock;
 import org.violetmoon.botania.common.block.redstring.VanillaRedStringDispenserTarget;
 import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
+
+import org.jetbrains.annotations.Nullable;
 
 public final class BlockCapabilities {
 
@@ -66,6 +70,7 @@ public final class BlockCapabilities {
 		registration.register(ManaReceiver.LOOKUP);
 		registration.register(ManaSparkAttachable.LOOKUP);
 		registration.register(ManaTrigger.LOOKUP);
+		registration.register(Paintable.BLOCK_LOOKUP);
 		registration.register(PhantomInkableBlock.LOOKUP);
 		registration.register(RedStringDispenserTarget.LOOKUP);
 		registration.register(Wandable.LOOKUP);
@@ -173,6 +178,13 @@ public final class BlockCapabilities {
 				blockApi(ManaDetectorBlock.ManaTriggerImpl::new, BotaniaBlocks.MANA_DETECTOR)
 		));
 
+		registration.register(Paintable.BLOCK_LOOKUP, ConventionBasedPaintableBlock
+				.findApplicableBlockSets(ConventionBasedPaintableBlock::isKnownSupportedBlock)
+				.entrySet().stream()
+				.map(ConventionBasedPaintableBlock::definePaintableRegistration)
+				.toList()
+		);
+
 		registration.register(PhantomInkableBlock.LOOKUP, List.of(
 				blockEntityApiSelf(
 						BotaniaBlockEntities.LUMINIZER, BotaniaBlockEntities.PLATFORM,
@@ -213,27 +225,36 @@ public final class BlockCapabilities {
 				blockEntityApi(FurnaceExoflameHeatable::new,
 						AbstractFurnaceBlockEntity.class::isInstance)
 		));
+
+		registration.register(Paintable.BLOCK_LOOKUP, ConventionBasedPaintableBlock
+				.findApplicableBlockSets(ConventionBasedPaintableBlock::isThirdPartyBlock)
+				.entrySet().stream()
+				.map(ConventionBasedPaintableBlock::definePaintableFallbackRegistration)
+				.toList()
+		);
 	}
 
 	private BlockCapabilities() {}
 
 	// helper methods
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(Function<BlockState, A> provider, Block... blocks) {
+	public static <A> BlockRegistrationNoContext<A> blockApi(Function<BlockState, @Nullable A> provider,
+			Block... blocks) {
 		return blockApi((level, pos, state, blockEntity) -> provider.apply(state), blocks);
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(Function<BlockState, A> provider, Predicate<Block> predicate) {
+	public static <A> BlockRegistrationNoContext<A> blockApi(Function<BlockState, @Nullable A> provider,
+			Predicate<Block> predicate) {
 		return blockApi((level, pos, state, blockEntity) -> provider.apply(state), predicate);
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(BiFunction<Level, BlockPos, A> provider,
+	public static <A> BlockRegistrationNoContext<A> blockApi(BiFunction<Level, BlockPos, @Nullable A> provider,
 			Block... blocks) {
 		return blockApi((level, pos, state, blockEntity) -> provider.apply(level, pos), blocks);
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(Function3<Level, BlockPos, BlockState, A> provider,
-			Block... blocks) {
+	public static <A> BlockRegistrationNoContext<A> blockApi(
+			Function3<Level, BlockPos, BlockState, @Nullable A> provider, Block... blocks) {
 		return blockApi((level, pos, state, blockEntity) -> provider.apply(level, pos, state), blocks);
 	}
 
@@ -253,14 +274,14 @@ public final class BlockCapabilities {
 	}
 
 	@SuppressWarnings("unchecked")
-	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(Function<E, A> provider,
-			BlockEntityType<? extends E>... blockEntityType) {
+	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(
+			Function<E, @Nullable A> provider, BlockEntityType<? extends E>... blockEntityType) {
 		return BlockRegistrationNoContext.forBlockEntities(be -> provider.apply((E) be), blockEntityType);
 	}
 
 	@SuppressWarnings("unchecked")
-	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(Function<E, A> provider,
-			Predicate<BlockEntity> predicate) {
+	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(
+			Function<E, @Nullable A> provider, Predicate<BlockEntity> predicate) {
 		return BlockRegistrationNoContext.forBlockEntityPredicate(be -> provider.apply((E) be), predicate);
 	}
 
@@ -269,14 +290,24 @@ public final class BlockCapabilities {
 		return BlockRegistrationNoContext.forBlockEntities(be -> (A) be, blockEntities);
 	}
 
-	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(BiFunction<Level, BlockPos, A> provider,
-			Block... blocks) {
+	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(
+			BiFunction<Level, BlockPos, @Nullable A> provider, Block... blocks) {
 		return blockApiContext((level, pos, state, blockEntity, context) -> provider.apply(level, pos), blocks);
 	}
 
 	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(
-			Function3<Level, BlockPos, BlockState, A> provider, Block... blocks) {
+			Function3<Level, BlockPos, BlockState, @Nullable A> provider, Block... blocks) {
 		return blockApiContext((level, pos, state, blockEntity, context) -> provider.apply(level, pos, state), blocks);
+	}
+
+	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(
+			Function3<Level, BlockPos, BlockState, @Nullable A> provider, Predicate<Block> predicate) {
+		return blockApiContext((level, pos, state, blockEntity, context) -> provider.apply(level, pos, state), predicate);
+	}
+
+	private static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(
+			BlockRegistrationWithContext.ProviderBlock<A, C> provider, Predicate<Block> predicate) {
+		return BlockRegistrationWithContext.forBlockPredicate(provider, predicate);
 	}
 
 	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(

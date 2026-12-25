@@ -439,6 +439,22 @@ public class BotaniaTags {
 		 */
 		public static final TagKey<Block> FLOWER_POSITION_SPOOFERS = tag("flower_position_spoofers");
 
+		/**
+		 * Blocks that should never be affected by the Paintslinger lens.
+		 * (This will override even built-in paintable Botania blocks.)
+		 */
+		public static final TagKey<Block> PAINTSLINGER_EXCLUDED = tag("paintslinger/excluded");
+		/**
+		 * Blocks that are supported by the convention-based Paintable block registration.
+		 * (Blocks matching the convention are registered anyway, but this tag allows the provider to actually work.)
+		 */
+		public static final TagKey<Block> PAINTSLINGER_CONVENTIONALLY_SUPPORTED = tag("paintslinger/conventionally_supported");
+		/**
+		 * Blocks opted-in to fallback Paintable registration via naming convention either need to be tagged with this
+		 * or not have a block entity to actually get repainted. (This is a conservative safety measure.)
+		 */
+		public static final TagKey<Block> PAINTSLINGER_ALLOW_BLOCK_ENTITY = tag("paintslinger/allow_block_entity");
+
 		public static final TagKey<Block> GOG_PEBBLE_SOURCES =
 				TagKey.create(Registries.BLOCK, gogRL("pebble_sources"));
 

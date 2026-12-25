@@ -12,8 +12,10 @@ package org.violetmoon.botania.fabric.data.xplat;
 
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -30,13 +32,27 @@ import org.violetmoon.botania.common.lib.LibBlockNames;
 import org.violetmoon.botania.data.BlockTagProvider;
 import org.violetmoon.botania.data.util.DummyTagLookup;
 
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
+
 public class ConventionalBlockTagProvider extends BlockTagProvider {
 	private static final Set<TagKey<Block>> REQUIRED_TAGS = Set.of(
 			BlockTags.BASE_STONE_OVERWORLD,
+			BlockTags.CANDLES,
+			BlockTags.CANDLE_CAKES,
 			BlockTags.DIRT,
+			BlockTags.FLOWERS,
 			BlockTags.ICE,
-			BlockTags.SAND,
 			BlockTags.MINEABLE_WITH_PICKAXE,
+			BlockTags.SAND,
+			BlockTags.SHULKER_BOXES,
+			BlockTags.TERRACOTTA,
+			BotaniaTags.Blocks.ALL_COVERED_MANA_SPREADERS,
+			BotaniaTags.Blocks.ALL_MANA_POOLS,
+			BotaniaTags.Blocks.FLOATING_FLOWERS,
+			BotaniaTags.Blocks.SHIMMERING_MUSHROOMS,
+			ConventionalBlockTags.DYED,
+			ConventionalBlockTags.GLASS_BLOCKS_COLORLESS,
+			ConventionalBlockTags.GLASS_PANES_COLORLESS,
 			ConventionalBlockTags.GRAVELS,
 			ConventionalBlockTags.ORES
 	);
@@ -88,6 +104,31 @@ public class ConventionalBlockTagProvider extends BlockTagProvider {
 					.add(BotaniaBlocks.findOptionallyDyedBlock(BotaniaBlocks.ELVEN_MANA_SPREADER, color, LibBlockNames.COVERED_INFIX))
 					.add(BotaniaBlocks.findOptionallyDyedBlock(BotaniaBlocks.GAIA_MANA_SPREADER, color, LibBlockNames.COVERED_INFIX));
 		});
+		// pavements are an incomplete color set, but let's say they are dyed anyway
+		Stream.of(LibBlockNames.PAVEMENT_VARIANTS).forEach(color -> {
+			tag(TagKey.create(ConventionalBlockTags.DYED.registry(),
+					ConventionalBlockTags.DYED.location().withSuffix("/" + color)))
+					.add(BuiltInRegistries.BLOCK.get(botaniaRL(color + LibBlockNames.PAVEMENT_SUFFIX)))
+					.add(BuiltInRegistries.BLOCK.get(botaniaRL(color + LibBlockNames.PAVEMENT_SUFFIX + LibBlockNames.SLAB_SUFFIX)))
+					.add(BuiltInRegistries.BLOCK.get(botaniaRL(color + LibBlockNames.PAVEMENT_SUFFIX + LibBlockNames.STAIRS_SUFFIX)));
+		});
+
+		tag(BotaniaTags.Blocks.PAINTSLINGER_EXCLUDED);
+		tag(BotaniaTags.Blocks.PAINTSLINGER_ALLOW_BLOCK_ENTITY)
+				.addTag(BlockTags.SHULKER_BOXES)
+				.addTag(BotaniaTags.Blocks.ALL_MANA_POOLS)
+				.addTag(BotaniaTags.Blocks.ALL_COVERED_MANA_SPREADERS);
+		tag(BotaniaTags.Blocks.PAINTSLINGER_CONVENTIONALLY_SUPPORTED)
+				.addTag(ConventionalBlockTags.DYED)
+				// tags that also include undyed variants:
+				.addTag(ConventionalBlockTags.GLASS_BLOCKS)
+				.addTag(ConventionalBlockTags.GLASS_PANES)
+				.addTag(BlockTags.CANDLES)
+				.addTag(BlockTags.CANDLE_CAKES) // not actually covered by c:dyed at all
+				.addTag(BlockTags.SHULKER_BOXES) // covers e.g. Iron Shulkers mod, too
+				.addTag(BlockTags.TERRACOTTA)
+				.addTag(BotaniaTags.Blocks.ALL_MANA_POOLS);
+		// TODO: include a tag for undyed Quark shingles variants
 
 		// Glass blocks and panes
 		tag(ConventionalBotaniaTags.Blocks.MANA_GLASS_BLOCKS).add(BotaniaBlocks.MANAGLASS, BotaniaBlocks.ALFGLASS, BotaniaBlocks.BIFROST);
