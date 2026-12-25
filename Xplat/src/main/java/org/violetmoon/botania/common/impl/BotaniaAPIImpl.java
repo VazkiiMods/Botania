@@ -8,26 +8,18 @@
  */
 package org.violetmoon.botania.common.impl;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -138,18 +130,6 @@ public class BotaniaAPIImpl implements BotaniaAPI {
 	public void sparkleFX(Level world, double x, double y, double z, float r, float g, float b, float size, int m) {
 		SparkleParticleData data = SparkleParticleData.sparkle(size, r, g, b, m);
 		world.addParticle(data, x, y, z, 0, 0, 0);
-	}
-
-	private final Map<ResourceLocation, Function<DyeColor, Block>> paintableBlocks = new ConcurrentHashMap<>();
-
-	@Override
-	public Map<ResourceLocation, Function<DyeColor, Block>> getPaintableBlocks() {
-		return Collections.unmodifiableMap(paintableBlocks);
-	}
-
-	@Override
-	public void registerPaintableBlock(ResourceLocation block, Function<DyeColor, Block> transformer) {
-		paintableBlocks.put(block, transformer);
 	}
 
 	@Override

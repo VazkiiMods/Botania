@@ -132,7 +132,6 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.handler.ManaNetworkHandler;
 import org.violetmoon.botania.common.handler.OrechidManager;
 import org.violetmoon.botania.common.handler.PaintableBlocksManager;
-import org.violetmoon.botania.common.handler.PaintableData;
 import org.violetmoon.botania.common.handler.PixieHandler;
 import org.violetmoon.botania.common.handler.SleepingHandler;
 import org.violetmoon.botania.common.helper.PlayerHelper;
@@ -204,7 +203,6 @@ public class NeoForgeCommonInitializer {
 			BotaniaBlocks.registerFlowerPotPlants(consumer);
 		});
 		BotaniaItems.registerCauldronInteractions();
-		PaintableData.init();
 		DefaultCorporeaMatchers.init();
 		PlayerHelper.setFakePlayerClass(FakePlayer.class);
 
