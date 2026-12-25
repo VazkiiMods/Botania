@@ -21,22 +21,22 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 
 * World upgrades:
   * We have added datafixers, which allow you to upgrade worlds from 1.20.1 (or earlier!) up to 1.21.1.
-  This should be able to migrate most vanilla+botania worlds, potentially worlds including other mods as well,
+  This should be able to migrate most vanilla+Botania worlds, potentially worlds including other mods as well,
   provided those mods also have datafixers.
-  * If you're attempting to upgrade a world, please let us know how it goes on the forums or on discord!
+  * If you're attempting to upgrade a world, please let us know how it goes on the forums or on Discord!
   This has been in development for a couple months, because we care about people being able to keep their botania worlds
-  across versions. If you encounter any issues, let us know, and we can try to resolve them.
+  across versions. If you encounter any issues, let us know, and we can try to resolve them.\
   **Make sure to take backups before doing a world upgrade.**
   * Known limitations:
-    * Items in botania-specific entity data do not get renamed. This affects loonium loot drops
-    for mobs that were spawned before the world upgrade, and resolute ivy items for players who are dead
+    * Items in Botania-specific entity data do not get renamed. This affects Loonium loot drops
+    for mobs that were spawned before the world upgrade, and Resolute Ivy items for players who are dead
     *during* the world upgrade.
-    * Renamed entities will not persist in life aggregators
+    * Renamed entities will not persist in Life Aggregators
     * Some redstone-sensitive block entities will forget they were powered. Mana spreaders and flowers work correctly,
     but others, like mana prisms and livingwood avatars (for example) don't. Everything could in theory be supported,
     but it requires code that is somewhat annoying and spread out, so we'd like to limit it in scope. If you're having
     trouble with a block not remembering it was powered, let us know and we can implement the fix for that block as well.
-    * Trinkets has built-in datafixers, but curios does not. Therefore, if you are on forge, you should take off
+    * Trinkets has built-in datafixers, but Curios does not. Therefore, if you are on Forge, you should take off
     all your trinkets before upgrading your world.
     * There will be logspam about missing attributes and unregistered cardinal components, these should be harmless.
 
@@ -54,7 +54,7 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * Add: Sheep can eat Botania grass variants, though some of them may have special effects
 * Add: Wind Charge explosions can toggle some Botania blocks (e.g. Hovering Hourglass, Animated Torch)
 * Add: Mana pools can be dyed via crafting, not just in-world, and dye can be washed off in a cauldron
-* Add: Eye of the Ancients can be toggled between counting adults, babies, and all animals
+* Add: Eye of the Ancients can be toggled between counting adults, babies, and all animals (which is the default, as before)
 * Add: More block variants (buttons, pressure plates, fences, doors, trapdoors, signs, hanging signs, walls) for Botania materials (livingrock, shimmerrock, livingwood, dreamwood, shimmerwood planks, corporea, metamorphic stone variants)
 * Add: New Petal Apothecary variants (blackstone, netherbricks, red netherbricks)
 * Add: New ambient music by Firel - Runes of Air, Runes of Mana, and Garden of Glass (the latter only plays when the Garden of Glass mod is loaded)
@@ -63,7 +63,7 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * Change: Fel Blaze spawning now matches snow golem spawning, in that the block shape can be placed sideways or even upside down
 * Change: Botania's banner patterns now have dedicated pattern items instead of using certain Botania items directly
 * Change: Botania grass variants spread and decay like vanilla grass or mycelium
-* Change: Vitreous Pickaxe is a bit slower, but supports a wider variety of glass-like items
+* Change: Vitreous Pickaxe is a bit slower overall, but supports a wider variety of glass-like items, for which it is now a preferred tool
 * Change: Mobs spawned from a vanilla spawner with a Life Imbuer on top can exist without any players nearby (but still randomly despawn when idle for too long)
 * Change: Petal Apothecary accepts Nether Wart as reagent item
 * Change: Mana Infusion recipes received a minor overhaul
@@ -82,23 +82,23 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 * Change: Endoflame takes a short break of 2 seconds after each item it burned (meaning: low-duration fuels are now less efficient than high-duration fuels)
 * Change: Thermalily cooldown is no longer random
 * Change: Spectrolus color sequence now depends on the world seed (except for existing flowers placed in the world  before upgrading)
-* Change Solegnolia is now a miscellaneous flower that no longer binds to a mana pool
+* Change: Solegnolia is now a miscellaneous flower that no longer binds to a mana pool
 * Change: Ring of the Mantle only applies Haste 1, but "softens" harder blocks such that they can be mined instantly with Efficency 5 and Haste 2 (except ores)
 * Change: Various updates to the gaia fight
   * The beacon block is no longer a shiny jukebox, the music actually plays as (and replaces) ambient music during the fight.
   * The beacon turns off during the fight, but the fight no longer suppresses any potion effects, regardless of source.
-  * The beacon must actually be active (i.e. emit a beam) to start thee fight.
+  * The beacon must actually be active (i.e. emit a beam) to start the fight.
   * Mobs spawned by the Guardian of Gaia no longer in-fight and will focus on things within the arena
-  * More decoration options for the arena (blocks without collision are allowed, as are 3x3 columns around the pylons)
+  * More decoration options for the arena; blocks without collision are allowed, as are 3x3 columns around the pylons (thanks Lymia)
 * Change: Rosa Arcana is now focused on consuming only XP orbs; it extracts them from players and enchanted items, and even attracts them (players near the flower cannot pickup XP orbs anymore)
 * Change: Terra Truncator can cut down huge mushrooms and nether fungi, and properly breaks larger tree crowns (e.g. of large jungle trees)
 * Change: Managlass, Alfglass, and Bifrost blocks/panes are no longer faster to mine with any pickaxe
   (you need a vitreous pickaxe for fast breaking now, but you can still obtain these blocks without any tools)
 * Change: Ender Essence (previously called Ender Air) can no longer be obtained directly from the air in the End, but there are new ways to generate Ender Essence clouds by interacting with Endermen
 * Change: Recipes for most Corporea-related blocks and items have changed to no longer use sparks directly; some of them are now available before going to the End
-* Change: Agricarnation can also grow sugarcane and cactus (with some risk of wasted mana) and speed up the spread of small mushrooms;
+* Change: Agricarnation can also grow sugarcane and cactus, and speed up the spread of small mushrooms;
   also, using its regular size is now about as powerful as covering the same area with multiple of the petite version
-* Change: Brew of feather feet now gives a slow falling effect, the feather feet effect is removed
+* Change: Brew of Feather Feet now gives the slow falling effect (the feather feet effect is removed)
 * Change: Exoflame processing speed boost is no longer free, but the base cost for extending furnace burn time was reduced significantly
 * Remove: Overgrowth Seed and Enchanted Soil
 * Remove: Crafting recipes for recombining slabs into full blocks
