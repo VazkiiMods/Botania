@@ -29,6 +29,7 @@ import org.violetmoon.botania.api.block.capabilities.EdibleBlockWithEffects;
 import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
 import org.violetmoon.botania.api.block.capabilities.HourglassTrigger;
 import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
+import org.violetmoon.botania.api.block.capabilities.Paintable;
 import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
 import org.violetmoon.botania.api.block.capabilities.RedStringDispenserTarget;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
@@ -45,6 +46,7 @@ import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.ForceRelayBlock;
 import org.violetmoon.botania.common.block.ManastormChargeTrigger;
+import org.violetmoon.botania.common.block.capabilities.ConventionBasedPaintableProvider;
 import org.violetmoon.botania.common.block.capabilities.FurnaceExoflameHeatable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.ManaEnchanterBlockEntity;
@@ -68,6 +70,7 @@ public final class BlockCapabilities {
 		registration.register(ManaReceiver.LOOKUP);
 		registration.register(ManaSparkAttachable.LOOKUP);
 		registration.register(ManaTrigger.LOOKUP);
+		registration.register(Paintable.BLOCK_LOOKUP);
 		registration.register(PhantomInkableBlock.LOOKUP);
 		registration.register(RedStringDispenserTarget.LOOKUP);
 		registration.register(Wandable.LOOKUP);
@@ -217,6 +220,10 @@ public final class BlockCapabilities {
 		registration.register(ExoflameHeatable.LOOKUP, List.of(
 				blockEntityFallbackApi(FurnaceExoflameHeatable::new,
 						AbstractFurnaceBlockEntity.class::isInstance)
+		));
+
+		registration.register(Paintable.BLOCK_LOOKUP, List.of(
+				blockFallbackApiContext(providerContext(ConventionBasedPaintableProvider::providePaintable))
 		));
 	}
 

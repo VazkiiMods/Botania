@@ -31,7 +31,8 @@ import org.violetmoon.botania.network.clientbound.GrassSeedsEffectPacket;
 import org.violetmoon.botania.network.clientbound.HaloCraftEffectPacket;
 import org.violetmoon.botania.network.clientbound.ItemLifeTimePacket;
 import org.violetmoon.botania.network.clientbound.ItemSmokeEffectPacket;
-import org.violetmoon.botania.network.clientbound.PaintLensEffectPacket;
+import org.violetmoon.botania.network.clientbound.PaintslingerLensBlockEffectPacket;
+import org.violetmoon.botania.network.clientbound.PaintslingerLensEntityEffectPacket;
 import org.violetmoon.botania.network.clientbound.ParticleBeamEffectPacket;
 import org.violetmoon.botania.network.clientbound.RodOfThePlentifulMantleEffectPacket;
 import org.violetmoon.botania.network.clientbound.RodOfTheUnstableReservoirEffectPacket;
@@ -67,7 +68,9 @@ public final class FabricPacketHandler {
 		PayloadTypeRegistry.playS2C().register(HaloCraftEffectPacket.ID, HaloCraftEffectPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(ItemLifeTimePacket.ID, ItemLifeTimePacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(ItemSmokeEffectPacket.ID, ItemSmokeEffectPacket.STREAM_CODEC);
-		PayloadTypeRegistry.playS2C().register(PaintLensEffectPacket.ID, PaintLensEffectPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playS2C().register(PaintslingerLensBlockEffectPacket.ID, PaintslingerLensBlockEffectPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playS2C().register(
+				PaintslingerLensEntityEffectPacket.ID, PaintslingerLensEntityEffectPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(ParticleBeamEffectPacket.ID, ParticleBeamEffectPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(RodOfThePlentifulMantleEffectPacket.ID, RodOfThePlentifulMantleEffectPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(RodOfTheUnstableReservoirEffectPacket.ID, RodOfTheUnstableReservoirEffectPacket.STREAM_CODEC);
@@ -102,7 +105,10 @@ public final class FabricPacketHandler {
 		ClientPlayNetworking.registerGlobalReceiver(HaloCraftEffectPacket.ID, makeClientBoundHandler(HaloCraftEffectPacket.Handler::handle));
 		ClientPlayNetworking.registerGlobalReceiver(ItemLifeTimePacket.ID, makeClientBoundHandler(ItemLifeTimePacket.Handler::handle));
 		ClientPlayNetworking.registerGlobalReceiver(ItemSmokeEffectPacket.ID, makeClientBoundHandler(ItemSmokeEffectPacket.Handler::handle));
-		ClientPlayNetworking.registerGlobalReceiver(PaintLensEffectPacket.ID, makeClientBoundHandler(PaintLensEffectPacket.Handler::handle));
+		ClientPlayNetworking.registerGlobalReceiver(
+				PaintslingerLensBlockEffectPacket.ID, makeClientBoundHandler(PaintslingerLensBlockEffectPacket.Handler::handle));
+		ClientPlayNetworking.registerGlobalReceiver(
+				PaintslingerLensEntityEffectPacket.ID, makeClientBoundHandler(PaintslingerLensEntityEffectPacket.Handler::handle));
 		ClientPlayNetworking.registerGlobalReceiver(ParticleBeamEffectPacket.ID, makeClientBoundHandler(ParticleBeamEffectPacket.Handler::handle));
 		ClientPlayNetworking.registerGlobalReceiver(RodOfThePlentifulMantleEffectPacket.ID, makeClientBoundHandler(RodOfThePlentifulMantleEffectPacket.Handler::handle));
 		ClientPlayNetworking.registerGlobalReceiver(

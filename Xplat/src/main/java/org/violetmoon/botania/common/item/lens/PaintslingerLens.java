@@ -8,36 +8,23 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Queue;
-import java.util.Set;
-import java.util.function.Function;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.entity.SparkEntity;
+import org.violetmoon.botania.api.block.capabilities.Paintable;
 import org.violetmoon.botania.api.internal.ManaBurst;
 import org.violetmoon.botania.common.helper.ColorHelper;
-import org.violetmoon.botania.network.clientbound.PaintLensEffectPacket;
-import org.violetmoon.botania.xplat.XplatAbstractions;
+import org.violetmoon.botania.common.lib.BotaniaTags;
 
 public class PaintslingerLens extends Lens {
 
@@ -46,71 +33,37 @@ public class PaintslingerLens extends Lens {
 		Entity entity = burst.entity();
 		boolean isRainbowLens = LensItem.isLensRainbow(stack);
 		DyeColor lensColor = LensItem.getLensColor(stack);
-		if (!entity.level().isClientSide() && !burst.isFake() && (isRainbowLens || lensColor != null)) {
-			List<DyeColor> possibleColors = isRainbowLens ? ColorHelper.supportedColors().toList() : List.of(lensColor);
-			if (pos.getType() == HitResult.Type.ENTITY) {
-				Entity collidedWith = ((EntityHitResult) pos).getEntity();
-				if (collidedWith instanceof Sheep sheep) {
-					int r = 20;
-					DyeColor sheepColor = sheep.getColor();
-					List<Sheep> sheepList = entity.level().getEntitiesOfClass(Sheep.class,
-							new AABB(sheep.getX() - r, sheep.getY() - r, sheep.getZ() - r,
-									sheep.getX() + r, sheep.getY() + r, sheep.getZ() + r),
-							s -> s.getColor() == sheepColor);
-					for (Sheep other : sheepList) {
-						other.setColor(getColorToApply(possibleColors, sheep.level()));
-					}
-					shouldKill = true;
-				} else if (collidedWith instanceof SparkEntity spark) {
-					spark.setNetwork(getColorToApply(possibleColors, collidedWith.level()));
-				}
-			} else if (pos.getType() == HitResult.Type.BLOCK) {
-				BlockPos hitPos = ((BlockHitResult) pos).getBlockPos();
-				Block hitBlock = entity.level().getBlockState(hitPos).getBlock();
-				ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(hitBlock);
+		Level level = entity.level();
+		if (level.isClientSide() || burst.isFake()) {
+			return shouldKill;
+		}
 
-				if (BotaniaAPI.instance().getPaintableBlocks().containsKey(blockId)
-						&& entity.mayInteract(entity.level(), hitPos)) {
-					List<BlockPos> coordsToPaint = new ArrayList<>();
-					Queue<BlockPos> coordsToCheck = new ArrayDeque<>();
-					Set<BlockPos> checkedCoords = new HashSet<>();
-					coordsToCheck.add(hitPos);
-					checkedCoords.add(hitPos);
-
-					while (!coordsToCheck.isEmpty() && coordsToPaint.size() < 1000) {
-						BlockPos coords = coordsToCheck.remove();
-						coordsToPaint.add(coords);
-
-						for (Direction dir : Direction.values()) {
-							BlockPos candidatePos = coords.relative(dir);
-							if (checkedCoords.add(candidatePos)
-									&& entity.level().getBlockState(candidatePos).is(hitBlock)
-									&& entity.mayInteract(entity.level(), hitPos)) {
-								coordsToCheck.add(candidatePos);
-							}
-						}
-					}
-					for (BlockPos coords : coordsToPaint) {
-						DyeColor placeColor = getColorToApply(possibleColors, entity.level());
-						BlockState stateThere = entity.level().getBlockState(coords);
-
-						Function<DyeColor, Block> f = BotaniaAPI.instance().getPaintableBlocks().get(blockId);
-						Block newBlock = f.apply(placeColor);
-						if (newBlock != stateThere.getBlock()) {
-							entity.level().setBlockAndUpdate(coords, newBlock.withPropertiesOf(stateThere));
-							XplatAbstractions.INSTANCE.sendToNear(entity.level(), coords,
-									new PaintLensEffectPacket(coords, placeColor));
-						}
-					}
+		List<DyeColor> possibleColors = isRainbowLens
+				? ColorHelper.supportedColors().toList()
+				: lensColor != null ? List.of(lensColor) : List.of();
+		if (pos instanceof BlockHitResult blockHitResult) {
+			BlockPos blockPos = blockHitResult.getBlockPos();
+			BlockState state = level.getBlockState(blockPos);
+			if (state.is(BotaniaTags.Blocks.PAINTSLINGER_EXCLUDED)) {
+				return true;
+			}
+			Direction side = blockHitResult.getDirection();
+			Paintable paintableBlock = Paintable.BLOCK_LOOKUP.find(level, blockPos, state, null, side);
+			if (paintableBlock != null && paintableBlock.applyColor(possibleColors, burst)) {
+				return true;
+			}
+		} else if (pos instanceof EntityHitResult entityHitResult) {
+			Entity collidedWith = entityHitResult.getEntity();
+			if (collidedWith.isAlive()) {
+				// TODO: Is there a point to maybe dyeing dying things?
+				Paintable paintableEntity = Paintable.ENTITY_LOOKUP.find(entityHitResult.getEntity());
+				if (paintableEntity != null && paintableEntity.applyColor(possibleColors, burst)) {
+					return true;
 				}
 			}
 		}
 
 		return shouldKill;
-	}
-
-	private static DyeColor getColorToApply(List<DyeColor> possibleColors, Level level) {
-		return possibleColors.get(level.getRandom().nextInt(possibleColors.size()));
 	}
 
 }

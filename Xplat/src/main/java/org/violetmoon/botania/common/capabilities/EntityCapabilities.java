@@ -9,6 +9,7 @@
 
 package org.violetmoon.botania.common.capabilities;
 
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -16,21 +17,31 @@ import java.util.function.Predicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
+import org.violetmoon.botania.api.block.capabilities.Paintable;
 import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.EntityRegistrationNoContext;
 import org.violetmoon.botania.api.capability.registration.EntityRegistrationWithContext;
+import org.violetmoon.botania.common.entity.BotaniaEntities;
+import org.violetmoon.botania.common.entity.capabilities.SheepPaintable;
+import org.violetmoon.botania.common.entity.capabilities.ShulkerPaintable;
+import org.violetmoon.botania.common.entity.capabilities.SparkPaintable;
 
 import org.jetbrains.annotations.Nullable;
 
 public final class EntityCapabilities {
 
 	public static void registerLookups(ApiIdRegistration registration) {
-		// TBD
+		registration.register(Paintable.ENTITY_LOOKUP);
 	}
 
+	@SuppressWarnings("unchecked")
 	public static void registerProviders(ApiProviderRegistration registration) {
-		// TBD
+		registration.register(Paintable.ENTITY_LOOKUP, List.of(
+				entityApi(SparkPaintable::new, BotaniaEntities.CORPOREA_SPARK, BotaniaEntities.MANA_SPARK),
+				entityApi(SheepPaintable::new, EntityType.SHEEP),
+				entityApi(ShulkerPaintable::new, EntityType.SHULKER)
+		));
 	}
 
 	private EntityCapabilities() {}
