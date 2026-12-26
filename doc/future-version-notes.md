@@ -76,6 +76,7 @@ Features in older versions are mentioned if there are issues or no real interact
 
 ### 1.21.2 ("Bundles of Bravery")
 * vanilla-accessible bundles (including changed UI and usage pattern)
+  * maybe useful for flower/petal pouch access?
 * baby variants for dolphins and (glow) squids
 * updated redstone torch look (including comparators and repeaters – keep in mind for animated torch!)
 * ender pearl chunk loading (but doesn't keep dimension ticking, so booray?)
@@ -105,16 +106,17 @@ Features in older versions are mentioned if there are issues or no real interact
 * Wandering Trader also buys stuff
 * Test Blocks, Test Instance Block – good opportunity to revise and improve all kinds of in-game tests
   * Fabric's game test system was adapted to this
-  * 
+  * we need to figure out how to run tests on NeoForge as well
 * random ticks everywhere (in entity-processing chunks), but spawn chunks became tiny
 * ender pearls, and entities teleported by an end portal or end gateway create chunk loading tickets (but ender pearls still don't keep the dimension "active")
 
 ### 1.21.6 ("Chase the Skies")
 * Non-grumpy Ghasts
   * maybe add to aquatic spawns for Cocoon of Caprice, but only via some sort of unlock (soul sand?)
-  * people complain it's so slow, maybe we could do something about that
-  * not vulnerable to Ender Air (no need to make them cry)
+  * people complain it's so slow, maybe we could do something about that (Rod of the Skies dashing?)
+  * not vulnerable to Ender ~~Air~~ Essence (no need to make them cry)
   * dried ghast block is available in GoG automatically via crafting or piglin bartering
+  * maybe some kind of harness upgrades? (regeneration at all times by providing moisture, or maybe fire/"grump"-proofing for nether flight)
 * Non-grumpy leads (tie all the things together! not sure if that's something Botania can benefit from)
   * crafted without slime now
   * snippable, including via dispenser
@@ -150,13 +152,14 @@ Features in older versions are mentioned if there are issues or no real interact
 * game rules use a registry now
 * ResourceLocation is now Identifier (I guess Yarn won in the end)
 * Minecraft and NeoForge switched to JSpecify annotations
-  * migration may need to be done manually, if we decide to switch from JetBrains annotations
+  * migration may need to be done manually, if we decide to switch from JetBrains annotations (although most fields and method return values already define nullability on the type use by now, not the member)
   * This only covers nullability!
 * environment attributes are a thing now, which we might be able to use to specify which dimensions provide the pure version of ender essence
 
 ### 26.1 ("Tiny Takeover")
 * Java 25
 * unobfuscated code, goodbye Parchment and good riddance Fabric Intermediary
+  * maybe figure out a combined binary for both loaders? (not sure what that would mean for the CurseForge Botania-Fabric project)
 * Golden Dandelion
   * age-locking for baby animals
   * new baby models
@@ -272,3 +275,4 @@ Features in older versions are mentioned if there are issues or no real interact
   * trims on Botania armors (probably quite difficult)
 * Crafty Crate and Orechid Ignem may actually still go away entirely
 * .mcfunction support for non-block recipes (petal apothecary, runic altar, etc.) similar to what the Pure Daisy, Orechid and Marimophosis already support for block transformations
+* unified gametests that run on both Fabric and NeoForge
