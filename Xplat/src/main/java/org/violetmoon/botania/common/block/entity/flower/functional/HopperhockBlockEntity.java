@@ -59,13 +59,14 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 	private static final int RANGE_MINI = 1;
 
 	// similar to ItemStackLinkedSet, but we don't care about null, empty stacks, or maintaining insert order
-	private static final Hash.Strategy<ItemStack> TYPE_AND_TAG = new Hash.Strategy<>() {
-		public int hashCode(ItemStack stack) {
+	private static final Hash.Strategy<@Nullable ItemStack> TYPE_AND_TAG = new Hash.Strategy<>() {
+		public int hashCode(@Nullable ItemStack stack) {
 			return ItemStack.hashItemAndComponents(stack);
 		}
 
-		public boolean equals(ItemStack first, ItemStack second) {
-			return first == second || ItemStack.isSameItemSameComponents(first, second);
+		public boolean equals(@Nullable ItemStack first, @Nullable ItemStack second) {
+			return first == second || first != null && second != null
+					&& ItemStack.isSameItemSameComponents(first, second);
 		}
 	};
 	public static final Direction[] DIRECTIONS = Direction.values();
