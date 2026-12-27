@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.function.ToIntBiFunction;
 
 import net.minecraft.core.BlockPos;
@@ -32,6 +33,11 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import com.google.common.base.Suppliers;
+import org.jetbrains.annotations.Nullable;
 
 public class FilterHelper {
 
@@ -84,11 +90,58 @@ public class FilterHelper {
 	}
 
 	private static void populateFiltersAroundPosition(Level level, BlockPos pos, Consumer<ItemFrame> filterConsumer) {
-		AABB aabb = new AABB(pos).inflate(0.05);
-		for (ItemFrame frame : level.getEntitiesOfClass(ItemFrame.class, aabb,
-				f -> f.blockPosition().equals(pos.relative(f.getDirection())))) {
-			filterConsumer.accept(frame);
+		// shape center is only relevant if we run into Offgrid-attached frame with very off-center block shape
+		Supplier<@Nullable Vec3> shapeCenterGetter = Suppliers.memoize(
+				() -> {
+					BlockState blockState = level.getBlockState(pos);
+					if (blockState.isCollisionShapeFullBlock(level, pos)) {
+						// we already assumed that before at this point
+						return null;
+					}
+					VoxelShape shape = blockState.getCollisionShape(level, pos);
+					if (shape.isEmpty()) {
+						// can't really attach to an empty collision shape
+						return null;
+					}
+					AABB shapeBounds = shape.bounds();
+					if (shapeBounds.contains(0.5, 0.5, 0.5)) {
+						// shape encloses block center, testing against shape center wouldn't give a different result
+						return null;
+					}
+					return shapeBounds.getCenter().add(pos.getX(), pos.getY(), pos.getZ());
+				});
+		AABB searchBounds = new AABB(pos).inflate(0.05);
+		Vec3 centerPos = pos.getCenter();
+		for (ItemFrame filterFrame : level.getEntitiesOfClass(ItemFrame.class, searchBounds,
+				frame -> frame.blockPosition().equals(pos.relative(frame.getDirection()))
+						// support for mods like Offgrid:
+						|| frame.blockPosition().equals(pos)
+								&& isRelevantItemFrameInsideSameBlock(frame, centerPos, shapeCenterGetter))) {
+			filterConsumer.accept(filterFrame);
 		}
+	}
+
+	private static boolean isRelevantItemFrameInsideSameBlock(ItemFrame itemFrame, Vec3 centerPos,
+			Supplier<@Nullable Vec3> shapeCenterGetter) {
+		Direction dir = itemFrame.getDirection();
+		Vec3 normal = new Vec3(dir.getStepX(), dir.getStepY(), dir.getStepZ());
+		Vec3 centerPosOffset = itemFrame.position().subtract(centerPos);
+		double distAwayFromCenter = centerPosOffset.dot(normal);
+		if (distAwayFromCenter > 0) {
+			// frame is sitting inside the block, but is clearly facing away from the block at this position
+			return true;
+		}
+		if (distAwayFromCenter < -0.45) {
+			// frame is very likely attached to a neighboring block
+			return false;
+		}
+		// maybe attached to the inside of a very off-center block?
+		Vec3 shapeCenter = shapeCenterGetter.get();
+		if (shapeCenter == null) {
+			return false;
+		}
+		Vec3 shapePosDiff = itemFrame.position().subtract(shapeCenter);
+		return shapePosDiff.dot(normal) > 0;
 	}
 
 	public static List<ItemStack> getFilterItems(ItemFrame filterFrame) {
