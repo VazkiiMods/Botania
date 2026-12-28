@@ -26,6 +26,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +58,7 @@ import org.violetmoon.botania.client.gui.HUDHandler;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
+import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
 import org.violetmoon.botania.common.crafting.StateIngredients;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
@@ -525,7 +527,11 @@ public class ManaPoolBlockEntity extends BlockEntity implements ManaPool, KeyLoc
 			RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
 			ItemStack tablet = new ItemStack(BotaniaItems.MANA_TABLET);
-			ManaTabletItem.setStackCreative(tablet);
+			if (pool.isOutputtingPower()) {
+				poolStack.set(BotaniaDataComponents.RENDER_FULL, Unit.INSTANCE);
+			} else {
+				ManaTabletItem.setMana(tablet, ManaTabletItem.DEFAULT_MAX_MANA);
+			}
 
 			gui.renderItem(tablet, centerX - 31, centerY + 30);
 			gui.renderItem(poolStack, centerX + 15, centerY + 30);

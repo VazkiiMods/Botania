@@ -66,7 +66,7 @@ public class ManaTabletItem extends Item implements CustomCreativeTabContents {
 		return Optional.of(ManaBarTooltip.fromManaItem(stack));
 	}
 
-	protected static void setMana(ItemStack stack, int mana) {
+	public static void setMana(ItemStack stack, int mana) {
 		DataComponentHelper.setIntNonZero(stack, BotaniaDataComponents.MANA, mana);
 	}
 
