@@ -128,13 +128,13 @@ public class DrumOfTheGatheringBlock extends DrumBlock {
 	}
 
 	private static void spawnItem(Mob mob, ItemStack to) {
-		Level world = mob.level();
+		Level level = mob.level();
 		ItemEntity ent = mob.spawnAtLocation(to, 1.0F);
 		if (ent != null) {
 			ent.setDeltaMovement(ent.getDeltaMovement().add(
-					world.random.nextFloat() * 0.05F,
-					(world.random.nextFloat() - world.random.nextFloat()) * 0.1F,
-					(world.random.nextFloat() - world.random.nextFloat()) * 0.1F
+					(level.random.nextDouble() - level.random.nextDouble()) * 0.1,
+					level.random.nextDouble() * 0.05,
+					(level.random.nextDouble() - level.random.nextDouble()) * 0.1
 			));
 		}
 	}
