@@ -12,6 +12,7 @@ package org.violetmoon.botania.common.block.mana;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Shearable;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.MushroomCow;
 import net.minecraft.world.entity.animal.armadillo.Armadillo;
@@ -29,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.common.block.entity.flower.misc.BergamuteBlockEntity;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -73,6 +76,9 @@ public class DrumOfTheGatheringBlock extends DrumBlock {
 			}
 			if (mob instanceof Shearable shearable && !mob.getType().is(BotaniaTags.Entities.DRUM_NO_SHEARING) && shearable.readyForShearing()) {
 				shearables.add(shearable);
+			}
+			if (mob instanceof Bucketable bucketable) {
+				jumpIntoNearbyBucket(bucketable, mob);
 			}
 		}
 
@@ -166,4 +172,39 @@ public class DrumOfTheGatheringBlock extends DrumBlock {
 		}
 	}
 
+	private static void jumpIntoNearbyBucket(Bucketable bucketable, Mob mob) {
+		Level level = mob.level();
+		AABB mobBounds = mob.getBoundingBox();
+
+		List<ItemEntity> bucketItemEntities = level.getEntitiesOfClass(ItemEntity.class,
+				// assume limited mobility out of water
+				mob.isInWater() ? mobBounds.inflate(1) : mobBounds,
+				itemEntity -> itemEntity.getItem().is(Items.WATER_BUCKET) && !itemEntity.getItem().isEmpty()
+				// check line-of-sight if not touching to ensure it's not behind a block
+						&& (mobBounds.intersects(itemEntity.getBoundingBox()) || mob.hasLineOfSight(itemEntity)));
+		if (!bucketItemEntities.isEmpty()) {
+			// [VanillaCopy] Bucketable::bucketMobPickup without all the player interaction logic
+			mob.playSound(bucketable.getPickupSound());
+			ItemStack mobBucket = bucketable.getBucketItemStack();
+			bucketable.saveToBucketTag(mobBucket);
+			mob.discard();
+
+			// find nearest of the water buckets
+			bucketItemEntities.sort(Comparator.comparing(mob::distanceToSqr));
+			ItemEntity waterBucketEntity = bucketItemEntities.getFirst();
+			ItemEntity mobBucketEntity;
+			if (waterBucketEntity.getItem().getCount() > 1) {
+				// unstack this (somehow) stacked water bucket
+				mobBucketEntity = waterBucketEntity.copy();
+				EntityHelper.shrinkItem(waterBucketEntity);
+			} else {
+				mobBucketEntity = waterBucketEntity;
+			}
+			// worth noting: even if we split off a new entity, it did inherit the original bucket's despawn timer
+			mobBucketEntity.setItem(mobBucket);
+			Vec3 vDiff = waterBucketEntity.position().subtract(mob.position()).scale(0.1)
+					.offsetRandom(level.getRandom(), 0.05f);
+			mobBucketEntity.addDeltaMovement(vDiff);
+		}
+	}
 }

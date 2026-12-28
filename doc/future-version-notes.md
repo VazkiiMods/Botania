@@ -183,6 +183,7 @@ Features in older versions are mentioned if there are issues or no real interact
 * Sulfur Cube (can be bucketed, multiplication by splitting and letting the small ones grow up)
   * block physics archetypes
   * entity reaction to redstone power
+  * Drum of the Gathering's bucketing needs an update for non-water mobs
 * beds, signs, and hanging signs use block model rendering (BE renderer only overlays the sign text)
   * new textures may be necessary for livingwood/dreamwood signs
 * Vulkan rendering API (as option for now)
