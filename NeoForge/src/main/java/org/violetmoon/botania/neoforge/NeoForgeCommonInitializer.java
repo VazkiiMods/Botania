@@ -131,6 +131,7 @@ import org.violetmoon.botania.common.handler.ContributorList;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.handler.ManaNetworkHandler;
 import org.violetmoon.botania.common.handler.OrechidManager;
+import org.violetmoon.botania.common.handler.PaintableBlocksManager;
 import org.violetmoon.botania.common.handler.PaintableData;
 import org.violetmoon.botania.common.handler.PixieHandler;
 import org.violetmoon.botania.common.handler.SleepingHandler;
@@ -213,6 +214,7 @@ public class NeoForgeCommonInitializer {
 		PatchouliAPI.get().registerMultiblock(botaniaRL("gaia_ritual"), GaiaGuardianEntity.ARENA_MULTIBLOCK.get());
 
 		OrechidManager.registerListener();
+		PaintableBlocksManager.registerListener();
 		BotaniaRecipeIngredientsCache.registerListener();
 		ConfigDataManagerImpl.registerListener();
 		CraftyCrateBlockEntity.registerListener();
