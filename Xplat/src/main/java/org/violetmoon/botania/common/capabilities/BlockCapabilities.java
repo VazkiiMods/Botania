@@ -54,6 +54,8 @@ import org.violetmoon.botania.common.block.mana.ManaVoidBlock;
 import org.violetmoon.botania.common.block.redstring.VanillaRedStringDispenserTarget;
 import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
 
+import org.jetbrains.annotations.Nullable;
+
 public final class BlockCapabilities {
 
 	public static void registerLookups(ApiIdRegistration registration) {
@@ -150,7 +152,7 @@ public final class BlockCapabilities {
 						BotaniaBlockEntities.RUNIC_ALTAR, BotaniaBlockEntities.LIFE_IMBUER,
 						BotaniaBlockEntities.MANA_SPREADER, BotaniaBlockEntities.TERRESTRIAL_AGGLOMERATION_PLATE
 				),
-				blockApiContext(ManaVoidBlock.ManaReceiverImpl::new, BotaniaBlocks.MANA_VOID)
+				blockApiContext(providerContext(ManaVoidBlock.ManaReceiverImpl::new), BotaniaBlocks.MANA_VOID)
 		));
 
 		registration.register(ManaSparkAttachable.LOOKUP, List.of(
@@ -165,12 +167,13 @@ public final class BlockCapabilities {
 						BotaniaBlockEntities.ANIMATED_TORCH, BotaniaBlockEntities.HOVERING_HOURGLASS,
 						BotaniaBlockEntities.MANA_PRISM
 				),
-				blockApi(DrumBlock.ManaTriggerImpl::new,
+				blockApi(
+						provider(DrumBlock.ManaTriggerImpl::new),
 						BotaniaBlocks.DRUM_OF_THE_CANOPY, BotaniaBlocks.DRUM_OF_THE_GATHERING,
 						BotaniaBlocks.DRUM_OF_THE_WILD
 				),
-				blockApi(ManastormChargeTrigger::new, BotaniaBlocks.MANASTORM_CHARGE),
-				blockApi(ManaDetectorBlock.ManaTriggerImpl::new, BotaniaBlocks.MANA_DETECTOR)
+				blockApi(provider(ManastormChargeTrigger::new), BotaniaBlocks.MANASTORM_CHARGE),
+				blockApi(provider(ManaDetectorBlock.ManaTriggerImpl::new), BotaniaBlocks.MANA_DETECTOR)
 		));
 
 		registration.register(PhantomInkableBlock.LOOKUP, List.of(
@@ -181,7 +184,9 @@ public final class BlockCapabilities {
 		));
 
 		registration.register(RedStringDispenserTarget.LOOKUP, List.of(
-				blockApi(VanillaRedStringDispenserTarget::new, Blocks.DISPENSER, Blocks.DROPPER, Blocks.CRAFTER)
+				blockApi(
+						provider(VanillaRedStringDispenserTarget::new),
+						Blocks.DISPENSER, Blocks.DROPPER, Blocks.CRAFTER)
 		));
 
 		registration.register(Wandable.LOOKUP, List.of(
@@ -197,54 +202,68 @@ public final class BlockCapabilities {
 						BotaniaBlockEntities.POLLIDISIAC, BotaniaBlockEntities.RANNUNCARPUS,
 						BotaniaBlockEntities.RANNUNCARPUS_PETITE
 				),
-				blockApiContext(ForceRelayBlock.ForceRelayWandable::new, BotaniaBlocks.FORCE_RELAY),
+				blockApiContext(providerContext(ForceRelayBlock.ForceRelayWandable::new), BotaniaBlocks.FORCE_RELAY),
 				blockApiContext(ManaEnchanterBlockEntity::createLapisBlockWandable, Blocks.LAPIS_BLOCK)
 		));
 
 		registration.register(WandBindable.LOOKUP, List.of(
 				blockEntityApiSelfContext(bindableFlowers),
 				blockEntityApiSelfContext(BotaniaBlockEntities.LUMINIZER, BotaniaBlockEntities.MANA_SPREADER),
-				blockApiContext(ForceRelayBlock.ForceRelayBindable::new, BotaniaBlocks.FORCE_RELAY)
+				blockApiContext(providerContext(ForceRelayBlock.ForceRelayBindable::new), BotaniaBlocks.FORCE_RELAY)
 		));
 	}
 
 	public static void registerFallbackProviders(ApiProviderRegistration registration) {
 		registration.register(ExoflameHeatable.LOOKUP, List.of(
-				blockEntityApi(FurnaceExoflameHeatable::new,
+				blockEntityFallbackApi(FurnaceExoflameHeatable::new,
 						AbstractFurnaceBlockEntity.class::isInstance)
 		));
 	}
 
 	private BlockCapabilities() {}
 
-	// helper methods
+	// provider wrappers
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(Function<BlockState, A> provider, Block... blocks) {
-		return blockApi((level, pos, state, blockEntity) -> provider.apply(state), blocks);
+	public static <A> BlockRegistrationNoContext.ProviderBlock<A> singleton(A instance) {
+		return (level, pos, state, blockEntity) -> instance;
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(Function<BlockState, A> provider, Predicate<Block> predicate) {
-		return blockApi((level, pos, state, blockEntity) -> provider.apply(state), predicate);
+	public static <A> BlockRegistrationNoContext.ProviderBlock<A> provider(Function<BlockState, @Nullable A> provider) {
+		return (level, pos, state, blockEntity) -> provider.apply(state);
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(BiFunction<Level, BlockPos, A> provider,
-			Block... blocks) {
-		return blockApi((level, pos, state, blockEntity) -> provider.apply(level, pos), blocks);
+	public static <A> BlockRegistrationNoContext.ProviderBlock<A> provider(BiFunction<Level, BlockPos, @Nullable A> provider) {
+		return (level, pos, state, blockEntity) -> provider.apply(level, pos);
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(Function3<Level, BlockPos, BlockState, A> provider,
-			Block... blocks) {
-		return blockApi((level, pos, state, blockEntity) -> provider.apply(level, pos, state), blocks);
+	public static <A> BlockRegistrationNoContext.ProviderBlock<A> provider(Function3<Level, BlockPos, BlockState, @Nullable A> provider) {
+		return (level, pos, state, blockEntity) -> provider.apply(level, pos, state);
 	}
+
+	public static <A, C> BlockRegistrationWithContext.ProviderBlock<A, C> providerContext(BiFunction<Level, BlockPos, @Nullable A> provider) {
+		return (level, pos, state, blockEntity, context) -> provider.apply(level, pos);
+	}
+
+	public static <A, C> BlockRegistrationWithContext.ProviderBlock<A, C> providerContext(Function3<Level, BlockPos, BlockState, @Nullable A> provider) {
+		return (level, pos, state, blockEntity, context) -> provider.apply(level, pos, state);
+	}
+
+	// registration helpers
 
 	public static <A> BlockRegistrationNoContext<A> blockApi(BlockRegistrationNoContext.ProviderBlock<A> provider,
 			Block... blocks) {
 		return BlockRegistrationNoContext.forBlocks(provider, blocks);
 	}
 
-	public static <A> BlockRegistrationNoContext<A> blockApi(BlockRegistrationNoContext.ProviderBlock<A> provider,
+	public static <A> BlockRegistrationNoContext<A> blockFallbackApi(
+			BlockRegistrationNoContext.ProviderBlock<A> provider,
 			Predicate<Block> predicate) {
 		return BlockRegistrationNoContext.forBlockPredicate(provider, predicate);
+	}
+
+	public static <A> BlockRegistrationNoContext<A> blockFallbackApi(
+			BlockRegistrationNoContext.ProviderBlock<A> provider) {
+		return BlockRegistrationNoContext.forAllBlocks(provider);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -253,15 +272,22 @@ public final class BlockCapabilities {
 	}
 
 	@SuppressWarnings("unchecked")
-	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(Function<E, A> provider,
+	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(
+			Function<E, @Nullable A> provider,
 			BlockEntityType<? extends E>... blockEntityType) {
 		return BlockRegistrationNoContext.forBlockEntities(be -> provider.apply((E) be), blockEntityType);
 	}
 
 	@SuppressWarnings("unchecked")
-	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityApi(Function<E, A> provider,
-			Predicate<BlockEntity> predicate) {
+	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityFallbackApi(
+			Function<E, @Nullable A> provider, Predicate<BlockEntity> predicate) {
 		return BlockRegistrationNoContext.forBlockEntityPredicate(be -> provider.apply((E) be), predicate);
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <A, E extends BlockEntity> BlockRegistrationNoContext<A> blockEntityFallbackApi(
+			Function<E, @Nullable A> provider) {
+		return BlockRegistrationNoContext.forAllBlockEntities(be -> provider.apply((E) be));
 	}
 
 	@SuppressWarnings("unchecked")
@@ -269,19 +295,20 @@ public final class BlockCapabilities {
 		return BlockRegistrationNoContext.forBlockEntities(be -> (A) be, blockEntities);
 	}
 
-	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(BiFunction<Level, BlockPos, A> provider,
-			Block... blocks) {
-		return blockApiContext((level, pos, state, blockEntity, context) -> provider.apply(level, pos), blocks);
-	}
-
-	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(
-			Function3<Level, BlockPos, BlockState, A> provider, Block... blocks) {
-		return blockApiContext((level, pos, state, blockEntity, context) -> provider.apply(level, pos, state), blocks);
-	}
-
 	public static <A, C> BlockRegistrationWithContext<A, C> blockApiContext(
 			BlockRegistrationWithContext.ProviderBlock<A, C> provider, Block... blocks) {
 		return BlockRegistrationWithContext.forBlocks(provider, blocks);
+	}
+
+	public static <A, C> BlockRegistrationWithContext<A, C> blockFallbackApiContext(
+			BlockRegistrationWithContext.ProviderBlock<A, C> provider,
+			Predicate<Block> predicate) {
+		return BlockRegistrationWithContext.forBlockPredicate(provider, predicate);
+	}
+
+	public static <A, C> BlockRegistrationWithContext<A, C> blockFallbackApiContext(
+			BlockRegistrationWithContext.ProviderBlock<A, C> provider) {
+		return BlockRegistrationWithContext.forAllBlocks(provider);
 	}
 
 	@SuppressWarnings("unchecked")

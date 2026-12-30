@@ -153,15 +153,19 @@ public final class ItemCapabilities {
 
 	public static void registerFallbackProviders(ApiProviderRegistration registration) {
 		registration.register(ManaItem.LOOKUP, List.of(
-				itemApi(DefaultManaItemImpl::new, stack -> stack.has(BotaniaDataComponents.MAX_MANA))
+				itemFallbackApi(DefaultManaItemImpl::new, stack -> stack.has(BotaniaDataComponents.MAX_MANA))
 		));
 	}
 
 	private ItemCapabilities() {}
 
-	public static <A> ItemRegistrationNoContext<A> itemApi(ItemRegistrationNoContext.Provider<A> provider,
+	public static <A> ItemRegistrationNoContext<A> itemFallbackApi(ItemRegistrationNoContext.Provider<A> provider,
 			Predicate<ItemStack> predicate) {
 		return ItemRegistrationNoContext.forItemPredicate(provider, predicate);
+	}
+
+	public static <A> ItemRegistrationNoContext<A> itemFallbackApi(ItemRegistrationNoContext.Provider<A> provider) {
+		return ItemRegistrationNoContext.forAllItems(provider);
 	}
 
 	public static <A, C> ItemRegistrationWithContext<A, C> itemApi(ItemRegistrationWithContext.Provider<A, C> provider,
