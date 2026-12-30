@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Predicate;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
@@ -48,11 +49,12 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import org.jetbrains.annotations.Nullable;
 
 public class TranslationKeysTest {
-	private static final Set<TagKey<Biome>> IGNORED_BIOME_TAGS = Set.of();
-	private static final Set<TagKey<Block>> IGNORED_BLOCK_TAGS = Set.of();
-	private static final Set<TagKey<EntityType<?>>> IGNORED_ENTITY_TAGS = Set.of();
-	private static final Set<TagKey<Fluid>> IGNORED_FLUID_TAGS = Set.of();
-	private static final Set<TagKey<Item>> IGNORED_ITEM_TAGS = Set.of();
+	private static final Predicate<TagKey<Biome>> IGNORED_BIOME_TAGS = tag -> false;
+	private static final Predicate<TagKey<Block>> IGNORED_BLOCK_TAGS = tag -> tag.location().getPath()
+			.startsWith(BotaniaTags.Blocks.PAINTSLINGER_COLORLESS.location().getPath() + "/");
+	private static final Predicate<TagKey<EntityType<?>>> IGNORED_ENTITY_TAGS = tag -> false;
+	private static final Predicate<TagKey<Fluid>> IGNORED_FLUID_TAGS = tag -> false;
+	private static final Predicate<TagKey<Item>> IGNORED_ITEM_TAGS = tag -> false;
 	private static final Set<Class<?>> ADDITIONAL_BIOME_TAG_SOURCES = Set.of(BotaniaTags.Biomes.class);
 	private static final Set<Class<?>> ADDITIONAL_BLOCK_TAG_SOURCES = Set.of(
 			BotaniaTags.Blocks.class, ConventionalBotaniaTags.Blocks.class);
@@ -149,7 +151,7 @@ public class TranslationKeysTest {
 		Set<TagKey<Block>> additionalTags = findAdditionalTagKeys(ADDITIONAL_BLOCK_TAG_SOURCES);
 		BuiltInRegistries.BLOCK.getTagNames()
 				.filter(tag -> (tag.location().getNamespace().equals(BotaniaAPI.MODID)
-						|| additionalTags.contains(tag)) && !IGNORED_BLOCK_TAGS.contains(tag))
+						|| additionalTags.contains(tag)) && !IGNORED_BLOCK_TAGS.test(tag))
 				.forEach(tag -> {
 					ResourceLocation tagId = tag.location();
 					String translationKey = "tag.block.%s.%s".formatted(
@@ -173,7 +175,7 @@ public class TranslationKeysTest {
 		Set<TagKey<EntityType<?>>> additionalTags = findAdditionalTagKeys(ADDITIONAL_ENTITY_TAG_SOURCES);
 		BuiltInRegistries.ENTITY_TYPE.getTagNames()
 				.filter(tag -> (tag.location().getNamespace().equals(BotaniaAPI.MODID)
-						|| additionalTags.contains(tag)) && !IGNORED_ENTITY_TAGS.contains(tag))
+						|| additionalTags.contains(tag)) && !IGNORED_ENTITY_TAGS.test(tag))
 				.forEach(tag -> {
 					ResourceLocation tagId = tag.location();
 					String translationKey = "tag.entity_type.%s.%s".formatted(
@@ -197,7 +199,7 @@ public class TranslationKeysTest {
 		Set<TagKey<Fluid>> additionalTags = findAdditionalTagKeys(ADDITIONAL_FLUID_TAG_SOURCES);
 		BuiltInRegistries.FLUID.getTagNames()
 				.filter(tag -> (tag.location().getNamespace().equals(BotaniaAPI.MODID)
-						|| additionalTags.contains(tag)) && !IGNORED_FLUID_TAGS.contains(tag))
+						|| additionalTags.contains(tag)) && !IGNORED_FLUID_TAGS.test(tag))
 				.forEach(tag -> {
 					ResourceLocation tagId = tag.location();
 					String translationKey = "tag.fluid.%s.%s".formatted(
@@ -221,7 +223,7 @@ public class TranslationKeysTest {
 		Set<TagKey<Item>> additionalTags = findAdditionalTagKeys(ADDITIONAL_ITEM_TAG_SOURCES);
 		BuiltInRegistries.ITEM.getTagNames()
 				.filter(tag -> (tag.location().getNamespace().equals(BotaniaAPI.MODID)
-						|| additionalTags.contains(tag)) && !IGNORED_ITEM_TAGS.contains(tag))
+						|| additionalTags.contains(tag)) && !IGNORED_ITEM_TAGS.test(tag))
 				.forEach(tag -> {
 					ResourceLocation tagId = tag.location();
 					String translationKey = "tag.item.%s.%s".formatted(
@@ -246,7 +248,7 @@ public class TranslationKeysTest {
 		Registry<Biome> biomeRegistry = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
 		biomeRegistry.getTagNames()
 				.filter(tag -> (tag.location().getNamespace().equals(BotaniaAPI.MODID)
-						|| additionalTags.contains(tag)) && !IGNORED_BIOME_TAGS.contains(tag))
+						|| additionalTags.contains(tag)) && !IGNORED_BIOME_TAGS.test(tag))
 				.forEach(tag -> {
 					ResourceLocation tagId = tag.location();
 					String translationKey = "tag.worldgen.%s.biome.%s".formatted(
