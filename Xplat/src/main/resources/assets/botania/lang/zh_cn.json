@@ -170,6 +170,7 @@
   "botaniamisc.speedrun_category.gaia_i": "打败盖亚I",
   "botaniamisc.speedrun_category.gaia_ii": "打败盖亚II",
   "botaniamisc.speedrun_category.obtain_dreamwood": "获取梦之木",
+  "botaniamisc.speedrun_category.blessing": "祝福%%",
 
 
   "botania.tater_birthday.0": "哇哦，这是给我的吗？",
@@ -228,6 +229,7 @@
   "emi.category.botania.orechid": "凝矿兰",
   "emi.category.botania.orechid_ignem": "炎矿兰",
   "emi.category.botania.marimorphosis": "异构花",
+  "tag.block.botania.agricarnation.always_modifies": "田园康乃馨增益成功时总是改变方块",
 
 
   "tag.block.botania.agricarnation.apply_bonemeal": "田园康乃馨可将该物品作为骨粉使用",
@@ -253,10 +255,12 @@
   "tag.block.botania.fabulous_mana_pools": "神话魔力池",
   "tag.block.botania.fel_blaze_base": "恶魔南瓜头召唤结构方块",
   "tag.block.botania.floating_flowers": "浮空花",
+  "tag.block.botania.flower_position_spoofers": "花朵位置伪装方块",
 
   "tag.block.botania.functional_special_flowers": "功能花",
   "tag.block.botania.functional_floating_flowers": "浮空功能花",
   "tag.block.botania.gaia_guardian_immune": "不影响盖亚仪式的方块",
+  "tag.block.botania.gaia_guardian_forbidden": "盖亚仪式竞技场内禁用",
 
   "tag.block.botania.generating_special_flowers": "产能花",
   "tag.block.botania.generating_floating_flowers": "浮空产能花",
@@ -745,14 +749,17 @@
   "advancement.botania:flowerPickup.desc": "拾取一朵神秘花",
   "advancement.botania:lexiconUse": "現実的論理主義者",
   "advancement.botania:lexiconUse.desc": "打开一本植物魔法辞典并浏览目录",
+  "advancement.botania:generatingFlower": "エレクトリック・マジック",
 
   "advancement.botania:generatingFlower.desc": "在花药台制作一朵产能花",
+  "advancement.botania:manaPoolPickup": "ViViD WAVE",
 
   "advancement.botania:manaPoolPickup.desc": "将稀释魔力池升级为普通的魔力池",
   "advancement.botania:functionalFlower": "有頂天Vivace",
   "advancement.botania:functionalFlower.desc": "做出一朵火红莲来加速魔力生产",
 
   "advancement.botania:tinyPotatoPet.desc": "做出一个小土豆再爱抚它",
+  "advancement.botania:sparkCraft": "LIVEDRIVE",
 
   "advancement.botania:sparkCraft.desc": "制作火花协助传输魔力",
 
@@ -765,10 +772,13 @@
   "advancement.botania:manaBlasterShoot.desc": "合成魔力脉冲枪再发射脉冲",
 
   "advancement.botania:tiaraWings.desc": "制作天翼族之冠并用翅膀装饰它",
+  "advancement.botania:terrasteelPickup": "ダンサーインザダーク",
 
   "advancement.botania:terrasteelPickup.desc": "用泰拉凝聚板制作一块泰拉钢锭",
+  "advancement.botania:elfPortalOpen": "ワールド・コーリング",
 
   "advancement.botania:elfPortalOpen.desc": "打开通往精灵王国的传送门",
+  "advancement.botania:gaiaGuardianKill": "デッドアンドシーク",
 
   "advancement.botania:gaiaGuardianKill.desc": "在盖亚仪式中召唤并击杀一只盖亚守护者",
   "advancement.botania:terrasteelWeaponCraft": "絶境パラノイア",
@@ -777,12 +787,14 @@
   "advancement.botania:kekimurusPickup.desc": "制作一朵贪食花来提供大量魔力",
   "advancement.botania:heiseiDreamPickup": "ヘイセイカタクリズム",
   "advancement.botania:heiseiDreamPickup.desc": "制作一朵平成之梦让怪物们窝里斗",
+  "advancement.botania:dirtRodCraft": "ロクベル",
 
   "advancement.botania:dirtRodCraft.desc": "制作一根泥棍子……哦不，是大地法杖",
   "advancement.botania:spawnerMoverUse": "◯◯◯脱げるもん！",
   "advancement.botania:spawnerMoverUse.desc": "用一个生命聚合器来转移刷怪笼",
 
   "advancement.botania:enderEssenceMake.desc": "收集一瓶末地精华",
+  "advancement.botania:corporeaCraft": "パケットヒーロー",
 
   "advancement.botania:corporeaCraft.desc": "合成一个使用多媒体网络的方块",
   "advancement.botania:cacophoniumCraft": "ノイジーラバーソウル",
@@ -807,6 +819,7 @@
   "advancement.botania:luminizerRide.desc": "制作一些微光并用它来进行传输",
 
   "advancement.botania:manaBombIgnite.desc": "制作一个魔力风暴，并在宽阔的地方点燃它",
+  "advancement.botania:dandelifeonPickup": "ドーナツホール",
 
   "advancement.botania:dandelifeonPickup.desc": "制作一朵启命英来挑战你的心智",
 
@@ -816,23 +829,30 @@
   "advancement.botania:gaiaGuardianNoArmor.desc": "战斗从头至尾不穿任何护甲击杀一只盖亚守护者",
   "advancement.botania:rankSSPick": "六兆年零一夜物语",
   "advancement.botania:rankSSPick.desc": "用SS级的泰拉粉碎者挖穿世界",
+  "advancement.botania:superCorporeaRequest": "いんべーだーがーる",
 
   "advancement.botania:superCorporeaRequest.desc": "成功从多媒体索引处请求单种物品65,536个",
+  "advancement.botania:the_pinkinator": "DECORATOR",
 
   "advancement.botania:the_pinkinator.desc": "使用粉色手炮",
 
   "advancement.botania:gaiaGuardianHardmode": "夢のまにまに",
   "advancement.botania:gaiaGuardianHardmode.desc": "用盖亚仪式II召唤并击败一只强化版的盖亚守护者",
+  "advancement.botania:infiniteFruit": "イノセンティア",
 
   "advancement.botania:infiniteFruit.desc": "获得战利品：禁忌果实",
+  "advancement.botania:kingKey": "マネマネサイコトロピック",
 
   "advancement.botania:kingKey.desc": "获得战利品：王之宝钥",
+  "advancement.botania:flugelEye": "ヤクビョウガミ",
 
   "advancement.botania:flugelEye.desc": "获得战利品：天翼族之眼",
+  "advancement.botania:thorRing": "ワンステップ・レイヤード",
 
   "advancement.botania:thorRing.desc": "获得战利品：托尔之戒",
   "advancement.botania:odinRing": "回忆补时",
   "advancement.botania:odinRing.desc": "获得战利品：奥丁之戒",
+  "advancement.botania:lokiRing": "アリスメティック",
 
   "advancement.botania:lokiRing.desc": "获得战利品：洛基之戒",
 
@@ -1646,6 +1666,7 @@
   "block.botania.potted_spectrolus": "斑斓花盆栽",
   "block.botania.floating_spectrolus": "浮空斑斓花",
   "block.botania.dandelifeon": "启命英",
+  "block.botania.dandelifeon.reference": "这就是人生",
 
   "block.botania.potted_dandelifeon": "启命英盆栽",
   "block.botania.floating_dandelifeon": "浮空启命英",
@@ -2618,6 +2639,7 @@
   "botania.page.pool8": "为了分类，或仅仅是美观，可以手持任意颜色的$(item)染料$(0)右键点击来给池子染色，全部的十六种颜色都是可用的。",
   "botania.page.pool16": "魔力钢",
   "botania.page.pool3": "制作$(item)魔力钢锭$(0)",
+  "botania.page.pool3_crafting": "$(item)魔力钢$(0)块和魔力钢粒",
 
   "botania.page.pool4": "制作$(item)魔力珍珠$(0)",
   "botania.page.pool5": "制作$(item)魔力钻石$(0)",
@@ -3140,6 +3162,8 @@
   "botania.page.brewery15b": "寂静是否随之而来？",
   "botania.page.brewery16a": "一种简单的精酿，它效仿了$(item)伤害吸收药水$(0)，服用后，玩家会被给予与之相仿的效果，使玩家伙的一个$(thing)伤害吸收IV$(0)的效果。",
   "botania.page.brewery16b": "你准会感冒",
+  "botania.page.brewery18a": "一种简单的酿造物，模仿$(item)缓降药水$(0)。饮用后会给予饮用者$(thing)缓降$(0)效果。",
+  "botania.page.brewery18b": "我称它为魔法",
 
 
 
@@ -3726,6 +3750,7 @@
   "botania.page.luminizerTransport0": "$(item)微光$(0)能将玩家或别的实体送入天空、进入一条通向另一个微光的光之通道。$(p)$(item)微光$(0)可以作为方块放置，且需要用$(l:basics/wand)$(item)森林法杖$(0)$(/l)的绑定模式绑定至另一个微光才能生效。右击一个$(item)微光$(0)会将使用者传送到绑定的$(item)微光$(0)所在位置。",
   "botania.page.luminizerTransport2": "微光飞向未来",
   "botania.page.luminizerTransport1": "两个$(item)微光$(0)之间传送距离不大于20米，但你可以通过链接成网络设计一个长距且复杂的路径。$(p)两个$(item)微光$(0)之间只能单向传输，除非相互绑定它们。然而如果这么做就会形成一个死循环。$(p)此外，多个$(item)微光$(0)可以指向一个终点。",
+  "botania.page.luminizerTransport12": "相连的$(item)微光$(0)之间的光之轨迹会发出明亮闪烁的粒子，指示连接的方向。$(p)将$(l:misc/phantom_ink)$(item)幻影墨水$(0)$(/l)涂在连接的源头一端，即可在不影响功能的情况下隐藏光之轨迹的这些可见部分。",
 
   "botania.page.luminizerTransport5": "玩家可以通过右击来使用$(item)微光$(0)。倘若要让动物、掉落物、或是其它什么东西通过，就必须制作$(item)微光发射器$(0)，并将它放置在一个或多个$(item)微光$(0)的旁边。在发射器接收到一个$(thing)红石信号$(0)时，它会将所有站在其上的生物或物品登上相邻的那个$(item)微光$(0)（相邻多个$(item)微光$(0)时则每个实体都会随机选择一个），让他们享受一次愉快的旅行。",
   "botania.page.luminizerTransport6": "強制脫出裝置",
@@ -4165,6 +4190,7 @@
   "botania.subtitle.wand_ding": "森林法杖：叮当作响",
   "botania.subtitle.divaCharm": "女王项链的回声",
   "botania.subtitle.rodOfThePlentifulMantle": "占矿法杖：嗡嗡作响",
+  "botania.subtitle.doit": "做吧！！",
 
   "botania.subtitle.drum": "鼓声隆隆",
   "botania.subtitle.enchanterEnchant": "魔力附魔结束",
@@ -4199,6 +4225,7 @@
   "botania.subtitle.manaBlaster": "魔力脉冲枪：发射",
   "botania.subtitle.manaBlasterCycle": "透镜夹：旋转",
   "botania.subtitle.manaBlasterMisfire": "魔力脉冲枪：走火",
+  "botania.subtitle.mirror_ding": "魔力手镜：叮当作响",
 
   "botania.subtitle.manaPoolCraft": "魔力灌注",
   "botania.subtitle.manufactoryHaloConfigure": "工厂环：叮咚",
@@ -4217,6 +4244,9 @@
   "botania.subtitle.shulkMeNot": "勿落草：爆炸",
   "botania.subtitle.rodOfTheMoltenCore": "炽心法杖：烧炼",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "炽心法杖：噼啪作响",
+  "botania.subtitle.sextant_ding": "盖世六分仪：叮当作响",
+  "botania.subtitle.sextant_start": "盖世六分仪：咔哒作响",
+  "botania.subtitle.sextant_stop": "盖世六分仪：咔哒作响",
 
 
 
