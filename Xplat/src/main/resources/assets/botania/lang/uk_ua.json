@@ -14,6 +14,9 @@
   "stat.botania.corporea_items_requested": "Предмети, запитувані через індекс Корпореї",
   "stat.botania.tiny_potatoes_petted": "Крихітна картопля в мундирах",
   "stat.botania.luminizer_one_cm": "Відстань за допомогою люмінайзера",
+  "stat.botania.mana_pools_cleaned": "Очищено басейнів мани",
+  "stat.botania.mana_lenses_cleaned": "Очищено мана-лінз",
+  "stat.botania.phantom_ink_cleaned": "Змито фантомного чорнила",
 
 
 
@@ -23,6 +26,7 @@
   "botaniamisc.flareColor": "%s Раундів",
   "botaniamisc.outputtingPower": "Віддавати ману предметам",
   "botaniamisc.inputtingPower": "Отримувати ману від предметів",
+  "botaniamisc.creative": "Творчість",
 
   "botaniamisc.invFull": "Ваш інвентар повний.",
   "botaniamisc.composite_lens": "Складено з %s",
@@ -32,6 +36,7 @@
   "botaniamisc.retainer.retain_all": "Зберігати оригінальну кількість запитаних предметів",
   "botaniamisc.retainer.retain_missing": "Зберігати кількість відсутніх предметів",
   "botaniamisc.optifine_warning": "§4[WARNING]§r <Botania>: Optifine detected. Виявлено Optifine. Будь ласка, зверніть увагу, що Optifine спричиняє багато проблем з Botania, і ви можете стикнутися з проблемами, такими як мана не переміщується між квітами та розсіювачами, та відсутність інформації, коли ви тримаєте жезл і дивитеся на мана-басейн або розсіювач. Ми рекомендуємо Sodium як альтернативу для покращення продуктивності Optifine.",
+  "botaniamisc.dev_build_warning": "\u00a74[УВАГА]\u00a7r <Botania>: Зверніть увагу, що ви використовуєте збірку мода для розробки. Вона може містити серйозні помилки, здатні пошкодити ваш світ. Світи, створені або оновлені в цій версії, також можуть некоректно працювати з майбутніми офіційними випусками Botania. (Сподіваємося, ви зробили резервну копію, адже інакше повернути світ до старішої версії неможливо.)",
 
 
   "botaniamisc.creativePool0": "Креативний басейн мани містить нескінченну ману",
@@ -54,6 +59,7 @@
   "botaniamisc.dropTip3": "предмети з вашого інвентарю",
   "botaniamisc.dropTip1": "CTRL-%s скине повний стак",
   "botaniamisc.wandMode.bind": "Режим прив'язки",
+  "botaniamisc.wandMode.binding": "Прив'язка: %s",
 
   "botaniamisc.wandMode.function": "Функціональний режим",
   "botaniamisc.sextantMode.circle": "Режим кола",
@@ -64,6 +70,7 @@
   "botaniamisc.notInfused": "Не вливається",
   "botaniamisc.getALife": "Поживи життя",
   "botaniamisc.floatingPrefix": "Плаває %s",
+  "botaniamisc.pottedPrefix": "%s у горщику",
 
   "botaniamisc.unsetRecipe": "[Немає рецепту] ПКМ, щоб встановити:",
   "botaniamisc.cantCraft": "Недостатньо матеріалів!",
@@ -136,6 +143,26 @@
   "botaniamisc.invalidDodge": "Недійсний пакет",
   "botaniamisc.rannuncarpus.state_sensitive": "Точна відповідність стану",
   "botaniamisc.rannuncarpus.state_insensitive": "Відповідність лише блоку",
+  "botaniamisc.lokiRingLimitReached": "Досягнуто ліміту виділення",
+  "botaniamisc.loonium.not_attuned": "Не налаштовано",
+  "botaniamisc.loonium.attuned": "Налаштовано",
+  "botaniamisc.loonium.attuned_one": "Налаштовано на структуру: %s",
+  "botaniamisc.loonium.attuned_many": "Налаштовано на кілька структур",
+  "botaniamisc.pollidisiac.adult_animals": "Годує дорослих тварин",
+  "botaniamisc.pollidisiac.baby_animals": "Годує дитинчат тварин",
+  "botaniamisc.pollidisiac.all_animals": "Годує всіх тварин",
+  "botaniamisc.catalyst_not_consumed": "(не витрачається)",
+  "botaniamisc.monocle.frame.contains": "%s\u00a7r містить:",
+  "botaniamisc.monocle.frame.additional_stacks": "+ще стаків: %s",
+  "botaniamisc.monocle.repeater.delay": "%s с",
+  "botaniamisc.eye_of_the_ancients.adult_animals": "Рахує дорослих тварин",
+  "botaniamisc.eye_of_the_ancients.baby_animals": "Рахує дитинчат тварин",
+  "botaniamisc.eye_of_the_ancients.all_animals": "Рахує всіх тварин",
+  "botaniamisc.enderPickpocketing": "Скриня Енду гравця %s",
+  "botaniamisc.speedrun_category.gaia_i": "Перемогти Вартівника Ґаї I",
+  "botaniamisc.speedrun_category.gaia_ii": "Перемогти Вартівника Ґаї II",
+  "botaniamisc.speedrun_category.obtain_dreamwood": "Отримати мрійдрево",
+  "botaniamisc.speedrun_category.blessing": "Благословення%%",
 
 
 
@@ -177,6 +204,11 @@
   "botania.tater_birthday.2": "Дуже дякую! Я сподіваюся, що цей рік також був хорошим для вас.",
   "botania.tater_birthday.3": "Завжди пам’ятайте: я вірю в вас, і ви можете зробити все! \u2764",
   "botania.tater_birthday.4": "Юхууу!!!",
+  "botania.tater_birthday.speedrun.0": "Вау, це для мене?",
+  "botania.tater_birthday.speedrun.1": "Але ж сьогодні не мій день народження.",
+  "botania.tater_birthday.speedrun.2": "Усе одно дякую! Сподіваюся, ви задоволені своїм спідраном.",
+  "botania.tater_birthday.speedrun.3": "Завжди пам'ятайте: я вірю у вас, і ви все зможете! ❤",
+  "botania.tater_birthday.speedrun.4": "Юхууу!!!",
 
 
 
@@ -185,6 +217,7 @@
   "botania.tater.my_son": "Ніколи більше не розмовляй ні зі мною, ні з моїм сином.",
   "botania.tater.my_daughter": "Ніколи більше не розмовляй ні зі мною, ні з моєю донькою.",
   "botania.tater.my_child": "Ніколи більше не розмовляй ні зі мною, ні з моєю дитиною.",
+  "botania.tater.my_tomato": "Ніколи більше не розмовляй ні зі мною, ні з моїм помідором.",
 
   "botania.tater.my_children": "Ніколи більше не розмовляй ні зі мною, ні з моїми дітьми.",
   "botania.tater.you_came_to_the_wrong_neighborhood.0": "Слово з шести літер просто для того, щоб Я тримався далі",
@@ -228,6 +261,19 @@
   "emi.category.botania.orechid": "Рудорхідея",
   "emi.category.botania.orechid_ignem": "Рудорхідея палюча",
   "emi.category.botania.marimorphosis": "Чорнобривець перетворень",
+  "tag.block.botania.agricarnation.always_modifies": "Прискорення Агриконвалії завжди змінює блок у разі успіху",
+  "tag.block.botania.agricarnation.apply_bonemeal": "Агриконвалія прискорює ріст як кісткове борошно",
+  "tag.block.botania.agricarnation.growth_candidate": "Може прискорюватися Агриконвалією",
+  "tag.block.botania.agricarnation.growth_excluded": "Не прискорюється Агриконвалією",
+  "tag.block.botania.all_covered_mana_spreaders": "Усі розсіювачі мани з покриттям",
+  "tag.block.botania.all_mana_pools": "Усі басейни мани",
+  "tag.block.botania.corporea_spark_override": "Може тримати іскру Корпореї",
+  "tag.block.botania.covered_elven_mana_spreaders": "Ельфійські розсіювачі мани з покриттям",
+  "tag.block.botania.covered_gaia_mana_spreaders": "Розсіювачі мани Ґаї з покриттям",
+  "tag.block.botania.covered_mana_spreaders": "Розсіювачі мани з покриттям",
+  "tag.block.botania.covered_pulse_mana_spreaders": "Імпульсові розсіювачі мани з покриттям",
+  "tag.block.botania.creative_mana_pools": "Нескінченні басейни мани",
+  "tag.block.botania.diluted_mana_pools": "Розбавлені басейни мани",
 
 
 
@@ -244,6 +290,14 @@
 
   "tag.block.botania.tall_mystical_flowers": "Високі містичні квіти",
   "tag.block.botania.dreamwood_logs": "Колоди мрійдрева",
+  "tag.block.botania.dyed_creative_mana_pools": "Пофарбовані нескінченні басейни мани",
+  "tag.block.botania.dyed_diluted_mana_pools": "Пофарбовані розбавлені басейни мани",
+  "tag.block.botania.dyed_fabulous_mana_pools": "Пофарбовані гарні басейни мани",
+  "tag.block.botania.dyed_mana_pools": "Пофарбовані басейни мани",
+  "tag.block.botania.enchanter_flowers": "Квіти для зачаровувача мани",
+  "tag.block.botania.ender_essence_convertable": "Перетворюється есенцією Енду",
+  "tag.block.botania.fabulous_mana_pools": "Гарні басейни мани",
+  "tag.block.botania.fel_blaze_base": "Основа для фел-пломеня",
 
 
 
@@ -253,16 +307,28 @@
 
 
   "tag.block.botania.floating_flowers": "Квіти, що плавають",
+  "tag.block.botania.flower_position_spoofers": "Підміняє розташування квітки",
 
   "tag.block.botania.functional_special_flowers": "Функціональні спеціальні квіти",
+  "tag.block.botania.functional_floating_flowers": "Функціональні плавучі квіти",
+  "tag.block.botania.gaia_guardian_immune": "Невразливе до Вартівника Ґаї",
+  "tag.block.botania.gaia_guardian_forbidden": "Заборонено на арені ритуалу Ґаї",
 
 
 
   "tag.block.botania.generating_special_flowers": "Генерувальні спеціальні квіти",
+  "tag.block.botania.generating_floating_flowers": "Генерувальні плавучі квіти",
+  "tag.block.botania.spectral_rail_barrier": "Перешкода для примарної рейки",
 
 
   "tag.block.botania.glimmering_dreamwood_logs": "Мерехтливі колоди мрійдрева",
   "tag.block.botania.glimmering_livingwood_logs": "Мерехтливі колоди життєдрева",
+  "tag.block.botania.horn_of_the_canopy_breakable": "Ламається рогом навісу",
+  "tag.block.botania.horn_of_the_covering_breakable": "Ламається рогом покрови",
+  "tag.block.botania.horn_of_the_wild_breakable": "Ламається рогом дикої природи",
+  "tag.block.botania.horn_of_the_wild_immune": "Невразливе до рогу дикої природи",
+  "tag.block.botania.laputa_immobile": "Не переміщується уламком острову Лапута",
+  "tag.block.botania.laputa_no_double_block": "Не вважається подвійним блоком для уламка острову Лапута",
 
 
 
@@ -270,15 +336,32 @@
 
 
   "tag.block.botania.livingwood_logs": "Колоди життєдрева",
+  "tag.block.botania.mana_pools": "Басейни мани",
+  "tag.block.botania.marimorphosis_convertable": "Перетворюється Чорнобривцем перетворень",
+  "tag.block.botania.mineable.vitreous_pickaxe": "Видобувається склоподібним кайлом",
 
 
 
   "tag.block.botania.petite_flowers": "Маленькі квіти",
   "tag.block.botania.misc_special_flowers": "Різні спеціальні квіти",
+  "tag.block.botania.misc_floating_flowers": "Різні плавучі квіти",
+  "tag.block.botania.munchdew_consumable": "Поїдається Плямк-росою",
 
 
   "tag.block.botania.mundane_floating_flowers": "Земні квіти, що плавають",
   "tag.block.botania.small_mystical_flowers": "Містичні квіти",
+  "tag.block.botania.pasture_seed_replaceable": "Замінюється насінням пасовищ",
+  "tag.block.botania.potted_glimmering_flowers": "Мерехтливі квіти в горщиках",
+  "tag.block.botania.potted_mystical_flowers": "Містичні квіти в горщиках",
+  "tag.block.botania.quartz_blocks": "Кварцові блоки",
+  "tag.block.botania.rod_of_the_plentiful_mantle_highlighted": "Підсвічується жезлом великого вкриття",
+  "tag.block.botania.ring_of_the_mantle.affected": "Піддається дії каблучки шахтаря",
+  "tag.block.botania.ring_of_the_mantle.harder": "Твердіший блок для каблучки шахтаря",
+  "tag.block.botania.shields_from_ring_of_magnetization": "Захищає від каблучки намагніченості",
+  "tag.block.botania.shimmering_mushrooms": "Мерехтливі гриби",
+  "tag.block.botania.glimmering_flowers": "Мерехтливі квіти",
+  "tag.block.botania.sheep_edible_grasses": "Трава, яку їдять вівці",
+  "tag.block.botania.single_item_insert": "Вставлення по одному предмету",
 
 
 
@@ -293,6 +376,29 @@
 
   "tag.block.botania.special_floating_flowers": "Спеціальні квіти, що плавають",
   "tag.block.botania.special_flowers": "Спеціальні квіти",
+  "tag.block.botania.terra_plate_base": "Матеріал основи плити агломерації",
+  "tag.block.botania.terraformable": "Піддається тераформуванню",
+  "tag.block.botania.terra_truncator.trunk_blocks": "Блоки стовбура для терарізака",
+  "tag.block.botania.terra_truncator.crown_blocks": "Блоки крони для терарізака",
+  "tag.block.botania.unethical_tnt_check": "Додатковий кандидат для перевірки етичності тротилу",
+  "tag.block.botania.unsupported_platform_disguise": "Не підходить для маскування платформ",
+  "tag.block.botania.unwandable": "Не піддається жезлу лісу",
+  "tag.block.botania.vitreous_pickaxe_silktouched": "Видобувається склоподібним кайлом із шовковим дотиком",
+  "tag.block.botania.weight_lens_affected": "Піддається дії мана-лінзи ваги",
+  "tag.block.botania.wooden_walls": "Дерев'яні стіни",
+  "tag.block.c.cobblestones.metamorphic": "Метаморфічний кругляк",
+  "tag.block.c.cobblestones.metamorphic.solite": "Кругляк з соліту",
+  "tag.block.c.cobblestones.metamorphic.fuchsite": "Кругляк з фукситу",
+  "tag.block.c.cobblestones.metamorphic.mycelite": "Кругляк з міцеліту",
+  "tag.block.c.cobblestones.metamorphic.rosy_talc": "Кругляк з рожевого тальку",
+  "tag.block.c.cobblestones.metamorphic.gneiss": "Кругляк з гнейсу",
+  "tag.block.c.cobblestones.metamorphic.talc": "Кругляк з тальку",
+  "tag.block.c.cobblestones.metamorphic.cataclasite": "Кругляк з катаклазиту",
+  "tag.block.c.cobblestones.metamorphic.lunite": "Кругляк з луніту",
+  "tag.block.c.glass_blocks.mana": "Блоки мана-скла",
+  "tag.block.c.glass_panes.mana": "Мана-скляні панелі",
+  "tag.block.c.storage_blocks.blaze": "Полум'яні сітки",
+  "tag.block.c.storage_blocks.dragonstone": "Блоки дракон-каменю",
 
 
 
@@ -317,8 +423,26 @@
 
 
   "tag.block.c.storage_blocks.elementium": "Блоки елементія",
+  "tag.block.c.storage_blocks.mana_diamond": "Блоки мана-діамантів",
 
   "tag.block.c.storage_blocks.manasteel": "Блоки манасталі",
+  "tag.block.c.storage_blocks.petal": "Блоки пелюсток",
+  "tag.block.c.storage_blocks.petal.black": "Блоки чорних пелюсток",
+  "tag.block.c.storage_blocks.petal.blue": "Блоки синіх пелюсток",
+  "tag.block.c.storage_blocks.petal.brown": "Блоки коричневих пелюсток",
+  "tag.block.c.storage_blocks.petal.cyan": "Блоки бірюзових пелюсток",
+  "tag.block.c.storage_blocks.petal.gray": "Блоки сірих пелюсток",
+  "tag.block.c.storage_blocks.petal.green": "Блоки зелених пелюсток",
+  "tag.block.c.storage_blocks.petal.light_blue": "Блоки блакитних пелюсток",
+  "tag.block.c.storage_blocks.petal.light_gray": "Блоки світло-сірих пелюсток",
+  "tag.block.c.storage_blocks.petal.lime": "Блоки лаймових пелюсток",
+  "tag.block.c.storage_blocks.petal.magenta": "Блоки пурпурових пелюсток",
+  "tag.block.c.storage_blocks.petal.orange": "Блоки помаранчевих пелюсток",
+  "tag.block.c.storage_blocks.petal.pink": "Блоки рожевих пелюсток",
+  "tag.block.c.storage_blocks.petal.purple": "Блоки фіолетових пелюсток",
+  "tag.block.c.storage_blocks.petal.red": "Блоки червоних пелюсток",
+  "tag.block.c.storage_blocks.petal.white": "Блоки білих пелюсток",
+  "tag.block.c.storage_blocks.petal.yellow": "Блоки жовтих пелюсток",
 
 
 
@@ -337,6 +461,21 @@
 
 
   "tag.block.c.storage_blocks.terrasteel": "Блоки терасталі",
+  "tag.entity_type.botania.cocoon.common": "Звичайні істоти з кокона",
+  "tag.entity_type.botania.cocoon.common_aquatic": "Звичайні водні істоти з кокона",
+  "tag.entity_type.botania.cocoon.rare": "Рідкісні істоти з кокона",
+  "tag.entity_type.botania.cocoon.rare_aquatic": "Рідкісні водні істоти з кокона",
+  "tag.entity_type.botania.drum.milkable": "Доїться барабаном зібрання",
+  "tag.entity_type.botania.drum.no_shearing": "Не стрижеться барабаном зібрання",
+  "tag.entity_type.botania.ender_essence_clouds": "Хмари есенції Енду",
+  "tag.entity_type.botania.key_immune": "Невразливі до ключа королівського закону",
+  "tag.entity_type.botania.not_charmable": "Невразливі до шарму діви",
+  "tag.entity_type.botania.portal_bread_immune": "Невразливі до телепортованого хліба",
+  "tag.entity_type.botania.shaded_mesa_no_pickup": "Не піднімаються жезлом затіненої Меси",
+  "tag.fluid.botania.hydroangeas_consumable": "Поглинається Гідрогортензією",
+  "tag.fluid.botania.thermalily_consumable": "Поглинається Термолілією",
+  "tag.item.botania.all_mana_pools": "Усі басейни мани",
+  "tag.item.botania.ancient_wills": "Стародавні волі",
 
 
 
@@ -356,14 +495,26 @@
 
 
   "tag.item.botania.burst_viewers": "Переглядачі сплесків",
+  "tag.item.botania.contributor_headflowers": "Квіти на голову для учасників розробки Botania",
+  "tag.item.botania.creative_mana_pools": "Нескінченні басейни мани",
+  "tag.item.botania.diluted_mana_pools": "Розбавлені басейни мани",
+  "tag.item.botania.dims_floating_flowers": "Приглушує світло плавучих квіток",
+  "tag.item.botania.disposable": "Непотрібна здобич",
 
 
 
 
 
   "tag.item.botania.tall_mystical_flowers": "Високі містичні квіти",
+  "tag.item.botania.dominant_spark_pull_source": "Джерела для домінантної іскри",
 
   "tag.item.botania.dreamwood_logs": "Колоди мрійдрева",
+  "tag.item.botania.dyed_creative_mana_pools": "Пофарбовані нескінченні басейни мани",
+  "tag.item.botania.dyed_diluted_mana_pools": "Пофарбовані розбавлені басейни мани",
+  "tag.item.botania.dyed_fabulous_mana_pools": "Пофарбовані гарні басейни мани",
+  "tag.item.botania.dyed_mana_pools": "Пофарбовані басейни мани",
+  "tag.item.botania.ender_essences": "Есенції Енду",
+  "tag.item.botania.fabulous_mana_pools": "Гарні басейни мани",
 
 
 
@@ -372,15 +523,26 @@
 
   "tag.item.botania.floating_flowers": "Квіти, що плавають",
   "tag.item.botania.functional_special_flowers": "Функціональні спеціальні квіти",
+  "tag.item.botania.functional_floating_flowers": "Функціональні плавучі квіти",
 
   "tag.item.botania.generating_special_flowers": "Генерувальні спеціальні квіти",
+  "tag.item.botania.generating_floating_flowers": "Генерувальні плавучі квіти",
 
   "tag.item.botania.glimmering_dreamwood_logs": "Мерехтливі колоди мрійдрева",
   "tag.item.botania.glimmering_livingwood_logs": "Мерехтливі колоди життєдрева",
+  "tag.item.botania.ignored_by_endoflame": "Ігнорується Жаржиною",
 
   "tag.item.botania.lens": "Лінзи мани",
   "tag.item.botania.lens_glue": "Клей для лінз",
   "tag.item.botania.livingwood_logs": "Колоди життєдрева",
+  "tag.item.botania.loonium_excluded": "Виключено з Лунія",
+  "tag.item.botania.loonium_offhand_equipment": "Спорядження Лунія для другої руки",
+  "tag.item.botania.ring_of_magnetization_ignored": "Ігнорується каблучкою намагніченості",
+  "tag.item.botania.mana_gems": "Мана-самоцвіти",
+  "tag.item.botania.mana_pool_dye_remover": "Змиває барвник із басейну мани",
+  "tag.item.botania.mana_pools": "Басейни мани",
+  "tag.item.botania.mana_powder_source_dusts": "Пил для виготовлення порошку мани",
+  "tag.item.botania.mana_spark_augments": "Іскрові підсилювачі",
 
 
 
@@ -392,6 +554,7 @@
   "tag.item.botania.mana_using_items": "Предмети, що використовують ману",
   "tag.item.botania.petite_flowers": "Маленькі квіти",
   "tag.item.botania.misc_special_flowers": "Різні спеціальні квіти",
+  "tag.item.botania.misc_floating_flowers": "Різні плавучі квіти",
 
   "tag.item.botania.mundane_floating_flowers": "Земні квіти, що плавають",
   "tag.item.botania.small_mystical_flowers": "Містичні квіти",
@@ -412,6 +575,10 @@
   "tag.item.botania.petals.red": "Червоні пелюстки",
   "tag.item.botania.petals.white": "Білі пелюстки",
   "tag.item.botania.petals.yellow": "Жовті пелюстки",
+  "tag.item.botania.petal_apothecaries": "Пелюсткові аптекарі",
+  "tag.item.botania.pickable_block_providers": "Постачальники блоків для вибору",
+  "tag.item.botania.quartz_blocks": "Кварцові блоки",
+  "tag.item.botania.recessive_spark_push_target": "Цілі для рецесивної іскри",
 
 
 
@@ -419,11 +586,28 @@
   "tag.item.botania.rods": "Жезли",
   "tag.item.botania.runes": "Руни",
   "tag.item.botania.seed_apothecary_reagent": "Реагенти для насіння",
+  "tag.item.botania.semi_disposable": "Умовно непотрібна здобич",
+  "tag.item.botania.shimmering_mushrooms": "Мерехтливі гриби",
+  "tag.item.botania.glimmering_flowers": "Мерехтливі квіти",
 
 
 
   "tag.item.botania.special_floating_flowers": "Спеціальні квіти, що плавають",
   "tag.item.botania.special_flowers": "Спеціальні квіти",
+  "tag.item.botania.tool_placeable.axe": "Розміщується мана-сокирами",
+  "tag.item.botania.tool_placeable.pickaxe": "Розміщується мана-кайлами",
+  "tag.item.botania.undims_floating_flowers": "Відновлює світло плавучих квіток",
+  "tag.item.botania.wooden_walls": "Дерев'яні стіни",
+  "tag.item.c.buckets.extrapolating": "Екстраполювальні відра",
+  "tag.item.c.cobblestones.metamorphic": "Метаморфічний кругляк",
+  "tag.item.c.cobblestones.metamorphic.solite": "Кругляк з соліту",
+  "tag.item.c.cobblestones.metamorphic.fuchsite": "Кругляк з фукситу",
+  "tag.item.c.cobblestones.metamorphic.mycelite": "Кругляк з міцеліту",
+  "tag.item.c.cobblestones.metamorphic.rosy_talc": "Кругляк з рожевого тальку",
+  "tag.item.c.cobblestones.metamorphic.gneiss": "Кругляк з гнейсу",
+  "tag.item.c.cobblestones.metamorphic.talc": "Кругляк з тальку",
+  "tag.item.c.cobblestones.metamorphic.cataclasite": "Кругляк з катаклазиту",
+  "tag.item.c.cobblestones.metamorphic.lunite": "Кругляк з луніту",
 
 
 
@@ -439,13 +623,24 @@
 
 
   "tag.item.c.dusts.mana": "Мана порошки",
+  "tag.item.c.dusts.pixie": "Пилок фей",
+  "tag.item.c.gems.blaze_quartz": "Полум'яний кварц",
+  "tag.item.c.gems.smokey_quartz": "Димчастий кварц",
 
 
 
   "tag.item.c.gems.dragonstone": "Дракон-камені",
+  "tag.item.c.gems.elven_quartz": "Ельфійський кварц",
+  "tag.item.c.gems.lavender_quartz": "Лавандовий кварц",
 
 
   "tag.item.c.gems.mana_diamond": "Мана-діаманти",
+  "tag.item.c.gems.mana_pearl": "Перлини мани",
+  "tag.item.c.gems.mana_quartz": "Кварц мани",
+  "tag.item.c.gems.red_quartz": "Червоний кварц",
+  "tag.item.c.gems.sunny_quartz": "Сонячний кварц",
+  "tag.item.c.glass_blocks.mana": "Блоки мана-скла",
+  "tag.item.c.glass_panes.mana": "Мана-скляні панелі",
 
 
 
@@ -453,19 +648,42 @@
 
 
   "tag.item.c.ingots.elementium": "Злитки елементія",
+  "tag.item.c.ingots.gaia": "Злитки Ґаї",
 
   "tag.item.c.ingots.manasteel": "Злитки манасталі",
   "tag.item.c.ingots.terrasteel": "Злитки терасталі",
   "tag.item.c.nuggets.elementium": "Самородки елементія",
   "tag.item.c.nuggets.manasteel": "Самородки манасталі",
   "tag.item.c.nuggets.terrasteel": "Самородки терасталі",
+  "tag.item.c.rods.dreamwood": "Гілки мрійдрева",
+  "tag.item.c.rods.livingwood": "Гілки життєдрева",
+  "tag.item.c.storage_blocks.blaze": "Полум'яні сітки",
+  "tag.item.c.storage_blocks.dragonstone": "Блоки дракон-каменю",
 
 
 
 
   "tag.item.c.storage_blocks.elementium": "Блоки елементія",
+  "tag.item.c.storage_blocks.mana_diamond": "Блоки мана-діамантів",
 
   "tag.item.c.storage_blocks.manasteel": "Блоки манасталі",
+  "tag.item.c.storage_blocks.petal": "Блоки пелюсток",
+  "tag.item.c.storage_blocks.petal.black": "Блоки чорних пелюсток",
+  "tag.item.c.storage_blocks.petal.blue": "Блоки синіх пелюсток",
+  "tag.item.c.storage_blocks.petal.brown": "Блоки коричневих пелюсток",
+  "tag.item.c.storage_blocks.petal.cyan": "Блоки бірюзових пелюсток",
+  "tag.item.c.storage_blocks.petal.gray": "Блоки сірих пелюсток",
+  "tag.item.c.storage_blocks.petal.green": "Блоки зелених пелюсток",
+  "tag.item.c.storage_blocks.petal.light_blue": "Блоки блакитних пелюсток",
+  "tag.item.c.storage_blocks.petal.light_gray": "Блоки світло-сірих пелюсток",
+  "tag.item.c.storage_blocks.petal.lime": "Блоки лаймових пелюсток",
+  "tag.item.c.storage_blocks.petal.magenta": "Блоки пурпурових пелюсток",
+  "tag.item.c.storage_blocks.petal.orange": "Блоки помаранчевих пелюсток",
+  "tag.item.c.storage_blocks.petal.pink": "Блоки рожевих пелюсток",
+  "tag.item.c.storage_blocks.petal.purple": "Блоки фіолетових пелюсток",
+  "tag.item.c.storage_blocks.petal.red": "Блоки червоних пелюсток",
+  "tag.item.c.storage_blocks.petal.white": "Блоки білих пелюсток",
+  "tag.item.c.storage_blocks.petal.yellow": "Блоки жовтих пелюсток",
 
 
 
@@ -484,6 +702,57 @@
 
 
   "tag.item.c.storage_blocks.terrasteel": "Блоки терасталі",
+  "tag.worldgen.botania.biome.marimorphosis_solite_bonus": "Бонус Чорнобривця перетворень до соліту",
+  "tag.worldgen.botania.biome.marimorphosis_fuchsite_bonus": "Бонус Чорнобривця перетворень до фукситу",
+  "tag.worldgen.botania.biome.marimorphosis_mycelite_bonus": "Бонус Чорнобривця перетворень до міцеліту",
+  "tag.worldgen.botania.biome.marimorphosis_rosy_talc_bonus": "Бонус Чорнобривця перетворень до рожевого тальку",
+  "tag.worldgen.botania.biome.marimorphosis_gneiss_bonus": "Бонус Чорнобривця перетворень до гнейсу",
+  "tag.worldgen.botania.biome.marimorphosis_talc_bonus": "Бонус Чорнобривця перетворень до тальку",
+  "tag.worldgen.botania.biome.marimorphosis_cataclasite_bonus": "Бонус Чорнобривця перетворень до катаклазиту",
+  "tag.worldgen.botania.biome.marimorphosis_lunite_bonus": "Бонус Чорнобривця перетворень до луніту",
+  "tag.worldgen.botania.biome.mystical_flower_blocklist": "Містичні квіти не генеруються",
+  "tag.worldgen.botania.biome.mystical_flower_spawnlist": "Генеруються містичні квіти",
+  "tag.worldgen.botania.biome.orechid_deepslate_copper_bonus": "Бонус Рудорхідеї до глибосланцевої мідної руди",
+  "tag.worldgen.botania.biome.orechid_deepslate_emerald_bonus": "Бонус Рудорхідеї до глибосланцевої смарагдової руди",
+  "tag.worldgen.botania.biome.orechid_stone_copper_bonus": "Бонус Рудорхідеї до кам'яної мідної руди",
+  "tag.worldgen.botania.biome.orechid_stone_emerald_bonus": "Бонус Рудорхідеї до кам'яної смарагдової руди",
+  "tag.worldgen.botania.biome.orechid_stone_gold_bonus": "Бонус Рудорхідеї до кам'яної золотої руди",
+  "tag.worldgen.botania.biome.shimmering_mushroom_blocklist": "Мерехтливі гриби не генеруються",
+  "tag.worldgen.botania.biome.shimmering_mushroom_spawnlist": "Генеруються мерехтливі гриби",
+  "structure.minecraft.ancient_city": "Стародавнє місто",
+  "structure.minecraft.bastion_remnant": "Руїни бастіону",
+  "structure.minecraft.buried_treasure": "Закопаний скарб",
+  "structure.minecraft.desert_pyramid": "Пустельна піраміда",
+  "structure.minecraft.end_city": "Місто Енду",
+  "structure.minecraft.fortress": "Фортеця Незеру",
+  "structure.minecraft.igloo": "Іглу",
+  "structure.minecraft.jungle_pyramid": "Піраміда в джунглях",
+  "structure.minecraft.mansion": "Лісовий особняк",
+  "structure.minecraft.mineshaft_mesa": "Шахта в пустищі",
+  "structure.minecraft.mineshaft": "Шахта",
+  "structure.minecraft.monument": "Підводна фортеця",
+  "structure.minecraft.nether_fossil": "Скам'янілість Незеру",
+  "structure.minecraft.ocean_ruin_cold": "Холодні океанські руїни",
+  "structure.minecraft.ocean_ruin_warm": "Теплі океанські руїни",
+  "structure.minecraft.pillager_outpost": "Аванпост розбійників",
+  "structure.minecraft.ruined_portal_desert": "Зруйнований портал у пустелі",
+  "structure.minecraft.ruined_portal_jungle": "Зруйнований портал у джунглях",
+  "structure.minecraft.ruined_portal_mountain": "Зруйнований портал у горах",
+  "structure.minecraft.ruined_portal_nether": "Зруйнований портал у Незері",
+  "structure.minecraft.ruined_portal_ocean": "Зруйнований портал в океані",
+  "structure.minecraft.ruined_portal_swamp": "Зруйнований портал на болоті",
+  "structure.minecraft.ruined_portal": "Зруйнований портал",
+  "structure.minecraft.shipwreck_beached": "Затонулий корабель на березі",
+  "structure.minecraft.shipwreck": "Затонулий корабель",
+  "structure.minecraft.stronghold": "Твердиня",
+  "structure.minecraft.swamp_hut": "Хатина на болоті",
+  "structure.minecraft.trail_ruins": "Руїни стежок",
+  "structure.minecraft.trial_chambers": "Зали випробувань",
+  "structure.minecraft.village_desert": "Пустельне село",
+  "structure.minecraft.village_plains": "Рівнинне село",
+  "structure.minecraft.village_savanna": "Саванове село",
+  "structure.minecraft.village_snowy": "Сніжне село",
+  "structure.minecraft.village_taiga": "Тайгове село",
 
 
 
@@ -708,6 +977,9 @@
 
   "death.attack.botania.relic": "%s було покарано за використання реліквії, яка не належить йому",
   "death.attack.botania.key_explosion": "%2$s потонув %1$s у скарбах",
+  "death.attack.botania.portal_bread_explosion": "%1$s дізнається, що ельфи не люблять хліба",
+  "death.attack.botania.portal_bread_explosion.message": "%1$s дізнається, що %2$s",
+  "death.attack.botania.portal_bread_explosion.link": "ельфи не люблять хліба",
 
 
 
@@ -729,6 +1001,9 @@
   "entity.botania.magic_missile": "Чарівний снаряд",
   "entity.botania.thorn_chakram": "Терновий чакрам",
   "entity.botania.corporea_spark": "Іскра Корпореї",
+  "entity.botania.ender_essence_flask": "Колба есенції Енду",
+  "entity.botania.diluted_ender_essence_cloud": "Хмара розбавленої есенції Енду",
+  "entity.botania.pure_ender_essence_cloud": "Хмара чистої есенції Енду",
 
 
 
@@ -761,6 +1036,7 @@
   "advancement.botania:manaCookieEat.desc": "Настоюйте та їжте смачне печиво всеосяжності",
   "advancement.botania:runePickup": "Дроп-Поп Цукерка",
   "advancement.botania:runePickup.desc": "Використовуйте Рунічний вівтар, щоб створити руну",
+  "advancement.botania:manaBlasterShoot": "M'aider: самотня дівчина",
 
   "advancement.botania:manaBlasterShoot.desc": "Зробіть Мана-бластер та шмальніть з нього",
   "advancement.botania:tiaraWings": "Купідон",
@@ -781,6 +1057,8 @@
   "advancement.botania:dirtRodCraft.desc": "Створіть брудну пали... ой... Жезл Земель",
   "advancement.botania:spawnerMoverUse": "Я можу зняти свій (відредаговано)",
   "advancement.botania:spawnerMoverUse.desc": "Використовуйте Агрегатор життя, щоб транспортувати розсадник монстрів",
+  "advancement.botania:enderEssenceMake": "Імітація повітря",
+  "advancement.botania:enderEssenceMake.desc": "Зберіть колбу есенції Енду",
 
 
   "advancement.botania:corporeaCraft": "Кишеньковий герой",
@@ -844,6 +1122,8 @@
 
   "advancement.botania:tinyPotatoBirthday": "Благословення",
   "advancement.botania:tinyPotatoBirthday.desc": "Відсвяткуйте День народження Картоплика 19 липня",
+  "advancement.botania:allLooniumMobs": "Король",
+  "advancement.botania:allLooniumMobs.desc": "Убийте по одному з усіх монстрів, яких прикликає Луній",
 
 
 
@@ -912,6 +1192,22 @@
   "block.botania.green_mystical_flower": "Містична зелена квітка",
   "block.botania.red_mystical_flower": "Містична червона квітка",
   "block.botania.black_mystical_flower": "Містична чорна квітка",
+  "block.botania.potted_white_mystical_flower": "Містична біла квітка у горщику",
+  "block.botania.potted_orange_mystical_flower": "Містична помаранчева квітка у горщику",
+  "block.botania.potted_magenta_mystical_flower": "Містична пурпурова квітка у горщику",
+  "block.botania.potted_light_blue_mystical_flower": "Містична блакитна квітка у горщику",
+  "block.botania.potted_yellow_mystical_flower": "Містична жовта квітка у горщику",
+  "block.botania.potted_lime_mystical_flower": "Містична лаймова квітка у горщику",
+  "block.botania.potted_pink_mystical_flower": "Містична рожева квітка у горщику",
+  "block.botania.potted_gray_mystical_flower": "Містична сіра квітка у горщику",
+  "block.botania.potted_light_gray_mystical_flower": "Містична світло-сіра квітка у горщику",
+  "block.botania.potted_cyan_mystical_flower": "Містична бірюзова квітка у горщику",
+  "block.botania.potted_purple_mystical_flower": "Містична фіолетова квітка у горщику",
+  "block.botania.potted_blue_mystical_flower": "Містична синя квітка у горщику",
+  "block.botania.potted_brown_mystical_flower": "Містична коричнева квітка у горщику",
+  "block.botania.potted_green_mystical_flower": "Містична зелена квітка у горщику",
+  "block.botania.potted_red_mystical_flower": "Містична червона квітка у горщику",
+  "block.botania.potted_black_mystical_flower": "Містична чорна квітка у горщику",
 
 
 
@@ -940,6 +1236,9 @@
   "block.botania.mossy_petal_apothecary": "Моховитий пелюстковий аптекар",
   "block.botania.livingrock_petal_apothecary": "Живокаміний пелюстковий аптекар",
   "block.botania.deepslate_petal_apothecary": "Глибокосланцевий пелюстковий аптекар",
+  "block.botania.blackstone_petal_apothecary": "Чорнокаміний пелюстковий аптекар",
+  "block.botania.nether_brick_petal_apothecary": "Пелюстковий аптекар з незерської цегли",
+  "block.botania.red_nether_brick_petal_apothecary": "Пелюстковий аптекар з червоної незерської цегли",
 
 
 
@@ -966,6 +1265,22 @@
   "block.botania.stripped_livingwood": "Обтесане життєдрево",
   "block.botania.glimmering_stripped_livingwood": "Мерехтливе обтесане життєдрево",
   "block.botania.mana_spreader": "Розсіювач мани",
+  "block.botania.white_covered_mana_spreader": "Розсіювач мани з білим покриттям",
+  "block.botania.light_gray_covered_mana_spreader": "Розсіювач мани з світло-сірим покриттям",
+  "block.botania.gray_covered_mana_spreader": "Розсіювач мани з сірим покриттям",
+  "block.botania.black_covered_mana_spreader": "Розсіювач мани з чорним покриттям",
+  "block.botania.brown_covered_mana_spreader": "Розсіювач мани з коричневим покриттям",
+  "block.botania.red_covered_mana_spreader": "Розсіювач мани з червоним покриттям",
+  "block.botania.orange_covered_mana_spreader": "Розсіювач мани з помаранчевим покриттям",
+  "block.botania.yellow_covered_mana_spreader": "Розсіювач мани з жовтим покриттям",
+  "block.botania.lime_covered_mana_spreader": "Розсіювач мани з лаймовим покриттям",
+  "block.botania.green_covered_mana_spreader": "Розсіювач мани з зеленим покриттям",
+  "block.botania.cyan_covered_mana_spreader": "Розсіювач мани з бірюзовим покриттям",
+  "block.botania.light_blue_covered_mana_spreader": "Розсіювач мани з блакитним покриттям",
+  "block.botania.blue_covered_mana_spreader": "Розсіювач мани з синім покриттям",
+  "block.botania.purple_covered_mana_spreader": "Розсіювач мани з фіолетовим покриттям",
+  "block.botania.magenta_covered_mana_spreader": "Розсіювач мани з пурпуровим покриттям",
+  "block.botania.pink_covered_mana_spreader": "Розсіювач мани з рожевим покриттям",
 
 
 
@@ -983,6 +1298,22 @@
 
 
   "block.botania.pulse_mana_spreader": "Імпульсовий розсіювач мани",
+  "block.botania.white_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з білим покриттям",
+  "block.botania.light_gray_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з світло-сірим покриттям",
+  "block.botania.gray_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з сірим покриттям",
+  "block.botania.black_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з чорним покриттям",
+  "block.botania.brown_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з коричневим покриттям",
+  "block.botania.red_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з червоним покриттям",
+  "block.botania.orange_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з помаранчевим покриттям",
+  "block.botania.yellow_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з жовтим покриттям",
+  "block.botania.lime_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з лаймовим покриттям",
+  "block.botania.green_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з зеленим покриттям",
+  "block.botania.cyan_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з бірюзовим покриттям",
+  "block.botania.light_blue_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з блакитним покриттям",
+  "block.botania.blue_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з синім покриттям",
+  "block.botania.purple_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з фіолетовим покриттям",
+  "block.botania.magenta_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з пурпуровим покриттям",
+  "block.botania.pink_covered_pulse_mana_spreader": "Імпульсовий розсіювач мани з рожевим покриттям",
 
 
 
@@ -1000,6 +1331,22 @@
 
 
   "block.botania.elven_mana_spreader": "Ельфійський розсіювач мани",
+  "block.botania.white_covered_elven_mana_spreader": "Ельфійський розсіювач мани з білим покриттям",
+  "block.botania.light_gray_covered_elven_mana_spreader": "Ельфійський розсіювач мани з світло-сірим покриттям",
+  "block.botania.gray_covered_elven_mana_spreader": "Ельфійський розсіювач мани з сірим покриттям",
+  "block.botania.black_covered_elven_mana_spreader": "Ельфійський розсіювач мани з чорним покриттям",
+  "block.botania.brown_covered_elven_mana_spreader": "Ельфійський розсіювач мани з коричневим покриттям",
+  "block.botania.red_covered_elven_mana_spreader": "Ельфійський розсіювач мани з червоним покриттям",
+  "block.botania.orange_covered_elven_mana_spreader": "Ельфійський розсіювач мани з помаранчевим покриттям",
+  "block.botania.yellow_covered_elven_mana_spreader": "Ельфійський розсіювач мани з жовтим покриттям",
+  "block.botania.lime_covered_elven_mana_spreader": "Ельфійський розсіювач мани з лаймовим покриттям",
+  "block.botania.green_covered_elven_mana_spreader": "Ельфійський розсіювач мани з зеленим покриттям",
+  "block.botania.cyan_covered_elven_mana_spreader": "Ельфійський розсіювач мани з бірюзовим покриттям",
+  "block.botania.light_blue_covered_elven_mana_spreader": "Ельфійський розсіювач мани з блакитним покриттям",
+  "block.botania.blue_covered_elven_mana_spreader": "Ельфійський розсіювач мани з синім покриттям",
+  "block.botania.purple_covered_elven_mana_spreader": "Ельфійський розсіювач мани з фіолетовим покриттям",
+  "block.botania.magenta_covered_elven_mana_spreader": "Ельфійський розсіювач мани з пурпуровим покриттям",
+  "block.botania.pink_covered_elven_mana_spreader": "Ельфійський розсіювач мани з рожевим покриттям",
 
 
 
@@ -1017,6 +1364,22 @@
 
 
   "block.botania.gaia_mana_spreader": "Розсіювач мани Ґаї",
+  "block.botania.white_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з білим покриттям",
+  "block.botania.light_gray_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з світло-сірим покриттям",
+  "block.botania.gray_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з сірим покриттям",
+  "block.botania.black_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з чорним покриттям",
+  "block.botania.brown_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з коричневим покриттям",
+  "block.botania.red_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з червоним покриттям",
+  "block.botania.orange_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з помаранчевим покриттям",
+  "block.botania.yellow_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з жовтим покриттям",
+  "block.botania.lime_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з лаймовим покриттям",
+  "block.botania.green_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з зеленим покриттям",
+  "block.botania.cyan_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з бірюзовим покриттям",
+  "block.botania.light_blue_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з блакитним покриттям",
+  "block.botania.blue_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з синім покриттям",
+  "block.botania.purple_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з фіолетовим покриттям",
+  "block.botania.magenta_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з пурпуровим покриттям",
+  "block.botania.pink_covered_gaia_mana_spreader": "Розсіювач мани Ґаї з рожевим покриттям",
 
 
 
@@ -1034,6 +1397,22 @@
 
 
   "block.botania.mana_pool": "Басейн мани",
+  "block.botania.white_mana_pool": "Білий басейн мани",
+  "block.botania.orange_mana_pool": "Помаранчевий басейн мани",
+  "block.botania.magenta_mana_pool": "Пурпуровий басейн мани",
+  "block.botania.light_blue_mana_pool": "Блакитний басейн мани",
+  "block.botania.yellow_mana_pool": "Жовтий басейн мани",
+  "block.botania.lime_mana_pool": "Лаймовий басейн мани",
+  "block.botania.pink_mana_pool": "Рожевий басейн мани",
+  "block.botania.gray_mana_pool": "Сірий басейн мани",
+  "block.botania.light_gray_mana_pool": "Світло-сірий басейн мани",
+  "block.botania.cyan_mana_pool": "Бірюзовий басейн мани",
+  "block.botania.purple_mana_pool": "Фіолетовий басейн мани",
+  "block.botania.blue_mana_pool": "Синій басейн мани",
+  "block.botania.brown_mana_pool": "Коричневий басейн мани",
+  "block.botania.green_mana_pool": "Зелений басейн мани",
+  "block.botania.red_mana_pool": "Червоний басейн мани",
+  "block.botania.black_mana_pool": "Чорний басейн мани",
 
 
 
@@ -1052,6 +1431,22 @@
 
   "block.botania.creative_mana_pool": "Нескінченний басейн мани",
   "block.botania.diluted_mana_pool": "Розбавлений басейн мани",
+  "block.botania.white_diluted_mana_pool": "Білий розбавлений басейн мани",
+  "block.botania.orange_diluted_mana_pool": "Помаранчевий розбавлений басейн мани",
+  "block.botania.magenta_diluted_mana_pool": "Пурпуровий розбавлений басейн мани",
+  "block.botania.light_blue_diluted_mana_pool": "Блакитний розбавлений басейн мани",
+  "block.botania.yellow_diluted_mana_pool": "Жовтий розбавлений басейн мани",
+  "block.botania.lime_diluted_mana_pool": "Лаймовий розбавлений басейн мани",
+  "block.botania.pink_diluted_mana_pool": "Рожевий розбавлений басейн мани",
+  "block.botania.gray_diluted_mana_pool": "Сірий розбавлений басейн мани",
+  "block.botania.light_gray_diluted_mana_pool": "Світло-сірий розбавлений басейн мани",
+  "block.botania.cyan_diluted_mana_pool": "Бірюзовий розбавлений басейн мани",
+  "block.botania.purple_diluted_mana_pool": "Фіолетовий розбавлений басейн мани",
+  "block.botania.blue_diluted_mana_pool": "Синій розбавлений басейн мани",
+  "block.botania.brown_diluted_mana_pool": "Коричневий розбавлений басейн мани",
+  "block.botania.green_diluted_mana_pool": "Зелений розбавлений басейн мани",
+  "block.botania.red_diluted_mana_pool": "Червоний розбавлений басейн мани",
+  "block.botania.black_diluted_mana_pool": "Чорний розбавлений басейн мани",
 
 
 
@@ -1069,6 +1464,22 @@
 
 
   "block.botania.fabulous_mana_pool": "Гарний басейн мани",
+  "block.botania.white_fabulous_mana_pool": "Білий гарний басейн мани",
+  "block.botania.orange_fabulous_mana_pool": "Помаранчевий гарний басейн мани",
+  "block.botania.magenta_fabulous_mana_pool": "Пурпуровий гарний басейн мани",
+  "block.botania.light_blue_fabulous_mana_pool": "Блакитний гарний басейн мани",
+  "block.botania.yellow_fabulous_mana_pool": "Жовтий гарний басейн мани",
+  "block.botania.lime_fabulous_mana_pool": "Лаймовий гарний басейн мани",
+  "block.botania.pink_fabulous_mana_pool": "Рожевий гарний басейн мани",
+  "block.botania.gray_fabulous_mana_pool": "Сірий гарний басейн мани",
+  "block.botania.light_gray_fabulous_mana_pool": "Світло-сірий гарний басейн мани",
+  "block.botania.cyan_fabulous_mana_pool": "Бірюзовий гарний басейн мани",
+  "block.botania.purple_fabulous_mana_pool": "Фіолетовий гарний басейн мани",
+  "block.botania.blue_fabulous_mana_pool": "Синій гарний басейн мани",
+  "block.botania.brown_fabulous_mana_pool": "Коричневий гарний басейн мани",
+  "block.botania.green_fabulous_mana_pool": "Зелений гарний басейн мани",
+  "block.botania.red_fabulous_mana_pool": "Червоний гарний басейн мани",
+  "block.botania.black_fabulous_mana_pool": "Чорний гарний басейн мани",
 
 
 
@@ -1124,6 +1535,22 @@
   "block.botania.green_glimmering_flower": "Мерехтлива зелена квітка",
   "block.botania.red_glimmering_flower": "Мерехтлива червона квітка",
   "block.botania.black_glimmering_flower": "Мерехтлива чорна квітка",
+  "block.botania.potted_white_glimmering_flower": "Мерехтлива біла квітка у горщику",
+  "block.botania.potted_orange_glimmering_flower": "Мерехтлива помаранчева квітка у горщику",
+  "block.botania.potted_magenta_glimmering_flower": "Мерехтлива пурпурова квітка у горщику",
+  "block.botania.potted_light_blue_glimmering_flower": "Мерехтлива блакитна квітка у горщику",
+  "block.botania.potted_yellow_glimmering_flower": "Мерехтлива жовта квітка у горщику",
+  "block.botania.potted_lime_glimmering_flower": "Мерехтлива лаймова квітка у горщику",
+  "block.botania.potted_pink_glimmering_flower": "Мерехтлива рожева квітка у горщику",
+  "block.botania.potted_gray_glimmering_flower": "Мерехтлива сіра квітка у горщику",
+  "block.botania.potted_light_gray_glimmering_flower": "Мерехтлива світло-сіра квітка у горщику",
+  "block.botania.potted_cyan_glimmering_flower": "Мерехтлива бірюзова квітка у горщику",
+  "block.botania.potted_purple_glimmering_flower": "Мерехтлива фіолетова квітка у горщику",
+  "block.botania.potted_blue_glimmering_flower": "Мерехтлива синя квітка у горщику",
+  "block.botania.potted_brown_glimmering_flower": "Мерехтлива коричнева квітка у горщику",
+  "block.botania.potted_green_glimmering_flower": "Мерехтлива зелена квітка у горщику",
+  "block.botania.potted_red_glimmering_flower": "Мерехтлива червона квітка у горщику",
+  "block.botania.potted_black_glimmering_flower": "Мерехтлива чорна квітка у горщику",
 
 
 
@@ -1146,64 +1573,92 @@
   "block.botania.elven_gateway_core": "Ядро ельфійських воріт",
   "block.botania.smokey_quartz_block": "Блок димчастого кварцу",
   "block.botania.chiseled_smokey_quartz_block": "Точений димчастий кварцовий блок",
+  "block.botania.smokey_quartz_bricks": "Цегла з димчастого кварцу",
 
   "block.botania.smokey_quartz_pillar": "Стовповий димчастий кварцовий блок",
   "block.botania.smokey_quartz_slab": "Плита з димчастого кварцу",
   "block.botania.smokey_quartz_stairs": "Сходи з димчастого кварцу",
+  "block.botania.smooth_smokey_quartz_block": "Гладкий блок димчастого кварцу",
+  "block.botania.smooth_smokey_quartz_slab": "Плита з гладкого димчастого кварцу",
+  "block.botania.smooth_smokey_quartz_stairs": "Сходи з гладкого димчастого кварцу",
 
 
 
   "block.botania.mana_quartz_block": "Блок кварцу мани",
   "block.botania.chiseled_mana_quartz_block": "Точений блок кварцу мани",
+  "block.botania.mana_quartz_bricks": "Цегла з кварцу мани",
 
   "block.botania.mana_quartz_pillar": "Стовповий блок кварцу мани",
   "block.botania.mana_quartz_slab": "Плита з кварцу мани",
   "block.botania.mana_quartz_stairs": "Сходи з кварцу мани",
+  "block.botania.smooth_mana_quartz_block": "Гладкий блок кварцу мани",
+  "block.botania.smooth_mana_quartz_slab": "Плита з гладкого кварцу мани",
+  "block.botania.smooth_mana_quartz_stairs": "Сходи з гладкого кварцу мани",
 
 
 
   "block.botania.blaze_quartz_block": "Блок полум'яного кварцу",
   "block.botania.chiseled_blaze_quartz_block": "Точений блок полум'яного кварцу",
+  "block.botania.blaze_quartz_bricks": "Цегла з полум'яного кварцу",
 
   "block.botania.blaze_quartz_pillar": "Стовповий блок полум'яного кварцу",
   "block.botania.blaze_quartz_slab": "Плита з полум'яного кварцу",
   "block.botania.blaze_quartz_stairs": "Сходи з полум'яного кварцу",
+  "block.botania.smooth_blaze_quartz_block": "Гладкий блок полум'яного кварцу",
+  "block.botania.smooth_blaze_quartz_slab": "Плита з гладкого полум'яного кварцу",
+  "block.botania.smooth_blaze_quartz_stairs": "Сходи з гладкого полум'яного кварцу",
 
 
 
   "block.botania.lavender_quartz_block": "Блок лавандового кварцу",
   "block.botania.chiseled_lavender_quartz_block": "Точений блок лавандового кварцу",
+  "block.botania.lavender_quartz_bricks": "Цегла з лавандового кварцу",
 
   "block.botania.lavender_quartz_pillar": "Стовповий блок лавандового кварцу",
   "block.botania.lavender_quartz_slab": "Плита з лавандового кварцу",
   "block.botania.lavender_quartz_stairs": "Сходи з лавандового кварцу",
+  "block.botania.smooth_lavender_quartz_block": "Гладкий блок лавандового кварцу",
+  "block.botania.smooth_lavender_quartz_slab": "Плита з гладкого лавандового кварцу",
+  "block.botania.smooth_lavender_quartz_stairs": "Сходи з гладкого лавандового кварцу",
 
 
 
   "block.botania.red_quartz_block": "Блок червоного кварцу",
   "block.botania.chiseled_red_quartz_block": "Точений блок червоного кварцу",
+  "block.botania.red_quartz_bricks": "Цегла з червоного кварцу",
 
   "block.botania.red_quartz_pillar": "Стовповий блок червоного кварцу",
   "block.botania.red_quartz_slab": "Плита з червоного кварцу",
   "block.botania.red_quartz_stairs": "Сходи з червоного кварцу",
+  "block.botania.smooth_red_quartz_block": "Гладкий блок червоного кварцу",
+  "block.botania.smooth_red_quartz_slab": "Плита з гладкого червоного кварцу",
+  "block.botania.smooth_red_quartz_stairs": "Сходи з гладкого червоного кварцу",
 
 
 
   "block.botania.elven_quartz_block": "Блок ельфійського кварцу",
   "block.botania.chiseled_elven_quartz_block": "Точений блок ельфійського кварцу",
+  "block.botania.elven_quartz_bricks": "Цегла з ельфійського кварцу",
 
   "block.botania.elven_quartz_pillar": "Стовповий блок ельфійського кварцу",
   "block.botania.elven_quartz_slab": "Плита з ельфійського кварцу",
   "block.botania.elven_quartz_stairs": "Сходи з ельфійського кварцу",
+  "block.botania.smooth_elven_quartz_block": "Гладкий блок ельфійського кварцу",
+  "block.botania.smooth_elven_quartz_slab": "Плита з гладкого ельфійського кварцу",
+  "block.botania.smooth_elven_quartz_stairs": "Сходи з гладкого ельфійського кварцу",
 
 
 
   "block.botania.sunny_quartz_block": "Блок сонячного кварцу",
   "block.botania.chiseled_sunny_quartz_block": "Точений блок сонячного кварцу",
+  "block.botania.sunny_quartz_bricks": "Цегла з сонячного кварцу",
 
   "block.botania.sunny_quartz_pillar": "Стовповий блок сонячного кварцу",
   "block.botania.sunny_quartz_slab": "Плита з сонячного кварцу",
   "block.botania.sunny_quartz_stairs": "Сходи з сонячного кварцу",
+  "block.botania.smooth_sunny_quartz_block": "Гладкий блок сонячного кварцу",
+  "block.botania.smooth_sunny_quartz_slab": "Плита з гладкого сонячного кварцу",
+  "block.botania.smooth_sunny_quartz_stairs": "Сходи з гладкого сонячного кварцу",
 
 
 
@@ -1228,6 +1683,8 @@
   "block.botania.stripped_livingwood_wall": "Стіна з обтесаного життєдрева",
   "block.botania.livingrock_stairs": "Сходи з життєкаменю",
   "block.botania.livingrock_slab": "Плита з життєкаменю",
+  "block.botania.livingrock_button": "Кнопка з живокаменю",
+  "block.botania.livingrock_pressure_plate": "Натискна плита з живокаменю",
 
 
   "block.botania.livingrock_brick_stairs": "Сходи з цегли з життєкаменю",
@@ -1315,7 +1772,7 @@
   "block.botania.solite_bricks": "Солітові цегли",
   "block.botania.lunite_bricks": "Лунітові цегли",
   "block.botania.rosy_talc_bricks": "Рожеві талькові цегли",
-  "block.botania.chiseled_fuchsite_bricks": "Різьблена цегла фухситу",
+  "block.botania.chiseled_fuchsite_bricks": "Різьблена цегла фукситу",
   "block.botania.chiseled_talc_bricks": "Різьблена цегла тальку",
   "block.botania.chiseled_gneiss_bricks": "Різьблена цегла гнейсу",
   "block.botania.chiseled_mycelite_bricks": "Різьблена цегла міцеліту",
@@ -1323,7 +1780,7 @@
   "block.botania.chiseled_solite_bricks": "Різьблена цегла соліту",
   "block.botania.chiseled_lunite_bricks": "Різьблена цегла луніту",
   "block.botania.chiseled_rosy_talc_bricks": "Різьблена цегла рожевого тальку",
-  "block.botania.fuchsite_stairs": "Сходи з фухситу",
+  "block.botania.fuchsite_stairs": "Сходи з фукситу",
   "block.botania.talc_stairs": "Сходи з тальку",
   "block.botania.gneiss_stairs": "Сходи з гнейсу",
   "block.botania.mycelite_stairs": "Сходи з міцеліту",
@@ -1331,7 +1788,7 @@
   "block.botania.solite_stairs": "сходи з соліту",
   "block.botania.lunite_stairs": "Сходи з луніту",
   "block.botania.rosy_talc_stairs": "Сходи з рожевого тальку",
-  "block.botania.cobbled_fuchsite_stairs": "Сходи з фухситового кругляку",
+  "block.botania.cobbled_fuchsite_stairs": "Сходи з фукситового кругляку",
   "block.botania.cobbled_talc_stairs": "Сходи з талькового кругляку",
   "block.botania.cobbled_gneiss_stairs": "Сходи з гнейсового кругляку",
   "block.botania.cobbled_mycelite_stairs": "Сходи з міцелітового кругляку",
@@ -1339,7 +1796,7 @@
   "block.botania.cobbled_solite_stairs": "Сходи з солітового кругляку",
   "block.botania.cobbled_lunite_stairs": "Сходи з лунітового кругляку",
   "block.botania.cobbled_rosy_talc_stairs": "Сходи з рожевого талькового кругляку",
-  "block.botania.fuchsite_brick_stairs": "Сходи з фухситової цегли",
+  "block.botania.fuchsite_brick_stairs": "Сходи з фукситової цегли",
   "block.botania.talc_brick_stairs": "Сходи з талькової цегли",
   "block.botania.gneiss_brick_stairs": "Сходи з гнейсової цегли",
   "block.botania.mycelite_brick_stairs": "Сходи з міцелітової цегли",
@@ -1347,7 +1804,7 @@
   "block.botania.solite_brick_stairs": "Сходи з солітової цегли",
   "block.botania.lunite_brick_stairs": "Сходи з лунітової цегли",
   "block.botania.rosy_talc_brick_stairs": "Сходи з рожевої талькової цегли",
-  "block.botania.fuchsite_slab": "Плитка з фухситового каменю",
+  "block.botania.fuchsite_slab": "Плитка з фукситового каменю",
   "block.botania.talc_slab": "Плитка з талькового каменю",
   "block.botania.gneiss_slab": "Плитка з гнейсового каменю",
   "block.botania.mycelite_slab": "Плитка з міцелітового каменю",
@@ -1355,7 +1812,7 @@
   "block.botania.solite_slab": "Плитка з солітового каменю",
   "block.botania.lunite_slab": "Плитка з лунітового каменю",
   "block.botania.rosy_talc_slab": "Плитка з рожевого талькового каменю",
-  "block.botania.cobbled_fuchsite_slab": "Плитка з фухситового кругляку",
+  "block.botania.cobbled_fuchsite_slab": "Плитка з фукситового кругляку",
   "block.botania.cobbled_talc_slab": "Плитка з талькового кругляку",
   "block.botania.cobbled_gneiss_slab": "Плитка з гнейсового кругляку",
   "block.botania.cobbled_mycelite_slab": "Плитка з міцелітового кругляку",
@@ -1363,7 +1820,7 @@
   "block.botania.cobbled_solite_slab": "Плитка з солітового кругляку",
   "block.botania.cobbled_lunite_slab": "Плитка з лунітового кругляку",
   "block.botania.cobbled_rosy_talc_slab": "Плитка з рожевого талькового кругляку",
-  "block.botania.fuchsite_brick_slab": "Плитка з фухситової цегли",
+  "block.botania.fuchsite_brick_slab": "Плитка з фукситової цегли",
   "block.botania.talc_brick_slab": "Плитка з талькової цегли",
   "block.botania.gneiss_brick_slab": "Плитка з гнейсової цегли",
   "block.botania.mycelite_brick_slab": "Плитка з міцелітової цегли",
@@ -1371,7 +1828,7 @@
   "block.botania.solite_brick_slab": "Плитка з солітової цегли",
   "block.botania.lunite_brick_slab": "Плитка з лунітової цегли",
   "block.botania.rosy_talc_brick_slab": "Плитка з рожевої талькової цегли",
-  "block.botania.fuchsite_wall": "Стіна з фухситового каменю",
+  "block.botania.fuchsite_wall": "Стіна з фукситового каменю",
   "block.botania.talc_wall": "Стіна з талькового каменю",
   "block.botania.gneiss_wall": "Стіна з гнейсового каменю",
   "block.botania.mycelite_wall": "Стіна з міцелітового каменю",
@@ -1379,7 +1836,7 @@
   "block.botania.solite_wall": "Стіна з солітового каменю",
   "block.botania.lunite_wall": "Стіна з лунітового каменю",
   "block.botania.rosy_talc_wall": "Стіна з рожевого талькового каменю",
-  "block.botania.cobbled_fuchsite_wall": "Стіна з фухситового кругляку",
+  "block.botania.cobbled_fuchsite_wall": "Стіна з фукситового кругляку",
   "block.botania.cobbled_talc_wall": "Стіна з талькового кругляку",
   "block.botania.cobbled_gneiss_wall": "Стіна з гнейсового кругляку",
   "block.botania.cobbled_mycelite_wall": "Стіна з міцелітового кругляку",
@@ -1387,7 +1844,7 @@
   "block.botania.cobbled_solite_wall": "Стіна з солітового кругляку",
   "block.botania.cobbled_lunite_wall": "Стіна з лунітового кругляку",
   "block.botania.cobbled_rosy_talc_wall": "Стіна з рожевого талькового кругляку",
-  "block.botania.fuchsite_brick_wall": "Стіна з фухситової цегли",
+  "block.botania.fuchsite_brick_wall": "Стіна з фукситової цегли",
   "block.botania.talc_brick_wall": "Стіна з талькової цегли",
   "block.botania.gneiss_brick_wall": "Стіна з гнейсової цегли",
   "block.botania.mycelite_brick_wall": "Стіна з міцелітової цегли",
@@ -1395,6 +1852,22 @@
   "block.botania.solite_brick_wall": "Стіна з солітової цегли",
   "block.botania.lunite_brick_wall": "Стіна з лунітової цегли",
   "block.botania.rosy_talc_brick_wall": "Стіна з рожевої талькової цегли",
+  "block.botania.fuchsite_button": "Кнопка з фукситу",
+  "block.botania.talc_button": "Кнопка з тальку",
+  "block.botania.gneiss_button": "Кнопка з гнейсу",
+  "block.botania.mycelite_button": "Кнопка з міцеліту",
+  "block.botania.cataclasite_button": "Кнопка з катаклазиту",
+  "block.botania.solite_button": "Кнопка з соліту",
+  "block.botania.lunite_button": "Кнопка з луніту",
+  "block.botania.rosy_talc_button": "Кнопка з рожевого тальку",
+  "block.botania.fuchsite_pressure_plate": "Натискна плита з фукситу",
+  "block.botania.talc_pressure_plate": "Натискна плита з тальку",
+  "block.botania.gneiss_pressure_plate": "Натискна плита з гнейсу",
+  "block.botania.mycelite_pressure_plate": "Натискна плита з міцеліту",
+  "block.botania.cataclasite_pressure_plate": "Натискна плита з катаклазиту",
+  "block.botania.solite_pressure_plate": "Натискна плита з соліту",
+  "block.botania.lunite_pressure_plate": "Натискна плита з луніту",
+  "block.botania.rosy_talc_pressure_plate": "Натискна плита з рожевого тальку",
 
 
 
@@ -1445,6 +1918,22 @@
   "block.botania.green_shimmering_mushroom": "Зелений мерехтливий гриб",
   "block.botania.red_shimmering_mushroom": "Червоний мерехтливий гриб",
   "block.botania.black_shimmering_mushroom": "Чорний мерехтливий гриб",
+  "block.botania.potted_white_shimmering_mushroom": "Білий мерехтливий гриб у горщику",
+  "block.botania.potted_orange_shimmering_mushroom": "Помаранчевий мерехтливий гриб у горщику",
+  "block.botania.potted_magenta_shimmering_mushroom": "Пурпуровий мерехтливий гриб у горщику",
+  "block.botania.potted_light_blue_shimmering_mushroom": "Блакитний мерехтливий гриб у горщику",
+  "block.botania.potted_yellow_shimmering_mushroom": "Жовтий мерехтливий гриб у горщику",
+  "block.botania.potted_lime_shimmering_mushroom": "Лаймовий мерехтливий гриб у горщику",
+  "block.botania.potted_pink_shimmering_mushroom": "Рожевий мерехтливий гриб у горщику",
+  "block.botania.potted_gray_shimmering_mushroom": "Сірий мерехтливий гриб у горщику",
+  "block.botania.potted_light_gray_shimmering_mushroom": "Світло-сірий мерехтливий гриб у горщику",
+  "block.botania.potted_cyan_shimmering_mushroom": "Бірюзовий мерехтливий гриб у горщику",
+  "block.botania.potted_purple_shimmering_mushroom": "Фіолетовий мерехтливий гриб у горщику",
+  "block.botania.potted_blue_shimmering_mushroom": "Синій мерехтливий гриб у горщику",
+  "block.botania.potted_brown_shimmering_mushroom": "Коричневий мерехтливий гриб у горщику",
+  "block.botania.potted_green_shimmering_mushroom": "Зелений мерехтливий гриб у горщику",
+  "block.botania.potted_red_shimmering_mushroom": "Червоний мерехтливий гриб у горщику",
+  "block.botania.potted_black_shimmering_mushroom": "Чорний мерехтливий гриб у горщику",
 
 
 
@@ -1498,11 +1987,31 @@
   "block.botania.mossy_livingrock_brick_wall": "Стіна з моховитої цегли з життєкаменю",
   "block.botania.livingwood_wall": "Стіна з життєдрева",
   "block.botania.dreamwood_wall": "Стіна з мрійдрева",
-  "block.botania.livingwood_fence": "Парка з життєдрева",
+  "block.botania.livingwood_fence": "Паркан з життєдрева",
   "block.botania.dreamwood_fence": "Паркан з мрійдрева",
+  "block.botania.shimmerwood_fence": "Паркан з мерехтливого дерева",
 
   "block.botania.livingwood_fence_gate": "Хвіртка з життєдрева",
   "block.botania.dreamwood_fence_gate": "Хвіртка з мрійдрева",
+  "block.botania.shimmerwood_fence_gate": "Хвіртка з мерехтливого дерева",
+  "block.botania.dreamwood_button": "Кнопка з мрійдрева",
+  "block.botania.dreamwood_pressure_plate": "Натискна плита з мрійдрева",
+  "block.botania.dreamwood_door": "Двері з мрійдрева",
+  "block.botania.dreamwood_trapdoor": "Люк з мрійдрева",
+  "block.botania.dreamwood_sign": "Табличка з мрійдрева",
+  "block.botania.dreamwood_hanging_sign": "Вивіска з мрійдрева",
+  "block.botania.dreamwood_wall_sign": "Настінна табличка з мрійдрева",
+  "block.botania.dreamwood_wall_hanging_sign": "Настінна вивіска з мрійдрева",
+  "block.botania.shimmerwood_button": "Кнопка з мерехтливого дерева",
+  "block.botania.shimmerwood_pressure_plate": "Натискна плита з мерехтливого дерева",
+  "block.botania.livingwood_button": "Кнопка з життєдрева",
+  "block.botania.livingwood_pressure_plate": "Натискна плита з життєдрева",
+  "block.botania.livingwood_door": "Двері з життєдрева",
+  "block.botania.livingwood_trapdoor": "Люк з життєдрева",
+  "block.botania.livingwood_sign": "Табличка з життєдрева",
+  "block.botania.livingwood_hanging_sign": "Вивіска з життєдрева",
+  "block.botania.livingwood_wall_sign": "Настінна табличка з життєдрева",
+  "block.botania.livingwood_wall_hanging_sign": "Настінна вивіска з життєдрева",
 
 
 
@@ -1566,6 +2075,9 @@
   "block.botania.corporea_block": "Блок Корпореї",
   "block.botania.corporea_slab": "Плита Корпореї",
   "block.botania.corporea_stairs": "Сходи Корпореї",
+  "block.botania.corporea_wall": "Стіна Корпореї",
+  "block.botania.corporea_button": "Кнопка Корпореї",
+  "block.botania.corporea_pressure_plate": "Натискна плита Корпореї",
 
 
 
@@ -1581,6 +2093,9 @@
   "block.botania.shimmerrock": "Мерехтливий камінь",
   "block.botania.shimmerrock_slab": "Плита з мерехтливого каменю",
   "block.botania.shimmerrock_stairs": "Сходи з мерехтливого каменю",
+  "block.botania.shimmerrock_wall": "Стіна з мерехтливого каменю",
+  "block.botania.shimmerrock_button": "Кнопка з мерехтливого каменю",
+  "block.botania.shimmerrock_pressure_plate": "Натискна плита з мерехтливого каменю",
 
 
 
@@ -1598,219 +2113,274 @@
 
   "block.botania.pure_daisy": "Чиста ромашка",
   "block.botania.pure_daisy.reference": "Якого кольору ти хочеш бути?",
+  "block.botania.potted_pure_daisy": "Чиста ромашка у горщику",
 
   "block.botania.floating_pure_daisy": "Плавуча Чиста ромашка",
   "block.botania.manastar": "Зірка мани",
   "block.botania.manastar.reference": "Побажання зірці",
+  "block.botania.potted_manastar": "Зірка мани у горщику",
 
-  "block.botania.floating_manastar": "Зірка мани",
+  "block.botania.floating_manastar": "Плавуча Зірка мани",
 
   "block.botania.endoflame": "Жаржина",
   "block.botania.endoflame.reference": "Ендотермічно реактивний",
+  "block.botania.potted_endoflame": "Жаржина у горщику",
 
   "block.botania.floating_endoflame": "Плавуча Жаржина",
   "block.botania.hydroangeas": "Гідрогортензія",
   "block.botania.hydroangeas.reference": "Просто дружні ракоподібні",
+  "block.botania.potted_hydroangeas": "Гідрогортензія у горщику",
 
   "block.botania.floating_hydroangeas": "Плавуча Гідрогортензія",
   "block.botania.thermalily": "Термолілія",
   "block.botania.thermalily.reference": "Не рекомендується для магів крові",
+  "block.botania.potted_thermalily": "Термолілія у горщику",
 
   "block.botania.floating_thermalily": "Плавуча Термолілія",
   "block.botania.rosa_arcana": "Таємнича троянда",
   "block.botania.rosa_arcana.reference": "Десять синіх куль у кутку",
+  "block.botania.potted_rosa_arcana": "Таємнича троянда у горщику",
 
   "block.botania.floating_rosa_arcana": "Плавуча Таємнича троянда",
   "block.botania.munchdew": "Плямк-роса",
   "block.botania.munchdew.reference": "Чи вважається це канібалізмом?",
+  "block.botania.potted_munchdew": "Плямк-роса у горщику",
 
   "block.botania.floating_munchdew": "Плавуча Плямк-роса",
   "block.botania.entropinnyum": "Ентропінніум",
   "block.botania.entropinnyum.reference": "Поводьтеся обережно",
+  "block.botania.potted_entropinnyum": "Ентропінніум у горщику",
 
   "block.botania.floating_entropinnyum": "Плавучий Ентропінніум",
   "block.botania.kekimurus": "Кекімурус",
   "block.botania.kekimurus.reference": "Ця квітка - брехня",
+  "block.botania.potted_kekimurus": "Кекімурус у горщику",
 
   "block.botania.floating_kekimurus": "Плавучий Кекімурус",
   "block.botania.gourmaryllis": "Гурмариліс",
   "block.botania.gourmaryllis.reference": "Як неприємно",
+  "block.botania.potted_gourmaryllis": "Гурмариліс у горщику",
 
   "block.botania.floating_gourmaryllis": "Плавучий Гурмариліс",
   "block.botania.narslimmus": "Нарцислиз",
   "block.botania.narslimmus.reference": "Що це? Це все липке",
+  "block.botania.potted_narslimmus": "Нарцислиз у горщику",
 
   "block.botania.floating_narslimmus": "Плавучий Нарцислиз",
   "block.botania.spectrolus": "Спектродіолус",
   "block.botania.spectrolus.reference": "Наживаючись на ненависті",
+  "block.botania.potted_spectrolus": "Спектродіолус у горщику",
 
   "block.botania.floating_spectrolus": "Плавучий Спектродіолус",
   "block.botania.dandelifeon": "Кульбаба життя",
+  "block.botania.potted_dandelifeon": "Кульбаба життя у горщику",
 
 
   "block.botania.floating_dandelifeon": "Плавуча Кульбаба життя",
   "block.botania.rafflowsia": "Квітозбір",
   "block.botania.rafflowsia.reference": "Жахлива пастка",
+  "block.botania.potted_rafflowsia": "Квітозбір у горщику",
 
   "block.botania.floating_rafflowsia": "Плавучий Квітозбір",
   "block.botania.shulk_me_not": "Незашалкерутка",
   "block.botania.shulk_me_not.reference": "Справді це відчуваю",
+  "block.botania.potted_shulk_me_not": "Незашалкерутка у горщику",
 
   "block.botania.floating_shulk_me_not": "Плавуча Незашалкерутка",
 
   "block.botania.bellethorne": "Шиподзвоник",
   "block.botania.bellethorne.reference": "Поцілунок троянди",
+  "block.botania.potted_bellethorne": "Шиподзвоник у горщику",
 
   "block.botania.floating_bellethorne": "Плавучий Шиподзвоник",
   "block.botania.bellethorne_petite": "Шиподзвоник мініатюрний",
   "block.botania.bellethorne_petite.reference": "Поцілунок троянди",
+  "block.botania.potted_bellethorne_petite": "Шиподзвоник мініатюрний у горщику",
 
   "block.botania.floating_bellethorne_petite": "Плавучий Шиподзвоник мініатюрний",
   "block.botania.dreadthorne": "Жахокактус",
   "block.botania.dreadthorne.reference": "Просто укол",
+  "block.botania.potted_dreadthorne": "Жахокактус у горщику",
 
   "block.botania.floating_dreadthorne": "Плавучий Жахокактус",
   "block.botania.heisei_dream": "Мрія Хейсея",
   "block.botania.heisei_dream.reference": "Хейсей хейсей",
+  "block.botania.potted_heisei_dream": "Мрія Хейсея у горщику",
 
   "block.botania.floating_heisei_dream": "Плавуча Мрія Хейсея",
   "block.botania.tigerseye": "Тигрове око",
   "block.botania.tigerseye.reference": "Кишеньковий тигр",
+  "block.botania.potted_tigerseye": "Тигрове око у горщику",
 
   "block.botania.floating_tigerseye": "Плавуче Тигрове око",
   "block.botania.jaded_amaranthus": "Нефритовий амарант",
   "block.botania.jaded_amaranthus.reference": "За це загинуло подружжя",
+  "block.botania.potted_jaded_amaranthus": "Нефритовий амарант у горщику",
 
   "block.botania.floating_jaded_amaranthus": "Плавучий Нефритовий амарант",
   "block.botania.orechid": "Рудорхідея",
   "block.botania.orechid.reference": "Я бачу, що ти там зробив",
+  "block.botania.potted_orechid": "Рудорхідея у горщику",
 
   "block.botania.floating_orechid": "Плавуча Рудорхідея",
   "block.botania.orechid_ignem": "Рудорхідея палюча",
   "block.botania.orechid_ignem.reference": "Червоні, як троянди",
+  "block.botania.potted_orechid_ignem": "Рудорхідея палюча у горщику",
 
   "block.botania.floating_orechid_ignem": "Плавуча Рудорхідея палюча",
   "block.botania.fallen_kanade": "Полеглий Канаде",
   "block.botania.fallen_kanade.reference": "Я не ангел",
+  "block.botania.potted_fallen_kanade": "Полеглий Канаде у горщику",
 
   "block.botania.floating_fallen_kanade": "Плавучий Полеглий Канаде",
   "block.botania.exoflame": "Спалахайстра",
   "block.botania.exoflame.reference": "Екзотермічна реактивність",
+  "block.botania.potted_exoflame": "Спалахайстра у горщику",
 
   "block.botania.floating_exoflame": "Плавуча Спалахайстра",
   "block.botania.agricarnation": "Агриконвалія",
   "block.botania.agricarnation.reference": "Носіть 25 квітня",
+  "block.botania.potted_agricarnation": "Агриконвалія у горщику",
 
   "block.botania.floating_agricarnation": "Плавуча Агриконвалія",
   "block.botania.agricarnation_petite": "Агриконвалія мініатюрна",
   "block.botania.agricarnation_petite.reference": "Носіть 25 квітня",
+  "block.botania.potted_agricarnation_petite": "Агриконвалія мініатюрна у горщику",
 
   "block.botania.floating_agricarnation_petite": "Плавуча Агриконвалія мініатюрна",
   "block.botania.hopperhock": "Воронкальва",
   "block.botania.hopperhock.reference": "Це все вливається в нього",
+  "block.botania.potted_hopperhock": "Воронкальва у горщику",
 
   "block.botania.floating_hopperhock": "Плавуча Воронкальва",
   "block.botania.hopperhock_petite": "Воронкальва мініатюрна",
   "block.botania.hopperhock_petite.reference": "Це все вливається в нього",
+  "block.botania.potted_hopperhock_petite": "Воронкальва мініатюрна у горщику",
 
   "block.botania.floating_hopperhock_petite": "Плавуча Воронкальва мініатюрна",
   "block.botania.tangleberrie": "Плутосальвія",
   "block.botania.tangleberrie_petite": "Плутосальвія мініатюрна",
   "block.botania.tangleberrie.reference": "Сковороди заборонені",
   "block.botania.tangleberrie_petite.reference": "Сковороди заборонені",
+  "block.botania.potted_tangleberrie": "Плутосальвія у горщику",
 
   "block.botania.floating_tangleberrie": "Плавуча Плутосальвія",
+  "block.botania.potted_tangleberrie_petite": "Плутосальвія мініатюрна у горщику",
 
   "block.botania.floating_tangleberrie_petite": "Плавуча Плутосальвія мініатюрна",
   "block.botania.jiyuulia": "Джіюуля",
   "block.botania.jiyuulia_petite": "Джіюуля мініатюрна",
   "block.botania.jiyuulia.reference": "Крила свободи",
   "block.botania.jiyuulia_petite.reference": "Крила свободи",
+  "block.botania.potted_jiyuulia": "Джіюуля у горщику",
 
   "block.botania.floating_jiyuulia": "Плавуча Джіюуля",
+  "block.botania.potted_jiyuulia_petite": "Джіюуля мініатюрна у горщику",
 
   "block.botania.floating_jiyuulia_petite": "Плавуча Джіюуля мініатюрна",
   "block.botania.rannuncarpus": "Ранункарпус",
   "block.botania.rannuncarpus.reference": "Це зручно",
+  "block.botania.potted_rannuncarpus": "Ранункарпус у горщику",
 
   "block.botania.floating_rannuncarpus": "Плавучий Ранункарпус",
   "block.botania.rannuncarpus_petite": "Ранункарпус мініатюрний",
   "block.botania.rannuncarpus_petite.reference": "Це зручно",
+  "block.botania.potted_rannuncarpus_petite": "Ранункарпус мініатюрний у горщику",
 
   "block.botania.floating_rannuncarpus_petite": "Плавучий Ранункарпус мініатюрний",
   "block.botania.hyacidus": "Кислотний гіацинт",
   "block.botania.hyacidus.reference": "Якщо не ходити, то не боляче",
+  "block.botania.potted_hyacidus": "Кислотний гіацинт у горщику",
 
   "block.botania.floating_hyacidus": "Плавучий Кислотний гіацинт",
   "block.botania.pollidisiac": "Пилкозодіак",
   "block.botania.pollidisiac.reference": "Птахи і бджоли",
+  "block.botania.potted_pollidisiac": "Пилкозодіак у горщику",
 
   "block.botania.floating_pollidisiac": "Плавучий Пилкозодіак",
   "block.botania.clayconia": "Глинольон",
   "block.botania.clayconia.reference": "Рупії не включені",
+  "block.botania.potted_clayconia": "Глинольон у горщику",
 
   "block.botania.floating_clayconia": "Плавучий Глинольон",
   "block.botania.clayconia_petite": "Глинольон мініатюрний",
   "block.botania.clayconia_petite.reference": "Рупії не включені",
+  "block.botania.potted_clayconia_petite": "Глинольон мініатюрний у горщику",
 
   "block.botania.floating_clayconia_petite": "Плавучий Глинольон мініатюрний",
   "block.botania.loonium": "Луній",
   "block.botania.loonium.reference": "Тримайте його над головою",
+  "block.botania.potted_loonium": "Луній у горщику",
 
   "block.botania.floating_loonium": "Плавучий Луній",
   "block.botania.daffomill": "Нарцимлин",
   "block.botania.daffomill.reference": "Помічник кухаря",
+  "block.botania.potted_daffomill": "Нарцимлин у горщику",
 
   "block.botania.floating_daffomill": "Плавучий Нарцимлин",
   "block.botania.vinculotus": "Живолотос",
   "block.botania.vinculotus.reference": "Абсолютно додаткова утиліта",
+  "block.botania.potted_vinculotus": "Живолотос у горщику",
 
   "block.botania.floating_vinculotus": "Плавучий Живолотос",
   "block.botania.spectranthemum": "Спектрантемума",
   "block.botania.spectranthemum.reference": "В оболонці",
+  "block.botania.potted_spectranthemum": "Спектрантемума у горщику",
 
   "block.botania.floating_spectranthemum": "Плавуча Спектрантемума",
   "block.botania.medumone": "Меданемона",
   "block.botania.medumone.reference": "Тверда, як камінь",
+  "block.botania.potted_medumone": "Меданемона у горщику",
 
   "block.botania.floating_medumone": "Плавуча Меданемона",
   "block.botania.marimorphosis": "Чорнобривець перетворень",
   "block.botania.marimorphosis.reference": "U-M-R",
+  "block.botania.potted_marimorphosis": "Чорнобривець перетворень у горщику",
 
   "block.botania.floating_marimorphosis": "Плавучий Чорнобривець перетворень",
   "block.botania.marimorphosis_petite": "Чорнобривець перетворень мініатюрний",
   "block.botania.marimorphosis_petite.reference": "U-M-R",
+  "block.botania.potted_marimorphosis_petite": "Чорнобривець перетворень мініатюрний у горщику",
 
   "block.botania.floating_marimorphosis_petite": "Плавучий Чорнобривець перетворень мініатюрний",
   "block.botania.bubbell": "Булькодзвоник",
   "block.botania.bubbell.reference": "І свистіть",
+  "block.botania.potted_bubbell": "Булькодзвоник у горщику",
 
   "block.botania.floating_bubbell": "Плавучий Булькодзвоник",
   "block.botania.bubbell_petite": "Булькодзвоник мініатюрний",
   "block.botania.bubbell_petite.reference": "І свистіть",
+  "block.botania.potted_bubbell_petite": "Булькодзвоник мініатюрний у горщику",
 
   "block.botania.floating_bubbell_petite": "Плавучий Булькодзвоник мініатюрний",
   "block.botania.solegnolia": "Солегнолія",
   "block.botania.solegnolia.reference": "Усі ваші магніти належать нам",
+  "block.botania.potted_solegnolia": "Солегнолія у горщику",
 
   "block.botania.floating_solegnolia": "Плавуча Солегнолія",
   "block.botania.solegnolia_petite": "Солегнолія мініатюрна",
   "block.botania.solegnolia_petite.reference": "Усі ваші магніти належать нам",
+  "block.botania.potted_solegnolia_petite": "Солегнолія мініатюрна у горщику",
 
   "block.botania.floating_solegnolia_petite": "Плавуча Солегнолія мініатюрна",
   "block.botania.bergamute": "Бергамовч",
   "block.botania.bergamute.reference": "Мій рот на замку",
+  "block.botania.potted_bergamute": "Бергамовч у горщику",
 
   "block.botania.floating_bergamute": "Плавучий Бергамовч",
   "block.botania.labellia": "Лабелія",
   "block.botania.labellia.reference": "Друга за складністю проблема інженера",
+  "block.botania.potted_labellia": "Лабелія у горщику",
 
   "block.botania.floating_labellia": "Плавуча Лабелія",
   "block.botania.daybloom_motif": "Мотив деньцвіту",
+  "block.botania.potted_daybloom_motif": "Мотив деньцвіту у горщику",
 
   "block.botania.nightshade_motif": "Мотив пасльону",
+  "block.botania.potted_nightshade_motif": "Мотив пасльону у горщику",
 
   "block.botania.hydroangeas_motif": "Мотив гідрогортензії",
+  "block.botania.potted_hydroangeas_motif": "Мотив гідрогортензії у горщику",
 
   "block.botania.daybloom_motif.description": "Декоративна квітка минулої епохи",
   "block.botania.hydroangeas_motif.description": "Декоративна, не в'яне",
@@ -1926,7 +2496,7 @@
   "item.botania.manasteel_chestplate": "Нагрудник з манасталі",
   "item.botania.manasteel_leggings": "Наголінники з манасталі",
   "item.botania.manasteel_boots": "Чоботи з манасталі",
-  "item.botania.manasteel_pickaxe": "Кало з манасталі",
+  "item.botania.manasteel_pickaxe": "Кайло з манасталі",
   "item.botania.manasteel_shovel": "Лопата з манасталі",
   "item.botania.manasteel_axe": "Сокира з манасталі",
   "item.botania.manasteel_hoe": "Мотика з манасталі",
@@ -2049,6 +2619,8 @@
   "item.botania.corporea_spark": "Іскра Корпореї",
   "item.botania.master_corporea_spark": "Головна іскра Корпореї",
   "item.botania.creative_corporea_spark": "Творча іскра Корпореї",
+  "item.botania.diluted_ender_essence": "Розбавлена есенція Енду",
+  "item.botania.pure_ender_essence": "Чиста есенція Енду",
 
 
   "item.botania.livingwood_bow": "Лук з життєдрева",
@@ -2089,6 +2661,7 @@
   "item.botania.mana_string": "Мана-нитка",
   "item.botania.ring_of_correction": "Каблучка виправлення",
   "item.botania.flower_pouch": "Квітковий мішечок",
+  "item.botania.petal_pouch": "Пелюстковий мішечок",
 
   "item.botania.phantom_ink": "Фантомне чорнило",
   "item.botania.mana_pool_minecart": "Вагонетка з басейном мани",
@@ -2172,6 +2745,13 @@
 
   "item.botania.scathed_music_disc_1.desc": "Kain Vinosec - Витримай порожнечу",
   "item.botania.scathed_music_disc_2.desc": "Kain Vinosec - Борись за спокій",
+  "item.botania.botania_banner_pattern": "Візерунок стяга",
+  "item.botania.materials_banner_pattern": "Візерунок стяга",
+  "item.botania.materials_banner_pattern.desc": "Матеріали",
+  "item.botania.spark_augments_banner_pattern": "Візерунок стяга",
+  "item.botania.spark_augments_banner_pattern.desc": "Іскрові підсилювачі",
+  "item.botania.tools_banner_pattern": "Візерунок стяга",
+  "item.botania.tools_banner_pattern.desc": "Інструменти",
 
 
 
@@ -2438,24 +3018,34 @@
   "block.minecraft.banner.botania.sword.white": "Білий меч",
 
   "botania.category.basics": "Основи та механіка",
+  "botania.category.basics.description": "З чого почати і до чого прагнути ботаніку-початківцю.",
 
   "botania.category.mana": "Маніпуляція маною",
+  "botania.category.mana.description": "Способи збирати, розподіляти та іншим чином керувати цим дуже важливим ресурсом.",
 
   "botania.category.functionalFlowers": "Функціональна флора",
+  "botania.category.functionalFlowers.description": "Використання квітів і мани для автоматизації або спрощення різних завдань.",
 
   "botania.category.generationFlowers": "Генерувальна флора",
+  "botania.category.generationFlowers.description": "Різні способи перетворювати ресурси на ману за допомогою квітів.$(p)(Якщо щось здається складним, зазвичай воно варте зусиль.)",
 
   "botania.category.devices": "Природні апарати",
+  "botania.category.devices.description": "Прості, але потужні пристрої, що допомагають досягати різних цілей, зазвичай з можливістю автоматизації.",
 
   "botania.category.tools": "Містичні предмети",
+  "botania.category.tools.description": "Інструменти, зброя та броня з магічних ресурсів.",
 
   "botania.category.baubles": "Брелоки та аксесуари",
+  "botania.category.baubles.description": "Прикраси, які можна спорядити: і декоративні, і функціональні. Вони захищають, полегшують пересування або допомагають інакше.",
 
   "botania.category.ender": "Артефакти Ендера",
+  "botania.category.ender.description": "Використання властивостей порожнечі Енду для кращої автоматизації та інших переваг.",
 
   "botania.category.alfhomancy": "Ельфомансія",
+  "botania.category.alfhomancy.description": "Здобуття передових ботанічних знань за допомогою іншого світу.",
 
   "botania.category.misc": "Різне",
+  "botania.category.misc.description": "Різноманітні корисні відомості.",
 
 
 
@@ -2472,11 +3062,11 @@
   "botania.tagline.gardenOfGlass": "Ваш новий виклик",
   "botania.page.gardenOfGlass0": "У $(2)Саді зі скла$(0) ніхто не чує, як ти кричиш.$(p)Ти сам у космосі.$(p)Як це захопливо.",
   "botania.page.gardenOfGlass1": "$(2)Сад зі скла$(0) — це режим skyblock для Botania. Він орієнтований більше на гравців, які мають певний досвід роботи з модом, але якщо ви новачок у ньому, ви все одно можете спробувати.$(p)Більшість функцій $(thing)Botania$(0) такі самі, як і на землі, але було внесено деякі налаштування, щоб забезпечити ігровий процес у стилі Skyblock, які перераховані на наступних сторінках.",
-  "botania.page.gardenOfGlass2": "Після появи в $(item)Саді зі скла$(0) ви знайдете $(item)Живе коріння$(0) під ногами. З них можна створити $(item)Саджанці$(0) і $(l:basics/flowers)$(item)Квіткове добриво$(0)$(/l), або просто використовувати як $(item)Кісткове борошно$ (0). Натиснувши ПКМ на блок $(item)Землі$(0) або $(item)Трави$(0) порожньою рукою, ви пориєтесь у ґрунті, заходячи $(item)Гальки$(0); їх можна перетворити на $(item)Кругляк$(0). Заповнити $(l:basics/apothecary)$(item)Пелюстковий аптекар$(0)$(/l) можна за допомогою $(item)Чаші$(0), яку, у свою чергу, можна заповнити, клацнувши ПКМ по воді.",
+  "botania.page.gardenOfGlass2": "Після появи в $(item)Саді зі скла$(0) ви знайдете $(item)Живе коріння$(0) під ногами. З них можна створити $(item)Саджанці$(0) і $(l:basics/flowers)$(item)Квіткове добриво$(0)$(/l), або просто використовувати як $(item)Кісткове борошно$(0). Клацнувши Шифт+ПКМ по блоку $(item)Землі$(0) або $(item)Трави$(0) порожньою рукою, ви пориєтесь у ґрунті, знаходячи $(item)Гальки$(0); їх можна перетворити на $(item)Кругляк$(0). Заповнити $(l:basics/apothecary)$(item)Пелюстковий аптекар$(0)$(/l) можна за допомогою $(item)Чаші$(0), яку, у свою чергу, можна заповнити, клацнувши ПКМ по воді.",
   "botania.page.gardenOfGlass3": "Утворення $(item)Саджанців$(0)",
   "botania.page.gardenOfGlass4": "Утворення $(l:basics/flowers)$(item)Квіткового добрива$(0)$(/l)",
   "botania.page.gardenOfGlass5": "Утворення $(item)Кругляку$(0)",
-  "botania.page.gardenOfGlass6": "Окрім цього, деякі речі в Botania були змінені, щоб відповідати геймплею Skyblock: $(l:functional_flowers/orechid)$(item)Рудорхідею$(0)$(/l) легше зробити, швидше та інше $ (річ)Мана$(0)-ефективний; $(l:devices/cocoon)$(item)Кокон капризу$(0)$(/l) і $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l) мають прості рецепти; $(l:misc/blaze_mesh)$(item)Полум'яна сітка$(0)$(/l), яку можна очистити в $(item)Обсидіан$(0), виготовляється з порошку замість стрижнів; насіння дині і гарбуза можуть випасти з високої трави; квіткове добриво дає більше врожаю за один раз; і додано деякі додаткові рецепти.",
+  "botania.page.gardenOfGlass6": "Окрім цього, деякі речі в Botania були змінені, щоб відповідати геймплею Skyblock: $(l:functional_flowers/orechid_gog)$(item)Рудорхідею$(0)$(/l) легше зробити, вона швидша й значно ефективніше витрачає $(thing)Ману$(0); $(l:devices/cocoon_gog)$(item)Кокон капризу$(0)$(/l) і $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l) мають простіші рецепти; $(l:misc/blaze_mesh)$(item)Полум'яна сітка$(0)$(/l), яку можна очистити в $(item)Обсидіан$(0), виготовляється з порошку замість стрижнів; насіння дині і гарбуза можуть випасти з високої трави; квіткове добриво дає більше врожаю за один раз; і додано деякі додаткові рецепти.",
   "botania.page.gardenOfGlass7": "Утворення $(item)Тростини$(0)",
   "botania.page.gardenOfGlass8": "Утворення $(item)Кульок слизу$(0)",
   "botania.page.gardenOfGlass13": "Наповнення $(item)Призмарину$(0)",
@@ -2496,13 +3086,13 @@
   "botania.tagline.flowers": "Коріння вашого навчання",
   "botania.page.flowers0": "По всьому світу ви можете натрапити на велику різноманітність $(item)Містичних квітів$(0). Помітити ці квіти неважко, оскільки вони світяться та виблискують.$(p)Вони бувають $(thing)16$(0) різних кольорів.$(p)Ці квіти також можна вирощувати $(item)Квітковим добривом$(0) (читати далі).",
   "botania.page.flowers1": "Квіти, скільки сягає око...",
-  "botania.page.flowers2": "Ці квіти можна зірвати задля $(item)Містичних пелюсток$(0), які використовуються для створення магічних інструментів і рослин.$(p)Натиснувши ПКМ пелюсткою на землі, $(thing)її закопують$(0), змушуючи випромінювати частинки.$(p)Ці пелюстки також можна подрібнити у відповідні $(item)Барвники$(0).",
+  "botania.page.flowers2": "Ці квіти можна зірвати задля $(item)Містичних пелюсток$(0), які використовуються для створення магічних інструментів і рослин.$(p)Натиснувши ПКМ пелюсткою на землі, $(thing)її закопують$(0), змушуючи випромінювати частинки.",
   "botania.page.flowers17": "Ці пелюстки також можна подрібнити до відповідних $(item)Фарб$(0).",
   "botania.page.flowers14": "Містична пелюстка",
   "botania.page.flowers3": "Зривання пелюсток з квітів.",
   "botania.page.flowers15": "Барвник",
   "botania.page.flowers5": "Подрібнення пелюсток у фарбу.",
-  "botania.page.flowers6": "Змішавши $(item)Барвник$(0) з крихтою $(item)Кісткового борошна$(0), ви створите інший тип добрива. Це $(item)Квіткове добриво$(0) виростить кілька $(item)Містичних квітів$(0) неподалік, якщо у вас їх колись не вистачить.",
+  "botania.page.flowers6": "Змішавши $(item)Барвник$(0) з крихтою $(item)Кісткового борошна$(0), ви створите інший тип добрива. Це $(item)Квіткове добриво$(0) виростить кілька $(item)Містичних квітів$(0) неподалік, якщо у вас їх колись не вистачить.$(p)Залежно від ґрунту, на додачу до квітів (або замість них) можуть вирости $(l:misc/mushrooms)$(item)Мерехтливі гриби$(0)$(/l).",
   "botania.page.flowers8": "Спрацює будь-яка комбінація типових квіткових речовин",
   "botania.page.flowers18": "Також є деякі вищі варіанти типових $(item)Містичних Квітів$(0) по всьому світу. З них можна зібрати подвійну кількість пелюсток порівняно зі звичайними квітами.$(p)Високі варіанти квітів можна створити вручну, шляхом удобрення $(item)Містична Квітка$(0) або $(item)Зариблену Пелюстку$(0) $(item)Кістковим борошном$(0).$(p)Якщо ви помічаєте, що закінчується якийсь конкретний колір, спробуйте закопати пелюстку того кольору і використати на ній $(item)Кісткове борошно$(0).",
   "botania.page.flowers11": "Готуйтеся до неприємностей",
@@ -2525,8 +3115,14 @@
   "botania.page.pureDaisy0": "$(item)Чиста ромашка$(0) не просто найпростіша, а найважливіша квітка, яку може мати ботанік.$(p)Ця квітка очистить будь-яке $(item)Дерево$(0) і $(item)Камінь$(0) (як показано на наступній сторінці) на їхні очищені аналоги, $(item)Життєдрево$(0) і $(item)Життєкамінь$(0). Ці ресурси є важливими матеріалами для виготовлення протягом усієї кар’єри ботаніка.",
   "botania.page.pureDaisy1": "Просто дайте їй $(thing)хвилину$(0) або близько того...",
   "botania.page.pureDaisy3": "Чисте полотно, щоб почати свою пригоду",
+  "botania.page.pureDaisyLivingWood": "Навіть оброблені різновиди $(item)Життєдрева$(0) можна повернути до $(item)Колод життєдрева$(0)",
 
   "botania.page.pureDaisy4": "Кілька інших блоків також можна очистити, розмістивши їх навколо квітки. Хоча ці рецепти не такі унікальні та важливі, як живі блоки, вони все ж можуть стати в нагоді.",
+  "botania.page.pureDaisyCompactingIce.title": "Ущільнення льоду",
+  "botania.page.pureDaisyCompactingIce": "Робимо речі крутішими й холоднішими",
+  "botania.page.pureDaisyNetherResources": "Очищення ресурсів $(thing)Незеру$(0)",
+  "botania.page.pureDaisyObsidian": "Створення $(item)Обсидіану$(0) з $(l:misc/blaze_mesh)$(item)Полум'яної сітки$(0)$(/l)",
+  "botania.page.pureDaisyCalcite": "Очищення $(item)Сталактитового блока$(0) до $(item)Кальциту$(0)",
 
 
 
@@ -2542,7 +3138,7 @@
 
   "botania.entry.runeAltar": "Рунічний вівтар",
   "botania.tagline.runeAltar": "Створіть руни для сильніших квітів і предметів",
-  "botania.page.runeAltar21": "Створення рун — складна тема, але важлива для просування кар’єри будь-якого ботаніка. Однак цей спосіб потребує твердого розуміння концепції $(речі)Маніпуляції маною$(0). Перш ніж продовжувати далі, прочитайте важливі записи (ті, що виділені $(o)курсивом$()) у цьому розділі $(l:basics/lexicon)$(item)Лексики Ботанії$(0)$(/l), може виявитися корисним.",
+  "botania.page.runeAltar21": "Створення рун — складна тема, але важлива для просування кар’єри будь-якого ботаніка. Однак цей спосіб потребує твердого розуміння концепції $(thing)Маніпуляції маною$(0). Перш ніж продовжувати далі, прочитайте важливі записи (ті, що виділені $(o)курсивом$()) у цьому розділі $(l:basics/lexicon)$(item)Лексики Ботанії$(0)$(/l), може виявитися корисним.",
   "botania.page.runeAltar0": "$(item)Руни$(0) — життєво важливі компоненти складних магічних пристроїв або флори, створені на $(item)Рунічному вівтарі$(0).$(p)Для використання $(item)Рунічного вівтаря$(0) , почніть із розміщення (клацанням ПКМ) компонентів руни, яку ви хочете створити, на вівтарі.",
   "botania.page.runeAltar1": "Направте $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l) із запасом $(thing)Мани$(0) на вівтар і дозвольте $(thing)Мані$(0) протекти.$(p)Ваш жезл покаже вам шлях передачі; повинно бути очевидно, коли вівтар отримав достатньо $(thing)Мани$(0). Коли це станеться, просто скиньте шматок $(l:basics/pure_daisy)$(item)Життєкаменя$(0)$(/l) на вівтар, а потім скористайтеся жезлом на ньому, щоб зібрати свою руну.",
   "botania.page.runeAltar2": "Утворення $(item)Рунічного вівтаря$(0).",
@@ -2583,6 +3179,10 @@
   "botania.page.flowerBag0": "Фізичні закони щодо $(thing)Інвентарю$(0) у нашому світі дещо спотворені. Завдяки цьому носити безліч квітів різних кольорів може стати справжньою проблемою. На щастя, $(item)Квітковий мішечок$(0) подбає про всі ці проблеми. Він зберігає до одного стека кожного кольору $(l:basics/flowers)$(item)Містичних квітів$(0)$(/l) і $(item)Високих аналогів$(0), він пасивно збирає будь-які ці квіти в себе.",
   "botania.page.flowerBag2": "Квіти не будуть підібрані мішечком, якщо мішечок тримається вашою основною рукою.$(p)Крім того, ПКМ мішечком на $(item)Скрині$(0) або іншому інвентарі скине всі квіти туди.",
   "botania.page.flowerBag1": "Він приблизно такого ж розміру всередині (підходять будь-які кольори)",
+  "botania.entry.petalPouch": "Пелюстковий мішечок",
+  "botania.tagline.petalPouch": "Коли з декором уже покінчено",
+  "botania.page.petalPouch0": "Виявляється, якщо додати трохи $(l:mana/pool#mana_dust)$(item)Порошку мани$(0)$(/l) до тканини $(l:basics/flower_pouch)$(item)Квіткового мішечка$(0)$(/l), усі $(l:basics/flowers)$(item)Містичні квіти$(0)$(/l) в ньому розпадаються, залишаючи лише пелюстки.$(p)Шифт+ПКМ вмикає та вимикає автоматичне підбирання квітів $(item)Пелюстковим мішечком$(0). В іншому він працює так само, як квітковий мішечок, але для пелюсток і $(l:misc/mushrooms)$(item)Мерехтливих грибів$(0)$(/l).",
+  "botania.page.petalPouch_crafting": "Натяк на автоматичне створення",
 
 
 
@@ -2615,9 +3215,10 @@
   "botania.page.pool10": "Утворення $(item)Розбавленого басейну мани$(0)",
   "botania.page.pool14": "$(item)Розбавлений басейн мани$(0) може бути корисним як невеликий буфер для квітки або системи, яка не використовує багато $(thing)Мани$(0), оскільки звичайний басейн містить $(o)забагато$(). Завдяки цьому показники $(thing)Мани$(0) для звичайного басейну будуть не дуже точними: через його масштаб розмір відображеної смуги у звичайному басейні буде збільшуватися дуже повільно.",
   "botania.page.pool2": "Кидання певних ресурсів у $(item)Басейн мани$(0) призведе до їх наповнення $(thing)Маною$(0), перетворюючи їх на більш магічно корисні форми, наприклад $(item)Манасталь$(0) або $(item)Перлини мани$(0).$(p)$(thing)Жезл лісу$(0) може зчитувати рівні $(item)Мани$(0) у басейні, подібно до $(l:mana/spreader)$(item)Розсіювача мани$(0)$(/l). $(item)Компаратор$(0) також може виводити сигнал на основі відсотка заповнення.",
-  "botania.page.pool8": "Натиснувши ПКМ будь-яким кольором $(item)барвника$(0) на басейні, ви отримаєте басейн цього кольору; для прикраси або легшого маркування.",
+  "botania.page.pool8": "Якщо клацнути ПКМ по басейну $(item)Містичною пелюсткою$(0) будь-якого кольору, він набуде цього кольору: для прикраси або легшого маркування. Змити колір можна $(item)Грудкою глини$(0) або в казані з водою.",
   "botania.page.pool16": "Манасталь",
   "botania.page.pool3": "Наповнення $(item)Манасталі$(0)",
+  "botania.page.pool3_crafting": "Блоки та самородки $(item)Манасталі$(0)",
 
   "botania.page.pool4": "Наповнення $(item)Перлин мани$(0)",
   "botania.page.pool5": "Наповнення $(item)Мана-діамантів$(0)",
@@ -2666,7 +3267,7 @@
   "botania.page.lens2": "$(thing)Фарбування$(0) лінз!",
   "botania.page.lens3": "$(item)Веселкові лінзи$(0) вперед!",
   "botania.page.lens4": "Але лінзи призначені не лише для вишуканих кольорів – їх можна оновити за допомогою різноманітних матеріалів, щоб створити різноманітні ефекти за допомогою їх $(thing)Сплесків мани$(0).$(p)Майте на увазі, що звичайний $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l) має вказувати на блок, що отримує $(thing)Ману$(0), щоб стріляти. $(l:mana/redstone_spreader)$(item)Імпульсовий розсіювач мани$(0)$(/l) рекомендується замість цього для певних лінз.$(p)Блоки, такі як $(item)Воронки$(0), можуть додавати або знімати лінзи розсіювачів.",
-  "botania.page.lens5": "Однак інколи однієї $(item)Мана-лінзи$(0) на розповсюджувачі просто недостатньо. Якщо об’єднати дві лінзи за допомогою $(item)Кульки слизу$(0) на верстаку, їх буде об’єднано в одну лінзу з ефектами обох.$(p)Перша використана лінза визначає вигляд і колір кінцевої лінзи. Зауважте, що деякі комбінації не працюватимуть, і ви не можете поєднувати дві лінзи одного типу.",
+  "botania.page.lens5": "Однак інколи однієї $(item)Мана-лінзи$(0) на розсіювачі просто недостатньо. Якщо об’єднати дві лінзи за допомогою $(item)Кульки слизу$(0) або $(item)Пляшки меду$(0) на верстаку, їх буде об’єднано в одну лінзу з ефектами обох.$(p)Перша використана лінза визначає вигляд і колір кінцевої лінзи. Зауважте, що деякі комбінації не працюватимуть, і ви не можете поєднувати дві лінзи одного типу.",
   "botania.page.lens6": "$(item)Лінза швидкості$(0) значно збільшить швидкість, з якою подорожує $(thing)Сплеск мани$(0), але за рахунок початкової потужності та швидшої $(thing)Втрати мани$(0) .",
   "botania.page.lens7": "Лінза швидкості",
   "botania.page.lens8": "$(item)Лінза потенції$(0) подвоює кількість $(thing)Мани$(0), яку може містити $(thing)Сплеск мани$(0); однак промінь рухається повільніше, а коли він починає втрачати ману, робить це набагато швидше.",
@@ -2761,7 +3362,7 @@
   "botania.entry.poolCart": "Мана на колесах",
   "botania.tagline.poolCart": "Не веб-фреймворк",
   "botania.page.poolCart0": "Що може бути простіше способу транспортування $(thing)Мани$(0) на великі відстані, ніж прикріплення $(l:mana/pool)$(item)Басейну мани$(0)$(/l) до $(item)Вагонетки$(0)? Це просто! Подібно до інших типів візків у більшості аспектів, $(item)Вагонетка з Басейном мани$(0) може зберігати та транспортувати, ну, $(thing)Ману$(0). На рейках.$(p)Розбивши візок із $(thing)Маною$(0) у ньому, ви втратите всю $(thing)Ману$(0), тому будьте обережні.",
-  "botania.page.poolCart1": "Передача $(thing)Мани$(0) між вагонеткою і басейном здійснюється за допомогою $(item)Мана-помп$(0). Вони можуть дивитися в будь-якому з чотирьох напрямків світу та передаватимуть $(thing)Ману$(0) між суміжним басейном на колесах та басейном на протилежному боці. Швидкість передачі надзвичайно висока завдяки механічній природі помпи - настільки швидка, що можливе переповнення, яке може спричинити $(thing)Втрату мани$(0) вартістю до цілого розбавленого басейну.",
+  "botania.page.poolCart1": "Передача $(thing)Мани$(0) між вагонеткою і басейном здійснюється за допомогою $(item)Мана-помп$(0). Вони можуть дивитися в будь-якому з чотирьох напрямків світу та передаватимуть $(thing)Ману$(0) між суміжним басейном та вагонеткою з басейном на протилежному боці.$(p)Швидкість передачі надзвичайно висока завдяки механічній природі помпи - настільки швидка, що можливе переповнення, яке може спричинити $(thing)Втрату мани$(0) вартістю до цілого розбавленого басейну.",
   "botania.page.poolCart2": "$(thing)Мана$(0) буде витікати з синього боку помпи в напрямку стрілки.$(p)Помпу можна вимкнути за допомогою сигналу редстоуна, а прикріплений $(item)Компаратор$(0) вимірює кількість $(thing)Мани$(0) у візку.$(p)Нарешті, вагонетка з басейном служить виключно для транспортування, і не може отримувати, надсилати, передавати або наповнювати будь-які предмети $(thing)Маною$(0) з неї.",
   "botania.page.poolCart3": "Люблю паровозики",
   "botania.page.poolCart4": "Це не труба",
@@ -2794,7 +3395,7 @@
 
   "botania.entry.flowerSpeed": "Модулювання затримки",
   "botania.tagline.flowerSpeed": "Зміна часу роботи квітів",
-  "botania.page.flowerSpeed0": "Багато $(thing)Функціональної флори$(0) взаємодіє із опалими предметами; певні ґрунти можуть гарантувати, що вони роблять це в правильному порядку. Висаджування квітки на $(item)Підзол$(0) додасть невелику затримку, перш ніж вона зможе взаємодіяти з опалими предметами, дозволяючи «розставити пріоритети» в системі сортування. Посадка квітки на $(item)Міцелії$(0) призведе до більшої затримки.",
+  "botania.page.flowerSpeed0": "Багато $(thing)Функціональної флори$(0) взаємодіє із викинутими предметами; певні ґрунти можуть гарантувати, що вони роблять це в правильному порядку.$(p)Висаджування квітки на $(item)Підзол$(0) додасть невелику затримку, перш ніж вона зможе взаємодіяти з викинутими предметами, дозволяючи створити своєрідну систему «пріоритетів». Посадка квітки на $(item)Міцелії$(0) призведе до більшої затримки.",
   "botania.page.flowerSpeed1": "Використання цієї системи також поширюється на $(l:misc/shiny_flowers)$(item)Квіти, що плавають$(0)$(/l), через використання $(item)Бореального насіння$(0) і $(item)Заразних спор$(0).$(p)Отримано дві квітки з однаковою (або без) затримки, $(thing)Генерувальна флора$(0) (наприклад, $(l:generating_flowers/endoflame)$(item)Жаржина$(0)$(/l)) забере предмет перед $(thing)Функціональною$(0) (наприклад, $(l:functional_flowers/hopperhock)$(item)Воронкальва$(0)$(/l)). Для двох квіток одного сорту, це секрет для всіх.",
 
   "botania.entry.jadedAmaranthus": "Нефритовий амарант",
@@ -2852,7 +3453,7 @@
   "botania.entry.hopperhock": "Воронкальва",
   "botania.tagline.hopperhock": "Підбирає предмети",
   "botania.page.hopperhock0": "$(item)Воронкальва$(0) просто збирає предмети навколо себе та розміщує їх у сусідніх інвентарях (наприклад, $(item)Скринях$(0)). $(thing)Мана$(0) є необов’язковою, але збільшить діапазон квітки, якщо вона надана.$(p)Розміщення $(item)Рамок$(0) на суміжних інвентарях укаже, які предмети можуть, а які не можуть входити в них.",
-  "botania.page.hopperhock1": "Будь-який інвентар без суміжних $(item)Рамок$(0) може приймати будь-які предмети, але позначений інвентар матиме пріоритет.$(p)Правило, що використовується для сортування предметів, можна змінити, клацнувши ПКМ (або використовуючи $(item)Роздавач$(0)) на квітці з $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) у $(thing)Режимі функцій$(0) .",
+  "botania.page.hopperhock1": "Непорожній предмет-контейнер, як-от $(l:basics/flower_pouch)$(item)Квітковий мішечок$(0)$(/l), у $(item)Сяйній рамці$(0) фільтрує за своїм вмістом, а не за самим предметом.$(p)Будь-який інвентар без суміжних $(item)Рамок$(0) може приймати будь-які предмети, але позначений інвентар матиме пріоритет.$(p)Правило, що використовується для сортування предметів, можна змінити, клацнувши Шифт+ПКМ (або використовуючи $(item)Роздавач$(0)) по квітці $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) у $(thing)Функціональному режимі$(0).",
   "botania.page.hopperhock2": "$(o)Голодні-голодні квіти$().",
 
   "botania.entry.tangleberrie": "Плутосальвія",
@@ -2885,6 +3486,7 @@
   "botania.tagline.pollidisiac": "Змушує тварин розмножуватися",
   "botania.page.pollidisiac0": "Тварини люблять їсти. Це все, що вони насправді роблять. Як не дивно, але вони їдять лише те, чим їх годують.$(p)$(item)Пилкозодіак$(0) просто зробить це; він використовує ману, щоб годувати тварин у радіусі найближчими харчами на землі ($(item)Пшениця$(0), $(item)Морква$(0) тощо), надаючи їм $(o)кращий настрій$().",
   "botania.page.pollidisiac1": "$(o)Пекельна кухня$().",
+  "botania.page.pollidisiac2": "Клацання Шифт+ПКМ (або $(item)Роздавачем$(0)) по квітці $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) у $(thing)Функціональному режимі$(0) перемикає, кого годує квітка: лише дорослих, лише дитинчат чи всіх тварин.",
 
 
   "botania.entry.clayconia": "Глинольон",
@@ -2894,7 +3496,8 @@
 
   "botania.entry.loonium": "Луній",
   "botania.tagline.loonium": "Викликає здобич підземелля",
-  "botania.page.loonium0": "Будь-який шукач пригод знає, що $(thing)Підземелля$(0) може містити цінні смаколики. $(item)Луній$(0), отримавши трохи $(thing)мани$(0), викличе ці предмети, щоб їх зібрали авантюристи.$(p)Однак є підступ: кожен предмет тримається монстром, який захищає його. Ці монстри надзвичайно сильні, але після вбивства вони віддадуть свою дорогоцінну $(thing)здобич з підземелля$(0).",
+  "botania.page.loonium0": "Будь-який шукач пригод знає, що великі структури світу можуть приховувати цінні скарби. $(item)Луній$(0), якщо дати йому чимало $(thing)Мани$(0), прикличе ці предмети, щоб їх зібрали авантюристи.$(p)Однак є підступ: кожен предмет тримає монстр, який його захищає. Ці монстри надзвичайно сильні, але після смерті залишають цінну здобич.",
+  "botania.page.looniumStructures": "Зазвичай Луній прикликає скарби на кшталт тих, що можна знайти в $(thing)Підземеллі$(0). Проте Луній чутливий до великих структур світу: якщо посадити його в одній із них, він прикликатиме скарби, що відповідають оточенню.$(p)Утім, Луній, схоже, трохи вибагливий: деякі предмети можуть ніколи не випасти з породжених ним монстрів.",
 
   "botania.page.loonium1": "$(o)Я МАТІМУ ЗИЛНИЙ УЛОВ$()?",
 
@@ -2905,13 +3508,13 @@
 
   "botania.entry.vinculotus": "Живолотос",
   "botania.tagline.vinculotus": "Перехоплює телепортацію Ендерменів",
-  "botania.page.vinculotus0": "$(item)Живолотос$(0) використовує $(thing)Ману$(0), щоб викрасти сили будь-якого $(thing)Ендермена$(0) у великому радіусі навколо себе. Кожного разу, коли $(thing)Ендермен$(0) намагається телепортуватися в межах зазначеного радіусу, він натомість примушується до місця розташування $(item)Живолотоса$(0).",
+  "botania.page.vinculotus0": "$(item)Живолотос$(0) використовує $(thing)Ману$(0), щоб перехоплювати сили будь-якого $(thing)Ендермена$(0) у великому радіусі навколо себе, змушуючи його телепортуватися до квітки, а не деінде.$(p)Цей ефект також видобуває з Ендермена певну форму $(l:ender/ender_essence)$(item)есенції$(0)$(/l), яка, схоже, життєво необхідна для його здатності телепортуватися.",
   "botania.page.vinculotus1": "$(o)Торкніться пальцями цього чорного лотоса$().",
 
   "botania.entry.spectranthemum": "Спектрантемума",
   "botania.tagline.spectranthemum": "Телепортує предмети",
   "botania.page.spectranthemum0": "Перевезення предметів на великі відстані може бути важким завданням; у якийсь момент водні канали та $(l:functional_flowers/daffomill)$(item)Нарцимлин$(0)$(/l) просто не впораються. $(item)Спектрантемума$(0) використовує $(thing)Ману$(0), щоб деформувати тканину реальності навколо будь-яких предметів поблизу, телепортуючи їх в іншу точку світу. Зауважте, що предмети, що містять $(thing)Ману$(0) і переносні предмети не можуть бути телепортовані.",
-  "botania.page.spectranthemum1": "Щоб указати призначення телепортованих предметів, скористайтеся $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) у $(thing)Режимі прив'язки$(0), щоб зв’язати квітку до місця в межах 12 блоків, так само, як до басейну. Щоб побачити, до якого блоку прив’язана квітка (на відміну від басейну, з якого вона витягує $(thing)Ману$(0)), присядьте, дивлячись на неї з жезлом.",
+  "botania.page.spectranthemum1": "Зауважте також, що вартість зростає з відстанню телепортації: окремі предмети можна переміщувати на понад 2000 блоків, але вашим басейнам мани це не сподобається!$(p)Щоб указати призначення телепортованих предметів, скористайтеся $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) у $(thing)Режимі прив'язки$(0), щоб зв’язати квітку до місця, так само, як до басейну. Щоб побачити, до якого блоку прив’язана квітка (на відміну від басейну, з якого вона витягує $(thing)Ману$(0)), присядьте, дивлячись на неї з жезлом.",
   "botania.page.spectranthemum2": "Ця квітка пов’язана з аксіомою $(thing)завантаження чанків$(0); тобто вона не надсилатиме предмети до незавантажених блоків. Однак ця тема виходить за рамки цього лексикону.",
 
 
@@ -2923,14 +3526,14 @@
   "botania.entry.marimorphosis": "Чорнобривець перетворень",
   "botania.tagline.marimorphosis": "Створює нові види каменів",
   "botania.page.marimorphosis0": "$(item)Чорнобривець перетворення$(0) — це квітка, яка викликає метаморфічні перетворення в сусідніх блоках $(item)Каменю$(0). Ці блоки трансформуються в один із 8 різних типів $(item)Метаморфічного каменю$(0). Усі 8 типів генеруватимуться всюди, але більшість залежатиме від біома. Усі різновиди можна використовувати для варіантів цегли, точеної цегли, плит, сходів і навіть $(l:basics/apothecary)$(item)Пелюсткового аптекаря$(0)$(/l).",
-  "botania.page.marimorphosis05": "$(item)Соліт$(0) генерується у пустелях і саванах. $(item)Фухсит$(0) з'являється у лісових біомах (включаючи тайги). $(item)Міцеліт$(0) генерується у полях грибів та підземних біомах. $(item)Рожевий тальк$(0) знаходиться у пустелях і саванах.$(p)$(item)Гнеїс$(0) з'являється в гірських біомах. $(item)Тальк$(0) генерується на рівнинах і пляжах. $(item)Катаклазіт$(0) з'являється у болітах і джунглях. Нарешті, $(item)Луніт$(0) генерується у холодних біомах і тайзі.",
+  "botania.page.marimorphosis05": "$(item)Соліт$(0) генерується у пустелях і саванах. $(item)Фуксит$(0) з'являється у лісових біомах (включаючи тайги). $(item)Міцеліт$(0) генерується у полях грибів та підземних біомах. $(item)Рожевий тальк$(0) знаходиться у пустелях і саванах.$(p)$(item)Гнеїс$(0) з'являється в гірських біомах. $(item)Тальк$(0) генерується на рівнинах і пляжах. $(item)Катаклазіт$(0) з'являється у болітах і джунглях. Нарешті, $(item)Луніт$(0) генерується у холодних біомах і тайзі.",
   "botania.page.marimorphosis1": "Різні смаки $(item)Метаморфічного каменю$(0)",
   "botania.page.marimorphosis2": "$(o)Ця квітка симпатична, гадаю$().",
   "botania.page.marimorphosis3": "Колір для кожного",
 
   "botania.entry.bubbell": "Булькодзвоник",
   "botania.tagline.bubbell": "Робить підводні бульбашки",
-  "botania.page.bubbell0": "Будівництво під водою – це не маленький подвиг; Очищення води на дні неймовірно клопітка і трудомістка робота. Розмістивши $(item)Булькодзвоник$(0) під водою та надавши йому $(thing)Ману$(0), він створить повітряний купол (приблизно у радіусі 12 блоків), утримуючи воду на відстані. Постійний запас $(thing)Мани$(0) потрібен, щоб підтримувати купол.",
+  "botania.page.bubbell0": "Будівництво під водою – це не маленький подвиг: звільнення місця для повітря на дні — неймовірно клопітка і трудомістка робота. Розмістивши $(item)Булькодзвоник$(0) під водою та надавши йому $(thing)Ману$(0) (бажано $(o)апріорі$()), ви отримаєте квітку, що створить повітряний купол (приблизно у радіусі 12 блоків), утримуючи воду на відстані. Постійний запас $(thing)Мани$(0) потрібен, щоб підтримувати купол.",
   "botania.page.bubbell1": "$(o)Як казуальна гра$().",
 
   "botania.entry.solegnolia": "Солегнолія",
@@ -2941,7 +3544,7 @@
   "botania.entry.bergamute": "Бергамовч",
   "botania.tagline.bergamute": "Поглинає звук",
   "botania.page.bergamute0": "Кожен, хто якось пробував займатися скотарством, знає про какофонічний гомін, який видають стада тварин. На щастя, $(item)Бергамовч$(0) може заглушити такий галас.",
-  "botania.page.bergamute1": "$(item)Бергамовч$(0) поглинає звукову енергію, що випромінюється в близькому радіусі навколо себе, перетворюючи її на сліди мани та безпечно розсіюючи її.$(p)Крім того, $(l:tools/grass_horn)$(item)Роги$(0)$(/l) або $(l:devices/forest_drum)$(item)Барабани$(0)$(/l) не розбивають блоки в межах свого діапазону.",
+  "botania.page.bergamute1": "$(item)Бергамовч$(0) поглинає звукову енергію, що випромінюється в невеликому радіусі навколо нього, перетворюючи її на сліди мани та безпечно розсіюючи. Він удвічі зменшує гучність звуків у межах досяжності, і цей ефект складається з ефектом інших $(item)Бергамовчів$(0) поблизу.$(p)Крім того, $(l:tools/grass_horn)$(item)Роги$(0)$(/l) та $(l:devices/forest_drum)$(item)Барабани$(0)$(/l) не ламають блоки в межах його дії, а вібрації, що проходять крізь неї, приглушуються.",
   "botania.page.bergamute2": "Глухий до всіх, крім пісні",
 
   "botania.entry.gIntro": "Генерувальна флора",
@@ -2951,6 +3554,7 @@
   "botania.page.gIntro2": "Ці квіти прив’язуються до одного $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l) одночасно для виведення $(thing)Мани$(0). Вони прив’яжуться до найближчого розсіювача, наявного під час їх розміщення (або найближчого розміщеного пізніше, якщо жоден не був у радіусі), і їх можна прив’язати до іншого розсіювача за допомогою жезла в $(thing)Режимі прив'язки$(0), за бажанням.",
   "botania.page.gIntro3": "Вибір вашої першої $(thing)Генерувальної флори$(0) є досить простим завданням; найпростішими двома варіантами для будь-якого ботаніка-початківця є $(l:generating_flowers/endoflame)$(item)Жаржина$(0)$(/l) і $(l:generating_flowers/hydroangeas)$(item)Гідрогортензія$(0)$(/l).$(p)Перший використовує $(item)Вугілля$(0) або інші джерела палива для створення $(thing)Мани$(0). Останній використовує джерела $(item)Води$(0) для того самого завдання, але в'яне приблизно через три дні.",
   "botania.page.gIntro4": "Пізніше ви, можливо, захочете розширитися на інші $(thing)Флори, що Генерують Енергію$(0). Квіти, які потребують більш складної інфраструктури для автоматизації, зазвичай виробляють більше $(thing)Мани$(0).",
+  "botania.page.gIntroPotted": "Квіти в горщиках суто декоративні",
 
 
   "botania.entry.endoflame": "Жаржина",
@@ -2975,7 +3579,7 @@
 
   "botania.entry.arcanerose": "Таємнича троянда",
   "botania.tagline.arcanerose": "Мана з досвіду",
-  "botania.page.arcanerose0": "$(thing)Очки досвіду$(0) містять власну магію. $(item)Таємнича троянда$(0) може використовувати цю магію, поглинаючи досвід сусідніх гравців і перетворюючи його на $(item)Ману$(0).$(p)Вона також може синтезувати ману з куль досвіду та зачарованих предметів у світі; однак цей метод дає вам трохи менше мани за той самий досвід.",
+  "botania.page.arcanerose0": "$(thing)Очки досвіду$(0) містять власну магію. $(item)Таємнича троянда$(0) може використовувати цю магію, поглинаючи досвід сусідніх гравців і перетворюючи його на $(item)Ману$(0).$(p)Вона також може синтезувати ману з куль досвіду та зачарованих предметів у світі.",
   "botania.page.arcanerose1": "$(o)Коли ця квітка буде посаджена, киньте монетку$().",
 
   "botania.entry.munchdew": "Плямк-роса",
@@ -2988,7 +3592,7 @@
   "botania.tagline.entropinnyum": "Мана з ТНТ",
   "botania.page.entropinnyum0": "Насправді, щоб створити сплеск $(thing)Мани$(0), може знадобитися інший «сплеск». Підпалювання блоку $(item)TNT$(0) на суші біля $(item)Ентропінніума$(0) змусить останній поглинути всю ентропію, згенеровану вибухом, перетворюючи її на $(thing)Ману$(0) і зведення нанівець будь-яких збитків у процесі. Однак, щоб поглинути вибух, у квітці не повинно бути $(thing)Мани$(0) — інакше вибухи відбуваються як зазвичай.",
   "botania.page.entropinnyum1": "$(o)Класні хлопці не дивляться на вибухи$().",
-  "botania.page.entropinnyum2": "Зазначимо, що Ентропінніум полубляє $(o)етично здобутий$() тротил, вироблений природним шляхом. Згодовування квітці неетично отриманого (наприклад, дубльованого) тротилу призведе до серйозної втрати ефективності.$(p)Здатності виявлення квітки обмежені; для досягнення найкращих результатів приберіть усі $(item)рейки$(0), $(item)липкі блоки$(0) і $(item)поршні$(0) поруч.",
+  "botania.page.entropinnyum2": "Зазначимо, що Ентропінніум полубляє $(o)етично здобутий$() тротил, вироблений природним шляхом. Згодовування квітці неетично отриманого (наприклад, дубльованого) тротилу призведе до серйозної втрати ефективності.",
 
   "botania.entry.kekimurus": "Кекімурус",
   "botania.tagline.kekimurus": "Мана з торта",
@@ -2999,7 +3603,7 @@
   "botania.tagline.gourmaryllis": "Мана з їжі",
   "botania.page.gourmaryllis0": "$(item)Гурмаріліс$(0) - дуже голодна квітка. Вона з’їдає будь-які харчі, знайдені на невеликій території, і перетворює їх на $(thing)Ману$(0).$(p)Однак є підступ: він може перетравлювати лише один продукт у будь-який момент часу, виводячи $(thing)Ману$(0) після завершення. Під час перетравлення він пожирає будь-яку іншу їжу, але віддачі від них не приносить.",
   "botania.page.gourmaryllis1": "Час, потрібний для перетравлення делікатесу, залежить від поживної цінності страви, кажучи непрофесіонально: від кількості очок їжі, які страва відновлює.$(p)Таким чином, $(item)Стейк$(0) займе чотири секунди щоб переварити, $(item)Яблуко$(0) займе дві, буханець $(item)Хліба$(0) займе дві з половиною і так далі.$(p)Сила генерації $(thing)Мани$(0) також залежить від поживності: $(item)Гурмаріліс$(0) віддає перевагу хорошій їжі.",
-  "botania.page.gourmaryllis2": "Наприклад, один $(item)Стейк$(0) виробляє більше $(item)Мани$(0), ніж два $(item)Яблука$(0), як загалом, так і за секунду.$(br) Звичайно, як і будь-який справжній гурман, $(item)Гурмаріліс$(0) любить різноманітність у своєму раціоні; годувати його варіативно - може бути дуже корисно. (Однак давати йому одну й ту саму їжу може бути не так добре.)$(br) Досвідчений ботанік може зробити висновок про настрій $(item)Гурмаріліса$(0) за звуками, які він видає.",
+  "botania.page.gourmaryllis2": "Наприклад, один $(item)Стейк$(0) виробляє більше $(thing)Мани$(0), ніж два $(item)Яблука$(0), як загалом, так і за секунду.$(p)Звичайно, як і будь-який справжній гурман, $(item)Гурмариліс$(0) любить різноманітність у своєму раціоні; годувати його варіативно - може бути дуже корисно. (Однак давати йому одну й ту саму їжу може бути не так добре.)$(p)Досвідчений ботанік може зробити висновок про настрій $(item)Гурмариліса$(0) за звуками, які він видає.",
   "botania.page.gourmaryllis3": "$(o)Гот-пот для наших нових мешканців$().",
 
   "botania.entry.narslimmus": "Нарцислиз",
@@ -3009,14 +3613,14 @@
 
   "botania.entry.spectrolus": "Спектродіолус",
   "botania.tagline.spectrolus": "Мана з вовни",
-  "botania.page.spectrolus0": "$(item)Спектродіолус$(0) – це квітка, яка особливо любить різні відтінки $(item)Вовни$(0). Вона поглинає будь-яку $(item)Вовну$(0), що є поблизу, перетворюючи її на $(thing)Ману$(0).$(p)Однак квітка вибаглива щодо кольорів, які їй потрібні. Починаючи з $(item)Білого$(0), після того, як вона з’їсть шматок $(item)Вовни$(0), вона повернеться до наступного кольору в спектрі.",
+  "botania.page.spectrolus0": "$(item)Спектродіолус$(0) – це квітка, яка особливо любить різні відтінки $(item)Вовни$(0). Вона поглинає будь-яку $(item)Вовну$(0), що є поблизу, перетворюючи її на $(thing)Ману$(0).$(p)Однак квітка вибаглива щодо кольорів, які їй потрібні. Після того, як вона з’їсть шматок $(item)Вовни$(0), вона повернеться до наступного кольору в спектрі.",
   "botania.page.spectrolus1": "Хоча $(item)Спектродіолус$(0) споживає всю $(item)Вовну$(0) навколо себе, він створюватиме ману, лише якщо отримає потрібний колір, тому випадково кидати в нього $(item)Вовну$(0) - марнотратно.$(p)Колір, який він жадає, в будь-який момент можна побачити, навівши на квітку $(l:basics/wand)$(item)Жезл лісу$(0)$(/l).",
   "botania.page.spectrolus1.5": "Відомо, що квітка споживає очищену вовну, але вам цікаво, що станеться, якщо ви дасте їй вовну прямо «з джерела»?...",
   "botania.page.spectrolus2": "$(o)Скуштуйте веселку$().",
 
   "botania.entry.rafflowsia": "Квітозбір",
   "botania.tagline.rafflowsia": "Мана з квітів",
-  "botania.page.rafflowsia0": "$(item)Квітозбір$(0) функціонує подібно до $(l:generating_flowers/kekimurus)$(item)Кекімуруса$(0)$(/l), але харчується $(item)рукотворними квітами$(0) у $(l:basics/apothecary)$(item)Пелюстковому аптекарі$(0)$(/l) натомість. Він поглинає будь-які квіти, розташовані поблизу, і синтезує з них $(thing)Ману$(0).$(br) Якщо годувати ту саму квітку кілька разів поспіль, ви отримуєте меншу віддачу, якщо годувати її великою різноманітністю квітів, це може принести дивовижну кількість $(thing)Мани$(0).",
+  "botania.page.rafflowsia0": "$(item)Квітозбір$(0) функціонує подібно до $(l:generating_flowers/kekimurus)$(item)Кекімуруса$(0)$(/l), але харчується $(item)рукотворними квітами$(0) у $(l:basics/apothecary)$(item)Пелюстковому аптекарі$(0)$(/l) натомість. Він поглинає будь-які квіти, розташовані поблизу, і синтезує з них $(thing)Ману$(0).$(p)Якщо годувати ту саму квітку кілька разів поспіль, ви отримуєте меншу віддачу, якщо годувати її великою різноманітністю квітів, це може принести дивовижну кількість $(thing)Мани$(0).",
   "botania.page.rafflowsia1": "$(o)Новий світанок, можна сказати$().",
 
   "botania.entry.dandelifeon": "Кульбаба життя",
@@ -3028,7 +3632,7 @@
   "botania.page.dandelifeon4": "Окрім них, у процедурах $(item)Кульбаби життя$(0) також присутні кілька додаткових правил, яких немає в типовій симуляції $(thing)Гра життя Конвея$(0), вони перелічені на наступних сторінках.",
   "botania.page.dandelifeon5": "Усі клітинки мають $(thing)вік$(0); клітинки, не створені $(item)Кульбабою життя$(0), починають з нуля. Щоразу, коли клітина переживає крок, її вік збільшується на одиницю. Кожного разу, коли мертва клітина стає живою, вік нової живої клітини стає віком її найстаршого сусіда + 1, обмежений 100.",
   "botania.page.dandelifeon6": "Зона 3x3, зосереджена навколо $(item)Кульбаби життя$(0), сама поглинатиме всі клітини, які інакше могли б утворюватися в цій області, перетворюючи їх на відверто величезну кількість $(thing)Мани$(0). Що старша клітина, яку буде створено, то більше $(thing)Мани$(0) вона дає. Клітини нульового віку не виробляють $(thing)Мани$(0).",
-  "botania.page.dandelifeon10": "Щоразу, коли будь-які живі клітини поглинаються зоною 3x3 у центрі, усі інші клітини на дошці гинуть.$(p)Крім того, будь-яка клітина в межах двох або більше $(item)Кульбаб життя$(0) гине.",
+  "botania.page.dandelifeon10": "Щоразу, коли зона 3x3 у центрі поглинає живі клітини, усі інші клітини на дошці гинуть.$(p)Крім того, клітини в межах дії двох або більше $(item)Кульбаб життя$(0) гинуть, хоча правильно розставлені $(item)Кульбаби життя$(0) $(l)можуть$() передавати клітини одна одній (щоправда, на межі втрачається трохи мани).",
   "botania.page.dandelifeon7": "$(item)Клітинні блоки$(0) створюють з $(item)Кактуса$(0), $(item)Моркви$(0), $(item)Картоплі$(0) і $(item)Буряка$(0), і вони надзвичайно крихкі. Вони нічого не дадуть, коли розіб’ються, і їх не можна перемістити $(item)Поршнем$(0). Вони не будуть згенеровані $(item)Кульбабою життя$(0) у будь-якій клітинці, яка не містить повітря.$(p)Однак, якщо вони не в межах діапазону $(item)Кульбаби життя$(0) вони не мають інших особливих властивостей.",
 
   "botania.page.dandelifeon9": "Утворення $(item)Клітинних блоків$(0)",
@@ -3059,6 +3663,7 @@
   "botania.tagline.turntable": "Крути розсіювачі навколо",
   "botania.page.turntable0": "$(item)Розсіювальний поворотний стіл$(0), як випливає з його назви, постійно обертає $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l), розміщений на ньому. Розміщення розсіювача на поворотній платформі призведе до його обертання; сигнал редстоуна призупиняє обертання.$(p)Щоб змінити швидкість вертушки, клацніть її ПКМ $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) ; Шифт+ПКМ змінить напрямок.",
   "botania.page.turntable2": "Так само $(item)Роздавач$(0) із $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l) збоку змінюватиме швидкість, а один зі сторони дна - напрямок.",
+  "botania.page.turntable1": "Ти крутиш мене, мов платівку",
 
 
   "botania.entry.manaAlchemy": "Алхімія з маною",
@@ -3070,6 +3675,10 @@
   "botania.page.manaAlchemy3": "Трансмутація $(item)Дерева$(0)",
   "botania.page.manaAlchemy30": "Саджанець",
   "botania.page.manaAlchemy4": "Трансмутація $(item)Саджанців$(0)",
+  "botania.page.manaAlchemyStems.title": "Ніжки Незеру",
+  "botania.page.manaAlchemyStems": "Трансмутація $(item)Ніжок$(0)",
+  "botania.page.manaAlchemyFungi.title": "Гриби Незеру",
+  "botania.page.manaAlchemyFungi": "Трансмутація $(item)Грибів$(0)",
 
 
 
@@ -3078,12 +3687,23 @@
   "botania.page.manaAlchemy11": "Трансмутація $(item)Насіння$(0) та $(item)Культур$(0)",
   "botania.page.manaAlchemy40": "Квіти",
   "botania.page.manaAlchemy25": "Трансмутація земних квітів",
+  "botania.page.manaAlchemyLosslessDeconstruction.title": "Розбирання",
+  "botania.page.manaAlchemyLosslessDeconstruction": "Розбирання блоків, які ви могли б розібрати й самі...",
+  "botania.page.manaAlchemyLossyDeconstruction.title": "Розбирання з втратами",
+  "botania.page.manaAlchemyLossyDeconstruction": "...і блоків, які не могли б.",
 
 
 
 
   "botania.page.manaAlchemy37": "Камінь",
   "botania.page.manaAlchemy26": "Трансмутація каміння",
+  "botania.page.manaAlchemyNetherRocks.title": "Каміння Незеру",
+  "botania.page.manaAlchemyNetherRocks": "Трансмутація каміння Незеру",
+  "botania.page.manaAlchemyBlockConversions.title": "Інші перетворення блоків",
+  "botania.page.manaAlchemyBlockConversions": "Різні інші корисні перетворення блоків",
+  "botania.page.manaAlchemyItemConversions.title": "Інші перетворення предметів",
+  "botania.page.manaAlchemyItemConversions": "Різні інші корисні перетворення предметів",
+  "botania.page.manaAlchemyGunpowderAndFlint.title": "Порох і кремінь",
 
 
 
@@ -3109,14 +3729,16 @@
 
   "botania.entry.brewery": "Ботанічна бродильня",
   "botania.tagline.brewery": "Створення варив: кращі зілля",
-  "botania.page.brewery0": "Враховуючи універсальність $(thing)Мани$(0), її практичність у виготовленні $(thing)Зілля$(0) нікого не повинна дивувати. $(thing)Варива$(0) — це, простіше кажучи, варіанти $(thing)Зілля$(0). Вони створені з використанням $(thing)Мани$(0) як основи, але зварені з іншими інгредієнтами.$(br)На відміну від $(thing)Зілля$(0), $(thing)Варива$(0) підтримують рецепти з кількома реагентами, і кожен зварений флакон міститиме кілька доз продукту.",
+  "botania.page.brewery0": "Враховуючи універсальність $(thing)Мани$(0), її практичність у виготовленні $(thing)Зілля$(0) нікого не повинна дивувати. $(thing)Варива$(0) — це, простіше кажучи, варіанти $(thing)Зілля$(0). Вони створені з використанням $(thing)Мани$(0) як основи, але зварені з іншими інгредієнтами.$(p)На відміну від $(thing)Зілля$(0), $(thing)Варива$(0) мають сталі рецепти з кількох реагентів, і кожен зварений флакон міститиме кілька доз продукту.",
   "botania.page.brewery1": "Процес створення $(thing)Варива$(0) вимагає $(item)Ботанічну бродильню$(0), $(item)Флакони$(0), $(thing)Ману$(0) і (звичайно) самі реагенти.$(p)$(thing)Мана$(0) функціонує як розчинник і джерело енергії для $(thing)Варива$(0) і черпається зі $(thing)Сплесків мани$(0); просто направте $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l) на $(item)Бродильню$(0) - це добре спрацює.$(p)Крім того, частково порожні $(item)Флакони$(0) можна поповнити іншими, що містять те саме $(thing)Вариво$(0) у сітці крафта.",
   "botania.page.brewery2": "Утворення $(item)Ботанічної бродильні$(0)",
   "botania.page.brewery3": "Утворення $(item)Флаконів$(0)",
   "botania.page.brewery4": "Працювати з $(item)Ботанічною бродильнею$(0) досить просто.$(p)Почніть із додавання $(item)Флакона$(0) (клацніть ПКМ або киньте) у неї. Таким же чином додайте всі необхідні інгредієнти. Коли $(thing)Вариво$(0) отримає всі необхідні реагенти, дайте йому кілька хвилин, щоб прийняти необхідну $(thing)Ману$(0), і воно автоматично потрапить у ваш інвентар.",
   "botania.page.brewery5a": "Просте вариво, що імітує $(item)Зілля Стрімкості$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Швидкість II$(0).",
+  "botania.page.brewery5b": "Треба мчати щодуху",
 
   "botania.page.brewery6a": "Просте вариво, що імітує $(item)Зілля Сили$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Сила II$(0).",
+  "botania.page.brewery6b": "Ходор",
 
   "botania.page.brewery7a": "Просте вариво, що імітує $(item)Зілля Поспіху$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Поспіх II$(0).",
   "botania.page.brewery7b": "Повно C9H13NO3",
@@ -3129,6 +3751,7 @@
   "botania.page.brewery17a": "Просте вариво, що імітує $(item)Зілля Регенерації$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Регенерація I$(0), хоча й довше, ніж вариво Ревіталізації.",
   "botania.page.brewery17b": "Я думаю, що вона була просто більш витривалою",
   "botania.page.brewery11a": "Просте вариво, що імітує $(item)Зілля Опору$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Опір II$(0).",
+  "botania.page.brewery11b": "Не торкнешся",
 
   "botania.page.brewery12a": "Просте вариво, що імітує $(item)Зілля Вогнестійкості$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Вогнестійкість$(0).",
   "botania.page.brewery12b": "Він не справжній дракон, вогонь не може вбити дракона",
@@ -3140,6 +3763,8 @@
   "botania.page.brewery15b": "Це приходить із тишею?",
   "botania.page.brewery16a": "Просте вариво, що імітує основний ефект $(item)Золотих яблук$(0). Коли п'ється, воно дає своєму питцю ефект $(thing)Поглинання IV$(0).",
   "botania.page.brewery16b": "Ти застудишся",
+  "botania.page.brewery18a": "Просте вариво, що імітує $(item)Зілля повільного падіння$(0). Той, хто його вип'є, отримує ефект $(thing)Повільного падіння$(0).",
+  "botania.page.brewery18b": "І я називаю це магією",
 
 
 
@@ -3147,6 +3772,7 @@
   "botania.tagline.flasks": "Більші контейнери для варива",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)Ельфійське скло$(0)$(/l) здається більш пластичним матеріалом, ніж типове $(l:mana/pool)$(item)Мана-скло$(0)$(/l), що використовується для $(item)Флаконів$(0). $(item)Колби$(0), виготовлені із $(l:alfhomancy/elf_resources)$(item)Ельфійського скла$(0)$(/l), здається, типові ельфійські контейнери для $(thing)Варив$(0), вони тримають шість ковтків, а не чотири, як $(item)Флакони$(0).",
   "botania.page.flasks1": "Хоча кількість інгредієнтів для приготування конкретного напою в $(item)Колбах$(0) однакова, кількість $(thing)Мани$(0) вдвічі перевищує кількість для $(item)Флаконів$(0).$(p)Крім того, оскільки шийка $(item)Колби$(0) більше, ніж у $(item)Флакона$(0), її вміст можна випити швидше.",
+  "botania.page.flasksEnderEssence": "Ширша шийка $(item)Ельфійських колб$(0) також дозволяє збирати $(l:ender/ender_essence)$(item)Есенцію Енду$(0)$(/l). Ця речовина утворює хмари, коли $(item)Камінь Енду$(0) $(l:basics/pure_daisy)очищують$(/l) або коли $(l:functional_flowers/vinculotus)$(item)Живолотос$(0)$(/l) позбавляє $(thing)Ендермена$(0) здатності телепортуватися. Зібрати їх можна вручну або $(item)Роздавачем$(0).",
 
   "botania.page.flasks2": "Головне не спитися",
 
@@ -3196,7 +3822,7 @@
   "botania.entry.platform": "Нерозбірлива платформа",
   "botania.tagline.platform": "Платформа, через яку можна провалитися",
   "botania.page.platform0": "Коли $(l:basics/pure_daisy)$(item)Життєдрево$(0)$(/l) сформовано у надзвичайно специфічні форми, його можна створити у вибірково проникний блок. $(item)Нерозбірлива платформа$(0) має фізичне тіло лише для сутностей, що не крадуться над нею; сутності, що присіли або ті, що приходять знизу, пройдуть прямо наскрізь. $(thing)Сплески мани$(0) також подорожуватиме платформою без проблем.",
-  "botania.page.platform2": "Цей блок можна замаскувати під будь-який інший простий блок, просто клацнувши ПКМ перший з другим. Якщо клацнути ПКМ на замаскованій платформі з $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l), маскування поширюється на всі суміжні незамасковані блоки. Шифт+ПКМ знищить усі маскування.",
+  "botania.page.platform2": "Цей блок можна замаскувати під будь-який інший простий блок, просто клацнувши ПКМ другим по першому. Якщо клацнути ПКМ на замаскованій платформі з $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l), маскування поширюється на всі суміжні незамасковані блоки. Шифт+ПКМ знищить усі маскування.$(p)Якщо нанести на платформу $(l:misc/phantom_ink)$(item)Фантомне чорнило$(0)$(/l), вона стане цілком невидимою, зберігши інші властивості.",
   "botania.page.platform1": "Вона була б Ефірною, але назва була використана",
 
   "botania.entry.manaConjuration": "Заклинання з маною",
@@ -3222,7 +3848,7 @@
 
   "botania.entry.gatherDrum": "Барабан зібрання",
   "botania.tagline.gatherDrum": "Стригти овець і доїти корів за допомогою сплесків мани",
-  "botania.page.gatherDrum0": "$(item)Барабан зібрання$(0) – це, по суті, $(l:devices/forest_drum)$(item)Барабан дикої природи$(0)$(/l).$(p)Коли $(thing)Сплеск мани$(0) зіткнеться з ним, будь-яка $(thing)Вівця$(0) навколо з вирослим руном буде підстрижена, а будь-яка $(thing)Корова$(0) з $(item)Пустими відрами$(0) під ними розливатиме молоко у відра.",
+  "botania.page.gatherDrum0": "$(item)Барабан зібрання$(0) – це, по суті, $(l:devices/forest_drum)$(item)Барабан дикої природи$(0)$(/l) для скотаря.$(p)Коли з ним зіткнеться $(thing)Сплеск мани$(0), усі $(thing)Вівці$(0) довкола з відрослим руном будуть підстрижені, $(thing)Кури$(0) швидше знесуть наступне яйце, а $(thing)Корови$(0), $(thing)Мушруми$(0) та $(thing)Кози$(0), під якими лежать $(item)Порожні відра$(0), наповнять їх молоком.",
   "botania.page.gatherDrum1": "Торкайтеся своїх земель",
 
   "botania.entry.craftCrate": "Вправний ящик",
@@ -3251,7 +3877,7 @@
 
   "botania.entry.ghostRail": "Примарна рейка",
   "botania.tagline.ghostRail": "Відправте вагонетки в політ",
-  "botania.page.ghostRail0": "Використання $(l:devices/spectral_platform)$(item)Примарної платформи$(0)$(/l) як компонента $(item)Рейок$(0) дає $(item)Примарні рейки$(0), що змушує $(item)Вагонетки$(0), що проходять над ним, робити цікаві речі: коли її запускають із $(item)Примарної рейки$(0), мінний візок буде плавати на коротку відстань і на короткий час отримає можливість проходити крізь стіни. Візок втрачає здатність, якщо приземляється на звичайні рейки або стикається з будь-яким варіантом $(l:alfhomancy/elf_resources)$(item)Мрійдрева$(0)$(/l).",
+  "botania.page.ghostRail0": "Використання $(l:devices/spectral_platform)$(item)Примарної платформи$(0)$(/l) як компонента $(item)Рейок$(0) дає $(item)Примарні рейки$(0), що змушує $(item)Вагонетки$(0), що проходять над ними, робити цікаві речі: коли її запускають із $(item)Примарної рейки$(0), вагонетка пролетить невелику відстань і на короткий час отримає можливість проходити крізь стіни.$(p)Вагонетка втрачає здатність, якщо приземляється на звичайні рейки або стикається з будь-яким варіантом $(l:alfhomancy/elf_resources)$(item)Мрійдрева$(0)$(/l).",
   "botania.page.ghostRail1": "Духовна поїздка, можна сказати",
 
   "botania.entry.canopyDrum": "Барабан навісу",
@@ -3267,13 +3893,14 @@
 
   "botania.entry.manaBomb": "Заряд мана-шторму",
   "botania.tagline.manaBomb": "Заряд мана-шторму робить БУМ. БУМ-БУМ. БУМБУМБУМБУМБУМБУМ",
-  "botania.page.manaBomb0": "Наповнення $(l:alfhomancy/gaia_ritual)$(item)Духу Ґаї$(0)$(/l) дрібкою $(item)TNT$(0) створює $(item)Заряд мана-шторму$(0), вид вибухової речовини. В певному сенсі... Після запалювання за допомогою $(thing)Сплеску мани$(0) заряд створить нестабільний $(thing)Епіцентр мана-шторму$(0). Це з часом призведе до вибуху $(thing)Сплесками мани$(0).$(br)Зайве говорити, що лише маніяк міг би випустити таку руйнівну силу біля чогось цінного чи важливого.",
+  "botania.page.manaBomb0": "Наповнення $(l:alfhomancy/gaia_ritual)$(item)Духу Ґаї$(0)$(/l) дрібкою $(item)TNT$(0) створює $(item)Заряд мана-шторму$(0), вид вибухової речовини. В певному сенсі... Після запалювання за допомогою $(thing)Сплеску мани$(0) заряд створить нестабільний $(thing)Епіцентр мана-шторму$(0). Це з часом призведе до вибуху $(thing)Сплесками мани$(0).$(p)Зайве говорити, що лише маніяк міг би випустити таку руйнівну силу біля чогось цінного чи важливого.",
   "botania.page.manaBomb1": "Приготуйтеся до зустрічі з могутнім...",
 
   "botania.entry.teruTeruBozu": "Теру-теру-бодзу",
   "botania.tagline.teruTeruBozu": "Контроль погоди та перевантаження привабливістю",
   "botania.page.teruTeruBozu0": "$(item)Теру-теру-бодзу$(0) — амулети, які захищають від негоди. Просто створення одного з них і розміщення його у світі зменшить тривалість $(item)Дощових$(0) і $(item)Сніжних бур$(0). Під час поганої погоди, якщо запропонувати (клацнувши ПКМ або кинувши) $(item)Соняшник$(0), сонце повернеться. Прикріплення $(item)Компаратора$(0) до одного з них дозволяє виявляти погану погоду.",
   "botania.page.teruTeruBozu1": "Що ж робить Соняшник таким особливим?",
+  "botania.page.teruTeruBozu2": "Хоча $(item)Теру-теру-бодзу$(0) обожнюють $(item)Соняшники$(0), подарована $(item)Синя орхідея$(0) може зіпсувати і настрій їм, і погоду.",
 
 
   "botania.entry.avatar": "Аватар з життєдрева",
@@ -3299,11 +3926,12 @@
   "botania.page.manaBlaster0": "$(item)Мана-бласте$(0) просто запускає $(thing)Сплески мани$(0). Хоча форма нагадує пістолет для зручного використання, це не стільки вогнепальна зброя, скільки портативний $(l:mana/spreader)$(item)Розсіювач мани$(0)$(/l).$(p)Витягуванням $(thing)Мани$(0) з $(thing)предметів, що несуть ману$(0) в інвентарі власника, він запускає сплески мани з поточної позиції власника.",
   "botania.page.manaBlaster1": "Ці сплески дещо відрізняються від тих, які стріляють із розсіювачів: вони рухаються швидше, але несуть лише три чверті $(thing)Мани$(0), яку мав би сплеск розсіювача. Бластер також має короткий час відновлення після пострілу, перш ніж він зможе стріляти знову.",
   "botania.page.manaBlaster2": "$(l:mana/lens)$(item)Лінзи мани$(0)$(/l) функціонують у поєднанні з бластером. Щоб прикріпити один до бластера, створіть їх разом на верстаті; щоб зняти лінзу, просто помістіть $(item)Мана-бластер$(0) назад на сітку створення.$(p)Ефект $(item)Поспіху$(0) на носієві зменшує час відновлення його бластера.",
+  "botania.page.manaBlaster3": "Більше стволів, більше!",
 
 
   "botania.entry.grassSeeds": "Насіння пасовищ",
   "botania.tagline.grassSeeds": "Насіння для створення трави, підзолу та міцелію",
-  "botania.page.grassSeeds0": "Спостерігати за повільним ростом $(item)Трави$(0) рідко коли цікаво. $(item)Висока трава$(0), наповнена $(thing)Маною$(0), стає $(item)Насінням пасовищ$(0), яке вирощуватиме траву поблизу при використанні на $(item)землі$(0).$(p)Інші блоки типу землі також можна вирощувати з альтернативного насіння, наприклад $(item)Підзол$(0) або $(item)Міцелій$(0).",
+  "botania.page.grassSeeds0": "Спостерігати за повільним ростом $(item)Трави$(0) рідко коли цікаво. $(item)Висока трава$(0), наповнена $(thing)Маною$(0), стає $(item)Насінням пасовищ$(0), яке вирощує траву поблизу, якщо використати його на блоці $(item)Землі$(0) вручну або $(item)Роздавачем$(0).$(p)Інші блоки типу землі також можна вирощувати з альтернативного насіння, наприклад $(item)Підзол$(0) або $(item)Міцелій$(0).",
   "botania.page.grassSeeds1": "$(item)Насіння пасовищ$(0) для трави",
   "botania.page.grassSeeds2": "$(item)Бореальне насіння$(0) для підзолу",
   "botania.page.grassSeeds3": "$(item)Заразні спори$(0) для міцелію",
@@ -3325,7 +3953,7 @@
 
   "botania.entry.manaGear": "Обладнання з манасталі",
   "botania.tagline.manaGear": "Обладнання залізного рівня, яке самовідновлюється за допомогою мани",
-  "botania.page.manaGear0": " $(item)Манасталь$(0), як і інші метали, можна формувати як в інструменти, так і в броню.$(br) Інструменти або броня, виготовлені з цього матеріалу, матимуть більшість своїх якостей із $(item)Заліза$(0) , хоча й з чудовою чарівністю та довговічністю. Крім того, усі предмети $(item)Манасталі$(0) можуть відновлювати свою міцність за допомогою $(thing)Мани$(0) з інвентарю користувача (наприклад, у $(l:mana/mana_tablet)$(item)Планшетах$(0)$(/l)).",
+  "botania.page.manaGear0": " $(item)Манасталь$(0), як і інші метали, можна формувати як в інструменти, так і в броню.$(p)Інструменти або броня, виготовлені з цього матеріалу, матимуть більшість своїх якостей із $(item)Заліза$(0) , хоча й з чудовою чарівністю та довговічністю. Крім того, усі предмети $(item)Манасталі$(0) можуть відновлювати свою міцність за допомогою $(thing)Мани$(0) з інвентарю користувача (наприклад, у $(l:mana/mana_tablet)$(item)Планшетах$(0)$(/l)).",
   "botania.page.manaGear10": "Деякі інструменти з $(item)Манасталі$(0) виконують спеціальні дії, якщо клацнути ПКМ: $(item)кайло$(0) помістить факел з інвентарю користувача, а $(item)сокира$(0) зробіть те саме з саджанцем.$(p)Зверніть увагу, що $(item)Ножиці$(0), виготовлені з матеріалів на основі мани, активують дроти, на відміну від залізних.",
   "botania.page.manaGear1": "$(item)Кайло з манасталі$(0)",
   "botania.page.manaGear2": "$(item)Лопата з манасталі$(0)",
@@ -3376,15 +4004,15 @@
   "botania.tagline.elfGear": "Еквівалентні манасталі обладунки зі спеціальними властивостями",
   "botania.page.elfGear0": "Подібно до інших металів, $(l:alfhomancy/elf_resources)$(item)Елементій$(0)$(/l) можна формувати в інструменти та броню.$(p)Кожен із відповідних компонентів броні має пристойну стійкість до пошкоджень (приблизно вдвічі менше, ніж у алмазної броні), а також здатність висмоктувати $(thing)ману$(0), щоб відновити пошкодження.",
   "botania.page.elfGear1": "Кожна частина броні, коли її носій зазнає шкоди, матиме шанс породити $(item)Піксі$(0), щоб полетіти за агресором, завдаючи пристойної шкоди.$(p)Чим більше частин $(item)Елементієвої броні$(0), тим вищий шанс. Крім того, кожен інструмент у наборі має свою унікальну здатність.",
-  "botania.page.elfGear2": "По-перше, $(item)Кайло з елементія$(0) прибере $(item)Кругляк$(0), $(item)Землю$(0), $(item)Незеррак$(0) та інші поширені матеріали, залишаючи лише руди та хороші ресурси.$(p)Поєднання $(item)Кайла з елементія$(0) із $(l:tools/terra_shatterer)$(item)Терарозколювачем$(0)$(/l) у сітці створення дозволяє останньому взяти на себе силу першого. Цю дію не можна скасувати.",
+  "botania.page.elfGear2": "По-перше, $(item)Кайло з елементія$(0) прибере $(item)Кругляк$(0), $(item)Землю$(0), $(item)Незеррак$(0) та інші поширені матеріали, залишаючи лише руди та цінні ресурси. Деякі блоки вважаються $(o)умовно непотрібними$(): вони не зникнуть, якщо ламати їх присівши.$(p)Поєднання $(item)Кайла з елементія$(0) із $(l:tools/terra_shatterer)$(item)Терарозколювачем$(0)$(/l) у сітці створення дозволяє останньому взяти на себе силу першого. Цю дію не можна скасувати.",
   "botania.page.elfGear3": "$(item)Кайло з елементія$(0)",
   "botania.page.elfGear4": "$(item)Лопата з елементія$(0) також знищить усі блоки з гравітацією (Гравій, Пісок тощо) над/під скопаним блоком. Більше немає гравію, що падає під час видобутку!",
   "botania.page.elfGear5": "$(item)Лопата з елементія$(0)",
-  "botania.page.elfGear6": "$(item)Сокира з елементія$(0) є зброєю. Якщо використовується для нанесення остаточного удару будь-якому варіанту $(thing)Зомбі$(0) або $(thing)Скелета$(0), $(thing)Кріпера$(0) або іншому $(thing)Гравцеві$(0), він може обезголовити жертву, залишивши відрубану голову чи череп.$(p)На відміну від звичайних сокир, $(item)Сокира з елементія$(0) підтримує зачарування $(thing)Продуктивність$(), яке посилить ймовірність падіння черепа.",
+  "botania.page.elfGear6": "$(item)Сокира з елементія$(0) є зброєю. Якщо використовується для нанесення остаточного удару будь-якому варіанту $(thing)Зомбі$(0) або $(thing)Скелета$(0), $(thing)Кріпера$(0), $(thing)Піґліна$(0) або іншому $(thing)Гравцеві$(0), вона може обезголовити жертву, залишивши відрубану голову чи череп.$(p)На відміну від звичайних сокир, $(item)Сокира з елементія$(0) підтримує зачарування $(thing)Грабунок$(), яке посилить ймовірність падіння черепа.",
   "botania.page.elfGear7": "$(item)Сокира з елементія$(0)",
   "botania.page.elfGear7a": "$(item)Мотика з елементія$(0) миттєво зволожить створені нею сільськогосподарські угіддя, незалежно від близькості до води та того, чи може вода взагалі бути поруч. Ідеально підходить для нетерплячих фермерів!",
   "botania.page.elfGear7b": "$(item)Мотика з елементія$(0)",
-  "botania.page.elfGear8": "$(предмет)Ножиці з елементія$(0) можуть, коли їх відтягнути назад, як лук, швидко стригти овець поблизу у великій зоні ефекту, зосередженій на тримачі.",
+  "botania.page.elfGear8": "$(item)Ножиці з елементія$(0) можуть, коли їх відтягнути назад, як лук, швидко стригти овець поблизу у великій зоні ефекту, зосередженій на тримачі.",
   "botania.page.elfGear9": "$(item)Ножиці з елементія$(0)",
   "botania.page.elfGear10": "Нарешті, $(item)Меч з елементія$(0), якщо його тримати, збільшує ймовірність появи $(thing)Піксі$(0) після удару (це актуально, навіть якщо $(item)Броня з елементія$(0) не одягнена) і збільшує силу будь-яких породжених $(thing)Піксі$(0).",
   "botania.page.elfGear11": "$(item)Меч з елементія$(0)",
@@ -3395,7 +4023,7 @@
 
   "botania.entry.openBucket": "Екстрапольоване відро",
   "botania.tagline.openBucket": "Відро, яке знищує все, що потрапляє всередину",
-  "botania.page.openBucket0": "Відро, виготовлене з $(l:alfhomancy/elf_resources)$(item)Елементія$(0)$(/l), здається, поводиться дивно: рідини, які в нього черпають, просто зникають в ефірі, щоб їх ніколи більше не побачити. Це робить його корисним інструментом для очищення від рідини.",
+  "botania.page.openBucket0": "Відро, виготовлене з $(l:alfhomancy/elf_resources)$(item)Елементія$(0)$(/l) і насичене $(l:ender/ender_essence)$(item)Есенцією Енду$(0)$(/l), здається, поводиться дивно: рідини, які в нього черпають, просто зникають в ефірі, щоб їх ніколи більше не побачити. Це робить його корисним інструментом для очищення від рідини.",
   "botania.page.openBucket1": "Сувенір від Льюїса",
 
   "botania.entry.rainbowRod": "Жезл Біфресту",
@@ -3411,7 +4039,7 @@
   "botania.entry.tornadoRod": "Жезл небес",
   "botania.tagline.tornadoRod": "Вудилище для стрибків високо в небо",
   "botania.page.tornadoRod0": "$(item)Жезл небес$(0) використовує $(thing)Ману$(0), щоб запустити свого користувача високо в повітря.$(p)Щоб використати його, просто клацніть ним ПКМ та дивіться, як злітаєте.$(p)Після використання жезл ненадовго переходить у режим, у якому воно усуває пошкодження від падіння, забезпечуючи безпеку користувача.",
-  "botania.page.tornadoRod2": "Цей жезл можна надати $(l:devices/avatar)$(item)Аватару з життєдрева$(0)$(/l). Якщо він має такий, аватар використовуватиме свою $(thing)Ману$(0), щоб запускати будь-яких гравців, які стрибають біля аватара, ніби вони самі використали жезл.",
+  "botania.page.tornadoRod2": "Цей жезл можна надати $(l:devices/avatar)$(item)Аватару з життєдрева$(0)$(/l). Якщо він має такий, аватар використовуватиме свою $(thing)Ману$(0), щоб запускати будь-яких гравців, які стрибають біля аватара, ніби вони самі використали жезл.$(p)Під час польоту на $(item)Елітрах$(0) цей жезл дає невелике прискорення, подібне до $(item)Феєрверка$(0). Аватар із таким жезлом сильніше прискорює гравців, що пролітають поблизу.",
   "botania.page.tornadoRod1": "Скарб із Лорула",
 
   "botania.entry.fireRod": "Жезл пекла",
@@ -3436,7 +4064,7 @@
 
   "botania.entry.virus": "Кінний вірус",
   "botania.tagline.virus": "Надпотужні коні",
-  "botania.page.virus0": "Поєднання певних інгредієнтів може створити певний тип вірусу, який змінює генетичний склад верхнього життя.$(p)Використання одного з цих вірусів на $(item)Конячці$(0) змінить її генетичний код, перетворивши її на $(item)Зомбі$(0) або $(item)Скелета$(0), значно збільшуючи здібності $(item)Коня$(0) у процесі.",
+  "botania.page.virus0": "Поєднання певних інгредієнтів може створити певний тип вірусу, який змінює генетичний склад коней.$(p)Використання одного з цих вірусів на $(item)Коні$(0) змінить її генетичний код, перетворивши її на $(item)Зомбі$(0) або $(item)Скелета$(0), значно збільшуючи здібності $(item)Коня$(0) у процесі.",
   "botania.page.virus1": "Ніяких тобі поні",
   "botania.page.virus2": "І тут теж ніяких",
 
@@ -3458,7 +4086,7 @@
 
   "botania.entry.gravityRod": "Жезл затіненої Меси",
   "botania.tagline.gravityRod": "Стрижень для підйому і метання мобів",
-  "botania.page.gravityRod0": "$(item)Жезл затіненої Меси$(0) — потужний артефакт; Згідно з легендою, перший із цих пристроїв було знайдено на темному географічному об’єкті поруч із одним ломом.$(br)Щоб використати цей пристрій, наведіть його на натовп чи предмет і натисніть ПКМ, щоб підняти його. Якщо відпустити ПКМ, утримувана сутність скинеться, тоді як удар нею кине сутність з потужним сплеском.",
+  "botania.page.gravityRod0": "$(item)Жезл затіненої Меси$(0) — потужний артефакт; згідно з легендою, перший із цих пристроїв було знайдено на темному географічному об’єкті поруч із одним ломом.$(p)Щоб використати цей пристрій, наведіть його на моба чи предмет і утримуйте ПКМ, щоб підняти його. Якщо відпустити ПКМ, утримувана сутність скинеться, тоді як удар нею кине сутність з потужним сплеском.",
   "botania.page.gravityRod1": "Ця сила, звичайно, не дається безкоштовно. Його використання вимагає постійного вичерпання $(thing)Мани$(0) з інвентарю користувача.",
   "botania.page.gravityRod2": "Полетіли?",
 
@@ -3502,7 +4130,7 @@
 
   "botania.entry.thornChakram": "Терновий чакрам",
   "botania.tagline.thornChakram": "Метальна зброя з лози, яка відскакує та отруює",
-  "botania.page.thornChakram0": "$(item)Терновий чакрам$(0) — метальна зброя, створена з $(l:basics/terrasteel)$(item)Терасталі$(0)$(/l) і рослинної матерії. При киданні чакрам пронизує ворогів, завдаючи шкоди з шансом залишити отруту. Він відскакує від блоків і приблизно через три секунди повертається до того, хто його кидає, як бумеранг.$(br)До 6 $(item)Тернових чакрамів$(0) можна скласти разом, що робить їх смертоносними в закритих просторах.",
+  "botania.page.thornChakram0": "$(item)Терновий чакрам$(0) — метальна зброя, створена з $(l:basics/terrasteel)$(item)Терасталі$(0)$(/l) і рослинної матерії. При киданні чакрам пронизує ворогів, завдаючи шкоди з шансом залишити отруту. Він відскакує від блоків і приблизно через три секунди повертається до того, хто його кидає, як бумеранг.$(p)До 6 $(item)Тернових чакрамів$(0) можна скласти разом, що робить їх смертоносними в закритих просторах.",
   "botania.page.thornChakram1": "Спори та жала",
 
   "botania.entry.fireChakram": "Палючий чакрам",
@@ -3524,7 +4152,7 @@
   "botania.tagline.temperanceStone": "Обмежувач потужності інструментів з Терасталі",
   "botania.page.temperanceStone0": "$(l:tools/terra_shatterer)$(item)Терарозколювач$(0)$(/l) може проривати величезні ділянки землі, як блискавка, якщо зарядити його до максимального потенціалу; однак це не завжди може бути наміром користувача. У деяких випадках невелика область 3x3 може бути більш підхожою; таким чином, активний $(item)Камінь поміркованості$(0) не дозволить $(l:tools/terra_shatterer)$(item)Терарозколювачу$(0)$(/l) в інвентарі порушити будь-які ширші області.",
   "botania.page.temperanceStone1": "Не втрачайте його",
-  "botania.page.temperanceStone2": "Це також впливає на $(l:tools/terra_truncator)$(item)Терарізак$(0)$(/l). Камінь можна вмикати/вимикати, клацаючи ПКМ.",
+  "botania.page.temperanceStone2": "Інші предмети теж можуть мати ефекти, які в певних ситуаціях дещо надмірні. Активний $(item)Камінь поміркованості$(0) також вимикає $(l:tools/terra_truncator)$(item)Терарізак$(0)$(/l), зменшує зону дії $(l:tools/rod_of_the_shifting_crust)$(item)Жезла рухомої кори$(0)$(/l) і не дає спрацювати деяким прискоренням, наприклад від $(l:baubles/ring_of_chordata)$(item)Каблучки хордових$(0)$(/l).$(p)Камінь можна вмикати й вимикати клацанням ПКМ в інвентарі або в руці.",
 
   "botania.entry.terraAxe": "Терарізак",
   "botania.tagline.terraAxe": "Сокира, яка рубає цілі дерева. Як натхненно",
@@ -3533,19 +4161,21 @@
 
   "botania.entry.obedienceStick": "Палиця квіткової слухняності",
   "botania.tagline.obedienceStick": "Масова прив'язка квітів до локації",
-  "botania.page.obedienceStick0": "З якоїсь незрозумілої причини шматок $(item)Манасталі$(0), прикріплений до якоїсь $(item)Гілки життєдрева$(0) — це річ, на яку квіти $(o)звертають увагу$().$(br)Коли використовується на $(l:mana/spreader)$(item)Розсіювачі мани$(0)$(/l) або $(l:mana/pool)$(item)Басейні мани$(0)$(/l) , цей інструмент (який отримав назву $(item)Палиця квіткової слухняності$(0)) прив’язує всі сусідні $(thing)Генерувальні$(0) або $(thing)Функціональні$(0) квіти відповідно до цього блоку.$(br)$(item)Роздавач$(0) також може використовувати $(item)Палицю квіткової слухняності$(0).",
+  "botania.page.obedienceStick0": "З якоїсь незрозумілої причини шматок $(item)Манасталі$(0), прикріплений до якоїсь $(item)Гілки життєдрева$(0) — це річ, на яку квіти $(o)звертають увагу$().$(p)Коли використовується на $(l:mana/spreader)$(item)Розсіювачі мани$(0)$(/l) або $(l:mana/pool)$(item)Басейні мани$(0)$(/l) , цей інструмент (який отримав назву $(item)Палиця квіткової слухняності$(0)) прив’язує всі сусідні $(thing)Генерувальні$(0) або $(thing)Функціональні$(0) квіти відповідно до цього блоку.$(p)$(item)Роздавач$(0) також може використовувати $(item)Палицю квіткової слухняності$(0).",
+  "botania.page.obedienceStick_unbind": "Зрідка буває небажано, щоб квітка тягнула ману з найближчого басейну чи віддавала свою ману якомусь розсіювачу.$(p)Якщо тримати $(item)Палицю квіткової слухняності$(0) під час розміщення квітки, та не прив'яжеться автоматично до найближчого розсіювача чи басейну. Уже розміщену квітку можна відв'язати, застосувавши до неї $(item)Палицю квіткової слухняності$(0) вручну або $(item)Роздавачем$(0).",
 
   "botania.page.obedienceStick1": "Генеруйте, або типу того!",
 
   "botania.entry.slimeBottle": "Слиз у пляшці",
   "botania.tagline.slimeBottle": "Детектор слайм-чанків",
   "botania.page.slimeBottle0": "Розміщення $(item)Кульки слизу$(0) у контейнері з $(l:alfhomancy/elf_resources)$(item)Елементія$(0)$(/l), здається, має цікавий ефект на цю слизову кулю: коли в область, де $(thing)Слайми$(0) природно породжуватиметься під землею, нежива пляма слизу оживає та підстрибує навколо контейнера.$(p)Для збору $(item)Кульок слизу$(0) або налаштування $(l:generating_flowers/narslimmus)$(item)Нарцислиза$(0)$(/l), це дорогоцінний інструмент.",
+  "botania.page.slimeBottle1": "СТРИБОЛЯЛЬКА",
 
 
   "botania.entry.exchangeRod": "Жезл рухомої кори",
   "botania.tagline.exchangeRod": "Стрижень для перестановки блоків",
-  "botania.page.exchangeRod0": "$(item)Жезл рухомої кори$(0) — це магічний пристрій зі здатністю міняти блоки у світі на дуже високій швидкості. Щоб налаштувати стрижень, клацніть ПКМ на блоці, щоб вибрати його.$(br)Після того, як блок вибрано, удар стрижнем по будь-якому іншому блоку в світі призведе до використання $(thing)Мани$(0) для його заміни для вибраного блоку (за умови, що останній присутній в інвентарі користувача).",
-  "botania.page.exchangeRod1": "Якщо клацнути ПКМ на блоці у світі, буде виконано більшу трансформацію, замінивши всі виділені блоки вибраним. Блоки, які розміщуються (очевидно), надходять з інвентарю користувача, і для розміщення потрібна $(thing)Мана$(0). Для цього обміну можна використовувати лише відповідні повнорозмірні блоки - без квітів, факелів чи інших махінацій такого роду, хоча плити підходять.$(br)Дуже міцні блоки можуть споживати більше $(thing)Мани$(0), щоб замінити.",
+  "botania.page.exchangeRod0": "$(item)Жезл рухомої кори$(0) — це магічний пристрій зі здатністю міняти блоки у світі на дуже високій швидкості. Щоб налаштувати жезл, клацніть Шифт+ПКМ по блоку, щоб вибрати його.$(p)Після того, як блок вибрано, удар жезлом по будь-якому іншому блоку в світі призведе до використання $(thing)Мани$(0) для його заміни на вибраний блок (за умови, що останній присутній в інвентарі користувача).",
+  "botania.page.exchangeRod1": "Якщо клацнути ПКМ на блоці у світі, буде виконано більшу трансформацію, замінивши всі виділені блоки вибраним. Блоки, які розміщуються (очевидно), надходять з інвентарю користувача, і для розміщення потрібна $(thing)Мана$(0). Для цього обміну можна використовувати лише відповідні повнорозмірні блоки - без квітів, факелів чи інших махінацій такого роду, хоча плити підходять.$(p)Дуже міцні блоки можуть споживати більше $(thing)Мани$(0), щоб замінити.",
   "botania.page.exchangeRod2": "Інші стрижні або пристрої можуть постачати блоки до $(item)Жезла рухомої кори$(0).$(p)Наприклад, $(l:tools/rod_of_the_lands)$(item)Жезл землі$(0)$(/l) в інвентарі користувача забезпечить його $(item)Жезл рухомої кори$(0) нескінченним запасом $(item)Землі$(0) (припускаючи, що $(thing)Мани$(0) достатньо для створення кожного блоку, звичайно).$(p)Якщо заміна кубічної площі небажана, використання $(l:tools/stone_of_temperance)$(item)Каменя поміркованості$(0)$(/l) може зменшити її до площини блоків.",
   "botania.page.exchangeRod3": "Контрабандна рівноправна торгівля",
 
@@ -3574,8 +4204,16 @@
   "botania.entry.astrolabe": "Астролябія світотворця",
   "botania.tagline.astrolabe": "Інструмент для створення рівнин",
   "botania.page.astrolabe0": "$(item)Астролябія світотворця$(0) — це зручний інструмент для розміщення блоків. Купи блоків. Дуже швидко.$(p)Щоб скористатися ним, клацніть ПКМ астролябією на блоці, щоб вибрати блок, який потрібно розмістити, і клацніть ПКМ астролябією в повітрі, щоб вибрати кількість блоків, які потрібно розмістити.",
-  "botania.page.astrolabe1": "Після вибору блоку астролябія відобразить попередній перегляд того, що вона побудує в даній позиції.$(p)Для фактичної побудови попередньо переглянутих блоків (використовуючи $(thing)Ману$(0), а також блоки з інвентарю), просто клацніть ПКМ астролябією. Блоки також можна постачати з таких предметів, як $(l:tools/rod_of_the_shifting_crust)$(item)Жезл рухомої кори$(0)$(/l) та $(l:tools/rod_of_the_depths)$(item)Жезл глибин$ (0)$(/l) або $(l:ender/hand_of_ender)$(item)Рука Ендера$(0)$(/l).",
+  "botania.page.astrolabe1": "Після вибору блоку астролябія відобразить попередній перегляд того, що вона побудує в даній позиції.$(p)Для фактичної побудови попередньо переглянутих блоків (використовуючи $(thing)Ману$(0), а також блоки з інвентарю), просто клацніть ПКМ астролябією. Блоки також можна постачати з таких предметів, як $(l:tools/rod_of_the_lands)$(item)Жезл земель$(0)$(/l) та $(l:tools/rod_of_the_depths)$(item)Жезл глибин$(0)$(/l) або $(l:ender/hand_of_ender)$(item)Рука Ендера$(0)$(/l).",
   "botania.page.astrolabe2": "Будує стіни, створює світи",
+  "botania.entry.enderEssence": "Есенція Енду",
+  "botania.tagline.enderEssence": "Метальні колби, що створюють камінь Енду",
+  "botania.page.enderEssenceExtraction": "Деякі речовини в повітрі порожнечі $(thing)Енду$(0), схоже, мають мутагенні властивості, але зазвичай вони надто розріджені, щоб збирати їх напряму.$(p)Щоб видобути цю $(item)Есенцію Енду$(0) з певних істот або навіть із тамтешніх порід, потрібні відповідні інструменти.",
+  "botania.page.enderEssenceFromEndermen": "Один зі способів видобути есенцію Енду — буквально вирізати її з $(thing)Ендерменів$(0) за допомогою $(l:ender/soulscribe)Писаря душі$(/l). Це досить грубий метод, і поза Ендом він дає есенцію лише в розбавленому вигляді.$(p)Утім, для деяких застосувань може вистачити й такої $(item)Розбавленої есенції Енду$(0).",
+  "botania.page.enderEssenceFromEndstone": "Есенція Енду, видобута як побічний продукт $(l:basics/pure_daisy)очищення$(/l) $(item)Каменю Енду$(0), напрочуд чиста навіть у повітрі $(thing)Верхнього світу$(0).",
+  "botania.page.enderEssenceCapture": "Хоч би як видобули есенцію, вона утворює невелику хмару, що швидко розсіюється. Герметична посудина зі зміцненого маною матеріалу з досить широкою шийкою має вловити більшу частину есенції з такої хмари.$(p)Можливо, це навіть вдасться автоматизувати за допомогою $(item)Роздавача$(0), спрямованого на хмару.",
+  "botania.page.enderEssenceStoneConversion": "Достатньо $(item)Чиста есенція Енду$(0) здатна перетворити $(item)Камінь$(0) на $(item)Камінь Енду$(0). Найкраще розбити посудину з есенцією просто об камінь: кинувши її або скориставшись $(item)Роздавачем$(0).$(p)Видобувати есенцію з цього «штучного» каменю Енду, схоже, так само ефективно, як і з природного.",
+  "botania.page.enderEssenceGhastIrritation": "«Експериментально» встановлено, що хмари $(item)Есенції Енду$(0), змішані зі звичайним повітрям $(thing)Верхнього світу$(0), доволі токсичні для певних істот $(thing)Незеру$(0), як-от $(thing)Ґаста$(0).$(p)Кількість у звичайній посудині замала, щоб завдати справжньої шкоди, але подразнює вона дієво.$(p)Особливо якщо чиста есенція потрапляє в очі.",
 
 
 
@@ -3608,6 +4246,7 @@
   "botania.tagline.enderDagger": "Кинджал, який розсікає Ендерменів, як масло",
   "botania.page.enderDagger0": "Ці $(thing)ендерМени$(0)... Це найнеприємніші речі з часів $(thing)Кріперів$(0). (Клянусь, той, хто придумав їх, справді повинен $(o)страждати$().)$(p)Однак кинджал, виготовлений із матеріалу з їх енергією, може прорвати їх, як тисячоградусний ніж через масло.",
   "botania.page.enderDagger1": "Однак через концентрацію енергії кинджал придатний лише для кількох убивств, а його компактність не дозволяє $(item)Манасталі$(0) у його рецепті ремонтуватися за допомогою $(thing)Мани$(0), як звичайні речі. Тим не менш, убити цих подовжених злодіїв варте клопоту.",
+  "botania.page.enderDaggerExtractingEssence": "Якщо завдати цією зброєю останнього удару Ендермену, виникає цікавий побічний ефект: його тіло, помираючи, виділяє в повітря довкола певну форму $(l:ender/ender_essence)$(item)есенції$(0)$(/l).",
 
   "botania.page.enderDagger2": "Удар мою душу",
 
@@ -3619,7 +4258,7 @@
 
   "botania.entry.redString": "Червона нитка",
   "botania.tagline.redString": "Віддалені інвентарі та інші віддалені речі",
-  "botania.page.redString0": "Стародавні перекази кажуть, що боги з’єднують людей, які впливатимуть на життя одне одного, червоною ниткою, зав’язаною між їхніми щиколотками. Але блоки не люди - їм не потрібні боги, щоб бути з’єднаними. Натомість їх можна пов’язати матеріалом під назвою $(item)Червона нитка$(0). Блоки, створені з цього вишуканого матеріалу, можуть дивитися в усіх 6 напрямках і прив’язуватися до найближчого сумісного блоку.",
+  "botania.page.redString0": "Стародавні перекази кажуть, що боги з’єднують людей, які впливатимуть на життя одне одного, червоною ниткою, зав’язаною між їхніми щиколотками.$(p)Але блоки не люди - їм не потрібні боги, щоб бути з’єднаними. Натомість їх можна пов’язати матеріалом під назвою ($(o)звісно ж$()) $(item)Червона нитка$(0).",
   "botania.page.redString15": "Блоки, створені цим вишуканим матеріалом, можуть обертатися у всіх 6 напрямках та автоматично зв'язуватися з найближчим сумісним блоком, на який вони дивляться.",
   "botania.page.redString1": "Кожен блок $(thing)з ниткою$(0) має різні критерії для того, до чого він буде прив’язуватися, але всі вони мають діапазон близько восьми блоків. Якщо блок зв’язаний, його нитку можна переглянути, утримуючи $(l:basics/wand)$(item)Жезл лісу$(0)$(/l).$(p)The $(thing)Червона нитка$(0) не вплине на проміжні блоки, але блоки $(item)з ниткою$(0) не можна з’єднати.",
   "botania.page.redString2": "Ви в скруті?",
@@ -3631,16 +4270,16 @@
   "botania.page.redString8": "$(item)Червоний струнний засіб живлення$(0).",
   "botania.page.redString9": "$(item)Червоний струнний компаратор$(0) можна прив’язати до будь-якого блоку, статус якого можна прочитати за допомогою $(item)Компаратора$(0) (наприклад, $(item)Скриня$(0), $(l:mana/pool)$(item)Басейн мани$(0)$(/l), $(l:basics/runic_altar)$(item)Рунічний вівтар$(0)$(/l) тощо). $(item)Компаратор$(0), приєднаний до цього блоку, виведе сигнал, рівний тому, який він би прочитав із зв’язаного блоку.",
   "botania.page.redString10": "$(item)Червоний струнний компаратор$(0).",
-  "botania.page.redString11": "$(item)Червоний струнний пародист$(0) прив'язується до квітів або грибів. Для його функціонування потрібен $(item)Генерувальна$(0) або $(item)Функціональна квітка$(0) зверху; квітка, розміщена на ньому, стане інертною, а зв’язана рослина візьме на себе всі властивості цієї квітки, діючи так, ніби це сама квітка.",
+  "botania.page.redString11": "$(item)Червоний струнний пародист$(0) прив'язується до квітів або грибів. Для його функціонування потрібна $(item)Генерувальна$(0) або $(item)Функціональна квітка$(0) зверху; квітка, розміщена на ньому, стане інертною, а зв’язана рослина візьме на себе всі властивості цієї квітки, діючи так, ніби це сама квітка.$(br)Зауважте, що $(item)Функціональні квіти$(0), які приймають предмети, зазвичай і далі беруть їх у своєму справжньому розташуванні.",
   "botania.page.redString12": "$(item)Червоний струнний пародист$(0).",
   "botania.page.redString13": "Нарешті, $(item)Червоний струнний перехоплювач$(0) прив’яжеться до будь-якого досить складного $(o)блоку$() (основне правило: будь-який блок, який переміщує або приймає/маніпулює предметами, має бути достатньо складним). Щоразу, коли гравець клацає ПКМ на блоці, до якого він прив’язаний, Перехоплювач випромінює імпульс червоного каменю.",
   "botania.page.redString14": "$(item)Червоний струнний перехоплювач$(0).",
 
   "botania.entry.flightTiara": "Тіара Флігеля",
   "botania.tagline.flightTiara": "Тривимірний політ... до певної точки",
-  "botania.page.flightTiara0": "$(thing)Флігелі$(0) були расою істот-убивць богів, які колись панували на цих землях і володіли здатністю тривимірного польоту.$(p)Серед інших.$(p)У той час як Флігелі зараз $(o)повністю$() вимерли, $(item)Їхня тіара$(0), створена з $(l:alfhomancy/gaia_ritual)$(item)Духів Ґаї$(0)$(/l), може використовувати $(thing)Ману$(0), щоб відтворити їхню силу польоту.",
+  "botania.page.flightTiara0": "$(thing)Флігелі$(0) були расою істот-убивць богів, які колись панували на цих землях і володіли здатністю тривимірного польоту.$(p)Серед іншого.$(p)У той час як Флігелі зараз $(o)повністю$() вимерли, $(item)Їхня тіара$(0), створена з $(l:alfhomancy/gaia_ritual)$(item)Духів Ґаї$(0)$(/l), може використовувати $(thing)Ману$(0), щоб відтворити їхню силу польоту.",
   "botania.page.flightTiara4": "Однак ця дивовижна репліка стародавнього витвору не ідеальна: тіара не може нескінченно забезпечувати політ. Якщо використовувати протягом приблизно тридцяти секунд поспіль, вона «перевантажиться» й втратить здатність підтримувати політ.$(p)На HUD відображається «шкала польоту», щоб контролювати її використання.",
-  "botania.page.flightTiara5": "Окрім простого польоту, тіара дає своєму власникові здатність $(thing)плину$(0) й $(thing)ривку$(0). Ривок, натиснувши [$(k:sprint)] без спринту, підштовхне свого носія вперед. Дуже швидко.$(p)Ривки можна робити лише кожні 2 секунди.",
+  "botania.page.flightTiara5": "Окрім простого польоту, тіара дає своєму власникові здатність робити $(thing)ривки$(0) й $(thing)ширяти$(0). Ривок, натиснувши [$(k:sprint)] без спринту, підштовхне свого носія вперед. Дуже швидко.$(p)Ривки можна робити лише раз на 2 секунди, і їх вимикає активний $(l:tools/stone_of_temperance)$(item)Камінь поміркованості$(0)$(/l).",
   "botania.page.flightTiara6": "Плин дозволяє м’яко спускатися на землю, долаючи пристойну горизонтальну відстань, запобігаючи пошкодженням під час падіння. Щоб плинути, просто підкрадайтеся під час падіння.$(p)Плинути можна навіть на порожній панелі польоту, але це сповільнить її відновлення.",
   "botania.page.flightTiara1": "Сорок тисяч книг з іншого світу",
   "botania.page.flightTiara2": "Поєднання $(item)Тіари Флігеля$(0) з різними типами $(item)Кварцу$(0) змінить вигляд її крил: один стиль для кожного типу кварцу.$(p)Рецепти для різних видів кварцу можна знайти в $(l:misc/decorative_blocks)$(thing)Декоративних блоках$(0)$(/l), а $(thing)Ельфи$(0) продадуть $(l:alfhomancy/elf_resources)$(item)Ельфійський кварц$(0)$(/l) за $(item)Незерський$(0).",
@@ -3671,7 +4310,7 @@
   "botania.page.corporeaIndex4": "Індекс може розуміти лише прості форми множини (з суфіксом «-s», «-es» або «-ies»), але прийматиме однину, навіть якщо запитуватиме кілька предметів (він правильно розумітиме «10 яблуко»).$(p) «10 of this» запитує 10 предметів, назви яких збігаються з утримуваним елементом, як і можна було очікувати.",
   "botania.page.corporeaIndex5": "Квантори у множині можливі: «stack яблуко», «2 стаки яблук», «2 стаки і 20 яблук», «півстака яблук» або «дюжина яблук» буде зрозумілим.$(p)Індекс може обробляти запити різної багатослівності; «2 стаки та 20 яблук», «2 стаки 2 яблука» та «2 стаки + 2 яблуко» обробляються однаково.",
   "botania.page.corporeaIndex6": "Слова «all» або «every» запитують кожен окремий предмет у мережі, що відповідає заданим критеріям; наприклад, «усі яблука» отримає кожне яблуко (а також кожен предмет, перейменований на «яблуко») у мережі.$(p)Слова «count», «show», «display» та «tell» не запитає жодних предметів, але підрахує їх для зручності запитувача.",
-  "botania.page.corporeaIndex7": "Якщо ви поруч із $(item)Індексом Корпореї$(0) і переглядаєте інвентар (або рецепт), натиснувши [$(k:botania_corporea_request)] під час наведення курсора на предмет, ви отримаєте запит на його копію.$(br) Утримуючи SHIFT під час цього, ви вимагаєте повний стак, утримуючи CTRL, вимагатиме половину стака, а утримуючи обидва, вимагатиме чверть стака.$(br) $(item)ЗАУВАЖЕННЯ$() від перекладача: комплекс Корпореї не повноцінно підлаштовується під інші мови.",
+  "botania.page.corporeaIndex7": "Якщо ви поруч із $(item)Індексом Корпореї$(0) і переглядаєте інвентар (або рецепт), натиснувши [$(k:botania_corporea_request)] під час наведення курсора на предмет, ви отримаєте запит на його копію.$(p)Утримуючи SHIFT під час цього, ви вимагаєте повний стак, утримуючи CTRL, вимагатиме половину стака, а утримуючи обидва, вимагатиме чверть стака.$(p)$(item)ЗАУВАЖЕННЯ$() від перекладача: комплекс Корпореї не повноцінно підлаштовується під інші мови.",
   "botania.page.corporeaIndex8": "Якийсь магічний",
 
   "botania.entry.corporeaFunnel": "Воронка Корпореї",
@@ -3679,11 +4318,12 @@
   "botania.page.corporeaFunnel0": "Блоком, який використовує $(thing)Мережу Корпореї$(0) простіше, ніж Індекс, є $(item)Воронка Корпореї$(0). Отримавши сигнал редстоуна, він запитає предмет із мережі $(l:ender/corporea)$(item)Іскри$(0)$(/l) над ним.$(p)Зазначений предмет буде поміщений в інвентар на один-два блоки нижче воронки або просто опущений у світ над воронкою, якщо такий інвентар недоступний.",
   "botania.page.corporeaFunnel1": "Щоб повідомити $(item)Воронці$(0), що запитувати, помістіть предмет у $(item)Рамку$(0) на блоці; якщо в блоці є більше однієї $(item)Рамки$(0), $(item)Воронка$(0) вибере один випадковим чином.$(p)Обертання предмета у фреймі змінить запит кількості; при обертанні за замовчуванням воронка запитуватиме один предмет, а ротації відповідно зроблять запити воронки на 2, 4, 8, 16, 32, 48 і 64 предмета.",
   "botania.page.corporeaFunnel2": "Енергетично прикладний",
+  "botania.page.corporeaFunnel3": "Подібно до $(l:functional_flowers/hopperhock)$(item)Воронкальви$(0)$(/l), $(item)Воронка Корпореї$(0) підтримує непорожні предмети-контейнери у $(item)Сяйних рамках$(0), щоб задати кілька можливих збігів. Відносні розміри стаків у контейнері визначають, наскільки ймовірно для запиту буде обрано той чи інший предмет.$(p)Кількість у запиті, як і раніше, визначає поворот контейнера в рамці.",
 
 
   "botania.entry.corporeaInterceptor": "Перехоплювач Корпореї",
   "botania.tagline.corporeaInterceptor": "Ловити невиконувані запити",
-  "botania.page.corporeaInterceptor0": "$(item)Перехоплювач Корпореї$(0) робить саме те, що випливає з назви: він перехоплює невиконувані запити Корпореї. Предмети в $(item)Рамках$(0), приєднані до блоку, фільтруватимуть запити, які він перехопить. Якщо їх немає або всі вони порожні, він перехопить усі невиконані запити.",
+  "botania.page.corporeaInterceptor0": "$(item)Перехоплювач Корпореї$(0) робить саме те, що випливає з назви: він перехоплює невиконувані запити Корпореї. Предмети в $(item)Рамках$(0), приєднані до блоку, фільтруватимуть запити, які він перехопить, подібно до $(l:functional_flowers/hopperhock)$(item)Воронкальви$(0)$(/l). Якщо їх немає або всі вони порожні, він перехопить усі невиконані запити.",
   "botania.page.corporeaInterceptor1": "Коли надходить запит на предмет, який мережа не може надати, але який відповідає фільтру Перехоплювача, Перехоплювач спрацьовує та видає короткий імпульс червоного каменю. Це можна використовувати для будь-яких речей: наприклад, створити потрібний предмет за допомогою $(l:devices/craft_crate)$(item)Вправного ящика$(0)$(/l) або запалити лампу, яка вказує що ресурс вичерпано.",
   "botania.page.corporeaInterceptor2": "Так багато перспектив автоматизації",
 
@@ -3705,7 +4345,7 @@
 
   "botania.entry.spawnerMover": "Агрегатор життя",
   "botania.tagline.spawnerMover": "Можливість переміщення спавнерів",
-  "botania.page.spawnerMover0": "Коли $(l:alfhomancy/elf_resources)$(item)Дракон-камінь$(0)$(/l), $(l:alfhomancy/elf_resources)$(item)Елементій$(0)$(/l), $(l:ender/ender_essence)$(item)Повітря Енда$(0)$(/l) і $(l:alfhomancy/gaia_ritual)$(item)Дух Ґаї$(0)$(/l) створено за певним зразком, вони дають пристрій, який може стримувати цікаву енергію $(item)Спавнерів$(0) і переносити їх в іншу точку простору.$(p)На жаль, пристрій розбивається після одного використання.",
+  "botania.page.spawnerMover0": "Коли $(l:alfhomancy/elf_resources)$(item)Дракон-камінь$(0)$(/l), $(l:alfhomancy/elf_resources)$(item)Елементій$(0)$(/l), $(l:ender/ender_essence)$(item)Есенцію Енду$(0)$(/l) і $(l:alfhomancy/gaia_ritual)$(item)Дух Ґаї$(0)$(/l) створено за певним зразком, вони дають пристрій, який може стримувати дивну енергію $(item)Породжувача монстрів$(0) або $(item)Породжувача випробувань$(0) і переносити його в іншу точку простору.$(p)На жаль, пристрій розбивається після одного використання.",
   "botania.page.spawnerMover1": "Посилка спавнера",
 
   "botania.entry.keepIvy": "Рішучий плющ",
@@ -3726,6 +4366,7 @@
   "botania.page.luminizerTransport0": "$(item)Світлювачі$(0) просто переміщують гравців (та інші сутності), літаючи ними по повітрю на слідах світла.$(p)$(item)Світлювачі$(0) розміщуються у світі як блоки та працюють при прив’язці до інших $(item)Світлювачів$(0) (з $(l:basics/wand)$(item)Жезлом лісу$(0)$(/l)). ПКМ по $(item)Світлювачі$(0) перенесе його користувача до $(item)Світлювача$(0), до якого той прив’язаний.",
   "botania.page.luminizerTransport2": "Світіть у майбутнє",
   "botania.page.luminizerTransport1": "$(item)Світлювачі$(0) мають діапазон із двадцяти блоків кожен, але їх можна об’єднати, щоб створити досить довгі та складні шляхи.$(p)Прив’язки $(item)Світлювача$(0) є односпрямованими, якщо вони явно не зв’язані як обидва шляхи. Однак зауважте, що таке зв’язування створить нескінченний цикл.$(p)Кілька $(item)Світлювачів$(0) можуть прив’язуватися до однієї кінцевої точки.",
+  "botania.page.luminizerTransport12": "Світлові сліди між з'єднаними $(item)Світлювачами$(0) випускають яскраві іскристі частинки, що показують напрямок з'єднання.$(p)Ці видимі частини сліду можна приховати без впливу на роботу, якщо нанести $(l:misc/phantom_ink)$(item)Фантомне чорнило$(0)$(/l) на початковий кінець з'єднання.",
 
   "botania.page.luminizerTransport5": "Гравці можуть просто клацнути ПКМ на $(item)Світлювачі$(0), щоб сісти на нього, але щоб доставити тварин, скинуті предмети тощо, потрібна $(item)Панель запуску світлювача$(0). Її слід розмістити поруч з одним або кількома $(item)Світлювачами$(0). Коли пускова установка отримує $(thing)імпульс червоного каменю$(0), вона надсилає всі живі істоти та предмети на ній у сусідній $(item)Світлювач$(0) (або випадковий $(item)Світлювач$(0) на сутність, якщо поруч більше ніж одна), відправляючи їх у веселу дорогу.",
   "botania.page.luminizerTransport6": "Пристрій примусової евакуації",
@@ -3739,12 +4380,12 @@
 
   "botania.entry.starSword": "Зореклич",
   "botania.tagline.starSword": "Меч, що викликає зірки з неба",
-  "botania.page.starSword0": "$(item)Зореклич$(0) — це клинок із силою викликати гнів зірок. Під час розмаху клинок викликає зірку з неба в точку, на яку дивиться власник, завдаючи шкоди всьому, що там стоїть. Отримати цей меч непросто: $(l:ender/ender_essence)$(item)Повітря Енда$(0)$(/l) й $(l:tools/terra_blade)$(item)Тералезо$(0)$(/l) - обидва є компонентами його створення. Зауважте, що будь-які зачарування на останньому буде втрачено.",
+  "botania.page.starSword0": "$(item)Зореклич$(0) — це клинок із силою викликати гнів зірок. Під час розмаху клинок викликає зірку з неба в точку, на яку дивиться власник, завдаючи шкоди всьому, що там стоїть. Отримати цей меч непросто: $(l:ender/ender_essence)$(item)Есенція Енду$(0)$(/l) й $(l:tools/terra_blade)$(item)Тералезо$(0)$(/l) - обидва є компонентами його створення. Зауважте, що будь-які зачарування на останньому буде втрачено.",
   "botania.page.starSword1": "Виклик, лють, що завгодно...",
 
   "botania.entry.thunderSword": "Громоклич",
   "botania.tagline.thunderSword": "Меч, що викликає бурю з неба",
-  "botania.page.thunderSword0": "$(item)Громокліч$(0) — це двозубий меч із здатністю викликати блискавку. Створено з таких матеріалів, як $(l:tools/terra_blade)$(item)Тералезо$(0)$(/l) і $(l:ender/ender_essence)$(item)Повітря Енда$(0)$(/ l), він жертвує потужністю далекобійних атак заради можливості знищити кілька цілей одним ударом.$(p)Атака $(item)Громокличу$(0) в натовпі створить ланцюжок блискавки, яка вражає ворожих мобів поблизу.",
+  "botania.page.thunderSword0": "$(item)Громокліч$(0) — це двозубий меч із здатністю викликати блискавку. Створено з таких матеріалів, як $(l:tools/terra_blade)$(item)Тералезо$(0)$(/l) і $(l:ender/ender_essence)$(item)Есенція Енду$(0)$(/l), він жертвує потужністю далекобійних атак заради можливості знищити кілька цілей одним ударом.$(p)Атака $(item)Громокличу$(0) в натовпі створить ланцюжок блискавки, яка вражає ворожих мобів поблизу.",
   "botania.page.thunderSword1": "Благословенний клинок торгового чату",
 
   "botania.entry.bIntro": "Знайомство з брелоками",
@@ -3819,7 +4460,7 @@
 
   "botania.entry.knockbackBelt": "Тектонічний пояс",
   "botania.tagline.knockbackBelt": "Запобігайте будь-якому відштовхуванню",
-  "botania.page.knockbackBelt0": "Використовуючи (відносну) стабільність тектонічних сил, $(item)Тектонічний пояс$(0) нівелює будь-яке $(thing)Відкидання$(0), застосоване до його власника зовнішніми атаками.",
+  "botania.page.knockbackBelt0": "Використовуючи (відносну) стабільність тектонічних сил, $(item)Тектонічний пояс$(0) нівелює будь-яке $(thing)Відкидання$(0), застосоване до його власника зовнішніми атаками, а також усю віддачу від $(l:tools/mana_blaster)$(item)Мана-бластера$(0)$(/l).",
   "botania.page.knockbackBelt1": "Стів, якого неможливо було зрушити з місця",
 
   "botania.entry.icePendant": "Підвіска зі сніжинкою",
@@ -3835,12 +4476,12 @@
 
   "botania.entry.waterRing": "Каблучка хордових",
   "botania.tagline.waterRing": "Рухайтеся надшвидко під водою",
-  "botania.page.waterRing0": "$(item)Каблучка хордових$(0) дозволяє своєму користувачеві плавати як риба. Якщо надіти, вона використовує $(thing)Ману$(0), щоб наділити підводного володаря кращим баченням, маневровністю та швидкістю видобутку, а також здатністю дихати нескінченно довго.",
+  "botania.page.waterRing0": "$(item)Каблучка хордових$(0) дозволяє своєму користувачеві плавати як риба. Якщо надіти, вона використовує $(thing)Ману$(0), щоб наділити підводного володаря кращим баченням, маневровністю та швидкістю видобутку, а також здатністю дихати нескінченно довго.$(p)Якщо прискорення заважає, його може вимкнути активний $(l:tools/stone_of_temperance)$(item)Камінь поміркованості$(0)$(/l).",
   "botania.page.waterRing1": "Подивіться на цей ШІ риби",
 
   "botania.entry.miningRing": "Каблучка шахтаря",
   "botania.tagline.miningRing": "Копайте швидше за допомогою поспіху",
-  "botania.page.miningRing0": "$(item)Каблучка шахтаря$(0) просто використовує $(thing)Ману$(0), щоб забезпечити ефект $(thing)Поспіху$(0) для свого власника. Зауважте, що цівка $(thing)Мани$(0) використовується, коли власник махає рукою або спорядженим предметом для будь-чого, включаючи, але не обмежуючи, атаку, видобуток або просто махання.",
+  "botania.page.miningRing0": "$(item)Каблучка шахтаря$(0) використовує $(thing)Ману$(0), щоб забезпечити ефект $(thing)Поспіху$(0) для свого власника та пом'якшити міцніші кам'яні блоки до твердості природного $(item)каменю$(0). Зауважте, що цівка $(thing)Мани$(0) використовується, коли власник махає рукою або спорядженим предметом для будь-чого, включаючи, але не обмежуючи, атаку, видобуток або просто махання.",
   "botania.page.miningRing1": "Коп-коп дірочку",
 
   "botania.entry.magnetRing": "Каблучка намагніченості",
@@ -3865,6 +4506,7 @@
   "botania.page.pixieRing1": "У нас квадратні голови, великі гострі шапки",
 
   "botania.entry.superTravelBelt": "Пояс мандрівника",
+  "botania.tagline.superTravelBelt": "Треба мчати щодуху",
 
   "botania.page.superTravelBelt0": "$(item)Пояс мандрівника$(0) — це не що інше, як оновлення до $(l:baubles/sojournors_sash)$(item)Пояса подорожей$(0)$(/l). $(l:alfhomancy/gaia_ritual)$(item)Дух гаї$(0)$(/l) й $(l:alfhomancy/elf_resources)$(item)Ельфійські ресурси$(0)$(/l) дозволяють власнику пояса (звичайно, за певну кількість $(thing)Мани$(0) досягти неймовірних швидкостей - $(l:baubles/sojournors_sash)$(item)Пояса подорожей$(0)$(/l) навіть і поруч не стоїть.",
   "botania.page.superTravelBelt1": "Немає часу гадати, дотримуйтесь мого плану",
@@ -3872,7 +4514,7 @@
   "botania.entry.itemFinder": "Глядач",
   "botania.tagline.itemFinder": "Знаходьте предмети в скринях, вагонетках і пропозиціях селян",
   "botania.page.itemFinder0": "$(item)Глядач$(0) — пов’язка на голову, яка дозволяє її власнику краще сприймати світ. Коли його власник тримає предмет, усі наведені нижче елементи випромінюють різнокольорові частинки, щоб їх було легко помітити:",
-  "botania.page.itemFinder1": "$(li)$(thing)контейнери$(0) (скрині, вагонетки, печі тощо), що містять цей предмет,$(li)$(thing)предмети на підлозі$(0) такого типу,$(li)$(thing)моби$(0) з цим предметом,$(li)$(thing)гравці$(0) з цим предметом у своєму інвентарі,$(li)$(thing)селяни$(0), що обмінюються на цей предмет.$(br)Під час підкрадання всі предмети, які випали поблизу носія Глядача, сяятимуть, незалежно від предмета, який він тримає.",
+  "botania.page.itemFinder1": "$(li)$(thing)контейнери$(0) (скрині, вагонетки, печі тощо), що містять цей предмет,$(li)$(thing)предмети на підлозі$(0) такого типу,$(li)$(thing)моби$(0) з цим предметом,$(li)$(thing)гравці$(0) з цим предметом у своєму інвентарі,$(li)$(thing)селяни$(0), що обмінюються на цей предмет.$(p)Під час підкрадання всі предмети, які випали поблизу носія Глядача, сяятимуть, незалежно від предмета, який він тримає.",
   "botania.page.itemFinder2": "Ви чуєте їхні голоси?",
 
   "botania.entry.superLavaPendant": "Багряний кулон",
@@ -3912,10 +4554,11 @@
 
   "botania.entry.baubleBox": "Чохол для брелоків",
   "botania.tagline.baubleBox": "Зручний контейнер для зберігання ваших брелоків",
-  "botania.page.baubleBox0": "Під рукою можна мати $(o)надто$() багато $(thing)Брелоків$(0) - зрештою, простір у інвентарі обмежений. Рішення: сховайте їх у $(item)Чохлі$(0), зручному контейнері для $(thing)Брелоків$(0).$(br)Інтерфейс чохла дозволяє користувачеві швидко міняти $(thing)Брелоки$(0). У чохлі також можна зберігати $(thing)Жезли$(0) і предмети, що містять $(thing)Ману$(0), наприклад $(l:mana/mana_tablet)$(item)Планшет$(0)$(/l) (хоча вони не можуть надавати $(thing)Ману$(0), коли знаходяться в чохлі).",
+  "botania.page.baubleBox0": "Під рукою можна мати $(o)надто$() багато $(thing)Брелоків$(0) - зрештою, простір у інвентарі обмежений. Рішення: сховайте їх у $(item)Чохлі$(0), зручному контейнері для $(thing)Брелоків$(0).$(p)Інтерфейс чохла дозволяє користувачеві швидко міняти $(thing)Брелоки$(0). У чохлі також можна зберігати $(thing)Жезли$(0) і предмети, що містять $(thing)Ману$(0), наприклад $(l:mana/mana_tablet)$(item)Планшет$(0)$(/l) (хоча вони не можуть надавати $(thing)Ману$(0), коли знаходяться в чохлі).",
   "botania.page.baubleBox1": "Це може бути навіть човен!",
 
   "botania.entry.dodgeRing": "Каблучка спритного руху",
+  "botania.tagline.dodgeRing": "Відскакуйте вбік, щоб уникати атак",
 
   "botania.page.dodgeRing0": "$(item)Каблучка спритного руху$(0) — чудовий $(thing)Брелок$(0), щоб уникнути пошкоджень під час дуелей. Його власник може двічі тиснути клавішу руху, щоб кинутися в цьому напрямку та ухилятися від наступних атак/мобів.$(p)Ухилення має короткий час відновлення та спалює частину голоду користувача.",
   "botania.page.dodgeRing1": "Бонус спритності",
@@ -3948,7 +4591,7 @@
   "botania.entry.aIntro": "Портал до Альвгейма",
   "botania.tagline.aIntro": "Наступний крок у подорожі...",
   "botania.page.aIntro0": "Кажуть, колись $(thing)Ельфи$(0) ділили світ із нами, $(thing)Майнкрафтівцями$(0). Через події, наразі невідомі нам, у якийсь момент вони були вигнані назад у свій власний світ, $(thing)Альвгейм$(0), щоб ніколи не повернутися.$(p)Були проведені експерименти, щоб відновити зв'язок між двома світами, і розроблено теоретичну процедуру створення такого порталу.",
-  "botania.page.aIntro1": "Насправді створення цього порталу виявилося б важким завданням: знадобилося б чимало незвичайних ресурсів. Чисті вимоги зводяться до 8 блоків $(l:basics/pure_daisy)$(item)Життєдрева$(0)$(/l), 3 блоків $(l:misc/decorative_blocks)$(item)Мерехтливого життєдрева$(0)$(/l), $(item)Ядро ельфійських воріт$(0)(читайте далі) і щонайменше 2 $(l:mana/pool)$(item)Басейна мани$(0)$(/l ) й $(item)Природних пілонів$(0)(читайте далі).$(p)Блоки $(l:basics/pure_daisy)$(item)Життєдрева$(0)$(/l) можуть бути будь-яких варіантів (колоди чи деревина, обрізана чи ні, тощо), тому сміливо змішуйте це, якщо вам подобається.",
+  "botania.page.aIntro1": "Насправді створення цього порталу виявилося б важким завданням: знадобилося б чимало незвичайних ресурсів. Чисті вимоги зводяться до 8 блоків $(l:basics/pure_daisy)$(item)Життєдрева$(0)$(/l), 3 блоків $(l:misc/decorative_blocks)$(item)Мерехтливого життєдрева$(0)$(/l), $(item)Ядро ельфійських воріт$(0) (читайте далі) і щонайменше 2 $(l:mana/pool)$(item)Басейни мани$(0)$(/l) й $(item)Природних пілонів$(0) (читайте далі).$(p)Блоки $(l:basics/pure_daisy)$(item)Життєдрева$(0)$(/l) можуть бути будь-яких варіантів (колоди чи деревина, обрізана чи ні, тощо), тому сміливо змішуйте це, якщо вам подобається.",
   "botania.page.aIntro2": "Утворення $(item)Ядра ельфійських воріт$(0)",
   "botania.page.aIntro3": "Утворення $(item)Природних пілонів$(0)",
   "botania.page.aIntro4": "Портал до Альвгейма",
@@ -4025,7 +4668,7 @@
   "botania.page.lokiRing0": "Одне з трьох міфічних перснів $(thing)Асів$(0), $(item)Перстень Локі$(0) дозволяє власнику закликати здатність Бога Брехуна ефективно перебувати в кількох місцях одночасно. $(p)Щоб використати споряджений $(item)Перстень Локі$(0), почніть з того, що клацніть Шифт+ПКМ на блоці порожньою рукою.",
   "botania.page.lokiRing1": "Після вибору блоку (позначеного «початком»), клацання Шифт+ПКМ інших блоків збереже їх зміщення від початку в персні. Щоб завершити процедуру, ще раз клацніть Шифт+ПКМ початок.$(p)Клацніть Шифт+ПКМ збережений блок під час процесу вибору, щоб видалити його з пам’яті персня. Щоб очистити завершене виділення, просто двічі клацніть Шифт+ПКМ на землі.",
   "botania.page.lokiRing2": "Після завершення виділення буде видно декілька рамок у каркасі, які рухатимуться відносно блоку, на який дивляться. Коли блок розміщується під час підкрадання, у всіх каркасних локаціях також будуть розміщені блоки, що дозволяє розміщувати $(o)неймовірні$() обсяги блоків. $(l:tools/terra_shatterer)$(item)Терарозколювач$(0)$(/l) і $(l:tools/terra_truncator)$(item)Терарізак$(0)$(/l) також зламають блоки в цих місцях під час підкрадання, дозволяючи справді незвичну кількість руйнувань.",
-  "botania.page.lokiRing3": "Така сила, звичайно, не дається безкоштовно. Перстень споживає $(thing)Ману$(0) з інвентарю користувача за кожен розміщений блок. Зауважте, що чим більший поточний вибір, тим дорожчим стає кожен розміщений блок.",
+  "botania.page.lokiRing3": "Така сила, звичайно, не дається безкоштовно. Перстень споживає $(thing)Ману$(0) з інвентарю користувача за кожен розміщений блок. Зауважте, що чим більший поточний вибір, тим дорожчим стає кожен розміщений блок.$(p)Насамкінець пам'ятайте, що $(item)Перстень Локі$(0) все одно використовує лише предмет у вашій руці. Якщо ви розміщуєте блоки напряму, обмеженням може стати розмір стака, який ви тримаєте.",
 
   "botania.entry.odinRing": "Перстень Одіна",
   "botania.tagline.odinRing": "Божественний опір",
@@ -4065,12 +4708,12 @@
 
   "botania.entry.dispenserTweaks": "Роздавач-садівник",
   "botania.tagline.dispenserTweaks": "Роздавачі посіву насіння",
-  "botania.page.dispenserTweaks0": "Ботанія змінює $(item)Роздавачі$(0), щоб мати можливість висаджувати всі види насіння, від вашої стандартної $(item)пшениці$(0) до $(item)наросту$(0) й $(item)какао-бобів$(0) (для останнього потрібен блок $(item)Тропічного дерева$(0) навпроти $(item)Роздавача$(0)).$(p)У поєднанні з іншими блоками (наприклад, $(l:devices/forest_drum)$(item)Барабан дикої природи$(0)$(/l)), це дозволяє повністю автоматизувати землеробство.",
+  "botania.page.dispenserTweaks0": "$(thing)Botania$(0) змінює $(item)Роздавачі$(0), щоб мати можливість висаджувати всі види насіння, від вашої стандартної $(item)пшениці$(0) до $(item)наросту$(0) й $(item)какао-бобів$(0) (для останнього потрібен блок $(item)Тропічного дерева$(0) навпроти $(item)Роздавача$(0)).$(p)У поєднанні з іншими блоками (наприклад, $(l:devices/forest_drum)$(item)Барабан дикої природи$(0)$(/l)), це дозволяє повністю автоматизувати землеробство.",
 
   "botania.entry.shinyFlowers": "Мерехтливі квіти",
   "botania.tagline.shinyFlowers": "Блискучі квіти та плавучі квіти",
-  "botania.page.shinyFlowers0": "$(item)Світлопилом$(0) можна осипати $(l:basics/flowers)$(item)Містичні квітки$(0)$(/l), щоб перетворити їх на $(item)Мерехтливі$(0), які виблискують достатньо яскраво, щоб випромінювати справжнє світло (з тією ж яскравістю, що й $(item)Блок світлокаменя$(0)).$(br)Поєднання одного з них із жменькою $(item)Землі$(0) і $(l:tools/pasture_seeds)$(item)Насінням пасовищ$(0)$(/l) дає $(item)Плавучі квітки$(0) - мініатюрні плавучі острови, які випромінюють світло й справді виглядають досить стильно.",
-  "botania.page.shinyFlowers3": "Створення $(item)Плавучих квіток$(0) за допомогою $(thing)Функціональних$(0) або $(thing)Генерувальних квітів$(0) змінить минулу квітку, надавши зовнішній вигляд і властивості $(item)Плавучої квітки$(0), а ефекти іншої квітки, об’єднані в один крихітний острівець. Клацніть ПКМ по $(thing)Плавучій квітці$(0) $(l:tools/pasture_seeds)$(item)Насінням пасовищ$(0)$(/l) або $(item)Сніжкою$(0), щоб змінити її зовнішній вигляд.",
+  "botania.page.shinyFlowers0": "$(item)Світлопилом$(0) можна осипати $(l:basics/flowers)$(item)Містичні квітки$(0)$(/l), щоб перетворити їх на $(item)Мерехтливі$(0), які виблискують достатньо яскраво, щоб випромінювати справжнє світло (з тією ж яскравістю, що й $(item)Блок світлокаменя$(0)).$(p)Поєднання одного з них із жменькою $(item)Землі$(0) і $(l:tools/pasture_seeds)$(item)Насінням пасовищ$(0)$(/l) дає $(item)Плавучі квітки$(0) - мініатюрні плавучі острови, які випромінюють світло й справді виглядають досить стильно.",
+  "botania.page.shinyFlowers3": "Якщо поєднати $(item)Плавучу квітку$(0) з $(thing)Функціональною$(0) або $(thing)Генерувальною квіткою$(0), друга буде посаджена на першу: вийде крихітний острівець із виглядом і властивостями $(item)Плавучої квітки$(0) та ефектами іншої квітки.$(p)Клацніть ПКМ по $(thing)Плавучій квітці$(0) $(l:tools/pasture_seeds)$(item)Насінням пасовищ$(0)$(/l) або $(item)Сніжкою$(0), щоб змінити її вигляд. $(item)Чорнильний мішок$(0) приглушує її світло, а $(item)Сяйний чорнильний мішок$(0) повертає його.",
   "botania.page.shinyFlowers4": "Мерехтливі квіти",
   "botania.page.shinyFlowers1": "Досить-досить блискучий-блискучий",
   "botania.page.shinyFlowers5": "Плавучі квіти",
@@ -4085,8 +4728,9 @@
   "botania.entry.headCreating": "Утворення голів",
   "botania.tagline.headCreating": "Створіть будь-яку голову гравця",
   "botania.page.headCreating0": "Часто використовуване заклинання ельфів — це використання кількох ресурсів і $(item)Ярлика$(0) для трансмутації шматка $(l:basics/pure_daisy)$(item)Життєкаменя$(0)$(/l) в голову $(thing)Гравця$(0), названого в Ярлику.$(p)Його точна механіка невідома, але заклинання здається досить легким для копіювання на $(l:basics/runic_altar)$(item)Рунічному вівтарі$(0)$(/l).",
+  "botania.page.headCreating3": "Якщо замінити ярлик на $(item)Написану книгу$(0) (копії теж підійдуть), у процес можна спрямувати ще більше інформації:$(p)Якщо відомий таємний код, що викликає минулий $(thing)Скін$(0) таємничою мовою $(thing)Base64$(0), його можна записати в книгу й начаклувати саме той колишній вигляд голови $(thing)Гравця$(0).",
 
-  "botania.page.headCreating2": "Підгрупа спільноти $(thing)Minecraft$(0) (ух, четверта стіна) присвятила себе створенню голів, які служать усілякими прикрасами. Завзяті декоратори можуть розглянути можливість відвідування веб-сайтів спільноти, які збирають ці голови.",
+  "botania.page.headCreating2": "Підгрупа спільноти $(thing)Minecraft$(0) (ух, четверта стіна) присвятила себе створенню голів, які служать усілякими прикрасами. Завзяті декоратори можуть розглянути можливість відвідування веб-сайтів спільноти, які збирають ці голови.$(br)Деякі сайти також надають розширені команди з потрібними даними текстури в кодуванні Base64 для книжкової версії рецепта. Справжня URL-адреса скіна або її хеш теж підійдуть.",
   "botania.page.headCreating1": "Включайтеся в гру",
 
   "botania.entry.azulejo": "Азулежу",
@@ -4109,8 +4753,10 @@
 
   "botania.entry.phantomInk": "Фантомне чорнило",
   "botania.tagline.phantomInk": "Зробіть свою броню та брелоки невидимими",
-  "botania.page.phantomInk0": "Мати свою красиву шкіру та аксесуари, заховані під набором незграбних обладунків, - не є чиєюсь мрією. Броня громіздка, пласка і, що найгірше, немодна!$(br)На щастя, бризка $(item)Фантомними чорнилами$(0) на броні в сітці крафта зробить останню абсолютно невидимою, але при цьому забезпечить усі її переваги. ($(item)Фантомні чорнила$(0) працюють лише з наборами броні, які використовують $(thing)Ману$(0).)",
+  "botania.page.phantomInk0": "Мати свою красиву шкіру та аксесуари, заховані під набором незграбних обладунків, - не є чиєюсь мрією. Броня громіздка, пласка і, що найгірше, немодна!$(p)На щастя, бризка $(item)Фантомного чорнила$(0) на броні в сітці крафта зробить останню абсолютно невидимою, але при цьому забезпечить усі її переваги. ($(item)Фантомне чорнило$(0) працює лише з наборами броні, які використовують $(thing)Ману$(0).)",
   "botania.page.phantomInk1": "Кому ти подзвониш?",
+  "botania.page.phantomInk2": "$(item)Фантомне чорнило$(0) можна наносити й на менші аксесуари, як-от намиста чи амулети, щоб приховати їх під час носіння. А от на інструменти та зброю воно не діє.$(p)Якщо ж ви передумаєте щодо (не)видимості предмета, чорнило можна змити в казані з водою.",
+  "botania.page.phantomInk3": "$(item)Фантомне чорнило$(0) можна наносити навіть просто на деякі речі, вже розміщені у світі, як-от $(l:mana/sparks)$(item)Іскри$(0)$(/l), $(l:devices/platform)$(item)Нерозбірливі платформи$(0)$(/l) чи $(item)Рамки$(0), щоб зробити їх менш помітними.$(p)Утім, таке нанесення менш тривке: якщо зламати об'єкт, дія чорнила на нього зникне.",
 
 
 
@@ -4128,6 +4774,7 @@
   "botania.entry.cacophonium": "Какофоній",
   "botania.tagline.cacophonium": "Імітація звуків мобів",
   "botania.page.cacophonium0": "$(item)Какофоній$(0) — це інструмент, який може імітувати крики живих істот, дозволяючи «музиканту» відтворювати звуки природи за бажанням. Клацання ПКМ на об’єкті зберігає звуки, які він може видавати, у $(item)Какофоній$(0). Тоді, утримуючи ПКМ, ці звуки відтворюватимуться.$(p)Однак чому хтось взагалі $(o)захоче$() використовувати цю штуковину - поза моральними розуміннями.",
+  "botania.page.cacophonium1": "Лунай, Какофоніє!",
 
   "botania.page.cacophonium2": "Для повного хаосу $(item)Какофоній$(0) можна помістити в $(item)Нотний блок$(0) клацанням ПКМ, даючи блоку можливість відтворювати звуки тварин або монстрів на вимогу.$(p) Ти монстр.",
 
@@ -4142,11 +4789,12 @@
 
   "botania.entry.banners": "Доповнення банерів",
   "botania.tagline.banners": "Багато нових шаблонів банерів",
-  "botania.page.banners0": "$(item)Botania$(0) додає $(thing)15$(0) нових піктограм до банерів, які можна змішувати та поєднувати з ванільними візерунками та піктограмами.$(p)Наведені нижче елементи можна використовувати разом із барвником у $(item)Верстаку$(0), щоб додати значок до $(item)Банера$(0): усі $(item)Залізні Інструменти$(0), $(l:mana/spark_augments)$(item)Іскрові підсилювачі$(0)$(/l), $(item)Сира риба$(0), $(item)Життєдрево та Гілки мрійдрева$(0), $(l:basics/lexicon)$(item)Лексика Ботанія$(0)$(/l), $(l:basics/terrasteel)$(item)Терасталь$(0)$(/l) і $(l:misc/tiny_potato)$(item)Картоплик$(0)$(/l).",
+  "botania.page.banners0": "$(thing)Botania$(0) додає $(thing)15$(0) нових піктограм для стягів, які можна поєднувати з ванільними візерунками та піктограмами.$(p)Щоб додати піктограму на $(item)Стяг$(0), використайте в $(item)Ткацькому верстаті$(0) разом із барвником один із цих предметів: $(l:mana/spark_augments)$(item)Іскрові підсилювачі$(0)$(/l), $(item)Гілки життєдрева та мрійдрева$(0), $(l:basics/lexicon)$(item)Лексику Botania$(0)$(/l), $(l:basics/terrasteel)$(item)Терасталь$(0)$(/l) або $(l:misc/tiny_potato)$(item)Картоплика$(0)$(/l). Крім того, візерунки риби та базових інструментів доступні без предмета-візерунка.",
   "botania.page.banners1": "Шаблони банерів",
 
   "botania.entry.preventingDecay": "Числова мана",
   "botania.tagline.preventingDecay": "Бачити числа в мані",
+  "botania.page.preventingDecay0": "ні",
 
 
   "botania.subtitle.agricarnation": "Агриконвалія мерехтить",
@@ -4165,11 +4813,14 @@
   "botania.subtitle.wand_ding": "Жезл лісу дзвенить",
   "botania.subtitle.divaCharm": "Шарм діви лунає",
   "botania.subtitle.rodOfThePlentifulMantle": "Жезл великого вкриття гуде",
+  "botania.subtitle.doit": "ЗРОБИ ЦЕ!!",
 
   "botania.subtitle.drum": "Барабанний стукіт",
   "botania.subtitle.enchanterEnchant": "Зачаровувач мани свистить",
   "botania.subtitle.enchanterFade": "Зачаровувач мани зникає",
   "botania.subtitle.enchanterForm": "Зачаровувач мани формує",
+  "botania.subtitle.enderEssenceFill": "Колбу наповнено",
+  "botania.subtitle.enderEssenceThrow": "Колбу есенції Енду кинуто",
 
 
   "botania.subtitle.endoflame": "Жаржина спалює предмет",
@@ -4199,6 +4850,7 @@
   "botania.subtitle.manaBlaster": "Мана-бластер стріляє",
   "botania.subtitle.manaBlasterCycle": "Затиск для лінз дзижчить",
   "botania.subtitle.manaBlasterMisfire": "Мана-бластер дає осічку",
+  "botania.subtitle.mirror_ding": "Дзеркало мани дзвенить",
 
   "botania.subtitle.manaPoolCraft": "Басейн мани наповнює",
   "botania.subtitle.manufactoryHaloConfigure": "Ореол мануфактури дзвенить",
@@ -4206,6 +4858,7 @@
   "botania.subtitle.missileFunny": "піу піу",
   "botania.subtitle.narslimmusEat": "Нарцислиз жмакає",
   "botania.subtitle.orechid": "Рудорхідея бахкає",
+  "botania.subtitle.petalPouchConfigure": "Пелюстковий мішечок дзвенить",
 
   "botania.subtitle.the_pinkinator": "Орожевлювач орожевлює",
   "botania.subtitle.potionCreate": "Бродильня тріщить",
@@ -4217,6 +4870,9 @@
   "botania.subtitle.shulkMeNot": "Незашалкерутка бухкає",
   "botania.subtitle.rodOfTheMoltenCore": "Жезл розплавленого ядра готує",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "Жезл розплавленого ядра кипить",
+  "botania.subtitle.sextant_ding": "Секстант світотворця дзвенить",
+  "botania.subtitle.sextant_start": "Секстант світотворця клацає",
+  "botania.subtitle.sextant_stop": "Секстант світотворця клацає",
 
 
 
@@ -4239,40 +4895,8 @@
   "botania.subtitle.unholyCloak": "Плащ гріха активується",
   "botania.subtitle.vineBallThrow": "Лозова кулька летить",
   "botania.subtitle.virusInfect": "Вірус заражає",
-  "botania.subtitle.worldSeedTeleport": "Світлове насіння телепортується",
+  "botania.subtitle.worldSeedTeleport": "Світлове насіння телепортується"
 
 
 
-  "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
-  "effect.botania.feather_feet.description": "Надає імунітет до пошкоджень від падінь.",
-  "effect.botania.feather_feet": "Пір'яні ноги",
-  "botania.page.complexBrews3a": "Будь-хто, хто потрапив під вплив цього варива, буде повністю захищений від будь-яких пошкоджень при падінні.",
-  "botania.page.complexBrews3b": "І я називаю це магією",
-  "botania.entry.enderAir": "Втягування повітря Енда",
-  "botania.tagline.enderAir": "Кидальні пляшки, які створюють ендстоун",
-  "botania.page.enderAir0": "Повітря, присутнє в порожнечі $(item)Енда$(0), здається, має мутаційні властивості. Клацніть ПКМ порожньою $(item)Пляшечкою$(0), коли ви перебуваєте в $(item)Енді$(0), щоб захопити частину цього повітря, яке потім можна кинути, як зілля, обертаючи $(item)Камінь$(0) поблизу точки приземлення в $(item)Ендстоун$(0). $(br)$(item)Роздавачі$(0) також можуть захоплювати це повітря, якщо ніщо не блокує область над виходом.",
-  "botania.page.enderAir1": "Було «експериментально» встановлено, що гази порожнечі $(item)Енда$(0), змішані зі звичайним повітрям $(thing)Надземного світу$(0), є досить токсичними для певних мобів $(thing)Незеру$(0), таких як $(item)Примара$(0).$(p)Хоча кількість повітря, що зберігається в $(item)Пляшечці$(0), надто мала, щоб завдати реальної шкоди, воно однаково ефективно як подразник.$(p)Особливо, якщо вдалося потрапити в очі.",
-  "entity.botania.ender_essence_bottle": "Пляшка з повітрям Енду",
-  "entity.botania.ender_essence_cloud": "Хмара повітря Енду",
-  "advancement.botania:enderAirMake": "Імітація повітря",
-  "advancement.botania:enderAirMake.desc": "Зберіть пляшку повітря Енду",
-  "item.botania.ender_essence_bottle": "Пляшка повітря Енда",
-  "botania.subtitle.enderAirThrow": "Пляшечка кинута",
-  "botania.page.manaAlchemy5": "Дроблення $(item)Світлокаменю$(0)",
-  "botania.page.manaAlchemy31": "Кварц",
-  "botania.page.manaAlchemy6": "Дроблення $(item)Кварцу$(0)",
-  "botania.page.manaAlchemy7": "Утворення $(item)Різьбленої кам'яної цегли$(0)",
-  "botania.page.manaAlchemy8": "Стиснення $(item)Снігу$(0) в $(item)Лід$(0)",
-  "botania.page.manaAlchemy12": "Очищення $(item)Отруйної картоплі$(0)",
-  "botania.page.manaAlchemy13": "Призов $(item)наросту Незеру$(0)",
-  "botania.page.manaAlchemy15": "Призов $(item)Ярликів$(0)",
-  "botania.page.manaAlchemy16": "Розщеплення $(item)Вовни$(0) на $(item)Нитки$(0)",
-  "botania.page.manaAlchemy18": "Утворення $(item)Перлин Ендера$(0)",
-  "botania.page.manaAlchemy20": "Дроблення $(item)Кругляку$(0) в $(item)Пісок$(0)",
-  "botania.page.manaAlchemy21": "Дроблення $(item)Кераміки$(0) в $(item)Червоний пісок$(0)",
-  "botania.page.manaAlchemy38": "Цегла та глина",
-  "botania.page.manaAlchemy22": "Дроблення $(item)Глини$(0) та $(item)Цегли$(0)",
-  "botania.page.manaAlchemy23": "Утворення $(item)Каменистої землі$(0)",
-  "botania.page.manaAlchemy44": "Утворення $(item)Грунту душ$(0)",
-  "botania.page.manaAlchemy27": "Перетворення $(item)фрукта Хорусу$(0) в $(item)квітки Хорусу$(0)"
 }
