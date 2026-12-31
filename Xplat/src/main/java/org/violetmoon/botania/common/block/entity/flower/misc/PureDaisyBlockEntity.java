@@ -23,12 +23,14 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.recipe.PureDaisyRecipe;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.crafting.BlockStateRecipe;
 import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
+import org.violetmoon.botania.common.helper.MathHelper;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -58,6 +60,17 @@ public class PureDaisyBlockEntity extends SpecialFlowerBlockEntity {
 		super(BotaniaBlockEntities.PURE_DAISY, pos, state);
 		Arrays.fill(prevTicksRemaining, -1);
 		Arrays.fill(ticksRemaining, -1);
+	}
+
+	@Override
+	protected boolean canSleep(WakeHandler.Conditions conditions) {
+		for (int ticks : ticksRemaining) {
+			if (ticks != -1) {
+				return false;
+			}
+		}
+		conditions.awaitBlockChange(MathHelper.inflateBoxAround(getEffectivePos(), 1));
+		return true;
 	}
 
 	@Override

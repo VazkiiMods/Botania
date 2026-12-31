@@ -29,8 +29,10 @@ import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
+import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.mixin.FlowingFluidAccessor;
 
 public abstract class FluidGeneratorBlockEntity extends GeneratingFlowerBlockEntity {
@@ -47,6 +49,17 @@ public abstract class FluidGeneratorBlockEntity extends GeneratingFlowerBlockEnt
 		this.startBurnTime = startBurnTime;
 		this.manaPerTick = manaPerTick;
 		this.cooldownTime = cooldownTime;
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		if (burnTime > 0 || cooldown > 0 || getBlockState().getValue(BotaniaStateProperties.GENERATING)
+				|| getBlockState().getValue(BotaniaStateProperties.ON_COOLDOWN)) {
+			return false;
+		}
+		// (CLAUDE) not generating means the last search for fluid was unsuccessful or there was no space for more mana
+		conditions.awaitBlockChange(MathHelper.inflateBoxAround(getEffectivePos(), 1));
+		return true;
 	}
 
 	@Override

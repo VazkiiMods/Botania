@@ -25,6 +25,7 @@ import net.minecraft.world.phys.AABB;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.entity.attachment.TigerseyePacified;
@@ -41,6 +42,13 @@ public class TigerseyeBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public TigerseyeBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.TIGERSEYE, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() < COST
+				|| conditions.awaitEntity(getLevel(), new AABB(getEffectivePos()).inflate(RANGE, RANGE_Y, RANGE),
+				entity -> entity instanceof Creeper);
 	}
 
 	@Override

@@ -26,6 +26,7 @@ import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.NbtHelper;
@@ -39,6 +40,11 @@ public class DaffomillBlockEntity extends FunctionalFlowerBlockEntity implements
 
 	public DaffomillBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.DAFFOMILL, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return windTicks <= 0 && (isPowered() || getMana() <= 0);
 	}
 
 	@Override

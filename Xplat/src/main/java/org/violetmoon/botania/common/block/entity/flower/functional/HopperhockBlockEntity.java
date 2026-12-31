@@ -36,6 +36,7 @@ import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.HopperhockFilterType;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -94,6 +95,13 @@ public class HopperhockBlockEntity extends FunctionalFlowerBlockEntity implement
 		}
 		this.adjacentInventories = inventories;
 		this.cachedInventoryPosition = effectivePos;
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return isPowered()
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getBlockPos(), getRange()),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override

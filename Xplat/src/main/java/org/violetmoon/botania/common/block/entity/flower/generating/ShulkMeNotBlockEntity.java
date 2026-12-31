@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.MathHelper;
@@ -35,6 +36,13 @@ public class ShulkMeNotBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public ShulkMeNotBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.SHULK_ME_NOT, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() > 0
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RADIUS),
+				entity -> entity instanceof Shulker);
 	}
 
 	@Override

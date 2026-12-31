@@ -24,6 +24,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.xplat.BotaniaConfig;
@@ -44,6 +45,11 @@ public class ClayconiaBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public ClayconiaBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.CLAYCONIA, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() < COST;
 	}
 
 	@Override

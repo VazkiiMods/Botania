@@ -41,6 +41,9 @@ public class ManaFluxfieldBlockEntity extends BlockEntity implements ManaReceive
 	}
 
 	public static void serverTick(Level level, BlockPos pos, BlockState state, ManaFluxfieldBlockEntity self) {
+		if (self.energy <= 0) {
+			return;
+		}
 		int toTransfer = Math.min(self.energy, MAX_ENERGY_TRANSFER);
 		int unconsumed = XplatAbstractions.INSTANCE.transferEnergyToNeighbors(level, pos, toTransfer);
 		if (unconsumed != toTransfer) {

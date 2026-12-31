@@ -20,6 +20,7 @@ import net.minecraft.world.level.entity.EntityTypeTest;
 
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.entity.attachment.UnethicalTnt;
@@ -33,6 +34,13 @@ public class EntropinnyumBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public EntropinnyumBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.ENTROPINNYUM, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() != 0
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof PrimedTnt);
 	}
 
 	@Override

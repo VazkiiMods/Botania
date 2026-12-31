@@ -190,6 +190,9 @@ public class ManaSpreaderBlock extends BotaniaWaterloggedEntityBlock
 	@Override
 	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
 		RedstoneSensitiveBlock.updateRedstonePower(state, level, pos);
+		if (level.getBlockEntity(pos) instanceof ManaSpreaderBlockEntity spreader) {
+			spreader.wakeUp();
+		}
 	}
 
 	@Override

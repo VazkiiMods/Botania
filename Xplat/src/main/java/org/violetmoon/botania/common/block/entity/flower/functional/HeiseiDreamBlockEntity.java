@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.mixin.HurtByTargetGoalAccessor;
@@ -34,6 +35,13 @@ public class HeiseiDreamBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public HeiseiDreamBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.HEISEI_DREAM, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() < COST
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof Mob && entity instanceof Enemy);
 	}
 
 	@Override

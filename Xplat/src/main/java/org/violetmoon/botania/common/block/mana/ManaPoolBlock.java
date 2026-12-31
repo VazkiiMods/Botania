@@ -214,6 +214,7 @@ public class ManaPoolBlock extends BotaniaWaterloggedEntityBlock implements Opti
 	@Override
 	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
 		if (entity instanceof ItemEntity item && level.getBlockEntity(pos) instanceof ManaPoolBlockEntity pool) {
+			pool.onItemInside();
 			pool.collideEntityItem(item);
 		}
 	}

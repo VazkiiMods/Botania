@@ -42,6 +42,7 @@ import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.MathHelper;
@@ -123,6 +124,15 @@ public class GourmaryllisBlockEntity extends GeneratingFlowerBlockEntity {
 						.flatMap(BuiltInRegistries.DATA_COMPONENT_TYPE::getHolder).map(holders::contains)
 						.orElseThrow()
 		).orElse(dataComponentType == DataComponents.FOOD);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		if (cooldown >= 0 || digestingMana != 0) {
+			return false;
+		}
+		return conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override

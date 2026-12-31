@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.CellularBlockEntity;
@@ -53,6 +54,11 @@ public class DandelifeonBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public int getRange() {
 		return radius;
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return !isPowered();
 	}
 
 	@Override

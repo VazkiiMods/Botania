@@ -10,20 +10,15 @@ package org.violetmoon.botania.common.block.mana;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.violetmoon.botania.common.block.BotaniaWaterloggedEntityBlock;
-import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.mana.ManaSplitterBlockEntity;
 
-import org.jetbrains.annotations.Nullable;
 
 public class ManaSplitterBlock extends BotaniaWaterloggedEntityBlock {
 
@@ -41,14 +36,5 @@ public class ManaSplitterBlock extends BotaniaWaterloggedEntityBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new ManaSplitterBlockEntity(pos, state);
-	}
-
-	@Nullable
-	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (!level.isClientSide()) {
-			return createTickerHelper(type, BotaniaBlockEntities.MANA_SPLITTER, ManaSplitterBlockEntity::serverTick);
-		}
-		return null;
 	}
 }

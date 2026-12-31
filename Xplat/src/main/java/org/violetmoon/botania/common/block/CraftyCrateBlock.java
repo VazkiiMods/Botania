@@ -12,17 +12,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.CraftyCratePattern;
-import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.CraftyCrateBlockEntity;
 
-import org.jetbrains.annotations.Nullable;
 
 public class CraftyCrateBlock extends OpenCrateBlock {
 
@@ -54,14 +50,5 @@ public class CraftyCrateBlock extends OpenCrateBlock {
 	@Override
 	public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return new CraftyCrateBlockEntity(pos, state);
-	}
-
-	@Override
-	@Nullable
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (!level.isClientSide()) {
-			return createTickerHelper(type, BotaniaBlockEntities.CRAFTY_CRATE, CraftyCrateBlockEntity::serverTick);
-		}
-		return null;
 	}
 }

@@ -26,14 +26,24 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.helper.MathHelper;
 
 public class KekimurusBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final int RANGE = 5;
 	public static final int MANA_PER_SLICE = 1800;
 
+	private boolean foundCake = true;
+
 	public KekimurusBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.KEKIMURUS, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		conditions.awaitBlockChange(MathHelper.inflateBoxAround(getEffectivePos(), RANGE));
+		return getMaxMana() - getMana() < MANA_PER_SLICE || !foundCake;
 	}
 
 	@Override
@@ -47,6 +57,7 @@ public class KekimurusBlockEntity extends GeneratingFlowerBlockEntity {
 		BlockPos effectivePos = getEffectivePos();
 		Optional<BlockPos> cakePos = BlockPos.findClosestMatch(effectivePos, RANGE, RANGE,
 				pos -> getLevel().getBlockState(pos).getBlock() instanceof CakeBlock);
+		foundCake = cakePos.isPresent();
 		if (cakePos.isPresent()) {
 			BlockPos pos = cakePos.get();
 			BlockState state = getLevel().getBlockState(pos);

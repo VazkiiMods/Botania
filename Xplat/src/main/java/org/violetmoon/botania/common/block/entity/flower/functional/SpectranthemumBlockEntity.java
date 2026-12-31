@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -46,6 +47,13 @@ public class SpectranthemumBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public SpectranthemumBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.SPECTRANTHEMUM, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return bindPos == null || isPowered()
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override
@@ -128,6 +136,7 @@ public class SpectranthemumBlockEntity extends FunctionalFlowerBlockEntity {
 
 		if (!bound && !pos.equals(bindPos) && !pos.equals(getEffectivePos())) {
 			bindPos = pos;
+			wakeUp();
 			if (level != null) {
 				level.blockEntityChanged(worldPosition);
 				markForImmediateSync();

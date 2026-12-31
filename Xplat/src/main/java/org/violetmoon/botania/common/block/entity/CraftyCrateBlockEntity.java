@@ -9,9 +9,12 @@
 package org.violetmoon.botania.common.block.entity;
 
 import java.util.ArrayDeque;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 import com.mojang.blaze3d.platform.Window;
 
@@ -56,6 +59,10 @@ public class CraftyCrateBlockEntity extends OpenCrateBlockEntity implements Wand
 	private static final String TAG_CRAFTING_RESULT = "craft_result";
 
 	private static int recipeEpoch = 0;
+	/** (CLAUDE) Full crates without a matching recipe, which need to try again when recipes are reloaded. */
+	private static final Set<CraftyCrateBlockEntity> WAITING_FOR_RELOAD =
+			Collections.newSetFromMap(new WeakHashMap<>());
+
 
 	private int signal = 0;
 	// not meant to be persisted, as it's always immediately ejected
@@ -68,7 +75,16 @@ public class CraftyCrateBlockEntity extends OpenCrateBlockEntity implements Wand
 
 	public static void registerListener() {
 		XplatAbstractions.INSTANCE.registerReloadListener(PackType.SERVER_DATA, botaniaRL("craft_crate_epoch_counter"),
-				(ResourceManagerReloadListener) mgr -> recipeEpoch++);
+				(ResourceManagerReloadListener) mgr -> {
+					recipeEpoch++;
+					List<CraftyCrateBlockEntity> waiting = List.copyOf(WAITING_FOR_RELOAD);
+					WAITING_FOR_RELOAD.clear();
+					for (CraftyCrateBlockEntity crate : waiting) {
+						if (!crate.isRemoved()) {
+							crate.scheduleProcessing();
+						}
+					}
+				});
 	}
 
 	public CraftyCrateBlockEntity(BlockPos pos, BlockState state) {
@@ -102,34 +118,47 @@ public class CraftyCrateBlockEntity extends OpenCrateBlockEntity implements Wand
 		return !getPattern().openSlots.get(slot);
 	}
 
-	public static void serverTick(Level level, BlockPos worldPosition, BlockState state, CraftyCrateBlockEntity self) {
-		if (recipeEpoch != self.lastRecipeEpoch) {
-			self.lastRecipeEpoch = recipeEpoch;
-			self.matchFailed = false;
+	@Override
+	public void process(Level level, BlockState state) {
+		if (recipeEpoch != lastRecipeEpoch) {
+			lastRecipeEpoch = recipeEpoch;
+			matchFailed = false;
 		}
 
-		if (!self.matchFailed && self.canEject() && self.isFull() && self.craft(true, null)) {
-			self.ejectAll();
-		}
-
-		int newSignal = 0;
-		for (; newSignal < 9; newSignal++) // dis for loop be derpy
-		{
-			if (!self.isLocked(newSignal) && self.getItemHandler().getItem(newSignal).isEmpty()) {
-				break;
+		if (!matchFailed && isFull()) {
+			if (!canEject()) {
+				// (CLAUDE) could also be blocked by an entity, so keep trying
+				scheduleProcessing();
+			} else if (craft(true, null)) {
+				ejectAll();
+			} else {
+				WAITING_FOR_RELOAD.add(this);
 			}
 		}
 
-		if (newSignal != self.signal) {
-			self.signal = newSignal;
+		int newSignal = calculateSignal();
+		if (newSignal != signal) {
+			signal = newSignal;
 			level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
 		}
 
-		if (self.dirty) {
-			self.dirty = false;
+		if (dirty) {
+			dirty = false;
 			level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
 		}
 	}
+
+	private int calculateSignal() {
+		int newSignal = 0;
+		for (; newSignal < 9; newSignal++) // dis for loop be derpy
+		{
+			if (!isLocked(newSignal) && getItemHandler().getItem(newSignal).isEmpty()) {
+				break;
+			}
+		}
+		return newSignal;
+	}
+
 
 	private boolean craft(boolean fullCheck, @Nullable Player player) {
 		level.getProfiler().push("craft");
@@ -282,7 +311,7 @@ public class CraftyCrateBlockEntity extends OpenCrateBlockEntity implements Wand
 	}
 
 	public int getSignal() {
-		return signal;
+		return calculateSignal();
 	}
 
 	public static class WandHud implements WandHUD {

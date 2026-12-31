@@ -45,6 +45,8 @@ import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.api.entity.attachment.ItemSource;
 import org.violetmoon.botania.api.entity.attachment.ItemSources;
+import org.violetmoon.botania.api.internal.ManaChangeNotifier;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.item.ManaDissolvable;
 import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.mana.KeyLocked;
@@ -76,7 +78,10 @@ import org.jetbrains.annotations.UnknownNullability;
 import org.lwjgl.opengl.GL11;
 
 public class ManaPoolBlockEntity extends BlockEntity implements ManaPool, KeyLocked, ManaSparkAttachable,
-		ThrottledPacket<ManaPoolBlockEntity>, Wandable {
+		ThrottledPacket<ManaPoolBlockEntity>, Wandable, ManaChangeNotifier {
+	/** (CLAUDE) Set while there might be items to charge or drain, so the pool doesn't need to search for them. */
+	private boolean mayContainItems = true;
+
 	public static final int PARTICLE_COLOR = 0x00C6FF;
 	public static final float PARTICLE_COLOR_BLUE = (PARTICLE_COLOR & 0xFF) / 255F;
 	public static final float PARTICLE_COLOR_GREEN = (PARTICLE_COLOR >> 8 & 0xFF) / 255F;
@@ -130,7 +135,21 @@ public class ManaPoolBlockEntity extends BlockEntity implements ManaPool, KeyLoc
 		if (old != this.mana) {
 			setChanged();
 			markForPotentialSync();
+			WakeHandler.manaChanged(level, worldPosition);
 		}
+	}
+
+	@Override
+	public void clearRemoved() {
+		super.clearRemoved();
+		WakeHandler.manaChanged(level, worldPosition);
+	}
+
+	/**
+	 * (CLAUDE) Called whenever an item entity touches the pool. Resting items do so every few ticks.
+	 */
+	public void onItemInside() {
+		mayContainItems = true;
 	}
 
 	public static int calculateComparatorLevel(int mana, int max) {
@@ -348,7 +367,10 @@ public class ManaPoolBlockEntity extends BlockEntity implements ManaPool, KeyLoc
 
 		self.maybeSyncNow();
 
-		List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(worldPosition));
+		List<ItemEntity> items = self.mayContainItems
+				? level.getEntitiesOfClass(ItemEntity.class, new AABB(worldPosition))
+				: List.of();
+		self.mayContainItems = !items.isEmpty();
 		for (ItemEntity item : items) {
 			if (!item.isAlive()) {
 				continue;

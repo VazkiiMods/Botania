@@ -20,6 +20,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
@@ -30,6 +31,11 @@ public class JadedAmaranthusBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public JadedAmaranthusBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.JADED_AMARANTHUS, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return isPowered() || getMana() < COST;
 	}
 
 	@Override

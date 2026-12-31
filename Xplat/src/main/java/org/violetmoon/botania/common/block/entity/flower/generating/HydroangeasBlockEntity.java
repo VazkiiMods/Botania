@@ -18,6 +18,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
@@ -32,6 +33,12 @@ public class HydroangeasBlockEntity extends FluidGeneratorBlockEntity {
 
 	public HydroangeasBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.HYDROANGEAS, pos, state, BotaniaTags.Fluids.HYDROANGEAS_CONSUMABLE, 40, 1, 0);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		// (CLAUDE) the passive decay timer needs to keep running
+		return false;
 	}
 
 	@Override

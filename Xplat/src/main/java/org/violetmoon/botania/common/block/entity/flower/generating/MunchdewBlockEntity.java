@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
@@ -52,6 +53,17 @@ public class MunchdewBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public MunchdewBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.MUNCHDEW, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		if (cooldown > 0 || getBlockState().getValue(BotaniaStateProperties.GENERATING)
+				|| getBlockState().getValue(BotaniaStateProperties.ON_COOLDOWN)) {
+			return false;
+		}
+		// (CLAUDE) not generating means there were no suitable leaves or no space for more mana
+		conditions.awaitBlockChange(MathHelper.inflateBoxAround(getEffectivePos(), RANGE, RANGE_Y));
+		return true;
 	}
 
 	@Override

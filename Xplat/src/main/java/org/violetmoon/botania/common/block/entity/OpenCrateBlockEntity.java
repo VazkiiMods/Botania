@@ -39,14 +39,34 @@ public class OpenCrateBlockEntity extends ExposedSimpleInventoryBlockEntity {
 		return new SimpleContainer(1);
 	}
 
-	public static void serverTick(Level level, BlockPos worldPosition, BlockState state, OpenCrateBlockEntity self) {
-		if (self.canEject()) {
-			ItemStack stack = self.getItemHandler().getItem(0);
-			if (!stack.isEmpty()) {
-				self.eject(stack, state.getValue(BlockStateProperties.POWERED));
-			}
+	@Override
+	public void setChanged() {
+		super.setChanged();
+		scheduleProcessing();
+	}
+
+	/**
+	 * (CLAUDE) Crates only do something after their contents or surroundings changed, instead of ticking all the time.
+	 */
+	public void scheduleProcessing() {
+		if (level != null && !level.isClientSide()) {
+			level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
 		}
 	}
+
+	public void process(Level level, BlockState state) {
+		ItemStack stack = getItemHandler().getItem(0);
+		if (stack.isEmpty()) {
+			return;
+		}
+		if (canEject()) {
+			eject(stack, state.getValue(BlockStateProperties.POWERED));
+		} else {
+			// (CLAUDE) could also be blocked by an entity, so keep trying while there is an item left
+			scheduleProcessing();
+		}
+	}
+
 
 	public boolean canEject() {
 		float width = EntityType.ITEM.getWidth();

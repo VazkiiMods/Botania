@@ -68,6 +68,7 @@
     "PollinateGoalMixin",
     "ProjectileAccessor",
     "RecipeProviderAccessor",
+    "ServerLevelEntityCallbacksMixin",
     "ServerLevelMixin",
     "ServerPlayerGameModeAccessor",
     "ServerPlayerGameModeMixin",

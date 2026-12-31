@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.FakeAirBlockEntity;
@@ -38,6 +39,11 @@ public class BubbellBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public BubbellBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.BUBBELL, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() < COST_PER_TICK + 1;
 	}
 
 	@Override

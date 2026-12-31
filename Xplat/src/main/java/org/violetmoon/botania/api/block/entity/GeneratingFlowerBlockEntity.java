@@ -17,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
+import org.violetmoon.botania.api.internal.ManaChangeNotifier;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.mana.ManaCollector;
 import org.violetmoon.botania.common.helper.NbtHelper;
 
@@ -73,6 +75,17 @@ public abstract class GeneratingFlowerBlockEntity extends BindableSpecialFlowerB
 		return LINK_RANGE;
 	}
 
+	@Override
+	protected boolean isManaSettled(WakeHandler.Conditions conditions) {
+		BlockPos pos = getBindingPos();
+		if (getMana() <= 0 || pos == null) {
+			return true;
+		}
+		conditions.awaitMana(pos);
+		ManaCollector collector = findBoundTile();
+		return collector == null || collector instanceof ManaChangeNotifier && collector.isFull();
+	}
+
 	public void emptyManaIntoCollector() {
 		ManaCollector collector = findBoundTile();
 		if (collector != null && !collector.isFull() && getMana() > 0) {
@@ -90,6 +103,7 @@ public abstract class GeneratingFlowerBlockEntity extends BindableSpecialFlowerB
 	@Override
 	public void addMana(int mana) {
 		this.mana = Math.min(getMaxMana(), this.getMana() + mana);
+		wakeUp();
 	}
 
 	@Override

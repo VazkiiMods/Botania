@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.entity.attachment.SlimeChunkSpawned;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
@@ -33,6 +34,12 @@ public class NarslimmusBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public NarslimmusBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.NARSLIMMUS, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof Slime);
 	}
 
 	@Override

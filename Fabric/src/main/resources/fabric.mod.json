@@ -49,6 +49,7 @@
       "org.violetmoon.botania.test.block.OpenCrateTest",
       "org.violetmoon.botania.test.block.RannuncarpusTest",
       "org.violetmoon.botania.test.block.TargetBlockTest",
+      "org.violetmoon.botania.test.block.WakeUpTest",
       "org.violetmoon.botania.test.item.AstrolabeTest",
       "org.violetmoon.botania.test.item.CacophoniumTest",
       "org.violetmoon.botania.test.item.FlowerPouchTest",

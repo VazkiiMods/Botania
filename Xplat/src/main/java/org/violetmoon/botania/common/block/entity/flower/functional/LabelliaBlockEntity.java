@@ -29,6 +29,7 @@ import net.minecraft.world.phys.AABB;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -49,6 +50,13 @@ public class LabelliaBlockEntity extends FunctionalFlowerBlockEntity {
 	@Override
 	public int getColor() {
 		return 0xFFEE83;
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return isPowered() || getMana() < COST
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getBlockPos(), PICKUP_RANGE, 0),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override

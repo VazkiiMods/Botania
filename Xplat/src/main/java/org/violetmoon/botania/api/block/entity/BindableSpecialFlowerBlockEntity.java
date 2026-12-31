@@ -39,6 +39,7 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaAPIClient;
 import org.violetmoon.botania.api.block.capabilities.WandBindable;
 import org.violetmoon.botania.api.client.capability.WandHUD;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.helper.BlockEntityHelper;
@@ -77,6 +78,7 @@ public abstract class BindableSpecialFlowerBlockEntity<T> extends SpecialFlowerB
 	 */
 	public void attemptAutoBinding() {
 		autoBinding = !isValidBinding();
+		wakeUp();
 		// no explicit chunk updating here, this will be cleared next tick anyway
 	}
 
@@ -116,6 +118,24 @@ public abstract class BindableSpecialFlowerBlockEntity<T> extends SpecialFlowerB
 				setBindingPos(findClosestTarget());
 			}
 		}
+	}
+
+	@Override
+	protected final boolean canSleep(WakeHandler.Conditions conditions) {
+		return isManaSettled(conditions) && isIdle(conditions);
+	}
+
+	/**
+	 * (CLAUDE) Checks whether no mana can currently be exchanged with the bound block.
+	 */
+	protected abstract boolean isManaSettled(WakeHandler.Conditions conditions);
+
+	/**
+	 * (CLAUDE) Same as {@link #canSleep}, but without having to care about mana exchange with the bound block.
+	 * Any change to the flower's mana wakes it up.
+	 */
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return false;
 	}
 
 	public void doFillLevelSparkles() {
@@ -159,6 +179,7 @@ public abstract class BindableSpecialFlowerBlockEntity<T> extends SpecialFlowerB
 		boolean changed = !Objects.equals(this.bindingPos, bindingPos);
 
 		this.bindingPos = bindingPos;
+		wakeUp();
 
 		if (changed && level != null) {
 			level.blockEntityChanged(worldPosition);

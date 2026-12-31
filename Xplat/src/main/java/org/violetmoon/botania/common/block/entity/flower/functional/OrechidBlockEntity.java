@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.recipe.OrechidRecipe;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
@@ -54,6 +55,12 @@ public class OrechidBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public OrechidBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.ORECHID, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return !canOperate()
+				|| cooldown <= 0 && (isPowered() || getMana() < OrechidManager.getMinManaCost(level, getRecipeType()));
 	}
 
 	@Override

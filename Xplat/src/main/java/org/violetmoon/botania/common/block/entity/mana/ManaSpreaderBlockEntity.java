@@ -49,6 +49,8 @@ import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.block.entity.Bound;
 import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.api.internal.ManaBurst;
+import org.violetmoon.botania.api.internal.ManaChangeNotifier;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.mana.BasicLensItem;
 import org.violetmoon.botania.api.mana.BurstProperties;
 import org.violetmoon.botania.api.mana.ControlLensItem;
@@ -75,7 +77,13 @@ import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
-		implements WandBindable, Bound, KeyLocked, ThrottledPacket<ManaSpreaderBlockEntity>, ManaSpreader, Wandable {
+		implements WandBindable, Bound, KeyLocked, ThrottledPacket<ManaSpreaderBlockEntity>, ManaSpreader, Wandable,
+		ManaChangeNotifier, WakeHandler.Sleeper {
+	/** (CLAUDE) Safety net for changes to adjacent pools that didn't cause any event. */
+	private static final int POOL_CHECK_INTERVAL = 40;
+	private boolean waitingForPools;
+	private boolean shouldCheckPools = true;
+
 	private static final int TICKS_ALLOWED_WITHOUT_PINGBACK = 20;
 	private static final double PINGBACK_EXPIRED_SEARCH_DISTANCE = 0.5;
 
@@ -160,7 +168,14 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 
 	@Override
 	public void receiveMana(int mana) {
+		int oldMana = this.mana;
 		this.mana = Math.min(this.mana + mana, getMaxMana());
+		if (this.mana < oldMana) {
+			shouldCheckPools = true;
+		}
+		if (this.mana != oldMana) {
+			WakeHandler.manaChanged(level, worldPosition);
+		}
 		markForPersisting();
 		markForPotentialSync();
 	}
@@ -168,8 +183,64 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 	@Override
 	public void setRemoved() {
 		super.setRemoved();
+		WakeHandler handler = WakeHandler.get(level);
+		if (handler != null) {
+			handler.unsubscribe(this);
+			waitingForPools = false;
+		}
 		if (getLevel().isClientSide()) {
 			BotaniaAPI.instance().getManaNetworkInstance().fireManaNetworkEvent(this, ManaBlockType.COLLECTOR, ManaNetworkAction.REMOVE);
+		}
+	}
+
+	@Override
+	public void clearRemoved() {
+		super.clearRemoved();
+		WakeHandler.manaChanged(level, worldPosition);
+	}
+
+	@Override
+	public void wakeUp() {
+		shouldCheckPools = true;
+	}
+
+	private void awaitPoolChanges(Level level, BlockPos worldPosition) {
+		WakeHandler handler = WakeHandler.get(level);
+		if (!waitingForPools && handler != null) {
+			WakeHandler.Conditions conditions = new WakeHandler.Conditions();
+			for (Direction dir : Direction.values()) {
+				conditions.awaitMana(worldPosition.relative(dir));
+			}
+			handler.subscribe(this, conditions);
+			waitingForPools = true;
+		}
+	}
+
+	private void takeManaFromPools(Level level, BlockPos worldPosition) {
+		for (Direction dir : Direction.values()) {
+			var relPos = worldPosition.relative(dir);
+			if (level.hasChunkAt(relPos)) {
+				var receiverAt = ManaReceiver.LOOKUP.find(level, relPos, dir.getOpposite());
+				if (receiverAt instanceof ManaPool pool) {
+					if (!(pool instanceof ManaChangeNotifier)) {
+						// (CLAUDE) this pool won't tell us about changes
+						shouldCheckPools = true;
+					}
+					if (pool != receiver || getSpreaderBlock().isRedstoneTriggered()) {
+						if (pool instanceof KeyLocked locked && !locked.getOutputKey().equals(getInputKey())) {
+							continue;
+						}
+
+						int manaInPool = pool.getCurrentMana();
+						if (manaInPool > 0 && !isFull()) {
+							int manaMissing = getMaxMana() - mana;
+							int manaToRemove = Math.min(manaInPool, manaMissing);
+							pool.receiveMana(-manaToRemove);
+							receiveMana(manaToRemove);
+						}
+					}
+				}
+			}
 		}
 	}
 
@@ -195,26 +266,12 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 			level.blockEntityChanged(worldPosition);
 		}
 
-		for (Direction dir : Direction.values()) {
-			var relPos = worldPosition.relative(dir);
-			if (level.hasChunkAt(relPos)) {
-				var receiverAt = ManaReceiver.LOOKUP.find(level, relPos, dir.getOpposite());
-				if (receiverAt instanceof ManaPool pool) {
-					if (pool != self.receiver || self.getSpreaderBlock().isRedstoneTriggered()) {
-						if (pool instanceof KeyLocked locked && !locked.getOutputKey().equals(self.getInputKey())) {
-							continue;
-						}
-
-						int manaInPool = pool.getCurrentMana();
-						if (manaInPool > 0 && !self.isFull()) {
-							int manaMissing = self.getMaxMana() - self.mana;
-							int manaToRemove = Math.min(manaInPool, manaMissing);
-							pool.receiveMana(-manaToRemove);
-							self.receiveMana(manaToRemove);
-						}
-					}
-				}
-			}
+		if (level.isClientSide() || self.shouldCheckPools || self.receiverLastTick != self.receiver
+				|| (level.getGameTime() + state.getSeed(worldPosition)) % POOL_CHECK_INTERVAL == 0) {
+			self.awaitPoolChanges(level, worldPosition);
+			// (CLAUDE) needs to be reset first, since taking mana from a pool causes another check in the next tick
+			self.shouldCheckPools = false;
+			self.takeManaFromPools(level, worldPosition);
 		}
 
 		if (self.firstTick || self.needsNewBurstSimulation()) {

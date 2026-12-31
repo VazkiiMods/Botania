@@ -24,6 +24,7 @@ import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.EntityHelper;
@@ -47,6 +48,17 @@ public class EndoflameBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public EndoflameBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.ENDOFLAME, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		if (burnTime > 0 || cooldownTime > 0 || getBlockState().getValue(BotaniaStateProperties.GENERATING)
+				|| getBlockState().getValue(BotaniaStateProperties.ON_COOLDOWN)) {
+			return false;
+		}
+		return getMana() >= getMaxMana()
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override

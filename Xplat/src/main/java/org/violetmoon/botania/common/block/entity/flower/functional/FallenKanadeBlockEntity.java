@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
 
@@ -30,6 +31,13 @@ public class FallenKanadeBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public FallenKanadeBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.FALLEN_KANADE, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() < COST
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof LivingEntity);
 	}
 
 	@Override

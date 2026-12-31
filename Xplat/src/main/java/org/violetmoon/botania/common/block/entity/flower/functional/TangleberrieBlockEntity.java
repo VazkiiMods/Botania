@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
@@ -36,6 +37,12 @@ public class TangleberrieBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public TangleberrieBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.TANGLEBERRIE, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		// (CLAUDE) this flower consumes mana even if there is nothing to hold back, so it may only sleep without mana
+		return getMana() <= 0;
 	}
 
 	@Override

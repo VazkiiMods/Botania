@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.lib.BotaniaTags;
@@ -45,6 +46,11 @@ public class AgricarnationBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public AgricarnationBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.AGRICARNATION, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return isPowered() || getMana() <= MANA_COST;
 	}
 
 	@Override

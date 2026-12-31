@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.MathHelper;
 
@@ -43,6 +44,13 @@ public class BellethornBlockEntity extends FunctionalFlowerBlockEntity {
 	@Override
 	public int getMaxMana() {
 		return 1000;
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return isPowered() || getMana() < getManaCost()
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), getRange()),
+				entity -> entity instanceof LivingEntity);
 	}
 
 	@Override

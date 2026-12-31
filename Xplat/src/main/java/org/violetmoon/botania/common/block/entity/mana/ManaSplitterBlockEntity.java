@@ -24,26 +24,30 @@ import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.jetbrains.annotations.UnknownNullability;
 
 public class ManaSplitterBlockEntity extends BlockEntity implements ManaReceiver {
-	private final List<ManaReceiver> validPools = new ArrayList<>();
-
 	public ManaSplitterBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.MANA_SPLITTER, pos, state);
 	}
 
-	public static void serverTick(Level level, BlockPos worldPosition, BlockState state, ManaSplitterBlockEntity self) {
-		self.validPools.clear();
+	/**
+	 * (CLAUDE) Determined on demand instead of every tick.
+	 */
+	private List<ManaReceiver> getValidPools() {
+		if (level == null || level.isClientSide()) {
+			return List.of();
+		}
+		List<ManaReceiver> validPools = new ArrayList<>(4);
 		for (Direction dir : Direction.Plane.HORIZONTAL) {
 			BlockPos pos = worldPosition.relative(dir);
 			if (level.hasChunkAt(pos)) {
 				var receiver = ManaReceiver.LOOKUP.find(level, pos, dir.getOpposite());
-				if (receiver instanceof ManaPool) {
-					if (!receiver.isFull()) {
-						self.validPools.add(receiver);
-					}
+				if (receiver instanceof ManaPool && !receiver.isFull()) {
+					validPools.add(receiver);
 				}
 			}
 		}
+		return validPools;
 	}
+
 
 	@Override
 	@UnknownNullability
@@ -63,11 +67,12 @@ public class ManaSplitterBlockEntity extends BlockEntity implements ManaReceiver
 
 	@Override
 	public boolean isFull() {
-		return validPools.isEmpty();
+		return getValidPools().isEmpty();
 	}
 
 	@Override
 	public void receiveMana(int mana) {
+		List<ManaReceiver> validPools = getValidPools();
 		int tiles = validPools.size();
 		if (tiles != 0) {
 			int manaForEach = mana / tiles;

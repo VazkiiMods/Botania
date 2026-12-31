@@ -22,6 +22,7 @@ import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
 import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.capability.CachedBlockApi;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.BlockEntityHelper;
 
@@ -47,6 +48,11 @@ public class ExoflameBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public ExoflameBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.EXOFLAME, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() <= 0;
 	}
 
 	@Override

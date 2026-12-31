@@ -28,9 +28,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
+import org.violetmoon.botania.common.helper.MathHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
 public class RafflowsiaBlockEntity extends GeneratingFlowerBlockEntity {
@@ -41,6 +43,7 @@ public class RafflowsiaBlockEntity extends GeneratingFlowerBlockEntity {
 	private final List<ResourceLocation> lastFlowers = new LinkedList<>();
 	private int streakLength = -1;
 	private int lastFlowerCount = 0;
+	private boolean foundFlower = true;
 
 	private static final int RANGE = 5;
 
@@ -89,6 +92,12 @@ public class RafflowsiaBlockEntity extends GeneratingFlowerBlockEntity {
 	}
 
 	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		conditions.awaitBlockChange(MathHelper.inflateBoxAround(getEffectivePos(), RANGE));
+		return getMaxMana() - getMana() < 2100 || !foundFlower;
+	}
+
+	@Override
 	public void tickFlower() {
 		super.tickFlower();
 
@@ -101,6 +110,7 @@ public class RafflowsiaBlockEntity extends GeneratingFlowerBlockEntity {
 					BlockState state = getLevel().getBlockState(pos);
 					return !state.is(BotaniaBlocks.RAFFLOWSIA) && state.is(BotaniaTags.Blocks.SPECIAL_FLOWERS);
 				});
+		foundFlower = flowerPos.isPresent();
 		if (flowerPos.isPresent()) {
 			BlockPos pos = flowerPos.get();
 

@@ -42,6 +42,7 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
@@ -69,6 +70,12 @@ public class SpectrolusBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public SpectrolusBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.SPECTROLUS, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getEffectivePos(), RANGE),
+				entity -> entity instanceof ItemEntity || entity instanceof Sheep);
 	}
 
 	@Override

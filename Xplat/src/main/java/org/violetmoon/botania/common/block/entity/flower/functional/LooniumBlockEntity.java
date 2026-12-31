@@ -70,6 +70,7 @@ import org.violetmoon.botania.api.configdata.LooniumStructureConfiguration;
 import org.violetmoon.botania.api.configdata.MobAttributeModifier;
 import org.violetmoon.botania.api.configdata.MobEffectToApply;
 import org.violetmoon.botania.api.configdata.MobSpawnData;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.entity.attachment.LooniumDrop;
 import org.violetmoon.botania.common.entity.attachment.SlowDespawn;
@@ -142,6 +143,11 @@ public class LooniumBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public LooniumBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.LOONIUM, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return detectedStructures != null && (isPowered() || getMana() <= 0);
 	}
 
 	@Override

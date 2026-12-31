@@ -11,24 +11,21 @@ package org.violetmoon.botania.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.block.entity.OpenCrateBlockEntity;
 import org.violetmoon.botania.common.block.entity.SimpleInventoryBlockEntity;
 
-import org.jetbrains.annotations.Nullable;
 
 public class OpenCrateBlock extends BotaniaEntityBlock {
 
@@ -51,6 +48,7 @@ public class OpenCrateBlock extends BotaniaEntityBlock {
 	@Override
 	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
 		RedstoneSensitiveBlock.updateRedstonePower(state, level, pos);
+		scheduleProcessing(level, pos);
 	}
 
 	@Override
@@ -88,12 +86,23 @@ public class OpenCrateBlock extends BotaniaEntityBlock {
 		return new OpenCrateBlockEntity(pos, state);
 	}
 
-	@Nullable
 	@Override
-	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-		if (!level.isClientSide()) {
-			return createTickerHelper(type, BotaniaBlockEntities.OPEN_CRATE, OpenCrateBlockEntity::serverTick);
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+		super.onPlace(state, level, pos, oldState, movedByPiston);
+		// (CLAUDE) also called when the crate's block state changes
+		scheduleProcessing(level, pos);
+	}
+
+	@Override
+	protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		if (level.getBlockEntity(pos) instanceof OpenCrateBlockEntity crate) {
+			crate.process(level, state);
 		}
-		return null;
+	}
+
+	private static void scheduleProcessing(Level level, BlockPos pos) {
+		if (level.getBlockEntity(pos) instanceof OpenCrateBlockEntity crate) {
+			crate.scheduleProcessing();
+		}
 	}
 }

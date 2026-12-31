@@ -44,6 +44,7 @@ import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.HopperhockFilterType;
 import org.violetmoon.botania.api.block.state.enums.RannuncarpusMode;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
@@ -75,6 +76,13 @@ public class RannuncarpusBlockEntity extends FunctionalFlowerBlockEntity impleme
 
 	public RannuncarpusBlockEntity(BlockPos pos, BlockState state) {
 		this(BotaniaBlockEntities.RANNUNCARPUS, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return isPowered()
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getBlockPos(), PICKUP_RANGE, PICKUP_RANGE_Y),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override

@@ -16,6 +16,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -30,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
 import org.violetmoon.botania.api.capability.BlockApiAccess;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.annotations.SoftImplement;
 import org.violetmoon.botania.common.block.entity.mana.ThrottledPacket;
 import org.violetmoon.botania.common.block.flower.FloatingSpecialFlowerBlock;
@@ -41,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
  * Common superclass of all magical flower block entities
  */
 public abstract class SpecialFlowerBlockEntity extends BlockEntity
-		implements FloatingFlowerProvider, ThrottledPacket<SpecialFlowerBlockEntity> {
+		implements FloatingFlowerProvider, ThrottledPacket<SpecialFlowerBlockEntity>, WakeHandler.Sleeper {
 	public static final int PODZOL_DELAY = 5;
 	public static final int MYCELIUM_DELAY = 10;
 	/** Block state seeds are 48 bit values, but appear to potentially fill the higher bits with ones */
@@ -56,6 +58,14 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 	private boolean markedForSync;
 	private boolean redstoneRecheck = false;
 
+	/** (CLAUDE) How often awake flowers check whether there's still something to do. */
+	private static final int SLEEP_CHECK_INTERVAL = 20;
+	/** (CLAUDE) Safety net for changes that don't cause any event, e.g. blocks replaced directly by other mods. */
+	private static final int MAX_SLEEP_TICKS = 200;
+	private WakeHandler.@Nullable Conditions wakeConditions;
+	private long sleepUntil;
+	private long awakeSince = -1;
+
 	private static final String TAG_FLOATING_DATA = "floating";
 
 	public SpecialFlowerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -68,6 +78,7 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 	public void setBlockState(BlockState state) {
 		super.setBlockState(state);
 		this.cachedSeed = state.getSeed(getBlockPos()) & SEED_MASK;
+		wakeUp();
 	}
 
 	@Nullable
@@ -92,6 +103,14 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 	}
 
 	public static void commonTick(Level level, BlockPos worldPosition, BlockState state, SpecialFlowerBlockEntity self) {
+		if (self.isAsleep()) {
+			self.maybeSyncNow();
+			if (level.getGameTime() < self.sleepUntil) {
+				return;
+			}
+			self.wakeUp();
+		}
+
 		if (self.isFloating != state.is(BotaniaTags.Blocks.FLOATING_FLOWERS)) {
 			BotaniaAPI.LOGGER.error("Special flower changed floating state, this is not supported!", new Throwable());
 			self.isFloating = !self.isFloating;
@@ -113,6 +132,72 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity
 
 		self.tickFlower();
 		self.maybeSyncNow();
+		self.trySleep(level);
+	}
+
+	public final boolean isAsleep() {
+		return wakeConditions != null;
+	}
+
+	/**
+	 * (CLAUDE) Resumes ticking. Needs to be called for any change from outside that could give the flower work to do.
+	 */
+	@Override
+	public final void wakeUp() {
+		if (wakeConditions != null) {
+			wakeConditions = null;
+			awakeSince = -1;
+			WakeHandler handler = WakeHandler.get(level);
+			if (handler != null) {
+				handler.unsubscribe(this);
+			}
+		}
+	}
+
+	@Override
+	public final boolean isWokenBy(Entity entity) {
+		return wakeConditions != null && wakeConditions.matches(entity);
+	}
+
+	private void trySleep(Level level) {
+		WakeHandler handler = WakeHandler.get(level);
+		if (handler == null || isRemoved()) {
+			return;
+		}
+		long time = level.getGameTime();
+		if (awakeSince < 0) {
+			awakeSince = time;
+		}
+		// (CLAUDE) stay awake long enough for flowers with a longer update interval to actually look for work
+		if (time - awakeSince <= getUpdateInterval() || !shouldTick(time, SLEEP_CHECK_INTERVAL)
+				// (CLAUDE) a spoofer can change its binding at any time
+				|| positionOverride != null) {
+			return;
+		}
+		WakeHandler.Conditions conditions = new WakeHandler.Conditions();
+		if (canSleep(conditions)) {
+			wakeConditions = conditions;
+			sleepUntil = time + MAX_SLEEP_TICKS;
+			handler.subscribe(this, conditions);
+		}
+	}
+
+	/**
+	 * (CLAUDE) Decides whether this flower can stop ticking on the server until something happens.
+	 * Changes to the flower's own block state always wake it up, everything else needs to be added to the conditions.
+	 * Flowers with running timers must not sleep.
+	 *
+	 * @param conditions Receives the events that should wake up the flower.
+	 * @return Whether ticking the flower would have no effect until one of these events occurs.
+	 */
+	protected boolean canSleep(WakeHandler.Conditions conditions) {
+		return false;
+	}
+
+	@Override
+	public void setRemoved() {
+		wakeUp();
+		super.setRemoved();
 	}
 
 	public boolean isPowered() {

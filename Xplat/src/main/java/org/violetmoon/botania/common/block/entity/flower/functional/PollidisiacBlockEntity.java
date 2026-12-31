@@ -38,6 +38,7 @@ import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.api.block.state.enums.AnimalMode;
 import org.violetmoon.botania.api.entity.attachment.ItemLifetime;
+import org.violetmoon.botania.api.internal.WakeHandler;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.helper.EntityHelper;
 import org.violetmoon.botania.common.helper.MathHelper;
@@ -52,6 +53,13 @@ public class PollidisiacBlockEntity extends FunctionalFlowerBlockEntity implemen
 
 	public PollidisiacBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.POLLIDISIAC, pos, state);
+	}
+
+	@Override
+	protected boolean isIdle(WakeHandler.Conditions conditions) {
+		return getMana() < MANA_COST
+				|| conditions.awaitEntity(getLevel(), MathHelper.inflateBoxAround(getBlockPos(), RANGE),
+				entity -> entity instanceof ItemEntity);
 	}
 
 	@Override
