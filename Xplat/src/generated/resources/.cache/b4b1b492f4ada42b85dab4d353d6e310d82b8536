@@ -1,5 +1,11 @@
-// 1.21.1	Botania/Conventional Tags for minecraft:block
+// 1.21.1	2026-12-30T20:16:26.055544875	Botania/Conventional Tags for minecraft:block
 7f1b84adc55b05faf4efce7a34eaeca050f0b2fe data/botania/tags/block/mineable/vitreous_pickaxe.json
+f921112c6f28ddd107415458be8e9862f9e3e4c6 data/botania/tags/block/paintslinger/allow_block_entity.json
+c529f09433fea9c1c902d23825b7a3e73bac1a75 data/botania/tags/block/paintslinger/colorless.json
+98a4ba37009d94811c7d545a36557a2185623315 data/botania/tags/block/paintslinger/colorless/minecraft/stained_glass.json
+32fe98b95faab130b0135eafba7aab5cbd651fba data/botania/tags/block/paintslinger/colorless/minecraft/stained_glass_pane.json
+cbd765da28a735b1daabf2e525f8e10b74234e23 data/botania/tags/block/paintslinger/conventionally_supported.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/botania/tags/block/paintslinger/excluded.json
 73d66f372d8c4d1b45f3aa477fbb0a97cfa88b10 data/botania/tags/block/ring_of_the_mantle/affected.json
 517625696f89da7636e3126a405201cc977453f0 data/botania/tags/block/ring_of_the_mantle/harder.json
 517625696f89da7636e3126a405201cc977453f0 data/botania/tags/block/rod_of_the_plentiful_mantle_highlighted.json
@@ -15,12 +21,12 @@ bbc88f4bd492a4b0a50a435ed28f4072d4e61fae data/c/tags/block/cobblestones/metamorp
 63408a260439964c0a882c1c8173f622cb27c8d1 data/c/tags/block/cobblestones/metamorphic/rosy_talc.json
 70a5ac2ceca3d6bb5155a5e378874945011525c9 data/c/tags/block/cobblestones/metamorphic/solite.json
 d0de0e62599a34171af00512cb371b0d890e5ddd data/c/tags/block/cobblestones/metamorphic/talc.json
-db0f2af9a74fb58bf1fde97a0bca22c8aa58befb data/c/tags/block/dyed/black.json
-baf47e264877be9273796f04b469ee309853bec7 data/c/tags/block/dyed/blue.json
+9856a00f1851f2dbb1070e5e80443cd9bf7299aa data/c/tags/block/dyed/black.json
+46e7abc870cdc831297f3c6f7507636b4573a1d4 data/c/tags/block/dyed/blue.json
 05007adadaf448c20249c4399303c2fd4c117420 data/c/tags/block/dyed/brown.json
 2696bef052cc96250715bb5565b1228a9c3a657b data/c/tags/block/dyed/cyan.json
 870ff345896f71cc3581391c62f4765697adba76 data/c/tags/block/dyed/gray.json
-f1a27ad34a03fa17aa73c1587d2f512223be7064 data/c/tags/block/dyed/green.json
+7d3900111c5f3e21f618a2487d8cf1ec8b8ff1bd data/c/tags/block/dyed/green.json
 d2829c4ec6e24e3105b5c97349cea68836f485bf data/c/tags/block/dyed/light_blue.json
 dc9863a4ac1f55153095164d02ca044654c94850 data/c/tags/block/dyed/light_gray.json
 50950f4967620b9d7473188587b76cc52d09ab7a data/c/tags/block/dyed/lime.json
@@ -28,9 +34,9 @@ dc9863a4ac1f55153095164d02ca044654c94850 data/c/tags/block/dyed/light_gray.json
 652de00de1b3685d4fde5991d1a4b14d674d8523 data/c/tags/block/dyed/orange.json
 1d7903b98465b3c3ab7146f6a80de072e399eefa data/c/tags/block/dyed/pink.json
 537882a964de1082681822bd1b7dd50d7d3a77c7 data/c/tags/block/dyed/purple.json
-b4b5099fb6d0048f281f401797def2319457a3c3 data/c/tags/block/dyed/red.json
-f12f1442fd838d09db89d77518b63dd75f323467 data/c/tags/block/dyed/white.json
-51018b0f03f5f53b212c565af78fdca4aa134c71 data/c/tags/block/dyed/yellow.json
+9d9f88e2ad01a75d6c6584ecd737ae29692a378e data/c/tags/block/dyed/red.json
+7b1703022ad4214a15f848ad3ac16539ae4fd316 data/c/tags/block/dyed/white.json
+9eebd84d53ccd968a41e2249bb81c3b6b74c6c16 data/c/tags/block/dyed/yellow.json
 40da6614d5316864442fb1da5f1a36d45e7f8727 data/c/tags/block/glass_blocks.json
 6a1036b99a685919aa710c85af3223bbeacd29b2 data/c/tags/block/glass_blocks/mana.json
 b126ab62a537ef2c355214e12925b9ea1cdc6be6 data/c/tags/block/glass_panes.json

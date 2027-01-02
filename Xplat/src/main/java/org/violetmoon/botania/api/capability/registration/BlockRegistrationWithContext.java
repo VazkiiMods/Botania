@@ -62,6 +62,12 @@ public final class BlockRegistrationWithContext<A, C> {
 		return new BlockRegistrationWithContext<>(provider, null, predicate, null, null, null);
 	}
 
+	public static <A, C> BlockRegistrationWithContext<A, C> forAllBlockEntities(ProviderBlockEntity<A, C> provider) {
+		Objects.requireNonNull(provider);
+
+		return new BlockRegistrationWithContext<>(provider, null, null, null, null, null);
+	}
+
 	public static <A, C> BlockRegistrationWithContext<A, C> forBlocks(ProviderBlock<A, C> provider, Block... blocks) {
 		Objects.requireNonNull(provider);
 		Objects.requireNonNull(blocks);
@@ -80,21 +86,27 @@ public final class BlockRegistrationWithContext<A, C> {
 		return new BlockRegistrationWithContext<>(null, null, null, provider, null, predicate);
 	}
 
+	public static <A, C> BlockRegistrationWithContext<A, C> forAllBlocks(ProviderBlock<A, C> provider) {
+		Objects.requireNonNull(provider);
+
+		return new BlockRegistrationWithContext<>(null, null, null, provider, null, null);
+	}
+
 	public void apply(
 			BiConsumer<ProviderBlockEntity<A, C>, BlockEntityType<?>[]> blockEntityConsumer,
-			BiConsumer<ProviderBlockEntity<A, C>, Predicate<BlockEntity>> blockEntityPredicateConsumer,
+			BiConsumer<ProviderBlockEntity<A, C>, @Nullable Predicate<BlockEntity>> blockEntityPredicateConsumer,
 			BiConsumer<ProviderBlock<A, C>, Block[]> blockConsumer,
-			BiConsumer<ProviderBlock<A, C>, Predicate<Block>> blockPredicateConsumer) {
+			BiConsumer<ProviderBlock<A, C>, @Nullable Predicate<Block>> blockPredicateConsumer) {
 		if (this.blockEntityProvider != null) {
 			if (this.blockEntityTypes != null) {
 				blockEntityConsumer.accept(this.blockEntityProvider, this.blockEntityTypes);
-			} else if (this.blockEntityPredicate != null) {
+			} else {
 				blockEntityPredicateConsumer.accept(this.blockEntityProvider, this.blockEntityPredicate);
 			}
 		} else if (this.blockProvider != null) {
 			if (this.blocks != null) {
 				blockConsumer.accept(this.blockProvider, this.blocks);
-			} else if (this.blockPredicate != null) {
+			} else {
 				blockPredicateConsumer.accept(this.blockProvider, this.blockPredicate);
 			}
 		}

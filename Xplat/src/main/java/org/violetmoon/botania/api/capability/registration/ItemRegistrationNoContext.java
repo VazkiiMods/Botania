@@ -30,7 +30,6 @@ public final class ItemRegistrationNoContext<A> {
 	}
 
 	public static <A> ItemRegistrationNoContext<A> forItems(Provider<A> provider, ItemLike... items) {
-
 		Objects.requireNonNull(provider);
 		Objects.requireNonNull(items);
 
@@ -40,19 +39,25 @@ public final class ItemRegistrationNoContext<A> {
 		return new ItemRegistrationNoContext<>(provider, items, null);
 	}
 
-	public static <A> ItemRegistrationNoContext<A> forItemPredicate(Provider<A> provider, Predicate<ItemStack> predicate) {
-
+	public static <A> ItemRegistrationNoContext<A> forItemPredicate(Provider<A> provider,
+			Predicate<ItemStack> predicate) {
 		Objects.requireNonNull(provider);
 		Objects.requireNonNull(predicate);
 
 		return new ItemRegistrationNoContext<>(provider, null, predicate);
 	}
 
+	public static <A> ItemRegistrationNoContext<A> forAllItems(Provider<A> provider) {
+		Objects.requireNonNull(provider);
+
+		return new ItemRegistrationNoContext<>(provider, null, null);
+	}
+
 	public void apply(BiConsumer<Provider<A>, ItemLike[]> listConsumer,
-			BiConsumer<Provider<A>, Predicate<ItemStack>> predicateConsumer) {
+			BiConsumer<Provider<A>, @Nullable Predicate<ItemStack>> predicateConsumer) {
 		if (this.items != null) {
 			listConsumer.accept(this.provider, this.items);
-		} else if (this.predicate != null) {
+		} else {
 			predicateConsumer.accept(this.provider, this.predicate);
 		}
 	}

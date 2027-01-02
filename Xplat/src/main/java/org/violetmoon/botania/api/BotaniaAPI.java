@@ -8,15 +8,10 @@
  */
 package org.violetmoon.botania.api;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.function.Function;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -24,11 +19,9 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -101,25 +94,6 @@ public interface BotaniaAPI {
 	@UnknownNullability
 	default DefaultedRegistry<IslandType> getIslandTypeRegistry() {
 		return null;
-	}
-
-	default Map<ResourceLocation, Function<DyeColor, Block>> getPaintableBlocks() {
-		return Collections.emptyMap();
-	}
-
-	default void registerPaintableBlock(Block block, Function<DyeColor, Block> transformer) {
-		registerPaintableBlock(BuiltInRegistries.BLOCK.getKey(block), transformer);
-	}
-
-	/**
-	 * Make Botania aware of how to transform between different colors of a block, for use in the paint lens.
-	 * This method can be safely called during parallel mod initialization
-	 * 
-	 * @param blockId     The block ID
-	 * @param transformer Function from color to a new block
-	 */
-	default void registerPaintableBlock(ResourceLocation blockId, Function<DyeColor, Block> transformer) {
-
 	}
 
 	Holder<ArmorMaterial> getManasteelArmorMaterial();

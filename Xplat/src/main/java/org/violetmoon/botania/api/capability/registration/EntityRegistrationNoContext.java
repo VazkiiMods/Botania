@@ -32,7 +32,6 @@ public final class EntityRegistrationNoContext<A> {
 	}
 
 	public static <A> EntityRegistrationNoContext<A> forEntities(Provider<A> provider, EntityType<?>... entities) {
-
 		Objects.requireNonNull(provider);
 		Objects.requireNonNull(entities);
 
@@ -44,20 +43,25 @@ public final class EntityRegistrationNoContext<A> {
 
 	public static <A> EntityRegistrationNoContext<A> forEntityPredicate(Provider<A> provider,
 			Predicate<Entity> predicate) {
-
 		Objects.requireNonNull(provider);
 		Objects.requireNonNull(predicate);
 
 		return new EntityRegistrationNoContext<>(provider, null, predicate);
 	}
 
+	public static <A> EntityRegistrationNoContext<A> forAllEntities(Provider<A> provider) {
+		Objects.requireNonNull(provider);
+
+		return new EntityRegistrationNoContext<>(provider, null, null);
+	}
+
 	public void apply(
 			BiConsumer<Provider<A>, EntityType<?>[]> listConsumer,
-			BiConsumer<Provider<A>, Predicate<Entity>> predicateConsumer) {
+			BiConsumer<Provider<A>, @Nullable Predicate<Entity>> predicateConsumer) {
 
 		if (this.entities != null) {
 			listConsumer.accept(this.provider, this.entities);
-		} else if (this.predicate != null) {
+		} else {
 			predicateConsumer.accept(this.provider, this.predicate);
 		}
 	}

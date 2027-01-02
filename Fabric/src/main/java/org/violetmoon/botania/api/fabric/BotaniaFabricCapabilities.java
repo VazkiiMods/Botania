@@ -165,15 +165,19 @@ public final class BotaniaFabricCapabilities {
 									provider::getApi,
 									blockEntityTypes
 							),
-							(provider, blockEntityPredicate) -> lookup.registerFallback(
-									(world, pos, state, blockEntity, context) -> blockEntity != null
-											&& blockEntityPredicate.test(blockEntity)
-													? provider.getApi(blockEntity)
-													: null
-							),
+							(provider, predicate) -> {
+								BlockRegistrationNoContext.ProviderBlockEntity<A> filteredProvider = predicate != null
+										? provider.withPredicate(predicate)
+										: provider;
+								lookup.registerFallback(
+										(world, pos, state, blockEntity, context) -> blockEntity != null
+												? filteredProvider.getApi(blockEntity)
+												: null
+								);
+							},
 							(provider, blocks) -> lookup.registerForBlocks(provider::getApi, blocks),
-							(provider, blockPredicate) -> lookup.registerFallback(
-									provider.withPredicate(blockPredicate)::getApi
+							(provider, predicate) -> lookup.registerFallback(
+									(predicate != null ? provider.withPredicate(predicate) : provider)::getApi
 							)
 					);
 				}
@@ -189,15 +193,19 @@ public final class BotaniaFabricCapabilities {
 									provider::getApi,
 									blockEntityTypes
 							),
-							(provider, blockEntityPredicate) -> lookup.registerFallback(
-									(world, pos, state, blockEntity, context) -> blockEntity != null
-											&& blockEntityPredicate.test(blockEntity)
-													? provider.getApi(blockEntity, context)
-													: null
-							),
+							(provider, predicate) -> {
+								BlockRegistrationWithContext.ProviderBlockEntity<A, C> filteredProvider = predicate != null
+										? provider.withPredicate(predicate)
+										: provider;
+								lookup.registerFallback(
+										(world, pos, state, blockEntity, context) -> blockEntity != null
+												? filteredProvider.getApi(blockEntity, context)
+												: null
+								);
+							},
 							(provider, blocks) -> lookup.registerForBlocks(provider::getApi, blocks),
-							(provider, blockPredicate) -> lookup.registerFallback(
-									provider.withPredicate(blockPredicate)::getApi
+							(provider, predicate) -> lookup.registerFallback(
+									(predicate != null ? provider.withPredicate(predicate) : provider)::getApi
 							)
 					);
 				}
@@ -213,7 +221,7 @@ public final class BotaniaFabricCapabilities {
 									provider::getApi,
 									entityTypes),
 							(provider, predicate) -> lookup.registerFallback(
-									provider.withPredicate(predicate)::getApi)
+									(predicate != null ? provider.withPredicate(predicate) : provider)::getApi)
 					);
 				}
 			}
@@ -228,7 +236,7 @@ public final class BotaniaFabricCapabilities {
 									provider::getApi,
 									entityTypes),
 							(provider, predicate) -> lookup.registerFallback(
-									provider.withPredicate(predicate)::getApi)
+									(predicate != null ? provider.withPredicate(predicate) : provider)::getApi)
 					);
 				}
 			}
@@ -241,7 +249,7 @@ public final class BotaniaFabricCapabilities {
 					registration.apply(
 							(provider, items) -> lookup.registerForItems(provider::getApi, items),
 							(provider, predicate) -> lookup.registerFallback(
-									provider.withPredicate(predicate)::getApi)
+									(predicate != null ? provider.withPredicate(predicate) : provider)::getApi)
 					);
 				}
 			}
@@ -254,7 +262,7 @@ public final class BotaniaFabricCapabilities {
 					registration.apply(
 							(provider, items) -> lookup.registerForItems(provider::getApi, items),
 							(provider, predicate) -> lookup.registerFallback(
-									provider.withPredicate(predicate)::getApi)
+									(predicate != null ? provider.withPredicate(predicate) : provider)::getApi)
 					);
 				}
 			}

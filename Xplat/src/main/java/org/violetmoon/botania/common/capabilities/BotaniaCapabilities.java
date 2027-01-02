@@ -15,7 +15,6 @@ import org.violetmoon.botania.api.capability.registration.ApiProviderRegistratio
 /**
  * Central entry point for Botania's own common capability API registration logic.
  *
- * @implNote Botania's only entity capabilities are client-side only, so no calls for that happen here.
  * @see org.violetmoon.botania.client.BotaniaClientCapabilities
  */
 public final class BotaniaCapabilities {
@@ -28,6 +27,7 @@ public final class BotaniaCapabilities {
 	public static void registerCapabilityTypes(ApiIdRegistration registration) {
 		ItemCapabilities.registerLookups(registration);
 		BlockCapabilities.registerLookups(registration);
+		EntityCapabilities.registerLookups(registration);
 	}
 
 	/**
@@ -36,6 +36,7 @@ public final class BotaniaCapabilities {
 	public static void registerCapabilityProviders(ApiProviderRegistration registration) {
 		ItemCapabilities.registerProviders(registration);
 		BlockCapabilities.registerProviders(registration);
+		EntityCapabilities.registerProviders(registration);
 	}
 
 	/**

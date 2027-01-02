@@ -61,6 +61,12 @@ public final class BlockRegistrationNoContext<A> {
 		return new BlockRegistrationNoContext<>(provider, null, predicate, null, null, null);
 	}
 
+	public static <A> BlockRegistrationNoContext<A> forAllBlockEntities(ProviderBlockEntity<A> provider) {
+		Objects.requireNonNull(provider);
+
+		return new BlockRegistrationNoContext<>(provider, null, null, null, null, null);
+	}
+
 	public static <A> BlockRegistrationNoContext<A> forBlocks(ProviderBlock<A> provider, Block... blocks) {
 		Objects.requireNonNull(provider);
 		Objects.requireNonNull(blocks);
@@ -79,21 +85,27 @@ public final class BlockRegistrationNoContext<A> {
 		return new BlockRegistrationNoContext<>(null, null, null, provider, null, predicate);
 	}
 
+	public static <A> BlockRegistrationNoContext<A> forAllBlocks(ProviderBlock<A> provider) {
+		Objects.requireNonNull(provider);
+
+		return new BlockRegistrationNoContext<>(null, null, null, provider, null, null);
+	}
+
 	public void apply(
 			BiConsumer<ProviderBlockEntity<A>, BlockEntityType<?>[]> blockEntityConsumer,
-			BiConsumer<ProviderBlockEntity<A>, Predicate<BlockEntity>> blockEntityPredicateConsumer,
+			BiConsumer<ProviderBlockEntity<A>, @Nullable Predicate<BlockEntity>> blockEntityPredicateConsumer,
 			BiConsumer<ProviderBlock<A>, Block[]> blockConsumer,
-			BiConsumer<ProviderBlock<A>, Predicate<Block>> blockPredicateConsumer) {
+			BiConsumer<ProviderBlock<A>, @Nullable Predicate<Block>> blockPredicateConsumer) {
 		if (this.blockEntityProvider != null) {
 			if (this.blockEntityTypes != null) {
 				blockEntityConsumer.accept(this.blockEntityProvider, this.blockEntityTypes);
-			} else if (this.blockEntityPredicate != null) {
+			} else {
 				blockEntityPredicateConsumer.accept(this.blockEntityProvider, this.blockEntityPredicate);
 			}
 		} else if (this.blockProvider != null) {
 			if (this.blocks != null) {
 				blockConsumer.accept(this.blockProvider, this.blocks);
-			} else if (this.blockPredicate != null) {
+			} else {
 				blockPredicateConsumer.accept(this.blockProvider, this.blockPredicate);
 			}
 		}

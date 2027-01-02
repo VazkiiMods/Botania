@@ -11,6 +11,8 @@ package org.violetmoon.botania.api.neoforge;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
@@ -41,6 +43,7 @@ import org.violetmoon.botania.api.capability.registration.EntityRegistrationWith
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationNoContext;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithContext;
 
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
 public final class BotaniaNeoForgeCapabilities {
@@ -174,16 +177,16 @@ public final class BotaniaNeoForgeCapabilities {
 									e.registerBlockEntity(capability, blockEntityType, provider::getApi);
 								}
 							},
-							(provider, blockEntityPredicate) -> {
+							(provider, predicate) -> {
 								// This is the recommended way in NeoForge:
 								for (BlockEntityType<?> blockEntityType : BuiltInRegistries.BLOCK_ENTITY_TYPE) {
 									e.registerBlockEntity(capability, blockEntityType,
-											provider.withPredicate(blockEntityPredicate)::getApi);
+											(predicate != null ? provider.withPredicate(predicate) : provider)::getApi);
 								}
 							},
 							(provider, blocks) -> e.registerBlock(capability, provider::getApi, blocks),
-							(provider, blockPredicate) -> {
-								Block[] blocks = BuiltInRegistries.BLOCK.stream().filter(blockPredicate).toArray(Block[]::new);
+							(provider, predicate) -> {
+								Block[] blocks = getFilteredBlocks(predicate);
 								if (blocks.length > 0) {
 									e.registerBlock(capability, provider::getApi, blocks);
 								}
@@ -204,16 +207,16 @@ public final class BotaniaNeoForgeCapabilities {
 									e.registerBlockEntity(capability, blockEntityType, provider::getApi);
 								}
 							},
-							(provider, blockEntityPredicate) -> {
+							(provider, predicate) -> {
 								// This is the recommended way in NeoForge:
 								for (BlockEntityType<?> blockEntityType : BuiltInRegistries.BLOCK_ENTITY_TYPE) {
 									e.registerBlockEntity(capability, blockEntityType,
-											provider.withPredicate(blockEntityPredicate)::getApi);
+											(predicate != null ? provider.withPredicate(predicate) : provider)::getApi);
 								}
 							},
 							(provider, blocks) -> e.registerBlock(capability, provider::getApi, blocks),
-							(provider, blockPredicate) -> {
-								Block[] blocks = BuiltInRegistries.BLOCK.stream().filter(blockPredicate).toArray(Block[]::new);
+							(provider, predicate) -> {
+								Block[] blocks = getFilteredBlocks(predicate);
 								if (blocks.length > 0) {
 									e.registerBlock(capability, provider::getApi, blocks);
 								}
@@ -238,7 +241,8 @@ public final class BotaniaNeoForgeCapabilities {
 								// This is the recommended way in NeoForge, and it's not particularly efficient; see
 								// net.neoforged.neoforge.capabilities.CapabilityHooks::registerFallbackVanillaProviders
 								for (EntityType<?> entityType : BuiltInRegistries.ENTITY_TYPE) {
-									e.registerEntity(capability, entityType, provider.withPredicate(predicate)::getApi);
+									e.registerEntity(capability, entityType,
+											(predicate != null ? provider.withPredicate(predicate) : provider)::getApi);
 								}
 							}
 					);
@@ -261,7 +265,8 @@ public final class BotaniaNeoForgeCapabilities {
 								// This is the recommended way in NeoForge, and it's not particularly efficient; see
 								// net.neoforged.neoforge.capabilities.CapabilityHooks::registerFallbackVanillaProviders
 								for (EntityType<?> entityType : BuiltInRegistries.ENTITY_TYPE) {
-									e.registerEntity(capability, entityType, provider.withPredicate(predicate)::getApi);
+									e.registerEntity(capability, entityType,
+											(predicate != null ? provider.withPredicate(predicate) : provider)::getApi);
 								}
 							}
 					);
@@ -279,7 +284,9 @@ public final class BotaniaNeoForgeCapabilities {
 							(provider, predicate) -> {
 								// This is the recommended way in NeoForge:
 								ItemLike[] matchingItems = BuiltInRegistries.ITEM.stream().toArray(ItemLike[]::new);
-								e.registerItem(capability, provider.withPredicate(predicate)::getApi, matchingItems);
+								e.registerItem(capability,
+										(predicate != null ? provider.withPredicate(predicate) : provider)::getApi,
+										matchingItems);
 							}
 					);
 				}
@@ -295,12 +302,22 @@ public final class BotaniaNeoForgeCapabilities {
 							(provider, predicate) -> {
 								// This is the recommended way in NeoForge:
 								ItemLike[] matchingItems = BuiltInRegistries.ITEM.stream().toArray(ItemLike[]::new);
-								e.registerItem(capability, provider.withPredicate(predicate)::getApi, matchingItems);
+								e.registerItem(capability,
+										(predicate != null ? provider.withPredicate(predicate) : provider)::getApi,
+										matchingItems);
 							}
 					);
 				}
 			}
 		};
+	}
+
+	private static Block[] getFilteredBlocks(@Nullable Predicate<Block> blockPredicate) {
+		Stream<Block> blockStream = BuiltInRegistries.BLOCK.stream();
+		Stream<Block> filteredBlocks = blockPredicate != null
+				? blockStream.filter(blockPredicate)
+				: blockStream;
+		return filteredBlocks.toArray(Block[]::new);
 	}
 
 	private BotaniaNeoForgeCapabilities() {}

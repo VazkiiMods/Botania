@@ -48,6 +48,9 @@ import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 import static org.violetmoon.botania.common.capabilities.BlockCapabilities.blockApi;
 import static org.violetmoon.botania.common.capabilities.BlockCapabilities.blockApiSelf;
 import static org.violetmoon.botania.common.capabilities.BlockCapabilities.blockEntityApi;
+import static org.violetmoon.botania.common.capabilities.BlockCapabilities.blockFallbackApi;
+import static org.violetmoon.botania.common.capabilities.BlockCapabilities.provider;
+import static org.violetmoon.botania.common.capabilities.BlockCapabilities.singleton;
 
 public final class ClientBlockCapabilities {
 	private static final ResourceLocation ALCHEMY_CATALYST_OVERLAY = botaniaRL("block/alchemy_catalyst_overlay");
@@ -112,18 +115,18 @@ public final class ClientBlockCapabilities {
 		));
 
 		registration.register(MonocleHud.BLOCK_LOOKUP, List.of(
-				blockApi(ComparatorSettingHud::new, Blocks.COMPARATOR),
-				blockApi(DaylightDetectorHud::new, Blocks.DAYLIGHT_DETECTOR),
-				blockApi(RepeaterSettingHud::new, Blocks.REPEATER),
-				blockApi(SculkSensorHud::new, Blocks.SCULK_SENSOR, Blocks.CALIBRATED_SCULK_SENSOR)
+				blockApi(provider(ComparatorSettingHud::new), Blocks.COMPARATOR),
+				blockApi(provider(DaylightDetectorHud::new), Blocks.DAYLIGHT_DETECTOR),
+				blockApi(provider(RepeaterSettingHud::new), Blocks.REPEATER),
+				blockApi(provider(SculkSensorHud::new), Blocks.SCULK_SENSOR, Blocks.CALIBRATED_SCULK_SENSOR)
 		));
 
 		registration.register(PoolOverlayProvider.LOOKUP, List.of(
 				blockApiSelf(BotaniaBlocks.MANA_VOID),
-				blockApi(blockState -> PoolOverlayProvider.simple(ALCHEMY_CATALYST_OVERLAY),
+				blockApi(singleton(PoolOverlayProvider.simple(ALCHEMY_CATALYST_OVERLAY)),
 						BotaniaBlocks.ALCHEMY_CATALYST
 				),
-				blockApi(blockState -> PoolOverlayProvider.simple(CONJURATION_CATALYST_OVERLAY),
+				blockApi(singleton(PoolOverlayProvider.simple(CONJURATION_CATALYST_OVERLAY)),
 						BotaniaBlocks.CONJURATION_CATALYST
 				)
 		));
@@ -131,7 +134,8 @@ public final class ClientBlockCapabilities {
 
 	public static void registerCapabilityFallbackProviders(ApiProviderRegistration registration) {
 		registration.register(MonocleHud.BLOCK_LOOKUP, List.of(
-				blockApi(RedstonePowerHud::new, block -> RedstonePowerHud.isApplicable(block.defaultBlockState()))
+				blockFallbackApi(provider(RedstonePowerHud::new),
+						block -> RedstonePowerHud.isApplicable(block.defaultBlockState()))
 		));
 	}
 
